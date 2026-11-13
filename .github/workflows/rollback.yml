@@ -37,6 +37,8 @@ jobs:
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
       PUBLIC_AWS_S3_3ILM_ACCESS_KEY_ID: ${{ secrets.PUBLIC_AWS_S3_3ILM_ACCESS_KEY_ID }}
       PUBLIC_AWS_S3_3ILM_ACCESS_KEY: ${{ secrets.PUBLIC_AWS_S3_3ILM_ACCESS_KEY }}
+      LEARNER_SMTP_USERNAME: ${{ secrets.LEARNER_SMTP_USERNAME }}
+      LEARNER_SMTP_PASSWORD: ${{ secrets.LEARNER_SMTP_PASSWORD }}
     steps:
       - uses: actions/checkout@v7
 

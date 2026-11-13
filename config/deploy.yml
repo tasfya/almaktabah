@@ -50,6 +50,8 @@ env:
     - GROQ_API_KEY
     - PUBLIC_AWS_S3_3ILM_ACCESS_KEY_ID
     - PUBLIC_AWS_S3_3ILM_ACCESS_KEY
+    - LEARNER_SMTP_USERNAME
+    - LEARNER_SMTP_PASSWORD
   clear:
     # Run the Solid Queue Supervisor inside the web server's Puma process to do jobs.
     # When you start using multiple servers, you should split out job processing to a dedicated machine.
@@ -59,6 +61,12 @@ env:
 
     TYPESENSE_HOST: almaktabah-typesense
     TYPESENSE_PORT: 8108
+
+    # Learner mail (Brevo SMTP relay). Off until LEARNER_MAIL_ENABLED is "1".
+    # The first listed zone is the From fallback for sites on any other zone.
+    LEARNER_SMTP_ADDRESS: smtp-relay.brevo.com
+    LEARNER_SMTP_PORT: 587
+    LEARNER_MAIL_DOMAINS: 3ilm.org,binramzan.net,suhai.me,durusalbadr.com
 
     # Set number of cores available to the application on each server (default: 1).
     # WEB_CONCURRENCY: 2
