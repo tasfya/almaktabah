@@ -103,18 +103,21 @@ class AudioReplacementJob < ApplicationJob
 
   def transform_mimham_url(url)
     # Transform Mimham download URLs to streaming URLs
-    # Pattern: tan-{ID}-11 → audkho-{ID}
-    # Example: https://www.mimham.net/tan-5167-11 → https://www.mimham.net/audkho-5167
+    # Pattern: tan-{ID}-{suffix} → audkho-{ID}
+    # Examples:
+    #   https://www.mimham.net/tan-5167-11 → https://www.mimham.net/audkho-5167 (lectures)
+    #   https://www.mimham.net/tan-28095-55 → https://www.mimham.net/audkho-28095 (lessons)
     #
-    # The download URLs (tan-*-11) contain duplicated audio (e.g., 60 min repeated twice)
+    # The download URLs (tan-*-*) contain duplicated audio (e.g., 60 min repeated twice)
     # The streaming URLs (audkho-*) contain the correct, non-duplicated audio
 
     return url unless url.include?("mimham.net")
 
-    if url =~ %r{/tan-(\d+)-11}
+    # Match tan-{ID}-{any_suffix} pattern
+    if url =~ %r{/tan-(\d+)-\d+}
       id = Regexp.last_match(1)
-      transformed = url.gsub(%r{/tan-#{id}-11}, "/audkho-#{id}")
-      Rails.logger.debug "[AudioReplacement] URL transformation: tan-#{id}-11 → audkho-#{id}"
+      transformed = url.gsub(%r{/tan-#{id}-\d+}, "/audkho-#{id}")
+      Rails.logger.debug "[AudioReplacement] URL transformation: tan-#{id}-* → audkho-#{id}"
       transformed
     else
       url
