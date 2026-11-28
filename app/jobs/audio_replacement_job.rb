@@ -39,6 +39,9 @@ class AudioReplacementJob < ApplicationJob
       record.final_audio.purge
     end
 
+    # Reload to clear attachment associations in memory
+    record.reload
+
     # Transform Mimham download URL to streaming URL
     # CSV contains download URLs (tan-{ID}-11) which have duplicated audio
     # We need streaming URLs (audkho-{ID}) which have correct audio

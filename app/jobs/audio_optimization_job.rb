@@ -87,6 +87,10 @@ class AudioOptimizationJob < ApplicationJob
       content_type: "audio/mpeg"
     )
     true
+  rescue ActiveRecord::RecordNotUnique => e
+    # Race condition: another job created the blob between our check and attachment
+    Rails.logger.warn "Duplicate key detected for #{item.class.name} ID #{item.id}, key: #{key}. Skipping attachment."
+    false
   end
 
   def extract_duration(file_path)
