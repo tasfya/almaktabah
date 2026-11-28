@@ -10,6 +10,7 @@ class AudioReplacementJob < ApplicationJob
   discard_on ActiveRecord::RecordNotFound
 
   def perform(model_type, record_id, audio_url, line_number)
+    start_time = Time.current
     record = model_type.constantize.find_by(id: record_id)
 
     if record.nil?
@@ -18,35 +19,40 @@ class AudioReplacementJob < ApplicationJob
     end
 
     if audio_url.blank?
-      Rails.logger.warn "[AudioReplacement] Line #{line_number}: #{model_type}##{record_id} has blank audio_url, skipping"
+      Rails.logger.warn "[AudioReplacement] Line #{line_number}: #{model_type}##{record_id} '#{record.title}' has blank audio_url, skipping"
       return
     end
 
     # Mark as processing
     record.sync_processing!
 
-    Rails.logger.info "[AudioReplacement] Line #{line_number}: Processing #{model_type}##{record_id}"
+    Rails.logger.info "[AudioReplacement] Line #{line_number}: Processing #{model_type}##{record_id} '#{record.title}'"
 
     # Purge existing attachments
     if record.audio.attached?
-      Rails.logger.info "[AudioReplacement] Line #{line_number}: Purging audio for #{model_type}##{record_id}"
+      Rails.logger.info "[AudioReplacement] Line #{line_number}: Purging audio for #{model_type}##{record_id} '#{record.title}'"
       record.audio.purge
     end
 
     if record.final_audio.attached?
-      Rails.logger.info "[AudioReplacement] Line #{line_number}: Purging final_audio for #{model_type}##{record_id}"
+      Rails.logger.info "[AudioReplacement] Line #{line_number}: Purging final_audio for #{model_type}##{record_id} '#{record.title}'"
       record.final_audio.purge
     end
 
     # Download fresh audio
-    Rails.logger.info "[AudioReplacement] Line #{line_number}: Downloading audio for #{model_type}##{record_id}: #{audio_url}"
+    Rails.logger.info "[AudioReplacement] Line #{line_number}: Downloading audio for #{model_type}##{record_id} '#{record.title}' from #{audio_url}"
 
+    download_start = Time.current
     tempfile = Down.download(
       audio_url,
       max_size: 500 * 1024 * 1024, # 500MB max
       read_timeout: 300, # 5 minutes
       open_timeout: 30
     )
+    download_duration = Time.current - download_start
+
+    file_size_mb = (tempfile.size / 1024.0 / 1024.0).round(2)
+    Rails.logger.info "[AudioReplacement] Line #{line_number}: Downloaded #{file_size_mb}MB in #{download_duration.round(1)}s for #{model_type}##{record_id}"
 
     filename = generate_filename(record, audio_url)
 
@@ -62,12 +68,14 @@ class AudioReplacementJob < ApplicationJob
       audio_verified_at: Time.current
     )
 
-    Rails.logger.info "[AudioReplacement] Line #{line_number}: Successfully replaced audio for #{model_type}##{record_id}"
+    total_duration = Time.current - start_time
+    Rails.logger.info "[AudioReplacement] Line #{line_number}: ✓ Successfully replaced audio for #{model_type}##{record_id} '#{record.title}' (#{total_duration.round(1)}s total)"
   rescue Down::NotFound
-    Rails.logger.warn "[AudioReplacement] Line #{line_number}: Audio not found (404): #{audio_url}"
+    Rails.logger.warn "[AudioReplacement] Line #{line_number}: ✗ Audio not found (404) for #{model_type}##{record_id} '#{record&.title}': #{audio_url}"
     raise
   rescue => e
-    Rails.logger.error "[AudioReplacement] Line #{line_number}: Failed for #{model_type}##{record_id}: #{e.message}"
+    Rails.logger.error "[AudioReplacement] Line #{line_number}: ✗ Failed for #{model_type}##{record_id} '#{record&.title}': #{e.class.name} - #{e.message}"
+    Rails.logger.error "[AudioReplacement] Backtrace: #{e.backtrace.first(3).join(' | ')}"
     raise
   ensure
     if tempfile
