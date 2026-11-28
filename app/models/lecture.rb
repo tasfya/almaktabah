@@ -10,6 +10,12 @@ class Lecture < ApplicationRecord
 
   enum :kind, { sermon: 1, conference: 2, benefit: 3 }
   enum :audio_review_status, { pending: 0, flagged: 1, verified: 2, duplicate: 3 }
+  enum :audio_sync_status, {
+    audio_matches: 0,
+    audio_mismatch: 1,
+    processing: 2,
+    audio_fixed: 3
+  }, prefix: :sync
 
   validates :title, presence: true
   validates :source_url, uniqueness: true, allow_blank: true

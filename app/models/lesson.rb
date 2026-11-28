@@ -7,6 +7,12 @@ class Lesson < ApplicationRecord
   include TranscriptionConcern
 
   enum :audio_review_status, { pending: 0, flagged: 1, verified: 2, duplicate: 3 }
+  enum :audio_sync_status, {
+    audio_matches: 0,
+    audio_mismatch: 1,
+    processing: 2,
+    audio_fixed: 3
+  }, prefix: :sync
 
   belongs_to :series
   has_many :program_items, dependent: :restrict_with_error
