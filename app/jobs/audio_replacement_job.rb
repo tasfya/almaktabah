@@ -39,12 +39,21 @@ class AudioReplacementJob < ApplicationJob
       record.final_audio.purge
     end
 
+    # Transform Mimham download URL to streaming URL
+    # CSV contains download URLs (tan-{ID}-11) which have duplicated audio
+    # We need streaming URLs (audkho-{ID}) which have correct audio
+    actual_audio_url = transform_mimham_url(audio_url)
+
+    if actual_audio_url != audio_url
+      Rails.logger.info "[AudioReplacement] Line #{line_number}: Transformed URL from #{audio_url} to #{actual_audio_url}"
+    end
+
     # Download fresh audio
-    Rails.logger.info "[AudioReplacement] Line #{line_number}: Downloading audio for #{model_type}##{record_id} '#{record.title}' from #{audio_url}"
+    Rails.logger.info "[AudioReplacement] Line #{line_number}: Downloading audio for #{model_type}##{record_id} '#{record.title}' from #{actual_audio_url}"
 
     download_start = Time.current
     tempfile = Down.download(
-      audio_url,
+      actual_audio_url,
       max_size: 500 * 1024 * 1024, # 500MB max
       read_timeout: 300, # 5 minutes
       open_timeout: 30
@@ -71,10 +80,13 @@ class AudioReplacementJob < ApplicationJob
     total_duration = Time.current - start_time
     Rails.logger.info "[AudioReplacement] Line #{line_number}: ✓ Successfully replaced audio for #{model_type}##{record_id} '#{record.title}' (#{total_duration.round(1)}s total)"
   rescue Down::NotFound
-    Rails.logger.warn "[AudioReplacement] Line #{line_number}: ✗ Audio not found (404) for #{model_type}##{record_id} '#{record&.title}': #{audio_url}"
+    actual_url = actual_audio_url rescue audio_url
+    Rails.logger.warn "[AudioReplacement] Line #{line_number}: ✗ Audio not found (404) for #{model_type}##{record_id} '#{record&.title}': #{actual_url}"
     raise
   rescue => e
+    actual_url = actual_audio_url rescue audio_url
     Rails.logger.error "[AudioReplacement] Line #{line_number}: ✗ Failed for #{model_type}##{record_id} '#{record&.title}': #{e.class.name} - #{e.message}"
+    Rails.logger.error "[AudioReplacement] Line #{line_number}: URL attempted: #{actual_url}"
     Rails.logger.error "[AudioReplacement] Backtrace: #{e.backtrace.first(3).join(' | ')}"
     raise
   ensure
@@ -85,6 +97,26 @@ class AudioReplacementJob < ApplicationJob
   end
 
   private
+
+  def transform_mimham_url(url)
+    # Transform Mimham download URLs to streaming URLs
+    # Pattern: tan-{ID}-11 → audkho-{ID}
+    # Example: https://www.mimham.net/tan-5167-11 → https://www.mimham.net/audkho-5167
+    #
+    # The download URLs (tan-*-11) contain duplicated audio (e.g., 60 min repeated twice)
+    # The streaming URLs (audkho-*) contain the correct, non-duplicated audio
+
+    return url unless url.include?("mimham.net")
+
+    if url =~ %r{/tan-(\d+)-11}
+      id = Regexp.last_match(1)
+      transformed = url.gsub(%r{/tan-#{id}-11}, "/audkho-#{id}")
+      Rails.logger.debug "[AudioReplacement] URL transformation: tan-#{id}-11 → audkho-#{id}"
+      transformed
+    else
+      url
+    end
+  end
 
   def generate_filename(record, url)
     base = case record
