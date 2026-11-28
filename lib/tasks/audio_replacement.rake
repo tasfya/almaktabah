@@ -2,24 +2,24 @@
 
 namespace :audio do
   desc "Replace audio for a single record (for testing)"
-  task :replace_single, [ :model_type, :record_id, :audio_url ] => :environment do |_task, args|
+  task :replace_single, [ :model_type, :record_id ] => :environment do |_task, args|
+    require "csv"
+
     model_type = args[:model_type]
     record_id = args[:record_id]
-    audio_url = args[:audio_url]
 
     # Validate arguments
-    if model_type.blank? || record_id.blank? || audio_url.blank?
-      puts "Error: All arguments are required"
+    if model_type.blank? || record_id.blank?
+      puts "Error: Model type and record ID are required"
       puts ""
       puts "Usage:"
-      puts "  rake audio:replace_single[MODEL_TYPE,RECORD_ID,AUDIO_URL]"
+      puts "  rake audio:replace_single[MODEL_TYPE,RECORD_ID]"
       puts ""
       puts "Examples:"
-      puts "  rake audio:replace_single[Lecture,123,https://example.com/audio.mp3]"
-      puts "  rake audio:replace_single[Lesson,456,https://example.com/lesson.mp3]"
+      puts "  rake audio:replace_single[Lecture,123]"
+      puts "  rake audio:replace_single[Lesson,456]"
       puts ""
-      puts "To find a record's current audio_url from CSV:"
-      puts "  grep 'source_url_value' lib/data/mimham_sermons.csv"
+      puts "The audio URL will be automatically found from the CSV files."
       exit 1
     end
 
@@ -37,15 +37,38 @@ namespace :audio do
       exit 1
     end
 
+    # Check if record has source_url
+    if record.source_url.blank?
+      puts "Error: #{model_type}##{record_id} has no source_url"
+      puts "Cannot find audio URL in CSV without source_url"
+      exit 1
+    end
+
+    # Find audio_url from CSV files
+    result = find_audio_url_from_csv(record.source_url, model_type)
+
+    if result.nil?
+      puts "Error: Could not find audio URL for #{model_type}##{record_id}"
+      puts "Source URL: #{record.source_url}"
+      puts ""
+      puts "Searched in all CSV files in lib/data/"
+      exit 1
+    end
+
+    audio_url = result[:audio_url]
+    csv_file = result[:csv_file]
+
     puts "=" * 70
     puts "TESTING AUDIO REPLACEMENT FOR SINGLE RECORD"
     puts "=" * 70
     puts ""
-    puts "Record:      #{model_type}##{record_id}"
-    puts "Title:       #{record.title}"
-    puts "Audio URL:   #{audio_url}"
-    puts "Current Status: #{record.audio_sync_status || 'nil'}"
+    puts "Record:        #{model_type}##{record_id}"
+    puts "Title:         #{record.title}"
+    puts "Source URL:    #{record.source_url}"
+    puts "CSV File:      #{csv_file}"
+    puts "Audio URL:     #{audio_url}"
     puts ""
+    puts "Current Status: #{record.audio_sync_status || 'nil'}"
     puts "Current audio attached: #{record.audio.attached?}"
     puts "Current final_audio attached: #{record.final_audio.attached?}"
     puts ""
@@ -254,7 +277,7 @@ namespace :audio do
       puts ""
       puts "To test audio replacement, run:"
       puts ""
-      puts "  rake audio:replace_single[#{model_type},#{record.id},#{audio_url}]"
+      puts "  rake audio:replace_single[#{model_type},#{record.id}]"
       puts ""
       puts "=" * 70
 
@@ -310,6 +333,50 @@ namespace :audio do
   end
 
   private
+
+  def find_audio_url_from_csv(source_url, model_type)
+    require "csv"
+
+    # List of CSV files to search
+    csv_files = if model_type == "Lecture"
+      [ "mimham_sermons.csv", "mimham_khotab.csv", "mimham_mohad.csv" ]
+    else
+      [ "mimham_series_lessons.csv" ]
+    end
+
+    csv_files.each do |csv_file|
+      csv_path = Rails.root.join("lib", "data", csv_file).to_s
+      next unless File.exist?(csv_path)
+
+      # Detect source_url column name
+      source_url_column = if csv_file == "mimham_sermons.csv"
+        "sermon_url"
+      else
+        "source_url"
+      end
+
+      begin
+        csv_content = File.read(csv_path, encoding: "UTF-8")
+        csv_data = CSV.parse(csv_content, headers: true)
+
+        csv_data.each do |row|
+          row_source_url = row[source_url_column]&.strip
+          next if row_source_url.blank?
+
+          if row_source_url == source_url
+            audio_url = row["audio_url"]&.strip
+            if audio_url.present?
+              return { audio_url: audio_url, csv_file: csv_file }
+            end
+          end
+        end
+      rescue => e
+        Rails.logger.warn "Error reading #{csv_file}: #{e.message}"
+      end
+    end
+
+    nil
+  end
 
   def resolve_csv_path(path)
     # If path is absolute, use it as-is
