@@ -1,6 +1,94 @@
 # frozen_string_literal: true
 
 namespace :audio do
+  desc "Replace audio for a single record (for testing)"
+  task :replace_single, [ :model_type, :record_id, :audio_url ] => :environment do |_task, args|
+    model_type = args[:model_type]
+    record_id = args[:record_id]
+    audio_url = args[:audio_url]
+
+    # Validate arguments
+    if model_type.blank? || record_id.blank? || audio_url.blank?
+      puts "Error: All arguments are required"
+      puts ""
+      puts "Usage:"
+      puts "  rake audio:replace_single[MODEL_TYPE,RECORD_ID,AUDIO_URL]"
+      puts ""
+      puts "Examples:"
+      puts "  rake audio:replace_single[Lecture,123,https://example.com/audio.mp3]"
+      puts "  rake audio:replace_single[Lesson,456,https://example.com/lesson.mp3]"
+      puts ""
+      puts "To find a record's current audio_url from CSV:"
+      puts "  grep 'source_url_value' lib/data/mimham_sermons.csv"
+      exit 1
+    end
+
+    # Validate model type
+    unless %w[Lecture Lesson].include?(model_type)
+      puts "Error: Model type must be either 'Lecture' or 'Lesson'"
+      exit 1
+    end
+
+    # Find the record
+    record = model_type.constantize.find_by(id: record_id)
+
+    if record.nil?
+      puts "Error: #{model_type}##{record_id} not found"
+      exit 1
+    end
+
+    puts "=" * 70
+    puts "TESTING AUDIO REPLACEMENT FOR SINGLE RECORD"
+    puts "=" * 70
+    puts ""
+    puts "Record:      #{model_type}##{record_id}"
+    puts "Title:       #{record.title}"
+    puts "Audio URL:   #{audio_url}"
+    puts "Current Status: #{record.audio_sync_status || 'nil'}"
+    puts ""
+    puts "Current audio attached: #{record.audio.attached?}"
+    puts "Current final_audio attached: #{record.final_audio.attached?}"
+    puts ""
+    puts "Starting replacement..."
+    puts ""
+
+    begin
+      # Run the job synchronously (perform_now) so we see immediate results
+      AudioReplacementJob.perform_now(model_type, record_id, audio_url, 0)
+
+      # Reload record to see changes
+      record.reload
+
+      puts ""
+      puts "=" * 70
+      puts "REPLACEMENT COMPLETED"
+      puts "=" * 70
+      puts ""
+      puts "New Status: #{record.audio_sync_status}"
+      puts "Audio verified at: #{record.audio_verified_at}"
+      puts "Audio attached: #{record.audio.attached?}"
+      puts "Final audio attached: #{record.final_audio.attached?}"
+      puts ""
+      puts "✓ Success! Audio has been replaced."
+      puts ""
+      puts "Note: The final_audio optimization job runs asynchronously."
+      puts "Check solid_queue dashboard to monitor AudioOptimizationJob."
+      puts ""
+    rescue => e
+      puts ""
+      puts "=" * 70
+      puts "ERROR"
+      puts "=" * 70
+      puts ""
+      puts "Failed to replace audio: #{e.message}"
+      puts ""
+      puts "Backtrace:"
+      puts e.backtrace.first(10).join("\n")
+      puts ""
+      exit 1
+    end
+  end
+
   desc "Replace duplicate audio from Mimham CSV files"
   task :replace_from_csv, [ :csv_path, :model_type ] => :environment do |_task, args|
     csv_path = args[:csv_path]
@@ -105,6 +193,78 @@ namespace :audio do
     end
 
     puts "=" * 70
+  end
+
+  desc "Find a test record with audio from CSV (for testing replace_single)"
+  task :find_test_record, [ :csv_path, :model_type ] => :environment do |_task, args|
+    require "csv"
+
+    csv_path = args[:csv_path] || "mimham_sermons.csv"
+    model_type = args[:model_type] || "Lecture"
+
+    unless %w[Lecture Lesson].include?(model_type)
+      puts "Error: Model type must be either 'Lecture' or 'Lesson'"
+      exit 1
+    end
+
+    # Resolve CSV path
+    resolved_path = resolve_csv_path(csv_path)
+
+    unless File.exist?(resolved_path)
+      puts "Error: CSV file not found: #{resolved_path}"
+      exit 1
+    end
+
+    # Detect source_url column
+    source_url_column = if File.basename(csv_path) == "mimham_sermons.csv"
+      "sermon_url"
+    else
+      "source_url"
+    end
+
+    puts "Searching for a good test record..."
+    puts ""
+
+    # Read CSV and find a matching record
+    csv_content = File.read(resolved_path, encoding: "UTF-8")
+    csv_data = CSV.parse(csv_content, headers: true)
+
+    found = false
+    csv_data.first(20).each do |row|
+      source_url = row[source_url_column]&.strip
+      audio_url = row["audio_url"]&.strip
+
+      next if source_url.blank? || audio_url.blank?
+
+      record = model_type.constantize.find_by(source_url: source_url)
+      next if record.nil?
+
+      puts "=" * 70
+      puts "FOUND TEST RECORD"
+      puts "=" * 70
+      puts ""
+      puts "ID:          #{record.id}"
+      puts "Title:       #{record.title}"
+      puts "Source URL:  #{source_url}"
+      puts "Audio URL:   #{audio_url}"
+      puts ""
+      puts "Current Status: #{record.audio_sync_status || 'not processed'}"
+      puts "Audio attached: #{record.audio.attached?}"
+      puts "Final audio attached: #{record.final_audio.attached?}"
+      puts ""
+      puts "To test audio replacement, run:"
+      puts ""
+      puts "  rake audio:replace_single[#{model_type},#{record.id},#{audio_url}]"
+      puts ""
+      puts "=" * 70
+
+      found = true
+      break
+    end
+
+    unless found
+      puts "No matching records found in the first 20 rows of CSV"
+    end
   end
 
   desc "Find stuck audio replacement jobs (processing for more than 1 hour)"
