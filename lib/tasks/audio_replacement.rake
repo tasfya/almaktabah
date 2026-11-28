@@ -16,6 +16,7 @@ namespace :audio do
       puts "Examples:"
       puts "  rake audio:replace_from_csv[mimham_sermons.csv,Lecture]"
       puts "  rake audio:replace_from_csv[mimham_series_lessons.csv,Lesson]"
+      puts "  rake audio:replace_from_csv[lib/data/mimham_khotab.csv,Lecture]"
       exit 1
     end
 
@@ -153,6 +154,12 @@ namespace :audio do
   def resolve_csv_path(path)
     # If path is absolute, use it as-is
     return path if Pathname.new(path).absolute?
+
+    # If path is just a filename (no directory separators), check lib/data/ first
+    if !path.include?("/") && !path.include?("\\")
+      lib_data_path = Rails.root.join("lib", "data", path).to_s
+      return lib_data_path if File.exist?(lib_data_path)
+    end
 
     # Otherwise, prepend Rails.root
     Rails.root.join(path).to_s
