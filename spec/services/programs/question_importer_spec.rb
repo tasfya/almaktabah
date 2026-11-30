@@ -66,6 +66,45 @@ RSpec.describe Programs::QuestionImporter do
     expect(out.string).to include("replacing 1")
   end
 
+  describe "REPLACE once the exam has opened" do
+    let(:cohort) { create(:cohort, program: program) }
+    let(:zone) { Time.find_zone(cohort.time_zone) }
+    let(:now) { zone.local(2026, 1, 10, 12) }
+    let(:path) { write("a.yml", exam, [ single_choice("جديد؟") ]) }
+
+    before do
+      create(:question, exam: exam, position: 1, body: "قديم").tap do |q|
+        create(:choice, question: q, position: 1, correct: true)
+        create(:choice, question: q, position: 2, correct: false)
+      end
+    end
+
+    def slot(available_on, opens_at)
+      create(:cohort_slot, cohort: cohort, program_item: create(:program_item, :exam, program: program, exam: exam),
+                           available_on: available_on, opens_at: opens_at, closes_at: opens_at + 3.days)
+    end
+
+    it "refuses when a cohort slot has opened" do
+      slot(Date.new(2026, 1, 12), now - 1.minute)
+
+      expect { import([ path ], replace: true, at: now) }.to raise_error(described_class::Invalid, /has opened/)
+      expect(exam.questions.reload.map(&:body)).to eq([ "قديم" ])
+    end
+
+    it "refuses when the slot is available today in the cohort zone, before opens_at" do
+      slot(Date.new(2026, 1, 10), now + 1.hour)
+
+      expect { import([ path ], replace: true, at: now) }.to raise_error(described_class::Invalid, /has opened/)
+    end
+
+    it "replaces before the exam opens" do
+      slot(Date.new(2026, 1, 11), zone.local(2026, 1, 11))
+
+      import([ path ], replace: true, at: now)
+      expect(exam.questions.reload.map(&:body)).to eq([ "جديد؟" ])
+    end
+  end
+
   it "refuses a title that does not match the exam" do
     expect { import([ write("a.yml", exam, [ single_choice ], title: "عنوان خطأ") ]) }
       .to raise_error(described_class::Invalid, /does not match/)
@@ -174,6 +213,32 @@ RSpec.describe Programs::QuestionImporter do
 
     it "refuses a missing path" do
       expect { task.invoke(File.join(dir, "missing.yml")) }.to raise_error(SystemExit).and output(/No such file/).to_stderr
+    end
+
+    def with_env(name, value)
+      original = ENV.fetch(name, nil)
+      ENV[name] = value
+      yield
+    ensure
+      ENV[name] = original
+    end
+
+    %w[1 true yes TRUE y].each do |value|
+      it "treats DRY_RUN=#{value} as a dry run" do
+        path = write("a.yml", exam, [ single_choice ])
+
+        with_env("DRY_RUN", value) { expect { task.invoke(path) }.to output(/dry run/).to_stdout }
+        expect(Question.count).to eq(0)
+      end
+    end
+
+    %w[0 false no].each do |value|
+      it "writes with DRY_RUN=#{value}" do
+        path = write("a.yml", exam, [ single_choice ])
+
+        with_env("DRY_RUN", value) { expect { task.invoke(path) }.to output(/imported 1 questions/).to_stdout }
+        expect(Question.count).to eq(1)
+      end
     end
 
     it "aborts without writing on invalid input" do

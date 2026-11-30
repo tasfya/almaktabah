@@ -9,8 +9,9 @@ module Programs
     KINDS = %w[single_choice true_false].freeze
     TRUE_FALSE_BODIES = %w[صح خطأ].freeze
 
-    def initialize(paths, replace: false, dry_run: false, out: $stdout)
+    def initialize(paths, replace: false, dry_run: false, out: $stdout, at: Time.current)
       @paths = Array(paths)
+      @at = at
       @replace = replace
       @dry_run = dry_run
       @out = out
@@ -57,8 +58,19 @@ module Programs
       errors = []
       errors << "title #{data['title'].inspect} does not match exam #{exam.id} #{exam.title.inspect}" unless data["title"] == exam.title
       errors << "exam #{exam.id} already has attempts" if exam.exam_attempts.exists?
-      errors << "exam #{exam.id} already has questions (set REPLACE=1 to replace them)" if exam.questions.exists? && !@replace
+      if exam.questions.exists?
+        errors << "exam #{exam.id} already has questions (set REPLACE=1 to replace them)" unless @replace
+        errors << "exam #{exam.id} has opened for a cohort; its questions can no longer be replaced" if opened?(exam)
+      end
       errors
+    end
+
+    # Replacing questions while learners may have the exam page open would drop
+    # their answers (keyed to the old question ids), so REPLACE stops at opening.
+    def opened?(exam)
+      CohortSlot.joins(:program_item).where(program_items: { exam_id: exam.id }).includes(:cohort).any? do |slot|
+        (slot.opens_at.present? && slot.opens_at <= @at) || slot.available_on <= slot.cohort.today(@at)
+      end
     end
 
     def questions_errors(questions)
@@ -101,7 +113,10 @@ module Programs
     def save(plan)
       exam = plan[:exam]
       raise Invalid, "exam #{exam.id} got attempts during the import" if exam.exam_attempts.exists?
-      raise Invalid, "exam #{exam.id} got questions during the import" if !@replace && exam.questions.exists?
+      if exam.questions.exists?
+        raise Invalid, "exam #{exam.id} got questions during the import" unless @replace
+        raise Invalid, "exam #{exam.id} has opened for a cohort" if opened?(exam)
+      end
 
       exam.questions.destroy_all
       plan[:questions].each.with_index(1) do |question, position|
