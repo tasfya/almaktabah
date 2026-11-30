@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_13_170000) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_28_120000) do
   create_table "action_logs", force: :cascade do |t|
     t.string "action"
     t.integer "actionable_id", null: false
@@ -296,6 +296,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_13_170000) do
     t.datetime "updated_at", null: false
     t.string "video_url"
     t.string "youtube_url"
+    t.integer "audio_sync_status"
+    t.index ["audio_sync_status"], name: "index_lectures_on_audio_sync_status"
     t.index ["audio_verified_at"], name: "index_lectures_on_audio_verified_at"
     t.index ["kind"], name: "index_lectures_on_kind"
     t.index ["old_id"], name: "index_lectures_on_old_id"
@@ -333,6 +335,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_13_170000) do
     t.datetime "updated_at", null: false
     t.string "video_url"
     t.string "youtube_url"
+    t.integer "audio_sync_status"
+    t.index ["audio_sync_status"], name: "index_lessons_on_audio_sync_status"
     t.index ["audio_verified_at"], name: "index_lessons_on_audio_verified_at"
     t.index ["old_id"], name: "index_lessons_on_old_id"
     t.index ["position"], name: "index_lessons_on_position"
