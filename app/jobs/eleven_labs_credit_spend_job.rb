@@ -28,7 +28,6 @@ class ElevenLabsCreditSpendJob < ApplicationJob
 
     @client = ElevenLabs::Client.new
     @deadline = RUN_LIMIT.from_now
-    @skipped = Hash.new { |h, k| h[k] = [] }
 
     subscription = @client.subscription
     if Time.current < subscription.resets_at - WINDOW
@@ -36,6 +35,8 @@ class ElevenLabsCreditSpendJob < ApplicationJob
       return
     end
 
+    @skip_key = "eleven_labs_credit_spend/skipped/#{subscription.resets_at.to_i}"
+    @skipped = Rails.cache.read(@skip_key) || []
     spend(subscription.credits_left)
   end
 
@@ -43,42 +44,62 @@ class ElevenLabsCreditSpendJob < ApplicationJob
 
   def spend(credits_left)
     done = 0
-    @failures_in_a_row = 0
+    failures_in_a_row = 0
     Rails.logger.info "[ElevenLabsCreditSpend] Starting with #{credits_left} credits left"
 
-    while Time.current < @deadline && @failures_in_a_row < MAX_FAILURES_IN_A_ROW
+    while Time.current < @deadline && failures_in_a_row < MAX_FAILURES_IN_A_ROW
       record, estimate = next_candidate(credits_left)
       unless record
         Rails.logger.info "[ElevenLabsCreditSpend] Nothing left that fits #{credits_left} credits"
         break
       end
 
-      transcribe(record)
-      done += 1
-      credits_left -= estimate
-      credits_left = @client.subscription.credits_left if (done % REFRESH_EVERY).zero?
+      begin
+        transcribe(record)
+        done += 1
+        failures_in_a_row = 0
+        credits_left -= estimate
+        credits_left = @client.subscription.credits_left if (done % REFRESH_EVERY).zero?
+      rescue ElevenLabs::Client::QuotaExceeded => e
+        # The estimate was too low for this file; smaller ones may still fit.
+        skip(record, e)
+        failures_in_a_row += 1
+        credits_left = @client.subscription.credits_left
+      rescue StandardError => e
+        skip(record, e)
+        failures_in_a_row += 1
+      end
     end
 
     Rails.logger.info "[ElevenLabsCreditSpend] Transcribed #{done} records, about #{credits_left} credits left"
-  rescue ElevenLabs::Client::QuotaExceeded => e
-    Rails.logger.info "[ElevenLabsCreditSpend] Out of credits after #{done} records: #{e.message}"
   end
 
   def transcribe(record)
     response = @client.transcribe(audio_url: self.class.audio_url(record))
-    record.update!(transcription_json: ElevenLabs::TranscriptFormatter.new(response).to_json)
-    @failures_in_a_row = 0
-  rescue ElevenLabs::Client::QuotaExceeded
+    json = ElevenLabs::TranscriptFormatter.new(response).to_json
+    # Writes the column alone: the audio is already paid for, so a validation
+    # failure elsewhere on a legacy record must not throw the transcript away.
+    record.update_columns(transcription_json: json, updated_at: Time.current)
+  rescue StandardError
+    if response
+      Rails.logger.error "[ElevenLabsCreditSpend] #{record.class.name}##{record.id} was billed but not saved; " \
+        "ElevenLabs transcription_id=#{response['transcription_id']}"
+    end
     raise
-  rescue StandardError => e
-    @skipped[record.class] << record.id
-    @failures_in_a_row += 1
-    Rails.logger.error "[ElevenLabsCreditSpend] #{record.class.name}##{record.id} failed: #{e.class}: #{e.message}"
+  end
+
+  # Remembered until the credits reset, so a file that keeps failing is not
+  # retried (and possibly paid for again) every hour.
+  def skip(record, error)
+    Rails.logger.error "[ElevenLabsCreditSpend] Skipping #{record.class.name}##{record.id}: #{error.class}: #{error.message}"
+    @skipped << "#{record.class.name}##{record.id}"
+    Rails.cache.write(@skip_key, @skipped, expires_in: WINDOW + 1.day)
   end
 
   def next_candidate(credits_left)
     MODEL_ORDER.each do |klass|
-      self.class.candidates(klass).where.not(id: @skipped[klass]).limit(CANDIDATE_BATCH).each do |record|
+      skipped_ids = @skipped.filter_map { |key| key.delete_prefix("#{klass.name}#").to_i if key.start_with?("#{klass.name}#") }
+      self.class.candidates(klass).where.not(id: skipped_ids).limit(CANDIDATE_BATCH).each do |record|
         estimate = self.class.estimated_credits(record)
         return [ record, estimate ] if estimate <= credits_left
       end
@@ -97,8 +118,7 @@ class ElevenLabsCreditSpendJob < ApplicationJob
 
     def estimated_credits(record)
       blob = record.final_audio.blob
-      seconds = record.try(:duration).presence ||
-        blob.metadata["duration"].presence ||
+      seconds = [ record.try(:duration), blob.metadata["duration"] ].map(&:to_f).find(&:positive?) ||
         blob.byte_size.to_f / FALLBACK_BYTES_PER_SECOND
       (seconds.to_f * CREDITS_PER_AUDIO_SECOND).ceil
     end

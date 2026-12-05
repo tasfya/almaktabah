@@ -101,11 +101,65 @@ RSpec.describe ElevenLabsCreditSpendJob do
       stub_request(:post, stt_url).to_return(
         json({ detail: { status: "quota_exceeded", message: "no credits" } }, status: 401)
       )
+      stub_request(:get, "https://api.elevenlabs.io/v1/user/subscription")
+        .to_return(json({ character_count: 1_000, character_limit: 100_000,
+                          next_character_count_reset_unix: resets_at.to_i }))
+        .then.to_return(json({ character_count: 100_000, character_limit: 100_000,
+                               next_character_count_reset_unix: resets_at.to_i }))
 
       expect { run }.not_to raise_error
 
       expect(a_request(:post, stt_url)).to have_been_made.once
       expect([ first, second ].map { _1.reload.transcription_json }).to all(be_blank)
+    end
+
+    it "moves on to other files when one is refused for lack of credits" do
+      refused = with_final_audio(create(:fatwa, published_at: 1.day.ago), duration: 60)
+      fitting = with_final_audio(create(:fatwa, published_at: 2.days.ago), duration: 60)
+      stub_request(:post, stt_url)
+        .to_return(json({ detail: { status: "quota_exceeded" } }, status: 401))
+        .then.to_return(json(stt_response))
+
+      run
+
+      expect(a_request(:post, stt_url)).to have_been_made.twice
+      expect(refused.reload.transcription_json).to be_blank
+      expect(fitting.reload.transcription_json).to be_present
+    end
+
+    it "estimates a zero duration from the file size instead of as free" do
+      lecture = with_final_audio(create(:lecture), duration: 0)
+      lecture.final_audio.blob.update!(metadata: {}, byte_size: 40_000_000)
+
+      expect(described_class.estimated_credits(lecture.reload)).to eq((10_000 * 0.31).ceil)
+    end
+
+    it "does not retry a failing file in the next hourly run" do
+      allow(Rails).to receive(:cache).and_return(ActiveSupport::Cache::MemoryStore.new)
+      broken = with_final_audio(create(:fatwa, published_at: 1.day.ago), duration: 60)
+      stub_request(:post, stt_url)
+        .to_return(json({ detail: { status: "invalid_audio" } }, status: 422))
+        .then.to_return(json(stt_response))
+
+      run
+      expect(a_request(:post, stt_url)).to have_been_made.once
+
+      ok = with_final_audio(create(:fatwa, published_at: 2.days.ago), duration: 60)
+      run
+
+      expect(a_request(:post, stt_url)).to have_been_made.twice
+      expect(broken.reload.transcription_json).to be_blank
+      expect(ok.reload.transcription_json).to be_present
+    end
+
+    it "keeps a paid-for transcript even when the record fails validation" do
+      fatwa = with_final_audio(create(:fatwa), duration: 60)
+      fatwa.update_column(:title, "")
+      stub_request(:post, stt_url).to_return(json(stt_response))
+
+      run
+
+      expect(fatwa.reload.transcription_json).to be_present
     end
 
     it "moves past a record that fails and keeps going" do
