@@ -87,7 +87,7 @@ ar:
       question: "السؤال"
       answer: "الإجابة"
       send_question_desc: "يمكنك إرسال أسئلتك إلى الشيخ من خلال صفحة التواصل"
-      transcription: "النص المكتوب"
+      transcription: "التفريغ الآلي"
       view_full_json: "عرض JSON الكامل"
   articles:
     index:
@@ -102,7 +102,7 @@ ar:
       no_lectures: "لا توجد محاضرات متاحة حالياً"
     show:
       download_options: "خيارات التحميل"
-      transcription: "النص المكتوب"
+      transcription: "التفريغ الآلي"
       view_full_json: "عرض JSON الكامل"
       text: "نص الخطبة"
       text_pdf: "نص الخطبة (PDF)"
