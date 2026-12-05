@@ -45,7 +45,10 @@ class Lecture < ApplicationRecord
     end
     attribute :scholar_id
     attribute :media_type do
-      video.attached? ? "video" : "audio"
+      if video.attached? then "video"
+      elsif has_any_audio? then "audio"
+      else "text"
+      end
     end
     attribute :audio_url do
       attachment_url(best_audio)
@@ -94,6 +97,7 @@ class Lecture < ApplicationRecord
   has_one_attached :audio, service: Rails.application.config.public_storage
   has_one_attached :video, service: Rails.application.config.public_storage
   has_one_attached :final_audio, service: :public_media_aws
+  has_one_attached :pdf, service: Rails.application.config.public_storage
 
   has_rich_text :content
   belongs_to :scholar, inverse_of: :lectures

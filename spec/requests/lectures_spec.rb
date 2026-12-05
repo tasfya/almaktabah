@@ -94,6 +94,62 @@ RSpec.describe "Lectures", type: :request do
       end
     end
 
+    context "when the lecture is a written khutbah" do
+      let(:pdf_link_selector) { "article a[target='_blank'][href*='/rails/active_storage/']" }
+      let!(:written) { create(:lecture, :written, published: true, published_at: 1.day.ago, scholar: scholar) }
+
+      before { create(:domain_assignment, domain: domain, assignable: written) }
+
+      it "links to the text PDF instead of a player" do
+        get lecture_url_for(written)
+
+        expect(response).to have_http_status(:ok)
+        link = html.at_css(pdf_link_selector)
+        expect(link).to be_present
+        expect(link.text).to include(I18n.t("lectures.show.text_pdf"))
+        expect(link["href"]).to include(written.pdf.blob.filename.to_s)
+        expect(html.at_css("article form[action*='/play']")).to be_nil
+        expect(html.at_css("article a[download]")).to be_nil
+      end
+
+      it "leaves the link out when the PDF object is gone" do
+        File.delete(ActiveStorage::Blob.service.path_for(written.pdf.blob.key))
+
+        get lecture_url_for(written)
+
+        expect(response).to have_http_status(:ok)
+        expect(html.at_css(pdf_link_selector)).to be_nil
+      end
+    end
+
+    context "when the lecture has both audio and the text PDF" do
+      let!(:both) { create(:lecture, :written, audio: Rack::Test::UploadedFile.new(Rails.root.join("spec/files/audio.mp3"), "audio/mpeg"), published: true, published_at: 1.day.ago, scholar: scholar) }
+
+      before { create(:domain_assignment, domain: domain, assignable: both) }
+
+      it "offers the player, the download and the PDF" do
+        get lecture_url_for(both)
+
+        expect(html.at_css("article form[action*='/play']")).to be_present
+        expect(html.at_css("article a[download]")).to be_present
+        expect(html.at_css("article a[target='_blank'][rel='noopener']").text).to include(I18n.t("lectures.show.text_pdf"))
+      end
+    end
+
+    context "when the lecture has neither audio nor text" do
+      let!(:bare) { create(:lecture, :without_audio, video: nil, published: true, published_at: 1.day.ago, scholar: scholar) }
+
+      before { create(:domain_assignment, domain: domain, assignable: bare) }
+
+      it "still renders, without player or PDF" do
+        get lecture_url_for(bare)
+
+        expect(response).to have_http_status(:ok)
+        expect(html.at_css("article form[action*='/play']")).to be_nil
+        expect(html.at_css("article a[target='_blank'][rel='noopener']")).to be_nil
+      end
+    end
+
     context "when accessed via old scholar slug" do
       it "redirects to canonical URL with 301" do
         old_slug = scholar.slug

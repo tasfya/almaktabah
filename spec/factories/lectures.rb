@@ -35,6 +35,13 @@ FactoryBot.define do
       audio { nil }
     end
 
+    trait :written do
+      audio { nil }
+      video { nil }
+      duration { nil }
+      pdf { Rack::Test::UploadedFile.new(Rails.root.join('spec', 'files', 'sample.pdf'), 'application/pdf') }
+    end
+
     trait :with_final_audio do
       final_audio { Rack::Test::UploadedFile.new(Rails.root.join('spec', 'files', 'audio.mp3'), 'audio/mpeg') }
     end
