@@ -42,7 +42,7 @@ module TypesenseSearch
           "max_facet_values" => 999
         }
         search["per_page"] = 0 unless selected.include?(collection)
-        search
+        search.merge(Collections.hit_params(collection))
       end
 
       if @scholars.present?
@@ -73,7 +73,7 @@ module TypesenseSearch
         "sort_by" => "created_at_ts:desc",
         "page" => 1,
         "per_page" => @per_page,
-        "highlight_full_fields" => "title,description,content_text"
+        "highlight_full_fields" => "title,description"
       }
     end
 

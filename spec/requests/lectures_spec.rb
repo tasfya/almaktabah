@@ -168,6 +168,23 @@ RSpec.describe "Lectures", type: :request do
       end
     end
 
+    context "when the written text carries unsafe markup" do
+      let!(:unsafe) do
+        create(:lecture, :written, content: %(<p onclick="alert(1)">نص</p><script>alert(2)</script><img src=x onerror="alert(3)">), published: true, published_at: 1.day.ago, scholar: scholar)
+      end
+
+      before { create(:domain_assignment, domain: domain, assignable: unsafe) }
+
+      it "renders it sanitized" do
+        get lecture_url_for(unsafe)
+
+        section = html.at_css("article section#lecture_text")
+        expect(section.text).to include("نص")
+        expect(section.css("script")).to be_empty
+        expect(section.to_html).not_to match(/onclick|onerror/)
+      end
+    end
+
     context "when the lecture has no written text" do
       let!(:without_text) { create(:lecture, content: nil, published: true, published_at: 1.day.ago, scholar: scholar) }
 
