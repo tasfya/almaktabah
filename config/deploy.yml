@@ -31,6 +31,7 @@ proxy:
     - ramli.3ilm.org
     - suhai.me
     - alsuliman.3ilm.org
+    - durusalbadr.com
 
 # Credentials for your image host.
 registry:
