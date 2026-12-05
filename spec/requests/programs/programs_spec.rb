@@ -83,7 +83,7 @@ RSpec.describe "Programs", type: :request do
       expect(response).to have_http_status(:not_found)
     end
 
-    it "shows an unpublished program to a signed-in admin, with noindex" do
+    it "shows an unpublished program to a signed-in admin, with noindex and an enroll button" do
       hidden = program_on(domain, published: false)
       sign_in create(:user, admin: true)
 
@@ -93,7 +93,7 @@ RSpec.describe "Programs", type: :request do
       expect(response).to have_meta_tag("robots", a_string_including("noindex"))
       create(:cohort, program: hidden)
       get program_path(hidden)
-      expect(response.body).not_to include(program_enrollments_path(hidden))
+      expect(response.body).to include(program_enrollments_path(hidden))
       expect(Array(session[:breadcrumbs]).to_s).not_to include(hidden.title)
     end
 

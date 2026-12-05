@@ -23,7 +23,7 @@ module PendingEnrollment
     pending = session[:pending_enrollment]
     @pending_enrollment_cohort =
       if pending.is_a?(Hash) && @domain && Time.zone.at(pending["at"].to_i) > TTL.ago
-        Cohort.includes(:program).where(program_id: Program.for_domain_id(@domain.id).published.select(:id)).find_by(id: pending["cohort_id"])
+        Cohort.includes(:program).where(program_id: visible_programs.select(:id)).find_by(id: pending["cohort_id"])
       end
   end
 

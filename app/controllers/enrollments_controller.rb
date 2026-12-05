@@ -1,6 +1,6 @@
 class EnrollmentsController < ApplicationController
   def create
-    program = Program.for_domain_id(@domain.id).published.friendly.find(params[:program_id])
+    program = visible_programs.friendly.find(params[:program_id])
     cohort = program.cohorts.find(params[:cohort_id])
     return send_guest_to_sign_up(cohort) unless learner_signed_in?
 
