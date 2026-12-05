@@ -74,14 +74,14 @@ RSpec.describe "Admin preview of learner programs", type: :request do
 
     it "serves every learner page, none of them publicly cacheable" do
       paths = learner_get_paths
-      paths.first(4).each do |path|
+      (paths.first(4) + paths.last(2)).each do |path|
         get path
         expect(response).to have_http_status(:ok), path
         expect_not_public_cacheable
       end
 
       sign_in learner, scope: :learner
-      paths.drop(4).each do |path|
+      paths.drop(4).first(5).each do |path|
         get path
         expect(response.status).to be_in([ 200, 302 ]), path
         expect_not_public_cacheable
