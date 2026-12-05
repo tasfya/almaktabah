@@ -39,6 +39,12 @@
                 <%= icon "arrow-down-tray", class: "size-4" %>
               <% end %>
             <% end %>
+            <% if stored_file_available?(@lecture.pdf) %>
+              <%= link_to @lecture.pdf, target: "_blank", rel: "noopener", class: "btn btn-secondary btn-sm" do %>
+                <%= icon "document-text", class: "size-4" %>
+                <%= t(".text_pdf") %>
+              <% end %>
+            <% end %>
             <% if @lecture.video? %>
               <%= link_to direct_download_url(@lecture.video), download: true, target: "_blank", class: "btn btn-secondary btn-sm" do %>
                 <%= icon "arrow-down-tray", class: "size-4" %>

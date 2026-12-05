@@ -1,0 +1,53 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+# A written khutbah has a PDF of its text and no recording. It must be indexed
+# and listed as text, without an audio player in its result card.
+RSpec.describe "Written khutbah in search", :typesense, type: :request do
+  include_context "with tenant domain"
+
+  let(:scholar) { create(:scholar, full_name: "Abdul Aziz") }
+
+  def stored_document(record)
+    TypesenseSearch::Client.instance.collections["Lecture"].documents[record.id.to_s].retrieve
+  end
+
+  def indexed(lecture)
+    lecture.update!(domains: [ domain ])
+    index_records(lecture)
+    stored_document(lecture)
+  end
+
+  it "indexes a written khutbah as text, without an audio url" do
+    document = indexed(create(:lecture, :written, title: "Written Khutbah", scholar: scholar))
+
+    expect(document["media_type"]).to eq("text")
+    expect(document["audio_url"]).to be_blank
+  end
+
+  it "keeps indexing a recorded lecture as audio" do
+    document = indexed(create(:lecture, :with_final_audio, video: nil, title: "Recorded Khutbah", scholar: scholar))
+
+    expect(document["media_type"]).to eq("audio")
+    expect(document["audio_url"]).to be_present
+  end
+
+  it "keeps indexing a lecture with a video as video" do
+    document = indexed(create(:lecture, :with_video, title: "Video Khutbah", scholar: scholar))
+
+    expect(document["media_type"]).to eq("video")
+  end
+
+  it "lists a written khutbah without a player" do
+    lecture = create(:lecture, :written, title: "Written Khutbah", scholar: scholar)
+    indexed(lecture)
+
+    get lectures_path, params: { q: "Written Khutbah" }
+
+    expect(response).to have_http_status(:ok)
+    card = html.css(".card").find { |c| c.text.include?("Written Khutbah") }
+    expect(card).to be_present
+    expect(card.at_css("form[action*='/play']")).to be_nil
+  end
+end
