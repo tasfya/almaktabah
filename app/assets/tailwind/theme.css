@@ -12,7 +12,7 @@
 
 @plugin "./daisyui.js" {
   themes: ilm --default, binramzan, suhayimi, ubayd, zayd, fawzan, ramly,
-    alsuliman;
+    alsuliman, durusalbadr;
 }
 
 @plugin "./daisyui-theme.js" {
@@ -289,6 +289,40 @@
 
 @plugin "./daisyui-theme.js" {
   name: "alsuliman";
+  prefersdark: false;
+  color-scheme: "light";
+  --color-base-100: oklch(100% 0 0);
+  --color-base-200: oklch(97% 0 0);
+  --color-base-300: oklch(92% 0 0);
+  --color-base-content: oklch(20% 0 0);
+  --color-primary: oklch(14% 0.005 285.823);
+  --color-primary-content: oklch(92% 0.003 48.717);
+  --color-secondary: oklch(100% 0 0);
+  --color-secondary-content: oklch(14% 0.005 285.823);
+  --color-accent: oklch(0% 0 0);
+  --color-accent-content: oklch(100% 0 0);
+  --color-neutral: oklch(37% 0.01 67.558);
+  --color-neutral-content: oklch(92% 0.003 48.717);
+  --color-info: oklch(50% 0.134 242.749);
+  --color-info-content: oklch(100% 0 0);
+  --color-success: oklch(48% 0.14 150.069);
+  --color-success-content: oklch(100% 0 0);
+  --color-warning: oklch(52% 0.155 48.998);
+  --color-warning-content: oklch(100% 0 0);
+  --color-error: oklch(50.5% 0.213 27.518);
+  --color-error-content: oklch(100% 0 0);
+  --radius-selector: 2rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+@plugin "./daisyui-theme.js" {
+  name: "durusalbadr";
   prefersdark: false;
   color-scheme: "light";
   --color-base-100: oklch(100% 0 0);
