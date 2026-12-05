@@ -4,8 +4,10 @@ class ProgramsController < ApplicationController
   before_action :setup_program_breadcrumbs
 
   def index
-    learner_signed_in? ? no_store : cache_page(duration: 1.day)
-    @programs = Program.for_domain_id(@domain.id).published.order(:title).includes(:cohorts)
+    # Admins also see unpublished programs, and with the launch switch off only
+    # admins get here at all (see config/routes.rb): keep both off the edge cache.
+    learner_signed_in? || current_user&.admin? || !Rails.configuration.x.learners_enabled ? no_store : cache_page(duration: 1.day)
+    @programs = visible_programs.order(:title).includes(:cohorts)
     @enrolled_program_ids = learner_signed_in? ? current_learner.enrollments.joins(:cohort).pluck("cohorts.program_id").to_set : Set.new
     set_meta_tags(title: t("programs.index.title"), description: t("programs.index.subtitle"))
   end
@@ -29,9 +31,7 @@ class ProgramsController < ApplicationController
   private
 
   def find_program
-    scope = Program.for_domain_id(@domain.id)
-    scope = scope.published unless current_user&.admin?
-    scope.friendly.find(params[:id])
+    visible_programs.friendly.find(params[:id])
   rescue ActiveRecord::RecordNotFound
     nil
   end

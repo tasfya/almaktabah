@@ -76,7 +76,7 @@
               </div>
               <% if @enrolled_cohort_ids.include?(cohort.id) %>
                 <%= link_to learner_t("programs.show.continue"), learner_cohort_path(cohort), class: "btn btn-primary min-h-11" %>
-              <% elsif @program.published? %>
+              <% elsif @program.published? || current_user&.admin? %>
                 <% label = learner_signed_in? ? learner_t("programs.show.enroll") : t("programs.show.enroll_guest") %>
                 <%= button_to label, program_enrollments_path(@program, cohort_id: cohort.id),
                       class: "btn btn-primary min-h-11", data: { turbo_submits_with: label } %>

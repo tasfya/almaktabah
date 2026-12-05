@@ -31,6 +31,12 @@ class ApplicationController < ActionController::Base
     expires_in duration, public: true, stale_while_revalidate: 1.hour
   end
 
+  # Admins see unpublished programs too, to try them before they go live.
+  def visible_programs
+    programs = Program.for_domain_id(@domain.id)
+    current_user&.admin? ? programs : programs.published
+  end
+
   def set_domain
     @domain = Domain.find_by_host(request.host)
     # Portless worktree URLs (e.g. almaktabah-<branch>.localhost) match no

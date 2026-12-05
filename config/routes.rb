@@ -87,9 +87,10 @@ Rails.application.routes.draw do
 
   # Learner accounts and programs, behind the config.x.learners_enabled launch
   # switch. Always drawn (so the Devise learner helpers exist everywhere) but
-  # matched only while the switch is on; otherwise these paths 404.
+  # matched only while the switch is on, or for a signed-in staff admin who
+  # previews them before launch; otherwise these paths 404.
   # Drawn after `devise_for :users` so staff stay Devise's default scope.
-  constraints(->(_request) { Rails.configuration.x.learners_enabled }) do
+  constraints(->(request) { Rails.configuration.x.learners_enabled || request.env["warden"]&.authenticate(scope: :user)&.admin? }) do
     # Password reset and confirmation mail need a mail provider; until then
     # those routes stay undrawn.
     devise_for :learners, controllers: { sessions: "learners/sessions", passwords: "learners/passwords", confirmations: "learners/confirmations" },

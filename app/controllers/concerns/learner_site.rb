@@ -10,6 +10,7 @@ module LearnerSite
   included do
     include TransientBreadcrumbs
 
+    before_action :no_store
     before_action { render_not_found if @domain.nil? }
     before_action :setup_learner_account_breadcrumbs
     rate_limit to: 10, within: 3.minutes, only: :create, name: "email", by: :learner_email_rate_key, with: :refuse_rate_limited
