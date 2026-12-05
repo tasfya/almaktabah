@@ -104,6 +104,7 @@ ar:
       download_options: "خيارات التحميل"
       transcription: "النص المكتوب"
       view_full_json: "عرض JSON الكامل"
+      text: "نص الخطبة"
       text_pdf: "نص الخطبة (PDF)"
   news:
     index:

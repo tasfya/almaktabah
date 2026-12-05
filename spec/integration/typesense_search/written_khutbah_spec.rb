@@ -39,6 +39,26 @@ RSpec.describe "Written khutbah in search", :typesense, type: :request do
     expect(document["media_type"]).to eq("video")
   end
 
+  it "finds a lecture by a phrase that only its written text contains" do
+    lecture = create(:lecture, :written, title: "Bushra", description: nil, content: "<p>Rayyan gate of paradise</p>", scholar: scholar)
+    indexed(lecture)
+
+    result = TypesenseSearch::CollectionSearchService.new(collection: "lecture", query: "Rayyan", domain_id: domain.id).call
+
+    expect(result.grouped_hits[:lectures].map(&:title)).to eq([ "Bushra" ])
+  end
+
+  it "ranks a title match above a match in the written text" do
+    body_match = create(:lecture, :written, title: "Fasting", description: nil, content: "<p>Rayyan gate</p>", scholar: scholar)
+    title_match = create(:lecture, :written, title: "Rayyan", description: nil, content: nil, scholar: scholar)
+    indexed(body_match)
+    indexed(title_match)
+
+    result = TypesenseSearch::CollectionSearchService.new(collection: "lecture", query: "Rayyan", domain_id: domain.id).call
+
+    expect(result.grouped_hits[:lectures].map(&:title)).to eq([ "Rayyan", "Fasting" ])
+  end
+
   it "lists a written khutbah without a player" do
     lecture = create(:lecture, :written, title: "Written Khutbah", scholar: scholar)
     indexed(lecture)
