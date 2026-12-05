@@ -60,7 +60,7 @@ module TypesenseSearch
         "facet_by" => Collections::FACET_FIELDS,
         "filter_by" => @filter_builder.build,
         "max_facet_values" => 999
-      }
+      }.merge(Collections.hit_params(@collection))
     end
 
     def common_params
@@ -69,7 +69,7 @@ module TypesenseSearch
         "sort_by" => sort_order,
         "page" => @page,
         "per_page" => @per_page,
-        "highlight_full_fields" => "title,description,content_text"
+        "highlight_full_fields" => "title,description"
       }
     end
 

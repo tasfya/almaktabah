@@ -26,6 +26,16 @@ module TypesenseSearch
 
     FACET_FIELDS = "content_type,scholar_name,media_type"
 
+    # A lecture's content_text holds a whole sermon: search on it, but return
+    # only its snippet, never the full field.
+    HIT_PARAMS = {
+      "Lecture" => { "exclude_fields" => "content_text", "highlight_fields" => "title,description,content_text" }
+    }.freeze
+
+    def self.hit_params(name)
+      HIT_PARAMS.fetch(name, {})
+    end
+
     def self.key_for(name)
       KEYS[name]
     end

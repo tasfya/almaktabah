@@ -150,6 +150,54 @@ RSpec.describe "Lectures", type: :request do
       end
     end
 
+    context "when the lecture has its written text" do
+      let!(:with_text) do
+        create(:lecture, :written, content: "<p>فإن الصيام عبادة عظيمة جليلة</p>", published: true, published_at: 1.day.ago, scholar: scholar)
+      end
+
+      before { create(:domain_assignment, domain: domain, assignable: with_text) }
+
+      it "shows the text in its own section, next to the PDF button" do
+        get lecture_url_for(with_text)
+
+        section = html.at_css("article section#lecture_text")
+        expect(section).to be_present
+        expect(section.text).to include(I18n.t("lectures.show.text"), "فإن الصيام عبادة عظيمة جليلة")
+        expect(section.text).not_to include(I18n.t("common.ai_transcript_disclaimer"))
+        expect(html.at_css("article a[target='_blank'][rel='noopener']").text).to include(I18n.t("lectures.show.text_pdf"))
+      end
+    end
+
+    context "when the written text carries unsafe markup" do
+      let!(:unsafe) do
+        create(:lecture, :written, content: %(<p onclick="alert(1)">نص</p><script>alert(2)</script><img src=x onerror="alert(3)">), published: true, published_at: 1.day.ago, scholar: scholar)
+      end
+
+      before { create(:domain_assignment, domain: domain, assignable: unsafe) }
+
+      it "renders it sanitized" do
+        get lecture_url_for(unsafe)
+
+        section = html.at_css("article section#lecture_text")
+        expect(section.text).to include("نص")
+        expect(section.css("script")).to be_empty
+        expect(section.to_html).not_to match(/onclick|onerror/)
+      end
+    end
+
+    context "when the lecture has no written text" do
+      let!(:without_text) { create(:lecture, content: nil, published: true, published_at: 1.day.ago, scholar: scholar) }
+
+      before { create(:domain_assignment, domain: domain, assignable: without_text) }
+
+      it "leaves the text section out" do
+        get lecture_url_for(without_text)
+
+        expect(response).to have_http_status(:ok)
+        expect(html.at_css("article section#lecture_text")).to be_nil
+      end
+    end
+
     context "when accessed via old scholar slug" do
       it "redirects to canonical URL with 301" do
         old_slug = scholar.slug

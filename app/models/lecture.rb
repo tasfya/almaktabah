@@ -26,7 +26,7 @@ class Lecture < ApplicationRecord
       description || ""
     end
     attribute :content_text do
-      description.present? ? description : ""
+      [ description, content.to_plain_text ].compact_blank.join("\n\n")
     end
 
     attribute :content_type do

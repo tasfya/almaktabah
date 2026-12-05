@@ -38,7 +38,7 @@ module TypesenseSearch
           "sort_by" => "_text_match:desc",
           "page" => @page,
           "per_page" => @per_page,
-          "highlight_full_fields" => "title,description,content_text"
+          "highlight_full_fields" => "title,description"
         }
       )
     end
@@ -56,7 +56,7 @@ module TypesenseSearch
           "collection" => collection,
           "query_by" => Collections::SEARCHABLE_FIELDS[collection],
           "filter_by" => @filter_builder.build
-        }
+        }.merge(Collections.hit_params(collection))
       end
     end
 

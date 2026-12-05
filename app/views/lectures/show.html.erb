@@ -59,6 +59,20 @@
           </div>
         </div>
 
+        <% if @lecture.content.present? %>
+          <section id="lecture_text" class="mb-10">
+            <h2 class="text-xl font-bold flex items-center gap-3 mb-4">
+              <%= icon "document-text", class: "size-5" %>
+              <%= t(".text") %>
+            </h2>
+            <div class="bg-base-200 rounded-xl p-6">
+              <div class="prose prose-lg max-w-none leading-relaxed">
+                <%= @lecture.content.to_s %>
+              </div>
+            </div>
+          </section>
+        <% end %>
+
         <% if @lecture.transcription_json.present? %>
           <section class="mb-10">
             <div class="collapse collapse-arrow collapse-open bg-base-200 rounded-xl">
