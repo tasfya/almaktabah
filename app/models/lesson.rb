@@ -37,6 +37,7 @@ class Lesson < ApplicationRecord
   scope :with_youtube_url_missing_video, -> { where.not(youtube_url: [ nil, "" ]).where.missing(:video_attachment) }
 
   scope :ordered_by_lesson_number, -> { order(Arel.sql("COALESCE(position, 999999)")) }
+  scope :with_playlist_card_data, -> { includes(series: :scholar).with_attached_audio.with_attached_final_audio.with_attached_video }
 
   default_scope { ordered_by_lesson_number }
 

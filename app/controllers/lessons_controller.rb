@@ -9,6 +9,7 @@ class LessonsController < ApplicationController
                              .where(series: @lesson.series)
                              .where.not(id: @lesson.id)
                              .order(:position)
+                             .with_playlist_card_data
 
     description = @lesson.description.to_s.truncate(MetaTags.config.description_limit)
     set_meta_tags(
