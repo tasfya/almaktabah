@@ -27,7 +27,7 @@ RSpec.describe "Hidden program books", type: :request do
   let!(:transcript) do
     book = create(:book, title: "تفريغ شرح كتاب التوحيد ١")
     book.file.attach(io: File.open(Rails.root.join("spec/files/sample.pdf")), filename: "tafrigh-tawhid-1.pdf")
-    scheduled(:book, position: 3, hidden: true, book: book)
+    scheduled(:book, position: 3, hidden: true, book: book, title_override: "تفريغ الدرس الأول")
   end
   let!(:second_lesson) { scheduled(:lesson, position: 4, matn_item: matn) }
   let(:exam) { create(:exam, :with_questions, program: program) }
@@ -45,27 +45,30 @@ RSpec.describe "Hidden program books", type: :request do
     sign_in learner
   end
 
-  # Every page a learner can open. Add new learner routes here.
+  # Every response a learner can get. Add new learner routes here.
   def learner_requests
     [
-      [ learner_dashboard_path, {} ],
-      [ learner_cohort_path(cohort), {} ],
-      *[ first_lesson, second_lesson ].map { [ learner_cohort_play_path(cohort, _1), turbo_stream ] },
-      [ learner_cohort_exam_path(cohort, exam), {} ],
-      [ learner_account_path, {} ]
+      [ :get, learner_dashboard_path, {} ],
+      [ :get, learner_cohort_path(cohort), {} ],
+      *[ first_lesson, second_lesson ].map { [ :get, learner_cohort_play_path(cohort, _1), turbo_stream ] },
+      [ :delete, learner_cohort_completion_path(cohort, second_lesson.id), turbo_stream ],
+      [ :post, learner_cohort_completions_path(cohort, program_item_id: second_lesson.id), turbo_stream ],
+      [ :get, learner_cohort_exam_path(cohort, exam), {} ],
+      [ :get, learner_account_path, {} ],
+      [ :get, program_path(program), {} ]
     ]
   end
 
   it "keeps the hidden book's title and file out of every learner page" do
     book = transcript.book
-    leaks = [ book.title, book.file.blob.key, book.file.filename.to_s,
+    leaks = [ book.title, transcript.title_override, book.file.blob.key, book.file.filename.to_s,
               rails_blob_path(book.file, only_path: true) ]
 
-    learner_requests.each do |path, headers|
-      get path, headers: headers
+    learner_requests.each do |verb, path, headers|
+      public_send(verb, path, headers: headers)
 
-      expect(response).to have_http_status(:ok), "#{path} answered #{response.status}"
-      leaks.each { |leak| expect(response.body).not_to include(leak), "#{path} shows #{leak}" }
+      expect(response).to have_http_status(:ok), "#{verb} #{path} answered #{response.status}"
+      leaks.each { |leak| expect(response.body).not_to include(leak), "#{verb} #{path} shows #{leak}" }
     end
   end
 
