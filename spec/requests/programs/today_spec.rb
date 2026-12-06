@@ -122,6 +122,37 @@ RSpec.describe "Learner Today screen", type: :request do
       preview = html.at_css("#today_matn")
       expect(preview.at_css("img")).to be_nil
       expect(preview.at_css("a").text).to include("المتن")
+      expect(html.at_css("#matn_reader")).to be_nil
+    end
+
+    def reader = html.at_css("[data-controller~='matn-reader']")
+    def reader_pages = JSON.parse(reader["data-matn-reader-pages-value"])
+
+    it "gives the reader every rendered page in order, opening at the lesson's page" do
+      pages = [ 3, 1, 2 ].map { create(:book_page, book: matn_book, number: _1) }.sort_by(&:number)
+      tick(sat, sun)
+      at(10) { get learner_dashboard_path }
+
+      expect(reader_pages.size).to eq(3)
+      reader_pages.zip(pages).each { |url, page| expect(url).to include(page.image.blob.key).or include(page.image.blob.signed_id) }
+      expect(JSON.parse(reader["data-matn-reader-numbers-value"])).to eq([ 1, 2, 3 ])
+      expect(reader["data-matn-reader-start-page-value"]).to eq("2")
+      expect(reader["data-matn-reader-lesson-page-value"]).to eq("2")
+      expect(html.at_css("dialog#matn_reader")).to be_present
+    end
+
+    it "opens the reader at page 1 when the lesson has no page, or its page is not rendered" do
+      [ 1, 3 ].each { create(:book_page, book: matn_book, number: _1) }
+
+      at(8) { get learner_dashboard_path }
+      expect(reader["data-matn-reader-start-page-value"]).to eq("1")
+      expect(reader["data-matn-reader-lesson-page-value"]).to eq("0")
+
+      tick(sat, sun)
+      at(10) { get learner_dashboard_path }
+      expect(html.at_css("#today_matn").text).not_to include("من ص")
+      expect(reader["data-matn-reader-start-page-value"]).to eq("1")
+      expect(reader["data-matn-reader-lesson-page-value"]).to eq("0")
     end
 
     it "shows nothing for a lesson without a matn" do

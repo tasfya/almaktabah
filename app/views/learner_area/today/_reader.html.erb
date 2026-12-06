@@ -1,0 +1,36 @@
+<%# locals: (title:, pdf:, lesson_page:) %>
+<dialog id="matn_reader" data-matn-reader-target="dialog" aria-label="<%= title %>"
+        class="fixed inset-0 z-50 m-0 h-dvh max-h-none w-full max-w-none p-0 bg-base-100 text-base-content open:flex flex-col">
+  <div class="flex items-center gap-2 border-b border-base-300 px-2 py-1">
+    <button type="button" class="btn btn-ghost btn-square min-h-11 min-w-11" data-action="matn-reader#close"
+            title="<%= t("programs.reader.close") %>" aria-label="<%= t("programs.reader.close") %>">
+      <%= icon "x-mark", class: "size-6" %>
+    </button>
+    <p class="min-w-0 flex-1 truncate font-semibold"><%= title %></p>
+    <p class="shrink-0 text-sm text-base-content/80" data-matn-reader-target="counter" aria-live="polite"></p>
+    <%= link_to pdf, target: "_blank", rel: "noopener", class: "btn btn-ghost btn-square min-h-11 min-w-11",
+          title: t("programs.today.matn_pdf"), aria: { label: t("programs.today.matn_pdf") } do %>
+      <%= icon "arrow-down-tray", class: "size-5" %>
+    <% end %>
+  </div>
+  <div class="min-h-0 flex-1 overflow-auto bg-base-200" data-matn-reader-target="scroller">
+    <img alt="" data-matn-reader-target="image" class="mx-auto block w-full max-w-3xl h-auto select-none"
+         draggable="false" style="touch-action: pan-y pinch-zoom"
+         data-action="pointerdown->matn-reader#pointerDown pointermove->matn-reader#pointerMove pointerup->matn-reader#pointerUp pointercancel->matn-reader#pointerUp">
+  </div>
+  <div class="flex items-center justify-between gap-2 border-t border-base-300 px-2 py-1" data-matn-reader-target="bar">
+    <button type="button" class="btn btn-ghost min-h-11 min-w-11" data-matn-reader-target="previous" data-action="matn-reader#previous"
+            title="<%= t("programs.reader.previous") %>" aria-label="<%= t("programs.reader.previous") %>">
+      <%= icon "chevron-right", class: "size-6" %>
+    </button>
+    <% if lesson_page %>
+      <button type="button" class="btn btn-ghost btn-sm min-h-11" data-action="matn-reader#backToLesson">
+        <%= t("programs.reader.back_to_lesson") %>
+      </button>
+    <% end %>
+    <button type="button" class="btn btn-ghost min-h-11 min-w-11" data-matn-reader-target="next" data-action="matn-reader#next"
+            title="<%= t("programs.reader.next") %>" aria-label="<%= t("programs.reader.next") %>">
+      <%= icon "chevron-left", class: "size-6" %>
+    </button>
+  </div>
+</dialog>
