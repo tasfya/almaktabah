@@ -632,6 +632,8 @@ ar:
       pdf_label: "تحميل: %{title} (PDF)"
       not_found: "الدفعة غير موجودة"
       tick_refused: "لا يمكن تعليم هذا الدرس الآن."
+      week: "الأسبوع %{number}"
+      group_progress: "%{done} من %{total}"
     next_step:
       lesson: "الدرس %{number}: %{title}"
       today: "درس اليوم — %{lesson}"

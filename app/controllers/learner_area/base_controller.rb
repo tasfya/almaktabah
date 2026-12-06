@@ -36,6 +36,7 @@ module LearnerArea
       @cohort = enrollment.cohort
       @progress = Programs::Progress.new(enrollment)
       @items = @progress.items
+      @overview = Programs::OverviewGroups.new(@progress)
       ActiveRecord::Associations::Preloader.new(
         records: @items,
         associations: [ { lesson: [ { audio_attachment: :blob }, { final_audio_attachment: :blob } ] }, { book: { file_attachment: :blob } } ]
