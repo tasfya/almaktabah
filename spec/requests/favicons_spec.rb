@@ -16,7 +16,7 @@ RSpec.describe "Site favicons", type: :request do
       before { attach(:favicon_svg, "icon.svg", "image/svg+xml") }
 
       it "serves it inline as an SVG image" do
-        get "/favicon.svg"
+        get "/favicon.svg", params: { v: domain.favicon_svg.blob.id }
 
         expect(response).to have_http_status(:ok)
         expect(response.media_type).to eq("image/svg+xml")
@@ -25,25 +25,34 @@ RSpec.describe "Site favicons", type: :request do
       end
 
       it "locks the document down so an SVG cannot run script" do
-        get "/favicon.svg"
+        get "/favicon.svg", params: { v: domain.favicon_svg.blob.id }
 
         expect(response.headers["Content-Security-Policy"]).to eq("default-src 'none'; style-src 'unsafe-inline'; sandbox")
         expect(response.headers["X-Content-Type-Options"]).to eq("nosniff")
       end
 
       it "is cacheable by the CDN and sets no cookie" do
-        get "/favicon.svg"
+        get "/favicon.svg", params: { v: domain.favicon_svg.blob.id }
 
-        expect(response.headers["Cache-Control"]).to include("public")
+        expect(response.headers["Cache-Control"]).to eq("max-age=31556952, public")
         expect(response.headers["Set-Cookie"]).to be_blank
       end
+    end
+
+    it "redirects a missing or stale version to the current one, with a short cache" do
+      attach(:favicon_svg, "icon.svg", "image/svg+xml")
+
+      get "/favicon.svg", params: { v: domain.favicon_svg.blob.id + 1 }
+
+      expect(response).to redirect_to("/favicon.svg?v=#{domain.favicon_svg.blob.id}")
+      expect(response.headers["Cache-Control"]).to eq("max-age=300, public")
     end
 
     it "serves only the requesting site's favicon" do
       other = create(:domain, host: "other.example")
       other.favicon_svg.attach(io: File.open(Rails.root.join("spec/files/icon.svg")), filename: "icon.svg", content_type: "image/svg+xml")
 
-      get "/favicon.svg"
+      get "/favicon.svg", params: { v: other.favicon_svg.blob.id }
 
       expect(response).to have_http_status(:not_found)
     end
@@ -57,7 +66,7 @@ RSpec.describe "Site favicons", type: :request do
     it "is not found when the attachment is not an SVG" do
       attach(:favicon_svg, "icon.png", "image/png")
 
-      get "/favicon.svg"
+      get "/favicon.svg", params: { v: domain.favicon_svg.blob.id }
 
       expect(response).to have_http_status(:not_found)
     end
@@ -66,7 +75,7 @@ RSpec.describe "Site favicons", type: :request do
       attach(:favicon_svg, "icon.svg", "image/svg+xml")
       domain.favicon_svg.blob.service.delete(domain.favicon_svg.blob.key)
 
-      get "/favicon.svg"
+      get "/favicon.svg", params: { v: domain.favicon_svg.blob.id }
 
       expect(response).to have_http_status(:not_found)
     end

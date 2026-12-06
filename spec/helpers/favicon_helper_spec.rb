@@ -69,6 +69,14 @@ RSpec.describe FaviconHelper, type: :helper do
       end
     end
 
+    context 'when the favicon_svg attachment is not an SVG' do
+      before { domain.favicon_svg.attach(fixture_file_upload('spec/files/icon.png', 'image/png')) }
+
+      it 'returns nil' do
+        expect(helper.favicon_svg_url).to be_nil
+      end
+    end
+
     context 'when domain has no favicon_svg attached' do
       it 'returns nil' do
         expect(helper.favicon_svg_url).to be_nil

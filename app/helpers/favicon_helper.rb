@@ -14,7 +14,8 @@ module FaviconHelper
 
   # Versioned by blob id so a new upload gets a new URL past the long cache.
   def favicon_svg_url
-    return favicon_svg_path(v: @domain.favicon_svg.blob.id) if @domain&.favicon_svg&.present?
+    icon = @domain&.favicon_svg
+    return favicon_svg_path(v: icon.blob.id) if icon&.attached? && icon.content_type == "image/svg+xml"
     nil
   end
 

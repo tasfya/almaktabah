@@ -17,6 +17,13 @@ class FaviconsController < ActionController::Base
     icon = Domain.for_request_host(request.host)&.favicon_svg
     return head(:not_found) unless icon&.attached? && icon.content_type == "image/svg+xml"
 
+    # Only the current version is cached long, so a guessed or stale ?v= can
+    # neither pin an old icon under a future URL nor force a storage download.
+    if params[:v] != icon.blob.id.to_s
+      expires_in 5.minutes, public: true
+      return redirect_to(favicon_svg_path(v: icon.blob.id))
+    end
+
     data = icon.download
     response.headers["Content-Security-Policy"] = CONTENT_SECURITY_POLICY
     response.headers["X-Content-Type-Options"] = "nosniff"
