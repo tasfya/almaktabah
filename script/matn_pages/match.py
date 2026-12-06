@@ -80,6 +80,17 @@ def query_of(segments):
     # Skip the attribution formula ("يقول شيخ الإسلام ... في كتابه التوحيد الذي هو حق الله على العبيد").
     if "العبيد" in toks[:40]:
         toks = toks[toks.index("العبيد") + 1:]
+    elif "رحمه" in toks[:20]:
+        # Other texts: "قال شيخ الإسلام ... رحمه الله تعالى [وغفر له وللشارح والسامعين] [في كتابه <title>]".
+        toks = toks[toks.index("رحمه") + 1:]
+        while toks and toks[0] in ("الله", "تعالي"):
+            toks = toks[1:]
+        if toks[:1] == ["وغفر"]:
+            end = next((i for i, t in enumerate(toks[:10]) if "سامعين" in t), None)
+            if end is not None:
+                toks = toks[end + 1:]
+        if "كتابه" in toks[:2]:
+            toks = toks[toks.index("كتابه") + 3:]
     # The heading the reader recites comes right after "باب"; anchor on its first occurrence when early.
     if "باب" in toks[:60]:
         i = toks.index("باب")
@@ -89,7 +100,7 @@ def query_of(segments):
     return toks[:QUERY_TOKENS]
 
 
-MARKERS = re.compile(r"باب|قال المصنف|قال رحمه|يقول شيخ الاسلام|يقول المصنف|يقول الامام|قال الامام")
+MARKERS = re.compile(r"باب|قال شيخ الاسلام|قال المصنف|قال رحمه|يقول شيخ الاسلام|يقول المصنف|يقول الامام|قال الامام")
 
 
 def recites(segments):
