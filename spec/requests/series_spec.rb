@@ -131,6 +131,16 @@ RSpec.describe "Series", type: :request do
       expect(pagination_hrefs).to include(series_path(scholar, published_series), series_path(scholar, published_series, page: 3))
     end
 
+    it "marks skipped page numbers with an ellipsis" do
+      stub_const("Series::LESSONS_PER_PAGE", 1)
+
+      get series_path(scholar, published_series)
+
+      nav = html.at_css("nav[aria-label='Pagination']").text
+      expect(nav).to include("…")
+      expect(nav).not_to include("gap")
+    end
+
     it "gives later pages their own canonical URL and title" do
       get series_path(scholar, published_series, page: 2)
 

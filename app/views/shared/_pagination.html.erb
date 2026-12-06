@@ -35,7 +35,7 @@
               <%= link_to item, page_url.call(item), class: "btn btn-sm join-item" %>
             <% end %>
           <% else %>
-            <span class="btn btn-sm join-item btn-disabled"><%= item %></span>
+            <span class="btn btn-sm join-item btn-disabled">…</span>
           <% end %>
         <% end %>
         <% if pagy.next %>
