@@ -1,5 +1,5 @@
 <%# locals: (title:, pdf:, lesson_page:) %>
-<dialog id="matn_reader" data-matn-reader-target="dialog" aria-label="<%= title %>"
+<dialog id="matn_reader" data-matn-reader-target="dialog" aria-label="<%= title %>" aria-modal="true"
         class="fixed inset-0 z-50 m-0 h-dvh max-h-none w-full max-w-none p-0 bg-base-100 text-base-content open:flex flex-col">
   <div class="flex items-center gap-2 border-b border-base-300 px-2 py-1">
     <button type="button" class="btn btn-ghost btn-square min-h-11 min-w-11" data-action="matn-reader#close"

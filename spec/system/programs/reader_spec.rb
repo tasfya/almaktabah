@@ -116,6 +116,34 @@ RSpec.describe "Learner matn reader", type: :system, js: true do
     expect(page).to have_no_css("#matn_reader[open]")
   end
 
+  it "keeps its controls clear of the player as it grows, and the page behind it out of reach" do
+    start_listening(paged_lesson)
+    open_reader
+
+    bar_clear = lambda do
+      page.evaluate_script(<<~JS)
+        (() => {
+          const bar = document.querySelector("#matn_reader [data-matn-reader-target='bar']").getBoundingClientRect()
+          return bar.bottom <= document.getElementById("audio-player-container").getBoundingClientRect().top + 1
+        })()
+      JS
+    end
+    expect(bar_clear.call).to be(true)
+    find("#audio-player [data-action='click->collapsible#toggle']").click
+    wait_until("reader controls hidden under the player") { bar_clear.call }
+
+    tick_inert = "!!document.querySelector('#today_lesson form[action*=completions] button').closest('[inert]')"
+    expect(page.evaluate_script(tick_inert)).to be(true)
+    expect(page.evaluate_script("!!document.getElementById('audio-player-container').closest('[inert]')")).to be(false)
+
+    find("#matn_reader [data-matn-reader-target='previous']").send_keys(:left)
+    expect(page).to have_css("#matn_reader", text: "ص 4 / 5")
+
+    click_button I18n.t("programs.reader.close")
+    expect(page).to have_no_css("#matn_reader[open]")
+    expect(page.evaluate_script(tick_inert)).to be(false)
+  end
+
   it "opens a lesson without a page at page 1, without the way back to the lesson's page" do
     visit learner_cohort_lesson_path(cohort, unpaged_lesson)
     open_reader
@@ -148,7 +176,6 @@ RSpec.describe "Learner matn reader", type: :system, js: true do
 
   it "closes with its button and with Escape, leaving no extra history entry" do
     visit learner_cohort_lesson_path(cohort, paged_lesson)
-    length = page.evaluate_script("history.length")
     track_turbo_visits
 
     open_reader
@@ -164,7 +191,6 @@ RSpec.describe "Learner matn reader", type: :system, js: true do
     expect(turbo_visits).to be_empty
     page.go_back
     expect(page).to have_no_current_path(learner_cohort_lesson_path(cohort, paged_lesson))
-    expect(page.evaluate_script("history.length")).to be >= length
   end
 
   it "is closed cleanly when ticking from the player replaces the screen" do

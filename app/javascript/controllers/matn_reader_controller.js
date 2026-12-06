@@ -1,6 +1,7 @@
 import { Controller } from "@hotwired/stimulus"
 
 const SWIPE_PX = 50
+const PLAYERS = ["audio-player-container", "floating-video-player"]
 
 // Full-screen matn pages over the lesson screen. It never navigates, so the
 // site's audio player and floating video keep playing. Same z-index as the
@@ -121,9 +122,12 @@ export default class extends Controller {
   }
 
   onKeyDown(event) {
+    if (event.altKey || event.ctrlKey || event.metaKey) return
     if (event.key === "Escape") {
       event.preventDefault()
       this.close()
+    } else if (!this.dialogTarget.contains(event.target)) {
+      return
     } else if (event.key === "ArrowLeft") {
       this.next()
     } else if (event.key === "ArrowRight") {
@@ -137,7 +141,9 @@ export default class extends Controller {
 
   show() {
     if (this.index === undefined) this.index = this.indexOf(this.startPageValue)
+    this.returnFocus = document.activeElement
     this.dialogTarget.show()
+    this.makeBackgroundInert()
     this.dockAbovePlayer()
     this.previousOverflow = document.documentElement.style.overflow
     document.documentElement.style.overflow = "hidden"
@@ -151,6 +157,7 @@ export default class extends Controller {
   hide() {
     this.teardown()
     this.dialogTarget.close()
+    if (this.returnFocus?.isConnected) this.returnFocus.focus()
   }
 
   teardown() {
@@ -158,14 +165,39 @@ export default class extends Controller {
     document.removeEventListener("keydown", this.onKeyDown)
     document.removeEventListener("turbo:before-visit", this.onBeforeVisit)
     window.visualViewport?.removeEventListener("resize", this.onViewportResize)
+    this.playerObserver?.disconnect()
+    this.playerObserver = null
+    this.inertElements?.forEach((element) => { element.inert = false })
+    this.inertElements = null
   }
 
-  // The site player is fixed at the bottom, above the reader: keep the page
-  // controls clear of it.
+  // A non-modal dialog leaves the page behind it focusable: make it inert,
+  // except the players docked over the reader.
+  makeBackgroundInert() {
+    const keep = PLAYERS.map((id) => document.getElementById(id)).filter(Boolean)
+    this.inertElements = []
+    for (let node = this.dialogTarget; node.parentElement && node !== document.body; node = node.parentElement) {
+      for (const sibling of node.parentElement.children) {
+        if (sibling === node || sibling.inert || keep.some((player) => sibling.contains(player))) continue
+        sibling.inert = true
+        this.inertElements.push(sibling)
+      }
+    }
+  }
+
+  // The site player sits above the reader and changes height (expanded,
+  // captions, stopped): keep the page controls clear of it.
   dockAbovePlayer() {
     const player = document.getElementById("audio-player-container")
-    const height = player && !player.classList.contains("hidden") ? player.getBoundingClientRect().height : 0
-    this.dialogTarget.style.paddingBottom = `${Math.round(height)}px`
+    const update = () => {
+      const height = player && !player.classList.contains("hidden") ? player.getBoundingClientRect().height : 0
+      this.dialogTarget.style.paddingBottom = `${Math.round(height)}px`
+    }
+    update()
+    if (player && "ResizeObserver" in window) {
+      this.playerObserver = new ResizeObserver(update)
+      this.playerObserver.observe(player)
+    }
   }
 
   go(index) {
