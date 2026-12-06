@@ -57,6 +57,7 @@ module Programs
     def week_items
       week = progress.today.beginning_of_week(:saturday).all_week(:saturday)
       progress.items.select { |item| !item.book? && week.cover?(progress.slot_for(item).available_on) }
+              .sort_by { |item| [ progress.slot_for(item).available_on, item.position ] }
     end
 
     private
