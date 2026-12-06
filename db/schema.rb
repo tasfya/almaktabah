@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_06_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_06_180000) do
   create_table "action_logs", force: :cascade do |t|
     t.string "action"
     t.integer "actionable_id", null: false
@@ -84,6 +84,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_06_120000) do
     t.index ["choice_id"], name: "index_attempt_answers_on_choice_id"
     t.index ["exam_attempt_id", "question_id"], name: "index_attempt_answers_on_exam_attempt_id_and_question_id", unique: true
     t.index ["question_id"], name: "index_attempt_answers_on_question_id"
+  end
+
+  create_table "book_pages", force: :cascade do |t|
+    t.integer "book_id", null: false
+    t.integer "number", null: false
+    t.string "source_checksum", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["book_id", "number"], name: "index_book_pages_on_book_id_and_number", unique: true
   end
 
   create_table "books", force: :cascade do |t|
@@ -630,6 +639,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_06_120000) do
   add_foreign_key "attempt_answers", "choices"
   add_foreign_key "attempt_answers", "exam_attempts"
   add_foreign_key "attempt_answers", "questions"
+  add_foreign_key "book_pages", "books"
   add_foreign_key "books", "scholars", column: "author_id"
   add_foreign_key "certificates", "domains"
   add_foreign_key "certificates", "enrollments", on_delete: :nullify

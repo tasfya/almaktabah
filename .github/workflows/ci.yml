@@ -76,7 +76,7 @@ jobs:
           mkdir -p ~/apt-debs
           sudo cp ~/apt-debs/*.deb /var/cache/apt/archives/ 2>/dev/null || true
           sudo apt-get update
-          sudo apt-get install --no-install-recommends -y curl libjemalloc2 libvips sqlite3 ffmpeg imagemagick fonts-noto libmagickcore-6.q16-6-extra
+          sudo apt-get install --no-install-recommends -y curl libjemalloc2 libvips poppler-utils sqlite3 ffmpeg imagemagick fonts-noto libmagickcore-6.q16-6-extra
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
