@@ -7,6 +7,8 @@ class Book < ApplicationRecord
 
   belongs_to :scholar, class_name: "Scholar", foreign_key: "author_id", inverse_of: :books
   has_many :program_items, dependent: :restrict_with_error
+  # Rendered page images; `pages` is the column holding the printed page count.
+  has_many :book_pages, dependent: :destroy
   has_one_attached :file, service: Rails.application.config.public_storage
   has_one_attached :cover_image, service: Rails.application.config.public_storage
 
@@ -80,6 +82,20 @@ class Book < ApplicationRecord
   scope :recent, -> { order(published_at: :desc) }
   scope :most_downloaded, -> { order(downloads: :desc) }
   scope :by_category, ->(category) { where(category: category) if category.present? }
+
+  def page(number)
+    book_pages.find_by(number: number)
+  end
+
+  def page_count
+    book_pages.count
+  end
+
+  # A matn: a visible program item points at it, and no hidden one does (lesson
+  # transcripts are hidden items and must never be rendered).
+  def matn_of_visible_item?
+    program_items.book.where(hidden: false).exists? && !program_items.book.where(hidden: true).exists?
+  end
 
   # Ransack configuration
   def self.ransackable_attributes(auth_object = nil)

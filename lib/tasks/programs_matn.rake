@@ -7,4 +7,23 @@ namespace :programs do
   rescue TelegramImport::PreflightError, ActiveRecord::ActiveRecordError => e
     abort "refused, nothing written:\n#{e.message}"
   end
+
+  desc "Render the page images of every matn (visible book item) of a program. Skips pages already rendered. " \
+       "Dry run unless DRY_RUN=0: lists each matn with its PDF page count and rendered pages, and writes nothing"
+  task :render_matn_pages, [ :program_id ] => :environment do |_, args|
+    program = Program.find_by(id: args[:program_id]) || abort("usage: bin/rails 'programs:render_matn_pages[program_id]'")
+    dry_run = ENV.fetch("DRY_RUN", "1") != "0"
+
+    books = Book.where(id: program.program_items.book.where(hidden: false).select(:book_id)).select(&:matn_of_visible_item?)
+    books.each do |book|
+      if dry_run
+        pdf_pages = book.file.attached? ? book.file.open { |pdf| Books::RenderPagesJob.pdf_page_count(pdf.path) } : "no file"
+        puts "#{book.id}\t#{book.title}\tpdf pages: #{pdf_pages}\trendered: #{book.page_count}"
+      else
+        Books::RenderPagesJob.perform_now(book)
+        puts "#{book.id}\t#{book.title}\trendered: #{book.page_count}"
+      end
+    end
+    puts "#{books.size} books, #{books.sum(&:page_count)} pages rendered#{" (dry run, nothing written)" if dry_run}"
+  end
 end

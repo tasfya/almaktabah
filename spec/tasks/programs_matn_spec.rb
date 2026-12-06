@@ -95,3 +95,46 @@ RSpec.describe "programs:link_matn", type: :task do
     expect(run).to include("usul_sitta: linked 2, already linked 0, not found 1")
   end
 end
+
+RSpec.describe "programs:render_matn_pages", type: :task do
+  before :all do
+    Rake.application.rake_require "tasks/programs_matn"
+    Rake::Task.define_task(:environment)
+  end
+
+  let(:task) { Rake::Task["programs:render_matn_pages"] }
+  let(:program) { create(:program) }
+  let!(:matn) { create(:program_item, :book, program: program).book }
+  let!(:transcript) { create(:program_item, :book, program: program, hidden: true).book }
+
+  before { task.reenable }
+
+  after { ENV.delete("DRY_RUN") }
+
+  it "renders the program's matn and never a hidden book" do
+    ENV["DRY_RUN"] = "0"
+    output = capture_stdout { task.invoke(program.id.to_s) }
+
+    expect(matn.page_count).to eq(1)
+    expect(transcript.page_count).to eq(0)
+    expect(output).to include("1 books, 1 pages rendered")
+    expect(output).not_to include(transcript.title)
+  end
+
+  it "lists the matn without writing anything unless DRY_RUN=0" do
+    output = capture_stdout { task.invoke(program.id.to_s) }
+
+    expect(BookPage.count).to eq(0)
+    expect(output).to include("#{matn.title}\tpdf pages: 1\trendered: 0")
+    expect(output).not_to include(transcript.title)
+  end
+
+  def capture_stdout
+    original_stdout = $stdout
+    $stdout = StringIO.new
+    yield
+    $stdout.string
+  ensure
+    $stdout = original_stdout
+  end
+end
