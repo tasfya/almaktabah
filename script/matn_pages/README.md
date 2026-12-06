@@ -42,8 +42,10 @@ uv run script/matn_pages/match.py $W/<text_key> <first_page> <last_page> '<heade
 uv run script/matn_pages/collect.py $W data/imports/<program>/matn_pages.csv
 ```
 
-Then, after deploy: `DRY_RUN=1 bin/rails 'programs:apply_matn_pages[data/imports/<program>/matn_pages.csv]'`,
-and the same without `DRY_RUN` to write.
+Then, after deploy, dry run first (rolled back, prints the counts):
+`bin/rails 'programs:apply_matn_pages[data/imports/<program>/matn_pages.csv]'`, then
+`DRY_RUN=0 bin/rails 'programs:apply_matn_pages[…]'` to write (add `FORCE=1` to
+overwrite pages already set, e.g. by an admin).
 
 ## Review
 

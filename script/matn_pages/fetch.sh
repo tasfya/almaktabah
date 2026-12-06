@@ -13,5 +13,6 @@ pdf=$(awk -F"$tab" -v k="$key" '$1=="M" && $2==k {print $4}' "$tsv")
 [ -s "$dir/matn.pdf" ] || curl -fsSL -o "$dir/matn.pdf" "$pdf"
 awk -F"$tab" -v k="$key" '$1=="L" && $2==k {print $3 FS $5}' "$tsv" |
   while IFS="$tab" read -r n url; do
+    [ -n "$url" ] || { echo "lesson $n has no audio" >&2; continue; }
     [ -s "$dir/audio/$n.wav" ] || ffmpeg -nostdin -loglevel error -y -t 240 -i "$url" -ac 1 -ar 16000 "$dir/audio/$n.wav"
   done

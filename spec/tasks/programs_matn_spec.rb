@@ -211,4 +211,11 @@ RSpec.describe "programs:apply_matn_pages", type: :task do
     expect { expect { run_task }.to raise_error(SystemExit) }.to output(/no lesson 99/).to_stderr
     expect(lesson1.reload.matn_page).to be_nil
   end
+
+  it "refuses, writing nothing, when a page is not a number" do
+    write_csv([ "one", 1, 9, "yes" ], [ "one", 2, "", "yes" ])
+
+    expect { expect { run_task }.to raise_error(SystemExit) }.to output(/page nil is not a number/).to_stderr
+    expect(lesson1.reload.matn_page).to be_nil
+  end
 end

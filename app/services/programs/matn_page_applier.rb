@@ -40,11 +40,17 @@ module Programs
 
     def plan(row)
       text = texts.fetch(row["text_key"]) { raise Invalid, "unknown text #{row['text_key']}" }
-      n = Integer(row["n"])
+      n = integer(row, "n")
       lesson = text["lessons"].find { _1["n"] == n } or raise Invalid, "#{row['text_key']}: no lesson #{n} in the manifest"
       item = mapped_item(lesson["message_id"]) or raise Invalid, "#{row['text_key']} #{n}: lesson not imported"
       { text_key: text["key"], item: item, matn: mapped_item(text.dig("matn", "message_id")),
-        page: Integer(row["page"]), verified: row["verified"].to_s.strip == "yes" }
+        page: integer(row, "page"), verified: row["verified"].to_s.strip == "yes" }
+    end
+
+    def integer(row, column)
+      Integer(row[column], 10)
+    rescue ArgumentError, TypeError
+      raise Invalid, "#{row['text_key']}: #{column} #{row[column].inspect} is not a number"
     end
 
     def apply(plan)
