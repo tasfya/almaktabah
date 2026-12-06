@@ -67,4 +67,81 @@ RSpec.describe ProgramItem, type: :model do
     expect(book_item.book.destroy).to be(false)
     expect(ProgramItem.count).to eq(2)
   end
+
+  describe "matn link" do
+    let(:program) { create(:program) }
+    let(:matn) { create(:program_item, :book, program: program) }
+    let(:lesson_item) { build(:program_item, :lesson, program: program) }
+
+    it "links a lesson to a visible book item of its program" do
+      lesson_item.matn_item = matn
+      lesson_item.matn_page = 12
+
+      expect(lesson_item).to be_valid
+      expect(lesson_item.matn_book).to eq(matn.book)
+    end
+
+    it "rejects a hidden book item" do
+      lesson_item.matn_item = create(:program_item, :book, program: program, hidden: true)
+
+      expect(lesson_item).not_to be_valid
+      expect(lesson_item.errors).to be_of_kind(:matn_item, :invalid)
+    end
+
+    it "rejects a book item of another program" do
+      lesson_item.matn_item = create(:program_item, :book)
+
+      expect(lesson_item).not_to be_valid
+      expect(lesson_item.errors).to be_of_kind(:matn_item, :invalid)
+    end
+
+    it "rejects an item that is not a book" do
+      lesson_item.matn_item = create(:program_item, :lesson, program: program)
+
+      expect(lesson_item).not_to be_valid
+      expect(lesson_item.errors).to be_of_kind(:matn_item, :invalid)
+    end
+
+    it "lets only lesson items have a matn" do
+      book_item = build(:program_item, :book, program: program, matn_item: matn)
+
+      expect(book_item).not_to be_valid
+      expect(book_item.errors).to be_of_kind(:matn_item, :present)
+    end
+
+    it "requires a matn for a page" do
+      lesson_item.matn_page = 3
+
+      expect(lesson_item).not_to be_valid
+      expect(lesson_item.errors).to be_of_kind(:matn_page, :present)
+    end
+
+    it "requires the page to be a whole number from 1" do
+      lesson_item.matn_item = matn
+      [ 0, -1, 1.5 ].each do |page|
+        lesson_item.matn_page = page
+        expect(lesson_item).not_to be_valid
+        expect(lesson_item.errors).to include(:matn_page)
+      end
+    end
+
+    it "has no matn book without a link" do
+      expect(lesson_item.matn_book).to be_nil
+    end
+
+    it "offers no matn book once the linked item is hidden" do
+      lesson_item.update!(matn_item: matn)
+      matn.update!(hidden: true)
+
+      expect(lesson_item.reload.matn_book).to be_nil
+    end
+
+    it "unlinks its lessons when the matn item is deleted" do
+      lesson_item.update!(matn_item: matn, matn_page: 4)
+
+      matn.destroy!
+
+      expect(lesson_item.reload).to have_attributes(matn_item_id: nil, matn_page: nil)
+    end
+  end
 end

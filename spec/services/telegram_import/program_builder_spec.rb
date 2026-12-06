@@ -55,6 +55,20 @@ RSpec.describe TelegramImport::ProgramBuilder do
     expect(hidden).to contain_exactly("تفريغ شرح القواعد الأربع", "تفريغ شرح الأصول الستة من الدرس 1 إلى 2", "تفريغ شرح الأصول الستة الدرس 3")
   end
 
+  it "links every lesson to its text's matn, never to a transcript between the lessons" do
+    build
+
+    matn_of = manifest["texts"].flat_map do |text|
+      text["lessons"].map { [ "message:#{_1['message_id']}", "message:#{text['matn']['message_id']}" ] }
+    end.to_h
+    linked = program.program_items.lesson.to_h do |item|
+      [ TelegramImportRecord.find_by(record: item.lesson).external_id, TelegramImportRecord.find_by(record: item.matn_book).external_id ]
+    end
+
+    expect(linked).to eq(matn_of)
+    expect(program.program_items.lesson.map(&:matn_item)).to all(have_attributes(kind: "book", hidden: false))
+  end
+
   it "creates placeholder exams without questions" do
     build
 

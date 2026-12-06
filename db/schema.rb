@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_06_054111) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_06_120000) do
   create_table "action_logs", force: :cascade do |t|
     t.string "action"
     t.integer "actionable_id", null: false
@@ -370,9 +370,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_06_054111) do
     t.boolean "hidden", default: false, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "matn_item_id"
+    t.integer "matn_page"
     t.index ["book_id"], name: "index_program_items_on_book_id"
     t.index ["exam_id"], name: "index_program_items_on_exam_id"
     t.index ["lesson_id"], name: "index_program_items_on_lesson_id"
+    t.index ["matn_item_id"], name: "index_program_items_on_matn_item_id"
     t.index ["program_id", "position"], name: "index_program_items_on_program_id_and_position", unique: true
     t.index ["program_id"], name: "index_program_items_on_program_id"
     t.check_constraint "(CASE WHEN lesson_id IS NULL THEN 0 ELSE 1 END + CASE WHEN book_id IS NULL THEN 0 ELSE 1 END + CASE WHEN exam_id IS NULL THEN 0 ELSE 1 END) = 1", name: "program_items_exactly_one_reference"
@@ -651,6 +654,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_06_054111) do
   add_foreign_key "program_items", "books"
   add_foreign_key "program_items", "exams"
   add_foreign_key "program_items", "lessons"
+  add_foreign_key "program_items", "program_items", column: "matn_item_id"
   add_foreign_key "program_items", "programs"
   add_foreign_key "questions", "exams"
   add_foreign_key "reminder_deliveries", "enrollments", on_delete: :cascade

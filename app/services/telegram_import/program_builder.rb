@@ -3,7 +3,7 @@ module TelegramImport
   # LibraryImporter created or linked: its ordered items, a placeholder Exam per
   # schedule exam, and one Cohort whose slots carry the schedule's dates.
   #
-  # Per text the order is: matn, then each lesson followed by the transcripts
+  # Per text the order is: matn, then each lesson (linked to that matn) followed by the transcripts
   # ending at it (hidden: learners may not see transcripts yet), and each exam
   # right after the last lesson it covers (the exam gate requires every earlier
   # lesson ticked; release dates come from the slots). Like the library
@@ -149,12 +149,19 @@ module TelegramImport
 
       reference = case entry.kind
       when :exam then { exam: exam }
-      when :lesson then { lesson: mapping(entry.key).record }
+      when :lesson then { lesson: mapping(entry.key).record, matn_item: matn_item_of(entry) }
       else { book: mapping(entry.key).record }
       end
       create_mapped("item:#{entry.key}") do
         ProgramItem.create!(program: program, position: position, kind: entry.kind, hidden: entry.hidden || false, **reference)
       end
+    end
+
+    # The lesson's own text names its matn; never the nearest book by position,
+    # which is often a hidden transcript.
+    def matn_item_of(entry)
+      text = @manifest["texts"].find { _1["key"] == entry.text_key }
+      mapping("item:message:#{text.dig('matn', 'message_id')}")&.record
     end
 
     def exam_for(program, entry)
