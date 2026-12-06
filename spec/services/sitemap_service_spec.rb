@@ -79,6 +79,51 @@ RSpec.describe SitemapService do
       end
     end
 
+    context "with canonical URLs on another site" do
+      let!(:ilm) { create(:domain, host: "ilm.example.com", name: Domain::ILM_NAME) }
+      let(:ilm_service) { described_class.new(ilm) }
+
+      def book_on(*domains)
+        create(:book, scholar: scholar, published: true, published_at: 1.day.ago).tap { |book| book.update!(domains: domains) }
+      end
+
+      it "lists a record served on both sites only in its canonical site's sitemap" do
+        book = book_on(domain, ilm)
+
+        expect(service.urls_for(:books)).not_to include(book)
+        expect(ilm_service.urls_for(:books)).to include(book)
+      end
+
+      it "lists a record its canonical site does not serve in the serving site's sitemap" do
+        book = book_on(domain)
+
+        expect(service.urls_for(:books)).to include(book)
+        expect(ilm_service.urls_for(:books)).not_to include(book)
+      end
+
+      it "follows the scholar's default domain the same way" do
+        scholar_site = create(:domain, host: "scholar.example.com")
+        scholar.update!(default_domain: scholar_site)
+        served_there = book_on(domain, scholar_site)
+        here_only = book_on(domain)
+        here_only.update_columns(updated_at: 1.minute.ago)
+        DomainAssignment.where(assignable: here_only, domain: scholar_site).delete_all
+
+        expect(service.urls_for(:books)).to include(here_only)
+        expect(service.urls_for(:books)).not_to include(served_there)
+      end
+
+      it "lists a lesson whose series is not served on the canonical site in the serving site's sitemap" do
+        series = create(:series, scholar: scholar, published: true, published_at: 1.day.ago).tap { |s| s.update!(domains: [ domain ]) }
+        lesson = create(:lesson, series: series, published: true, published_at: 1.day.ago).tap { |l| l.update!(domains: [ domain, ilm ]) }
+
+        expect(service.urls_for(:lessons)).to include(lesson)
+
+        series.assign_to(ilm)
+        expect(described_class.new(domain).urls_for(:lessons)).not_to include(lesson)
+      end
+    end
+
     context "with listings type" do
       it "only includes content types with published content on domain" do
         article = create(:article, scholar: scholar, published: true, published_at: 1.day.ago)

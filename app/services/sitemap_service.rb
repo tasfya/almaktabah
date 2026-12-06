@@ -94,17 +94,41 @@ class SitemapService
 
   # Keeps the records whose canonical URL is on this domain, mirroring
   # ApplicationController#canonical_domain_for: the scholar's default domain,
-  # else the ilm domain, else the requesting domain.
+  # else the ilm domain, else the requesting domain, which also takes the
+  # records that their canonical site does not serve.
   def canonical_here(scope, type)
     scholars = Scholar.arel_table
     here = scholars[:id].eq(nil).or(scholars[:default_domain_id].eq(@domain.id))
     here = here.or(scholars[:default_domain_id].eq(nil)) if fallback_canonical_here?
+    here = here.or(not_served_at_canonical_target(type))
     scope.left_joins(type.to_sym == :lessons ? { series: :scholar } : :scholar).where(here)
   end
 
   def fallback_canonical_here?
-    ilm = Domain.find_by(name: Domain::ILM_NAME)
-    ilm.nil? || ilm.id == @domain.id
+    ilm_domain_id.nil? || ilm_domain_id == @domain.id
+  end
+
+  def ilm_domain_id
+    return @ilm_domain_id if defined?(@ilm_domain_id)
+
+    @ilm_domain_id = Domain.where(name: Domain::ILM_NAME).pick(:id)
+  end
+
+  # The scholar's canonical target (default domain, else the ilm domain)
+  # carries no page for the record. Records without that target are covered
+  # by the clauses above.
+  def not_served_at_canonical_target(type)
+    model = CONTENT_TYPES[type.to_sym][:model]
+    target = ActiveRecord::Base.sanitize_sql_array([ "COALESCE(scholars.default_domain_id, ?)", ilm_domain_id ])
+    assigned = ->(assignable_type, id_column) {
+      ActiveRecord::Base.sanitize_sql_array([
+        "EXISTS (SELECT 1 FROM domain_assignments da WHERE da.assignable_type = ? AND da.assignable_id = #{id_column} AND da.domain_id = #{target})",
+        assignable_type
+      ])
+    }
+    served = assigned.call(model.polymorphic_name, "#{model.table_name}.id")
+    served += " AND #{assigned.call("Series", "lessons.series_id")}" if type.to_sym == :lessons
+    Arel.sql("(#{target} IS NOT NULL AND #{target} <> #{@domain.id.to_i} AND NOT (#{served}))")
   end
 
   def listing_urls

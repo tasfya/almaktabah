@@ -24,6 +24,12 @@ module DomainAssignable
     end
   end
 
+  # Whether a published record's page answers on that site; mirrors the
+  # show actions' for_domain_id lookups.
+  def served_on?(domain)
+    assigned_to?(domain)
+  end
+
   def assigned_to?(domain)
     domain_assignments.exists?(domain: domain)
   end

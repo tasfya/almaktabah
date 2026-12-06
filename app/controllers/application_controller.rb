@@ -104,10 +104,19 @@ class ApplicationController < ActionController::Base
     set_meta_tags(noindex: true, follow: true) if noindex_page? || empty
   end
 
+  # The scholar's default domain, else the ilm domain, as long as that site
+  # serves the record; otherwise the requesting site, so the canonical never
+  # points at a page that 404s.
   def canonical_domain_for(resource)
     scholar = resource.try(:scholar)
     return @domain unless scholar
-    scholar.default_domain || ilm_domain || @domain
+
+    target = scholar.default_domain || ilm_domain || @domain
+    return target if target == @domain
+
+    @canonical_served ||= {}
+    served = @canonical_served.fetch([ resource, target.id ]) { @canonical_served[[ resource, target.id ]] = resource.served_on?(target) }
+    served ? target : @domain
   end
 
   def canonical_url_for(resource = nil)

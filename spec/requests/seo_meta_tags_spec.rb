@@ -224,8 +224,50 @@ RSpec.describe "SEO Meta Tags", type: :request do
         book
       end
 
-      it "falls back to ilm domain" do
+      it "falls back to ilm domain when the ilm site serves the record" do
+        book.domains << ilm_domain
         get book_path(scholar, book)
+        expect(response.body).to include('rel="canonical" href="http://ilm.example.com')
+      end
+
+      it "stays on the requesting site when the ilm site does not serve the record" do
+        get book_path(scholar, book)
+        expect(response.body).to include('rel="canonical" href="http://www.example.com')
+        expect(response.body).not_to include("ilm.example.com")
+      end
+    end
+
+    context "when the scholar's default domain does not serve the record" do
+      let!(:scholar_domain) { create(:domain, host: "scholar.example.com", name: "Scholar Site") }
+      let!(:article) do
+        scholar.update!(default_domain: scholar_domain)
+        article = create(:article, title: "Here Only", scholar: scholar, published: true, published_at: 1.day.ago)
+        article.domains << domain
+        DomainAssignment.where(assignable: article, domain: scholar_domain).delete_all
+        article
+      end
+
+      it "stays on the requesting site" do
+        get article_path(scholar, article)
+        expect(response.body).to include('rel="canonical" href="http://www.example.com')
+      end
+    end
+
+    context "when a lesson's series is not served on the canonical site" do
+      let!(:ilm_domain) { create(:domain, host: "ilm.example.com", name: Domain::ILM_NAME) }
+      let!(:series) { create(:series, scholar: scholar, published: true, published_at: 1.day.ago).tap { |s| s.update!(domains: [ domain ]) } }
+      let!(:lesson) { create(:lesson, series: series, published: true, published_at: 1.day.ago).tap { |l| l.domains << domain } }
+
+      it "stays on the requesting site even with the lesson itself assigned there" do
+        lesson.domains << ilm_domain
+        get series_lesson_path(scholar, series, lesson)
+        expect(response).to have_http_status(:ok)
+        expect(response.body).to include('rel="canonical" href="http://www.example.com')
+      end
+
+      it "points to the ilm site once the series is served there too" do
+        series.assign_to(ilm_domain)
+        get series_lesson_path(scholar, series, lesson)
         expect(response.body).to include('rel="canonical" href="http://ilm.example.com')
       end
     end
@@ -237,10 +279,16 @@ RSpec.describe "SEO Meta Tags", type: :request do
         create(:book, title: "Own Site Book", scholar: scholar, published: true, published_at: 1.day.ago)
       end
 
-      it "is served on the own site but keeps the ilm canonical" do
+      it "keeps the ilm canonical when the ilm site serves the record too" do
+        book.assign_to(ilm_domain)
         get book_path(scholar, book)
         expect(response).to have_http_status(:ok)
         expect(response.body).to include('rel="canonical" href="http://ilm.example.com')
+      end
+
+      it "points at the own site while the ilm site does not serve it" do
+        get book_path(scholar, book)
+        expect(response.body).to include('rel="canonical" href="http://www.example.com')
       end
     end
 

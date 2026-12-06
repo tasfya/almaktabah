@@ -106,4 +106,9 @@ class Lesson < ApplicationRecord
   def scholar
     series.scholar
   end
+
+  # LessonsController finds the series on the site before the lesson.
+  def served_on?(domain)
+    super && Series.published.for_domain_id(domain.id).exists?(series_id)
+  end
 end
