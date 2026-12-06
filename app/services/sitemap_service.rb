@@ -119,16 +119,19 @@ class SitemapService
   # by the clauses above.
   def not_served_at_canonical_target(type)
     model = CONTENT_TYPES[type.to_sym][:model]
-    target = ActiveRecord::Base.sanitize_sql_array([ "COALESCE(scholars.default_domain_id, ?)", ilm_domain_id ])
-    assigned = ->(assignable_type, id_column) {
-      ActiveRecord::Base.sanitize_sql_array([
-        "EXISTS (SELECT 1 FROM domain_assignments da WHERE da.assignable_type = ? AND da.assignable_id = #{id_column} AND da.domain_id = #{target})",
-        assignable_type
-      ])
-    }
-    served = assigned.call(model.polymorphic_name, "#{model.table_name}.id")
-    served += " AND #{assigned.call("Series", "lessons.series_id")}" if type.to_sym == :lessons
-    Arel.sql("(#{target} IS NOT NULL AND #{target} <> #{@domain.id.to_i} AND NOT (#{served}))")
+    target = Arel::Nodes::NamedFunction.new("COALESCE", [ Scholar.arel_table[:default_domain_id], Arel::Nodes.build_quoted(ilm_domain_id) ])
+    served = assigned_to_target(model.polymorphic_name, model.arel_table[:id], target)
+    served = served.and(assigned_to_target("Series", Lesson.arel_table[:series_id], target)) if type.to_sym == :lessons
+    Arel::Nodes::Grouping.new(
+      target.not_eq(nil).and(target.not_eq(@domain.id)).and(Arel::Nodes::Not.new(Arel::Nodes::Grouping.new(served)))
+    )
+  end
+
+  def assigned_to_target(assignable_type, id_column, target)
+    da = DomainAssignment.arel_table.alias("da")
+    Arel::SelectManager.new(da).project(Arel.sql("1"))
+      .where(da[:assignable_type].eq(assignable_type).and(da[:assignable_id].eq(id_column)).and(da[:domain_id].eq(target)))
+      .exists
   end
 
   def listing_urls
