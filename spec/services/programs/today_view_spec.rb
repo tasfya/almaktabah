@@ -164,16 +164,42 @@ RSpec.describe Programs::TodayView do
     end
   end
 
+  describe "#previous_exam_result" do
+    let!(:second_exam) { exam(8, opens_on: Date.new(2025, 11, 26), closes_on: Date.new(2025, 12, 2)) }
+
+    def submit(exam_item, correct:)
+      attempt = create(:exam_attempt, enrollment: enrollment, exam: exam_item.exam, score_percent: correct * 100 / 3)
+      exam_item.exam.questions.order(:position).each_with_index do |question, index|
+        choice = question.choices.find_by(correct: index < correct)
+        AttemptAnswer.create!(exam_attempt: attempt, question: question, choice: choice)
+      end
+    end
+
+    it "is the submitted exam before this one, with the right answers out of its questions" do
+      submit(first_exam, correct: 2)
+
+      expect(view_at(2025, 11, 26).previous_exam_result(second_exam)).to eq(item: first_exam, correct: 2, total: 3)
+    end
+
+    it "is nil when the exam before was not submitted, or when there is none" do
+      view = view_at(2025, 11, 26)
+
+      expect(view.previous_exam_result(second_exam)).to be_nil
+      expect(view.previous_exam_result(first_exam)).to be_nil
+    end
+  end
+
   describe "#week_items" do
     it "lists the current week's lessons and exams, from Saturday" do
       expect(view_at(2025, 11, 10).week_items).to eq([ sat, sun, mon, tue, first_exam ])
       expect(view_at(2025, 11, 15).week_items).to eq([ next_sat, next_sun ])
     end
 
-    it "counts the week from the weekday the cohort started on" do
+    it "starts the week on the first lesson weekday, even when the cohort started on a Sunday" do
       cohort.update!(starts_on: Date.new(2025, 11, 9))
 
-      expect(view_at(2025, 11, 15).week_items).to eq([ sun, mon, tue, first_exam, next_sat ])
+      expect(view_at(2025, 11, 11).week_items).to eq([ sat, sun, mon, tue, first_exam ])
+      expect(view_at(2025, 11, 15).week_items).to eq([ next_sat, next_sun ])
     end
   end
 end

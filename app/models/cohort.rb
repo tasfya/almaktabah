@@ -12,6 +12,23 @@ class Cohort < ApplicationRecord
     at.in_time_zone(time_zone).to_date
   end
 
+  # Weeks begin on the first weekday of the run of lesson weekdays (Saturday
+  # for Sat–Tue lessons), whatever weekday the cohort started on. With several
+  # runs, the one after the longest gap; with no lessons, the start weekday.
+  def self.week_start_wday(lesson_dates, starts_on)
+    wdays = lesson_dates.map(&:wday).uniq
+    return starts_on.wday if wdays.empty? || wdays.size == 7
+
+    wdays.max_by do |wday|
+      gap = wdays.map { |other| (wday - other) % 7 }.reject(&:zero?).min || 7
+      [ gap, -((wday - starts_on.wday) % 7) ]
+    end
+  end
+
+  def self.week_start_on(date, wday)
+    date - ((date.wday - wday) % 7)
+  end
+
   def lesson_slots
     slots_of_kind(:lesson)
   end

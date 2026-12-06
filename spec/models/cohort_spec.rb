@@ -87,6 +87,33 @@ RSpec.describe Cohort, type: :model do
     expect(cohort.exam_slots).to eq([ exam ])
   end
 
+  describe ".week_start_wday" do
+    let(:sunday) { Date.new(2026, 12, 6) }
+
+    def week_start(*dates) = described_class.week_start_wday(dates, sunday)
+
+    it "is the first weekday of the run of lesson weekdays, read circularly, like cohort ١٤٤٨" do
+      wday = week_start(Date.new(2026, 12, 6), Date.new(2026, 12, 7), Date.new(2026, 12, 8), Date.new(2026, 12, 12))
+
+      expect(wday).to eq(6)
+      expect(described_class.week_start_on(Date.new(2026, 12, 12), wday)).to eq(Date.new(2026, 12, 12))
+      expect(described_class.week_start_on(Date.new(2026, 12, 9), wday)).to eq(Date.new(2026, 12, 5))
+    end
+
+    it "takes the run after the longest gap when lesson weekdays come in several runs" do
+      expect(week_start(Date.new(2026, 12, 7), Date.new(2026, 12, 9), Date.new(2026, 12, 10))).to eq(1)
+    end
+
+    it "is the only lesson weekday of a weekly cohort" do
+      expect(week_start(Date.new(2026, 12, 10))).to eq(4)
+    end
+
+    it "falls back to the start date's weekday without lessons, or with lessons every day" do
+      expect(week_start).to eq(0)
+      expect(week_start(*(Date.new(2026, 12, 7)..Date.new(2026, 12, 13)).to_a)).to eq(0)
+    end
+  end
+
   describe "#clear_schedule!" do
     let(:cohort) { create(:cohort) }
 

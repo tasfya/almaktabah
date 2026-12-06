@@ -5,6 +5,11 @@
 </p>
 <% if notice %>
   <%= render "learner_area/today/exam_notice", notice: notice, progress: progress, cohort: cohort, card: true %>
+  <% if (previous = view.previous_exam_result(notice[:item])) %>
+    <p id="today_previous_exam" class="text-sm text-base-content/80">
+      <%= t("programs.today.previous_exam", title: exam_title(previous[:item]), correct: previous[:correct], total: previous[:total]) %>
+    </p>
+  <% end %>
   <% covers = view.exam_covers(notice[:item]) %>
   <% if covers.any? %>
     <section class="flex flex-col gap-2">

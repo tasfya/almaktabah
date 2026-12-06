@@ -131,9 +131,18 @@ RSpec.describe Programs::OverviewGroups do
 
     it "keeps an exam in the week of the item before it, even when it opens in the next week" do
       late_exam = scheduled_exam(position: 75, opens: Date.new(2025, 11, 22), closes: riyadh.local(2025, 11, 25, 22))
-      b2.cohort_slots.update_all(available_on: Date.new(2025, 11, 21))
+      b2.cohort_slots.update_all(available_on: Date.new(2025, 11, 16))
 
       expect(weeks_of(matn_b).map { _1.slice(:number, :items) }).to eq([ { number: 2, items: [ matn_b, b1, late_exam, b2 ] } ])
+    end
+
+    it "numbers weeks from the first lesson week, starting on the first lesson weekday, like cohort ١٤٤٨" do
+      cohort.update!(starts_on: Date.new(2025, 11, 9))
+      a1.cohort_slots.update_all(available_on: Date.new(2025, 11, 9))
+      a2.cohort_slots.update_all(available_on: Date.new(2025, 11, 10))
+      b2.cohort_slots.update_all(available_on: Date.new(2025, 11, 16))
+
+      expect(weeks_of(matn_b).map { _1.slice(:number, :items) }).to eq([ { number: 2, items: [ matn_b, b1, b2 ] } ])
     end
 
     it "keeps the week holding today open before its first lesson is released" do

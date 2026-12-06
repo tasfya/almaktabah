@@ -164,6 +164,23 @@ RSpec.describe "Learner Today screen", type: :request do
       expect(screen.at_css("#today_exam_covers").text).to include("ص 2")
     end
 
+    it "states the previous exam's result under the open exam card" do
+      earlier = create(:exam, :with_questions, program: program, title: "اختبار الأصول الستة")
+      earlier_item = create(:program_item, :exam, program: program, position: 0, exam: earlier)
+      create(:cohort_slot, cohort: cohort, program_item: earlier_item, available_on: Date.new(2025, 11, 1),
+                           opens_at: riyadh.local(2025, 11, 1), closes_at: riyadh.local(2025, 11, 4, 22))
+      attempt = create(:exam_attempt, enrollment: enrollment, exam: earlier, score_percent: 66)
+      earlier.questions.order(:position).each_with_index do |question, index|
+        AttemptAnswer.create!(exam_attempt: attempt, question: question, choice: question.choices.find_by(correct: index < 2))
+      end
+      tick(sat, sun, mon, tue)
+
+      at(13) { get learner_dashboard_path }
+
+      expect(html.at_css("#today_previous_exam").text.squish).to eq("الاختبار السابق: اختبار الأصول الستة: 2 من 3")
+      expect(html.at_css("#today_screen").text).to include("الاختبار 2 من 2")
+    end
+
     it "says a missed exam closed, without a start button" do
       at(20) { get learner_dashboard_path }
 

@@ -99,6 +99,14 @@ module Programs
       slots_by_item_id[item.id]
     end
 
+    # Cohort#week_start_on, from the slots already loaded here.
+    def week_start_on(date)
+      @week_start_wday ||= Cohort.week_start_wday(
+        slots_by_item_id.values.select { |slot| slot.program_item.lesson? }.map(&:available_on), enrollment.cohort.starts_on
+      )
+      Cohort.week_start_on(date, @week_start_wday)
+    end
+
     def today
       @today ||= enrollment.cohort.today(at)
     end
