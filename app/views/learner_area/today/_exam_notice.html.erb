@@ -1,0 +1,33 @@
+<%# locals: (notice:, progress:, cohort:, card: false) %>
+<% item = notice[:item] %>
+<% slot = progress.slot_for(item) %>
+<% closes = program_deadline(slot.closes_at, cohort, progress.today) %>
+<div id="today_exam" class="<%= card ? "card bg-base-100 border border-primary/40 shadow-sm" : "rounded-box border border-base-300 bg-base-100" %>">
+  <div class="<%= card ? "card-body gap-3 p-4" : "flex flex-col gap-2 p-3" %>">
+    <% case notice[:state] %>
+    <% when :open %>
+      <p class="<%= card ? "text-lg font-bold" : "font-semibold" %>"><%= exam_title(item) %></p>
+      <% if card %>
+        <p class="text-sm text-base-content/80">
+          <%= t("programs.today.exam_number", number: progress.exam_items.index(item) + 1, total: progress.exam_items.size) %> ·
+          <%= arabic_count("programs.counts.questions", item.exam.questions.size) %>
+        </p>
+      <% end %>
+      <p class="text-sm"><%= t("programs.today.exam_closes", time: closes) %></p>
+      <%= link_to t("programs.today.exam_start"), learner_cohort_exam_path(cohort, item.exam_id),
+            class: "btn btn-primary min-h-11 #{"w-full" if card}", data: { turbo_prefetch: false } %>
+    <% when :not_ready %>
+      <p class="font-semibold"><%= exam_title(item) %></p>
+      <p class="text-sm"><%= learner_t("programs.today.exam_not_ready", lessons: arabic_count("programs.counts.lessons", notice[:lessons_left]), time: closes) %></p>
+      <% if (oldest = progress.due_lessons.first) %>
+        <%= link_to t("programs.today.exam_go_to_lesson", number: progress.lesson_number(oldest)), learner_cohort_lesson_path(cohort, oldest.id),
+              class: "link link-primary text-sm" %>
+      <% end %>
+    <% when :missed %>
+      <p class="text-sm"><%= learner_t("programs.today.exam_missed", title: exam_title(item)) %></p>
+      <% if progress.blocking_exams.include?(item) && !progress.enrollment.certificate %>
+        <p class="text-sm"><%= t("programs.cohort.certificate_out_of_reach", title: exam_title(item)) %></p>
+      <% end %>
+    <% end %>
+  </div>
+</div>

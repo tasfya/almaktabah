@@ -1,0 +1,8 @@
+<%# locals: (view:, progress:) %>
+<% following = view.next_lesson %>
+<div id="today_done" role="status" class="rounded-box bg-green-50 border border-green-200 p-4 text-green-900">
+  <p class="font-bold"><%= learner_t("programs.today.heard_today") %> ✓</p>
+  <% if following %>
+    <p class="text-sm mt-1"><%= t("programs.today.next_lesson", number: progress.lesson_number(following[:item]), date: program_relative_date(following[:on], progress.today)) %></p>
+  <% end %>
+</div>

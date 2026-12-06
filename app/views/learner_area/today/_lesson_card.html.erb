@@ -1,0 +1,59 @@
+<%# locals: (item:, progress:, cohort:) %>
+<% slot = progress.slot_for(item) %>
+<% today = slot.available_on == progress.today %>
+<% number = progress.lesson_number(item) %>
+<% lesson = item.lesson %>
+<% matn = item.matn_book %>
+<% ticked = progress.ticked?(item) %>
+<% following = progress.lesson_items.find { |lesson_item| lesson_item.position > item.position } %>
+<article id="today_lesson" class="card min-w-0 bg-base-100 border border-base-300 shadow-sm">
+  <div class="card-body min-w-0 gap-4 p-4">
+    <div class="flex flex-col gap-1">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="badge <%= today ? "badge-primary" : "badge-ghost" %>"><%= today ? t("programs.today.todays_lesson") : l(slot.available_on, format: "%A") %></span>
+        <% if !today && !ticked %>
+          <span class="text-sm text-base-content/80"><%= t("programs.today.missed_lesson", number: number, date: program_relative_date(slot.available_on, progress.today)) %></span>
+        <% end %>
+      </div>
+      <h2 class="text-lg font-bold leading-snug"><%= t("programs.today.heading", matn: matn ? item.matn_item.display_title : item.display_title, number: number) %></h2>
+      <% if matn %>
+        <p class="text-base-content/90"><%= item.display_title %></p>
+      <% end %>
+      <p class="text-sm text-base-content/70">
+        <%= t("programs.today.lesson_of", number: number, total: progress.lesson_items.size) %><% if lesson.duration.to_i.positive? %> · <span dir="ltr"><%= format_duration(lesson.duration) %></span><% end %>
+      </p>
+    </div>
+
+    <div class="flex flex-wrap gap-2">
+      <% if lesson.has_any_audio? %>
+        <%= button_to learner_cohort_play_path(cohort, item.id), method: :get, form: { data: { turbo_stream: true }, class: "flex-1" },
+              class: "btn btn-secondary w-full min-h-12", aria: { label: t("programs.today.listen_label", title: item.display_title) } do %>
+          <%= icon "play", class: "size-5" %> <%= t("programs.today.listen") %>
+        <% end %>
+      <% end %>
+      <% if lesson.youtube_url.present? %>
+        <%= link_to lesson.youtube_url, target: "_blank", rel: "noopener", class: "btn btn-ghost min-h-12",
+              aria: { label: t("programs.cohort.youtube_label", title: item.display_title) } do %>
+          <%= icon "youtube", library: "lucide", class: "size-5" %> <%= t("programs.today.youtube") %>
+        <% end %>
+      <% end %>
+    </div>
+
+    <%= render "learner_area/today/matn_preview", item: item, progress: progress %>
+
+    <% if ticked %>
+      <p class="font-semibold text-green-800"><%= learner_t("programs.today.heard") %></p>
+    <% else %>
+      <%= button_to learner_cohort_completions_path(cohort, program_item_id: item.id), class: "btn btn-primary w-full min-h-12",
+            aria: { label: t("programs.today.tick_label", title: item.display_title) },
+            data: { turbo_submits_with: t("programs.today.tick") } do %>
+        <%= t("programs.today.tick") %> <span aria-hidden="true">✓</span>
+      <% end %>
+    <% end %>
+    <% if following %>
+      <p class="text-sm text-base-content/70 text-center">
+        <%= t("programs.today.next", number: progress.lesson_number(following), date: program_relative_date(progress.slot_for(following).available_on, progress.today)) %>
+      </p>
+    <% end %>
+  </div>
+</article>

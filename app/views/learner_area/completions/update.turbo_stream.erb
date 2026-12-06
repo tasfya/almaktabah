@@ -14,3 +14,4 @@
   <% end %>
 <% end %>
 <%= turbo_stream.replace "player_tick_#{dom_id(@item)}", partial: "learner_area/plays/tick_prompt", locals: { item: @item, progress: @progress, cohort: @cohort } %>
+<%= turbo_stream.replace "today_screen", partial: "learner_area/today/screen", locals: { progress: @progress, cohort: @cohort } %>

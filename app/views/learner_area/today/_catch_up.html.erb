@@ -1,0 +1,20 @@
+<%# locals: (items:, progress:, cohort:) %>
+<% if items.any? %>
+  <section id="today_catch_up" class="flex flex-col gap-2">
+    <h3 class="font-semibold"><%= t("programs.today.catch_up", count: items.size) %></h3>
+    <ul class="bg-base-100 border border-base-300 rounded-box divide-y divide-base-300">
+      <% items.each do |lesson_item| %>
+        <li>
+          <%= link_to learner_cohort_lesson_path(cohort, lesson_item.id), class: "flex items-center gap-3 p-3 min-h-11 hover:bg-base-200" do %>
+            <span class="text-sm font-semibold tabular-nums w-8 text-center shrink-0"><%= progress.lesson_number(lesson_item) %></span>
+            <span class="flex-1 min-w-0">
+              <span class="block truncate"><%= lesson_item.display_title %></span>
+              <span class="block text-sm text-base-content/70"><%= program_relative_date(progress.slot_for(lesson_item).available_on, progress.today) %></span>
+            </span>
+            <%= icon "chevron-left", class: "size-4 shrink-0" %>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  </section>
+<% end %>

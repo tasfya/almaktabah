@@ -1,0 +1,27 @@
+<%# locals: (item:, progress:) %>
+<% book = item.matn_book %>
+<% if book && progress.available?(item.matn_item) %>
+  <% page = (book.page(item.matn_page) if item.matn_page) %>
+  <% from_page = page.present? %>
+  <% page ||= book.page(1) %>
+  <% pdf = direct_download_url(book.file) %>
+  <div id="today_matn" class="min-w-0">
+    <% if page&.image&.attached? %>
+      <%= link_to(pdf || "#", target: "_blank", rel: "noopener", class: "block rounded-box border border-base-300 overflow-hidden",
+            aria: { label: t("programs.today.matn_open_label", title: item.matn_item.display_title) }) do %>
+        <span class="block h-[150px] overflow-hidden bg-base-200">
+          <%= image_tag book_page_image_url(page), alt: "", loading: "lazy", class: "block w-full max-w-full h-auto" %>
+        </span>
+        <span class="flex items-center gap-2 px-3 py-2 text-sm font-semibold">
+          <%= icon "book-open", class: "size-4" %>
+          <%= from_page ? t("programs.today.matn_from_page", page: item.matn_page) : t("programs.today.matn") %>
+        </span>
+      <% end %>
+    <% elsif pdf %>
+      <%= link_to pdf, target: "_blank", rel: "noopener", class: "btn btn-outline btn-sm min-h-11",
+            aria: { label: t("programs.today.matn_open_label", title: item.matn_item.display_title) } do %>
+        <%= icon "book-open", class: "size-4" %> <%= t("programs.today.matn_pdf") %>
+      <% end %>
+    <% end %>
+  </div>
+<% end %>
