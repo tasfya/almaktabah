@@ -95,3 +95,121 @@ RSpec.describe "programs:link_matn", type: :task do
     expect(run).to include("usul_sitta: linked 2, already linked 0, not found 1")
   end
 end
+
+RSpec.describe "programs:apply_matn_pages", type: :task do
+  before :all do
+    Rake.application.rake_require "tasks/programs_matn"
+    Rake::Task.define_task(:environment)
+  end
+
+  let(:task) { Rake::Task["programs:apply_matn_pages"] }
+  let(:source) { "t.me/example" }
+  let(:program) { create(:program) }
+  let(:dir) { Pathname(Dir.mktmpdir("matn_pages", Rails.root.join("tmp"))) }
+  let(:csv_path) { dir.join("matn_pages.csv").to_s }
+
+  let!(:matn) { create(:program_item, :book, program: program, position: 1) }
+  let!(:other_matn) { create(:program_item, :book, program: program, position: 10) }
+  let!(:lesson1) { create(:program_item, program: program, position: 2, matn_item_id: matn.id) }
+  let!(:transcript) { create(:program_item, :book, program: program, position: 3, hidden: true) }
+  let!(:lesson2) { create(:program_item, program: program, position: 4, matn_item_id: matn.id) }
+  let!(:lesson3) { create(:program_item, program: program, position: 5, matn_item_id: matn.id, matn_page: 7) }
+  let!(:other_lesson) { create(:program_item, program: program, position: 11, matn_item_id: other_matn.id) }
+
+  before do
+    task.reenable
+    { 100 => matn, 101 => lesson1, 102 => transcript, 103 => lesson2, 104 => lesson3, 200 => other_matn, 201 => other_lesson }
+      .each { |message_id, item| TelegramImportRecord.create!(source: source, external_id: "item:message:#{message_id}", record: item, outcome: "created") }
+    dir.join("manifest.json").write({
+      "source" => source,
+      "texts" => [
+        { "key" => "one", "matn" => { "message_id" => 100 },
+          "lessons" => [ { "n" => 1, "message_id" => 101 }, { "n" => 2, "message_id" => 103 }, { "n" => 3, "message_id" => 104 } ],
+          "transcripts" => [ { "message_id" => 102 } ] },
+        { "key" => "two", "matn" => { "message_id" => 200 }, "lessons" => [ { "n" => 1, "message_id" => 201 } ], "transcripts" => [] }
+      ]
+    }.to_json)
+    write_csv([ "one", 1, 9, "yes" ], [ "one", 2, 13, "yes" ], [ "one", 3, 15, "yes" ], [ "two", 1, 4, "yes" ])
+  end
+
+  after { FileUtils.rm_rf(dir) }
+
+  def write_csv(*rows)
+    File.write(csv_path, ([ "text_key,n,page,verified" ] + rows.map { _1.join(",") }).join("\n") + "\n")
+  end
+
+  def run_task(env = {})
+    env = { "DRY_RUN" => "0" }.merge(env)
+    saved = env.keys.index_with { ENV[_1] }
+    ENV.update(env)
+    out = StringIO.new
+    $stdout = out
+    task.invoke(csv_path)
+    out.string
+  ensure
+    $stdout = STDOUT
+    ENV.update(saved)
+    task.reenable
+  end
+
+  def snapshot
+    ProgramItem.order(:id).map { _1.attributes.except("matn_page", "updated_at") }
+  end
+
+  it "sets matn_page on lesson items that have none and leaves existing pages alone" do
+    before = snapshot
+    completions = LessonCompletion.count
+
+    output = run_task
+
+    expect([ lesson1, lesson2, lesson3, other_lesson ].map { _1.reload.matn_page }).to eq([ 9, 13, 7, 4 ])
+    expect([ matn, other_matn, transcript ].map { _1.reload.matn_page }).to all(be_nil)
+    expect(snapshot).to eq(before)
+    expect(LessonCompletion.count).to eq(completions)
+    expect(output).to include("one: 2 set, 1 kept").and include("two: 1 set")
+  end
+
+  it "overwrites existing pages with FORCE=1" do
+    run_task("FORCE" => "1")
+
+    expect(lesson3.reload.matn_page).to eq(15)
+  end
+
+  it "is idempotent" do
+    run_task
+    expect { run_task }.not_to(change { ProgramItem.order(:id).map(&:attributes) })
+  end
+
+  it "writes nothing unless DRY_RUN=0 but prints the counts" do
+    output = run_task("DRY_RUN" => nil)
+
+    expect(lesson1.reload.matn_page).to be_nil
+    expect(output).to include("one: 2 set, 1 kept").and include("dry run")
+  end
+
+  it "skips rows not marked verified" do
+    write_csv([ "one", 1, 9, "no" ], [ "one", 2, 13, "" ])
+
+    output = run_task
+
+    expect([ lesson1, lesson2 ].map { _1.reload.matn_page }).to eq([ nil, nil ])
+    expect(output).to include("2 unverified")
+  end
+
+  it "skips a lesson whose matn link is not the text's matn" do
+    lesson1.update_columns(matn_item_id: other_matn.id)
+
+    output = run_task
+
+    expect(lesson1.reload.matn_page).to be_nil
+    expect(output).to include("1 not linked to its matn")
+  end
+
+  it "refuses, writing nothing, when a row names an unknown lesson" do
+    write_csv([ "one", 1, 9, "yes" ], [ "one", 99, 13, "yes" ])
+
+    expect { expect { run_task }.to raise_error(SystemExit) }.to output(/no lesson 99/).to_stderr
+    expect(lesson1.reload.matn_page).to be_nil
+  end
+end
+end

@@ -1,0 +1,8 @@
+text_key	first_page	last_page	header_regex
+thalatha_usul	2	27	جامع المتون|الأصول الثلا
+tawhid	9	165	كتاب التوحيد الذي
+kashf	4	58	
+masail	1	20	
+fadl_islam	7	46	ف[ضص]ل ال[إا]س
+usul_iman	4	48	
+kabair	25	220	[كخح][^ ]{0,3}ب[^ ]{0,2}[ائؤ]
