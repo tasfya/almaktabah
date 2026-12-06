@@ -70,6 +70,7 @@ RSpec.describe "Programs in the site navigation", type: :request do
   end
 
   it "sends a guest from the learner area to sign-in with an informational notice, not an error" do
+    create(:program, published: true).update!(domains: [ domain ])
     get learner_dashboard_path
     follow_redirect!
 

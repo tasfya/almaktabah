@@ -4,10 +4,10 @@ class ProgramsController < ApplicationController
   before_action :setup_program_breadcrumbs
 
   def index
-    # Admins also see unpublished programs, and with the launch switch off only
+    # Admins also see unpublished programs, and on a site without learners only
     # admins get here at all (see config/routes.rb): never send either to the
     # edge cache.
-    learner_signed_in? || current_user&.admin? || !Rails.configuration.x.learners_enabled ? no_store : cache_page(duration: 1.day)
+    learner_signed_in? || current_user&.admin? || !@domain.learners_enabled? ? no_store : cache_page(duration: 1.day)
     @programs = visible_programs.order(:title).includes(:cohorts)
     @enrolled_program_ids = learner_signed_in? ? current_learner.enrollments.joins(:cohort).pluck("cohorts.program_id").to_set : Set.new
     set_meta_tags(title: t("programs.index.title"), description: t("programs.index.subtitle"))

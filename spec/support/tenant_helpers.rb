@@ -27,3 +27,9 @@ end
 RSpec.configure do |config|
   config.include TenantHelpers, type: :request
 end
+
+# Learner routes and reminders run only on a site with a published program
+# (Domain#learners_enabled?).
+RSpec.shared_context "with learners enabled" do
+  before { create(:program, published: true).update!(domains: [ domain ]) }
+end

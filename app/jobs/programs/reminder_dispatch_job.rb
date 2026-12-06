@@ -36,7 +36,7 @@ module Programs
 
     def due_enrollments(cohort, local_date)
       cohort.enrollments
-        .where(reminders_enabled: true, completed_at: nil)
+        .where(reminders_enabled: true, completed_at: nil, domain_id: Domain.with_published_program.select(:id))
         .where(learner_id: Learner.where.not(confirmed_at: nil).select(:id))
         .where.not(id: ReminderDelivery.where(local_date: local_date).select(:enrollment_id))
     end

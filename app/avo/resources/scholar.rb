@@ -16,6 +16,8 @@ class Avo::Resources::Scholar < Avo::BaseResource
     field :name, as: :text, sortable: true, searchable: true
     field :full_name, as: :text, sortable: true, searchable: true
     field :default_domain, as: :belongs_to, searchable: true, sortable: true
+    field :site_domain, as: :belongs_to, searchable: true,
+      help: "The scholar's own site: new content is also assigned there, but canonical URLs stay on the default domain."
     field :bio, as: :textarea, searchable: true
     field :avatar, as: :file, accept: "image/*", max_size: 5.megabytes
     field :lectures_count, as: :text, only_on: [ :index, :show ], sortable: true

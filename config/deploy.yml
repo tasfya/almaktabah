@@ -64,8 +64,13 @@ env:
     TYPESENSE_HOST: almaktabah-typesense
     TYPESENSE_PORT: 8108
 
-    # Learner mail (Brevo SMTP relay). Off until LEARNER_MAIL_ENABLED is "1".
+    # Learner accounts and programs. Global kill switch: learners still open
+    # only on sites that have a published program (Domain#learners_enabled?).
+    LEARNERS_ENABLED: "1"
+
+    # Learner mail (Brevo SMTP relay): confirmation, password reset, reminders.
     # The first listed zone is the From fallback for sites on any other zone.
+    LEARNER_MAIL_ENABLED: "1"
     LEARNER_SMTP_ADDRESS: smtp-relay.brevo.com
     LEARNER_SMTP_PORT: 587
     LEARNER_MAIL_DOMAINS: 3ilm.org,binramzan.net,suhai.me,durusalbadr.com

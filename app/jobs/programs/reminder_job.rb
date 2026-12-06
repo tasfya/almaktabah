@@ -23,6 +23,7 @@ module Programs
 
       enrollment = Enrollment.find_by(id: enrollment_id)
       return unless enrollment&.reminders_enabled? && enrollment.completed_at.nil? && enrollment.learner.confirmed?
+      return unless enrollment.domain.learners_enabled?
       return unless enrollment.cohort.today.iso8601 == local_date
       return unless ReminderDispatchJob::WINDOW.cover?(Time.current.in_time_zone(enrollment.cohort.time_zone).hour)
 

@@ -11,10 +11,10 @@ module DomainAssignable
   end
 
   def ensure_default_domain_assignment
-    # Assign to scholar's default domain (programs have no scholar)
+    # Assign to the scholar's default domain and own site (programs have no scholar)
     owner = respond_to?(:scholar) ? scholar : nil
-    if owner&.default_domain.present? && !assigned_to?(owner.default_domain)
-      assign_to(owner.default_domain)
+    [ owner&.default_domain, owner&.site_domain ].compact.uniq.each do |domain|
+      assign_to(domain) unless assigned_to?(domain)
     end
 
     # Also assign to global default domain

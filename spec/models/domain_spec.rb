@@ -151,4 +151,33 @@ RSpec.describe Domain, type: :model do
       end
     end
   end
+
+  describe "#learners_enabled?" do
+    let(:domain) { create(:domain) }
+
+    it "is true with the launch switch on and a published program on the site" do
+      create(:program, published: true).update!(domains: [ domain ])
+
+      expect(domain.learners_enabled?).to be(true)
+    end
+
+    it "is false when the site's programs are all unpublished" do
+      create(:program, published: false).update!(domains: [ domain ])
+
+      expect(domain.learners_enabled?).to be(false)
+    end
+
+    it "is false when the published program is on another site only" do
+      create(:program, published: true).update!(domains: [ create(:domain) ])
+
+      expect(domain.learners_enabled?).to be(false)
+    end
+
+    it "is false with the launch switch off" do
+      create(:program, published: true).update!(domains: [ domain ])
+      allow(Rails.configuration.x).to receive(:learners_enabled).and_return(false)
+
+      expect(domain.learners_enabled?).to be(false)
+    end
+  end
 end
