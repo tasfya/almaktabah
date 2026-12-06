@@ -98,6 +98,89 @@ RSpec.describe "Series", type: :request do
     end
   end
 
+  describe "lesson pagination" do
+    before { stub_const("Series::LESSONS_PER_PAGE", 3) }
+
+    # Positions 1..5, a tie at 3, and two lessons without a position, which
+    # list last: eight lessons over three pages.
+    let!(:lessons) do
+      [ 1, 2, 3, 3, 4, 5, nil, nil ].map do |position|
+        create(:lesson, series: published_series, position: position, published: true, published_at: 1.day.ago)
+      end
+    end
+
+    def listed_lesson_paths
+      prefix = "#{series_path(scholar, published_series)}/"
+      html.css("h3").filter_map { |h3| h3.ancestors("a").first&.[]("href") }.select { |href| href.start_with?(prefix) }
+    end
+
+    def pagination_hrefs = html.css("nav[aria-label='Pagination'] a").map { |a| a["href"] }
+
+    it "lists every lesson exactly once across the pages, in lesson order" do
+      listed = (1..3).flat_map do |page|
+        get series_path(scholar, published_series, page: page)
+        listed_lesson_paths
+      end
+
+      expect(listed).to eq(lessons.map { |lesson| series_lesson_path(scholar, published_series, lesson) })
+    end
+
+    it "links the other pages" do
+      get series_path(scholar, published_series, page: 2)
+
+      expect(pagination_hrefs).to include(series_path(scholar, published_series), series_path(scholar, published_series, page: 3))
+    end
+
+    it "gives later pages their own canonical URL and title" do
+      get series_path(scholar, published_series, page: 2)
+
+      expect(response).to have_canonical("http://localhost#{series_path(scholar, published_series)}?page=2")
+      expect(html.at_css("title").text).to include(I18n.t("series.show.page_title", title: published_series.seo_show_title, page: 2))
+    end
+
+    it "shows the first page for a page number that is not a positive number" do
+      %w[0 -1 abc].each do |page|
+        get series_path(scholar, published_series, page: page)
+
+        expect(response).to have_http_status(:ok)
+        expect(listed_lesson_paths.first).to eq(series_lesson_path(scholar, published_series, lessons.first))
+      end
+    end
+
+    it "advertises no page URLs in the Link header" do
+      get series_path(scholar, published_series, page: 2)
+      expect(response.headers["Link"].to_s).not_to include("page=")
+
+      get series_lesson_path(scholar, published_series, lessons[4])
+      expect(response.headers["Link"].to_s).not_to include("page=")
+    end
+
+    it "keeps the series URL as the canonical URL of the first page" do
+      get series_path(scholar, published_series)
+
+      expect(response).to have_canonical("http://localhost#{series_path(scholar, published_series)}")
+    end
+
+    describe "on a lesson page" do
+      it "lists the other lessons of the page the lesson falls on and links the series pages" do
+        lesson = lessons[4]
+
+        get series_lesson_path(scholar, published_series, lesson)
+
+        expect(listed_lesson_paths).to eq([ lessons[3], lessons[5] ].map { |l| series_lesson_path(scholar, published_series, l) })
+        expect(html.css("div.p-4 span.w-8").map { |span| span.text.strip }).to eq(%w[4 6])
+        expect(pagination_hrefs).to include(series_path(scholar, published_series), series_path(scholar, published_series, page: 3))
+        expect(pagination_hrefs).to all(satisfy { |href| !href.start_with?(series_lesson_path(scholar, published_series, lesson)) })
+      end
+
+      it "finds the page of a lesson without a position" do
+        get series_lesson_path(scholar, published_series, lessons.last)
+
+        expect(listed_lesson_paths).to eq([ series_lesson_path(scholar, published_series, lessons[6]) ])
+      end
+    end
+  end
+
   describe "GET /series/:id (legacy)" do
     it "redirects to new series URL with 301" do
       get "/series/#{published_series.id}"

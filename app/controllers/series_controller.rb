@@ -12,18 +12,26 @@ class SeriesController < ApplicationController
 
   def show
     cache_page(duration: 1.week)
-    @lessons = @series.lessons.for_domain_id(@domain.id).published.ordered_by_lesson_number.with_playlist_card_data
+    page = [ params[:page].to_i, 1 ].max
+    @lessons_pagy, @lessons = pagy(@series.listed_lessons(@domain.id), page: page, limit: Series::LESSONS_PER_PAGE, limit_extra: false)
+
+    @title = @series.seo_show_title
+    canonical = canonical_url_for(@series)
+    if @lessons_pagy.page > 1
+      @title = t("series.show.page_title", title: @title, page: @lessons_pagy.page)
+      canonical = "#{canonical}?page=#{@lessons_pagy.page}"
+    end
 
     description = @series.description.to_s.truncate(MetaTags.config.description_limit)
     set_meta_tags(
-      title: @series.seo_show_title,
+      title: @title,
       description: description,
-      canonical: canonical_url_for(@series),
+      canonical: canonical,
       og: {
-        title: @series.seo_show_title,
+        title: @title,
         description: description,
         type: "article",
-        url: canonical_url_for(@series)
+        url: canonical
       }
     )
   end

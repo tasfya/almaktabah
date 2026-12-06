@@ -84,6 +84,10 @@ module ApplicationHelper
     }
   end
 
+  def series_page_path(scholar, series, page)
+    series_path(scholar, series, page: (page if page > 1))
+  end
+
   def pagy_url_for(pagy, page)
     params = request.query_parameters.merge(page: page)
     url_for(params)
