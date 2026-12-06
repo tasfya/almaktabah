@@ -52,9 +52,13 @@ recited passage, and look for them on the proposed page's image and its neighbou
 (`pdftoppm -r 60 -gray -png matn.pdf pages/p`; `nfind.py` searches the OCR for
 other candidates). Record the page where the recited passage begins, as the PDF
 page index (not the number printed on the page), with the words read off the image.
-Write `verified=no` when the first minutes recite nothing (an introduction or a
-recap) or the passage cannot be found; the applier skips those rows and the learner
-screen falls back to the matn's first page.
+A text's first lesson is often a long introduction that reaches the matn only
+after several minutes: transcribe more of it (`ffmpeg -t 720`), or, when the next
+lesson is verified past the opening, mark it `yes` on the page where the matn
+opens, with that reasoning as evidence. Otherwise write `verified=no` when the
+first minutes recite nothing (a recap, a continued topic) or the passage cannot be
+found; the applier skips those rows and the learner screen falls back to the
+matn's first page.
 
 Texts of 8 pages or fewer get no rows: their first page is the lesson's page.
 
