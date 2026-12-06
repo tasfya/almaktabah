@@ -53,6 +53,7 @@ GET /my(.:format) learner_area/dashboard#show
 POST /my/cohorts/:learner_cohort_id/completions(.:format) learner_area/completions#create
 DELETE /my/cohorts/:learner_cohort_id/completions/:id(.:format) learner_area/completions#destroy
 GET /my/cohorts/:learner_cohort_id/play/:program_item_id(.:format) learner_area/plays#show
+GET /my/cohorts/:learner_cohort_id/lessons/:program_item_id(.:format) learner_area/lessons#show
 PATCH /my/cohorts/:learner_cohort_id/reminders(.:format) learner_area/reminders#update
 PUT /my/cohorts/:learner_cohort_id/reminders(.:format) learner_area/reminders#update
 POST /my/cohorts/:learner_cohort_id/exams/:id/submit(.:format) learner_area/exams#submit
