@@ -653,6 +653,7 @@ ar:
       matn_open_label: "افتح المتن: %{title}"
       page: "ص %{page}"
       catch_up: "لم تسمعه بعد (%{count})"
+      catch_up_female: "لم تسمعيه بعد (%{count})"
       heard_today: "سمعتَ درس اليوم"
       heard_today_female: "سمعتِ درس اليوم"
       next_lesson: "الدرس التالي: الدرس %{number} · %{date}"

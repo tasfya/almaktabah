@@ -270,9 +270,33 @@ RSpec.describe "Learner Today screen", type: :request do
           .to change(LessonCompletion, :count).by(1)
       end
 
-      stream = html.at_css("turbo-stream[action='replace'][target='today_screen']")
-      expect(stream).to be_present
+      stream = html.at_css("turbo-stream[action='replace'][targets$=':not([data-today-item])']")
+      expect(stream["targets"]).to include("[data-today-cohort='#{cohort.id}']")
       expect(stream.inner_html).to include("سمعتَ درس اليوم")
+    end
+
+    it "keeps the lesson page on the lesson it shows, marked heard" do
+      at(10) { get learner_cohort_lesson_path(cohort, sat) }
+      expect(html.at_css("#today_screen")["data-today-item"]).to eq(sat.id.to_s)
+
+      at(10) { post learner_cohort_completions_path(cohort, program_item_id: sat.id), headers: turbo_stream }
+
+      stream = html.at_css("turbo-stream[action='replace'][targets$=\"[data-today-item='#{sat.id}']\"]")
+      expect(stream.inner_html).to include("شرح الأصول ١", "سمعتَ هذا الدرس")
+    end
+
+    it "only targets the screens of the cohort the ticked lesson belongs to" do
+      other_program = create(:program, published: true).tap { |p| p.update!(domains: [ domain ]) }
+      other_cohort = create(:cohort, program: other_program, starts_on: Date.new(2025, 11, 8))
+      create(:enrollment, learner: learner, cohort: other_cohort, domain: domain)
+      other_lesson = create(:program_item, :lesson, program: other_program, position: 1)
+      create(:cohort_slot, cohort: other_cohort, program_item: other_lesson, available_on: Date.new(2025, 11, 8))
+
+      at(10) { post learner_cohort_completions_path(other_cohort, program_item_id: other_lesson.id), headers: turbo_stream }
+
+      targets = html.css("turbo-stream[targets]").map { _1["targets"] }.grep(/today_screen/)
+      expect(targets.size).to eq(2)
+      expect(targets).to all(include("[data-today-cohort='#{other_cohort.id}']"))
     end
   end
 end

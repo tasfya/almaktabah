@@ -1,7 +1,7 @@
 <%# locals: (items:, progress:, cohort:) %>
 <% if items.any? %>
   <section id="today_catch_up" class="flex flex-col gap-2">
-    <h3 class="font-semibold"><%= t("programs.today.catch_up", count: items.size) %></h3>
+    <h3 class="font-semibold"><%= learner_t("programs.today.catch_up", count: items.size) %></h3>
     <ul class="bg-base-100 border border-base-300 rounded-box divide-y divide-base-300">
       <% items.each do |lesson_item| %>
         <li>

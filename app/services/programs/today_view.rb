@@ -48,14 +48,19 @@ module Programs
     # The lessons between the previous exam and this one.
     def exam_covers(exam_item)
       previous = progress.exam_items.select { |exam| exam.position < exam_item.position }.last
-      progress.lesson_items.select do |lesson|
+      covers = progress.lesson_items.select do |lesson|
         lesson.position < exam_item.position && (previous.nil? || lesson.position > previous.position)
       end
+      ActiveRecord::Associations::Preloader.new(records: covers, associations: { matn_item: :book }).call
+      covers
     end
 
-    # Lessons and exams released in the current week, which starts on Saturday.
+    # Lessons and exams released in the current week, counted from the
+    # weekday the cohort started on.
     def week_items
-      week = progress.today.beginning_of_week(:saturday).all_week(:saturday)
+      today = progress.today
+      start = today - ((today.wday - progress.enrollment.cohort.starts_on.wday) % 7)
+      week = start..(start + 6)
       progress.items.select { |item| !item.book? && week.cover?(progress.slot_for(item).available_on) }
               .sort_by { |item| [ progress.slot_for(item).available_on, item.position ] }
     end

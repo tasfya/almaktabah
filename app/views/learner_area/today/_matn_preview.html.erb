@@ -6,8 +6,8 @@
   <% page ||= book.page(1) %>
   <% pdf = direct_download_url(book.file) %>
   <div id="today_matn" class="min-w-0">
-    <% if page&.image&.attached? %>
-      <%= link_to(pdf || "#", target: "_blank", rel: "noopener", class: "block rounded-box border border-base-300 overflow-hidden",
+    <% if page&.image&.attached? && pdf %>
+      <%= link_to(pdf, target: "_blank", rel: "noopener", class: "block rounded-box border border-base-300 overflow-hidden",
             aria: { label: t("programs.today.matn_open_label", title: item.matn_item.display_title) }) do %>
         <span class="block h-[150px] overflow-hidden bg-base-200">
           <%= image_tag book_page_image_url(page), alt: "", loading: "lazy", class: "block w-full max-w-full h-auto" %>

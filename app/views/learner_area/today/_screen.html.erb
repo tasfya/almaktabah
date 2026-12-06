@@ -1,9 +1,10 @@
 <%# locals: (progress:, cohort:, item: nil) %>
 <% view = Programs::TodayView.new(progress) %>
+<% pinned = item %>
 <% item ||= view.main_item %>
 <% notice = view.exam_notice %>
 <% exam_card = item.nil? && !view.lesson_day? && notice && %i[open not_ready].include?(notice[:state]) %>
-<section id="today_screen" class="flex flex-col gap-4 min-w-0">
+<section id="today_screen" class="flex flex-col gap-4 min-w-0" data-today-cohort="<%= cohort.id %>" <%= tag.attributes(data: { today_item: pinned&.id }) %>>
   <div class="flex items-end justify-between gap-3">
     <div class="min-w-0">
       <p class="text-sm text-base-content/70"><%= cohort.name %></p>

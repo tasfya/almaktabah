@@ -169,5 +169,11 @@ RSpec.describe Programs::TodayView do
       expect(view_at(2025, 11, 10).week_items).to eq([ sat, sun, mon, tue, first_exam ])
       expect(view_at(2025, 11, 15).week_items).to eq([ next_sat, next_sun ])
     end
+
+    it "counts the week from the weekday the cohort started on" do
+      cohort.update!(starts_on: Date.new(2025, 11, 9))
+
+      expect(view_at(2025, 11, 15).week_items).to eq([ sun, mon, tue, first_exam, next_sat ])
+    end
   end
 end
