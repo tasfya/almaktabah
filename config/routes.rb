@@ -85,19 +85,15 @@ Rails.application.routes.draw do
     mount Avo::Engine => "/avo"
   end
 
-  # Learner accounts and programs, on the sites where learners are enabled
-  # (Domain#learners_enabled?: the global switch plus a published program).
-  # Always drawn (so the Devise learner helpers exist everywhere) but matched
-  # only there, or for a signed-in staff admin who previews them before
-  # launch; otherwise these paths 404.
+  # Learner accounts and programs. Always drawn (so the Devise learner helpers
+  # exist everywhere) but matched only on the sites below, or for a signed-in
+  # staff admin who previews them before launch; elsewhere these paths 404.
   # Drawn after `devise_for :users` so staff stay Devise's default scope.
-  constraints(->(request) {
-    Domain.for_request_host(request.host)&.learners_enabled? || request.env["warden"]&.authenticate(scope: :user)&.admin?
-  }) do
-    # Password reset and confirmation mail need a mail provider; until then
-    # those routes stay undrawn.
-    devise_for :learners, controllers: { sessions: "learners/sessions", passwords: "learners/passwords", confirmations: "learners/confirmations" },
-      skip: [ :registrations, *([ :passwords, :confirmations ] unless Rails.configuration.x.learner_mail_enabled) ]
+  staff_admin = ->(request) { request.env["warden"]&.authenticate(scope: :user)&.admin? }
+
+  # Signing up and enrolling: only where a program is published
+  # (Domain#learners_enabled?).
+  constraints(->(request) { Domain.for_request_host(request.host)&.learners_enabled? || staff_admin.call(request) }) do
     devise_scope :learner do
       resource :registration, only: [ :new, :create ], path: "learners",
         path_names: { new: "sign_up" }, controller: "learners/registrations", as: :learner_registration
@@ -106,6 +102,17 @@ Rails.application.routes.draw do
     resources :programs, only: [ :index, :show ], path: I18n.t("routes.programs", default: "programs") do
       resources :enrollments, only: :create
     end
+  end
+
+  # An existing learner's account, progress, certificates and mail links stay
+  # reachable on any site that carries a program, even while it is unpublished
+  # (Domain#learner_accounts?).
+  constraints(->(request) { Domain.for_request_host(request.host)&.learner_accounts? || staff_admin.call(request) }) do
+    # Password reset and confirmation mail need a mail provider; until then
+    # those routes stay undrawn.
+    devise_for :learners, controllers: { sessions: "learners/sessions", passwords: "learners/passwords", confirmations: "learners/confirmations" },
+      skip: [ :registrations, *([ :passwords, :confirmations ] unless Rails.configuration.x.learner_mail_enabled) ]
+
     resources :certificates, only: :show, path: I18n.t("routes.certificates", default: "certificates")
 
     get "reminders/off/:token", to: "reminder_opt_outs#show", as: :reminder_opt_out

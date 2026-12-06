@@ -31,6 +31,11 @@ module ApplicationHelper
     @programs_nav = @domain.present? && @domain.learners_enabled?
   end
 
+  # Learner pages are never edge-cached, so this may vary per user.
+  def learner_signup_open?
+    @domain&.learners_enabled? || current_user&.admin?
+  end
+
   def content_type_path(type)
     route_method = CONTENT_TYPE_ROUTES[type]
     return root_path unless route_method

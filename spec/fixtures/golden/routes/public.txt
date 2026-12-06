@@ -37,14 +37,14 @@ GET /play/:resource_type/:id(.:format) play#show
 GET /play/stop(.:format) play#stop
 GET /about(.:format) about#index
 GET /up(.:format) rails/health#show
-GET /learners/sign_in(.:format) learners/sessions#new
-POST /learners/sign_in(.:format) learners/sessions#create
-DELETE /learners/sign_out(.:format) learners/sessions#destroy
 GET /learners/sign_up(.:format) learners/registrations#new
 POST /learners(.:format) learners/registrations#create
 POST /%D8%A7%D9%84%D8%A8%D8%B1%D8%A7%D9%85%D8%AC/:program_id/enrollments(.:format) enrollments#create
 GET /%D8%A7%D9%84%D8%A8%D8%B1%D8%A7%D9%85%D8%AC(.:format) programs#index
 GET /%D8%A7%D9%84%D8%A8%D8%B1%D8%A7%D9%85%D8%AC/:id(.:format) programs#show
+GET /learners/sign_in(.:format) learners/sessions#new
+POST /learners/sign_in(.:format) learners/sessions#create
+DELETE /learners/sign_out(.:format) learners/sessions#destroy
 GET /%D8%A7%D9%84%D8%B4%D9%87%D8%A7%D8%AF%D8%A7%D8%AA/:id(.:format) certificates#show
 GET /reminders/off/:token(.:format) reminder_opt_outs#show
 POST /reminders/off/:token(.:format) reminder_opt_outs#create

@@ -2,7 +2,7 @@
   <% unless controller_name == "sessions" %>
     <%= link_to t("programs.learner_auth.have_account"), new_learner_session_path, class: "link link-hover" %>
   <% end %>
-  <% unless controller_name == "registrations" %>
+  <% unless controller_name == "registrations" || !learner_signup_open? %>
     <%= link_to t("programs.learner_auth.no_account"), new_learner_registration_path, class: "link link-hover" %>
   <% end %>
   <% if Rails.configuration.x.learner_mail_enabled && !%w[passwords registrations].include?(controller_name) %>

@@ -47,6 +47,12 @@ class Domain < ApplicationRecord
     Rails.configuration.x.learners_enabled && self.class.with_published_program.exists?(id)
   end
 
+  # Existing learners keep their sign-in, progress and certificates while the
+  # site's program is unpublished for a while.
+  def learner_accounts?
+    Rails.configuration.x.learners_enabled && domain_assignments.exists?(assignable_type: "Program")
+  end
+
   def assigned_items
     domain_assignments.includes(:assignable)
   end
