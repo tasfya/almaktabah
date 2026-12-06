@@ -1,4 +1,7 @@
 module FaviconHelper
+  APPLE_TOUCH_ICON_SIZES = %w[180x180 152x152 144x144 120x120 114x114 76x76 72x72 60x60 57x57].freeze
+  PNG_ICON_SIZES = %w[192x192 32x32 16x16].freeze
+
   def favicon_ico_url
     return url_for(@domain.favicon_ico) if @domain&.favicon_ico&.present?
     nil
@@ -9,8 +12,9 @@ module FaviconHelper
     nil
   end
 
+  # Versioned by blob id so a new upload gets a new URL past the long cache.
   def favicon_svg_url
-    return url_for(@domain.favicon_svg) if @domain&.favicon_svg&.present?
+    return favicon_svg_path(v: @domain.favicon_svg.blob.id) if @domain&.favicon_svg&.present?
     nil
   end
 
@@ -19,36 +23,30 @@ module FaviconHelper
     nil
   end
 
+  # A link is rendered only for an attached icon: an icon link without href
+  # is invalid and makes browsers skip to the bundled /favicon.ico anyway.
   def favicon_link_tags
-    content_tag_string = ""
+    ico = favicon_ico_url
+    png = favicon_png_url
+    svg = favicon_svg_url
+    apple = apple_touch_icon_url
 
-    content_tag_string += tag.link(rel: "icon", href: favicon_ico_url, type: "image/x-icon")
-    content_tag_string += tag.link(rel: "icon", href: favicon_png_url, type: "image/png")
-    content_tag_string += tag.link(rel: "icon", href: favicon_svg_url, type: "image/svg+xml")
+    tags = []
+    tags << tag.link(rel: "icon", href: ico, type: "image/x-icon") if ico
+    tags << tag.link(rel: "icon", href: png, type: "image/png") if png
+    tags << tag.link(rel: "icon", href: svg, type: "image/svg+xml") if svg
 
     # Apple touch icon for iOS (critical for iPhone lock screen display)
-    content_tag_string += tag.link(rel: "apple-touch-icon", href: apple_touch_icon_url, sizes: "180x180")
-
-    # Additional iOS optimizations for lock screen display
-    content_tag_string += tag.link(rel: "apple-touch-icon", href: apple_touch_icon_url, sizes: "152x152")
-    content_tag_string += tag.link(rel: "apple-touch-icon", href: apple_touch_icon_url, sizes: "144x144")
-    content_tag_string += tag.link(rel: "apple-touch-icon", href: apple_touch_icon_url, sizes: "120x120")
-    content_tag_string += tag.link(rel: "apple-touch-icon", href: apple_touch_icon_url, sizes: "114x114")
-    content_tag_string += tag.link(rel: "apple-touch-icon", href: apple_touch_icon_url, sizes: "76x76")
-    content_tag_string += tag.link(rel: "apple-touch-icon", href: apple_touch_icon_url, sizes: "72x72")
-    content_tag_string += tag.link(rel: "apple-touch-icon", href: apple_touch_icon_url, sizes: "60x60")
-    content_tag_string += tag.link(rel: "apple-touch-icon", href: apple_touch_icon_url, sizes: "57x57")
+    APPLE_TOUCH_ICON_SIZES.each { |size| tags << tag.link(rel: "apple-touch-icon", href: apple, sizes: size) } if apple
 
     # Android Chrome icons
-    content_tag_string += tag.link(rel: "icon", href: favicon_png_url, sizes: "192x192", type: "image/png")
-    content_tag_string += tag.link(rel: "icon", href: favicon_png_url, sizes: "32x32", type: "image/png")
-    content_tag_string += tag.link(rel: "icon", href: favicon_png_url, sizes: "16x16", type: "image/png")
+    PNG_ICON_SIZES.each { |size| tags << tag.link(rel: "icon", href: png, sizes: size, type: "image/png") } if png
 
     # Web app manifest support for PWA
-    content_tag_string += tag.meta(name: "apple-mobile-web-app-capable", content: "yes")
-    content_tag_string += tag.meta(name: "apple-mobile-web-app-status-bar-style", content: "default")
-    content_tag_string += tag.meta(name: "apple-mobile-web-app-title", content: site_info[:name])
+    tags << tag.meta(name: "apple-mobile-web-app-capable", content: "yes")
+    tags << tag.meta(name: "apple-mobile-web-app-status-bar-style", content: "default")
+    tags << tag.meta(name: "apple-mobile-web-app-title", content: site_info[:name])
 
-    content_tag_string.html_safe
+    safe_join(tags)
   end
 end

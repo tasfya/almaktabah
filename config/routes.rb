@@ -11,6 +11,7 @@ Rails.application.routes.draw do
   end
 
   get "/robots.txt", to: "robots#show", defaults: { format: "text" }
+  get "/favicon.svg", to: "favicons#svg", as: :favicon_svg
   get "/sitemap.xml", to: "sitemaps#index", defaults: { format: "xml" }
   get "/sitemaps/:type(-:page).xml", to: "sitemaps#show",
       defaults: { format: "xml" },

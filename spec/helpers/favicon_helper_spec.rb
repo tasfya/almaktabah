@@ -62,13 +62,10 @@ RSpec.describe FaviconHelper, type: :helper do
     context 'when domain has favicon_svg attached' do
       let(:favicon_file) { fixture_file_upload('spec/files/icon.svg', 'image/svg+xml') }
 
-      before do
-        domain.favicon_svg.attach(favicon_file)
-        allow(helper).to receive(:url_for).with(domain.favicon_svg).and_return('/favicon_url.svg')
-      end
+      before { domain.favicon_svg.attach(favicon_file) }
 
-      it 'returns the URL for the attached favicon' do
-        expect(helper.favicon_svg_url).to eq('/favicon_url.svg')
+      it 'points at the app-served endpoint, versioned by blob id' do
+        expect(helper.favicon_svg_url).to eq("/favicon.svg?v=#{domain.favicon_svg.blob.id}")
       end
     end
 
@@ -151,6 +148,27 @@ RSpec.describe FaviconHelper, type: :helper do
       expect(result).to be_html_safe
     end
 
+    context 'when only the svg favicon is missing' do
+      before { allow(helper).to receive(:favicon_svg_url).and_return(nil) }
+
+      it 'omits the svg link and keeps the ico and png fallbacks' do
+        result = helper.favicon_link_tags
+
+        expect(result).not_to include('image/svg+xml')
+        expect(result).to include('<link rel="icon" href="/favicon.ico" type="image/x-icon">')
+        expect(result).to include('<link rel="icon" href="/favicon.png" type="image/png">')
+        expect(result).to include('<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">')
+      end
+    end
+
+    context 'when only the apple touch icon is missing' do
+      before { allow(helper).to receive(:apple_touch_icon_url).and_return(nil) }
+
+      it 'omits every apple-touch-icon link' do
+        expect(helper.favicon_link_tags).not_to include('apple-touch-icon')
+      end
+    end
+
     context 'when favicon URLs are nil' do
       before do
         allow(helper).to receive(:favicon_ico_url).and_return(nil)
@@ -159,13 +177,11 @@ RSpec.describe FaviconHelper, type: :helper do
         allow(helper).to receive(:apple_touch_icon_url).and_return(nil)
       end
 
-      it 'still generates link tags with nil hrefs' do
+      it 'renders no icon links at all' do
         result = helper.favicon_link_tags
 
-        expect(result).to include('<link rel="icon" type="image/x-icon">')
-        expect(result).to include('<link rel="icon" type="image/png">')
-        expect(result).to include('<link rel="icon" type="image/svg+xml">')
-        expect(result).to include('<link rel="apple-touch-icon" sizes="180x180">')
+        expect(result).not_to include('rel="icon"')
+        expect(result).not_to include('rel="apple-touch-icon"')
       end
 
       it 'still generates PWA meta tags' do
