@@ -1,27 +1,35 @@
 <%# locals: (item:, progress:) %>
 <% book = item.matn_book %>
 <% if book && progress.available?(item.matn_item) %>
-  <% page = (book.page(item.matn_page) if item.matn_page) %>
-  <% from_page = page.present? %>
-  <% page ||= book.page(1) %>
+  <% pages = book.book_pages.with_attached_image.order(:number).select { _1.image.attached? } %>
+  <% lesson_page = pages.find { _1.number == item.matn_page } %>
+  <% page = lesson_page || pages.first %>
   <% pdf = direct_download_url(book.file) %>
-  <div id="today_matn" class="min-w-0">
-    <% if page&.image&.attached? && pdf %>
+  <% open_label = t("programs.today.matn_open_label", title: item.matn_item.display_title) %>
+  <% if page && pdf %>
+    <div id="today_matn" class="min-w-0" data-controller="matn-reader"
+         <%= tag.attributes(data: { matn_reader_pages_value: pages.map { book_page_image_url(_1) }.to_json,
+                                    matn_reader_numbers_value: pages.map(&:number).to_json,
+                                    matn_reader_start_page_value: page.number,
+                                    matn_reader_lesson_page_value: lesson_page&.number.to_i,
+                                    matn_reader_counter_value: t("programs.reader.counter") }) %>>
       <%= link_to(pdf, target: "_blank", rel: "noopener", class: "block rounded-box border border-base-300 overflow-hidden",
-            aria: { label: t("programs.today.matn_open_label", title: item.matn_item.display_title) }) do %>
+            data: { action: "matn-reader#open" }, aria: { label: open_label, haspopup: "dialog" }) do %>
         <span class="block h-[150px] overflow-hidden bg-base-200">
           <%= image_tag book_page_image_url(page), alt: "", loading: "lazy", class: "block w-full max-w-full h-auto" %>
         </span>
         <span class="flex items-center gap-2 px-3 py-2 text-sm font-semibold">
           <%= icon "book-open", class: "size-4" %>
-          <%= from_page ? t("programs.today.matn_from_page", page: item.matn_page) : t("programs.today.matn") %>
+          <%= lesson_page ? t("programs.today.matn_from_page", page: item.matn_page) : t("programs.today.matn") %>
         </span>
       <% end %>
-    <% elsif pdf %>
-      <%= link_to pdf, target: "_blank", rel: "noopener", class: "btn btn-outline btn-sm min-h-11",
-            aria: { label: t("programs.today.matn_open_label", title: item.matn_item.display_title) } do %>
+      <%= render "learner_area/today/reader", title: item.matn_item.display_title, pdf: pdf, lesson_page: lesson_page %>
+    </div>
+  <% elsif pdf %>
+    <div id="today_matn" class="min-w-0">
+      <%= link_to pdf, target: "_blank", rel: "noopener", class: "btn btn-outline btn-sm min-h-11", aria: { label: open_label } do %>
         <%= icon "book-open", class: "size-4" %> <%= t("programs.today.matn_pdf") %>
       <% end %>
-    <% end %>
-  </div>
+    </div>
+  <% end %>
 <% end %>

@@ -22,11 +22,17 @@ RSpec.describe "Hidden program books", type: :request do
     item
   end
 
-  let!(:matn) { scheduled(:book, position: 1, book: create(:book, title: "متن كتاب التوحيد")) }
+  let!(:matn) do
+    book = create(:book, title: "متن كتاب التوحيد")
+    book.file.attach(io: File.open(Rails.root.join("spec/files/sample.pdf")), filename: "tawhid.pdf")
+    [ 1, 3 ].each { create(:book_page, book: book, number: _1) }
+    scheduled(:book, position: 1, book: book)
+  end
   let!(:first_lesson) { scheduled(:lesson, position: 2, matn_item: matn, matn_page: 3) }
   let!(:transcript) do
     book = create(:book, title: "تفريغ شرح كتاب التوحيد ١")
     book.file.attach(io: File.open(Rails.root.join("spec/files/sample.pdf")), filename: "tafrigh-tawhid-1.pdf")
+    create(:book_page, book: book, number: 1)
     scheduled(:book, position: 3, hidden: true, book: book, title_override: "تفريغ الدرس الأول")
   end
   let!(:second_lesson) { scheduled(:lesson, position: 4, matn_item: matn) }
@@ -64,7 +70,8 @@ RSpec.describe "Hidden program books", type: :request do
   it "keeps the hidden book's title and file out of every learner page" do
     book = transcript.book
     leaks = [ book.title, transcript.title_override, book.file.blob.key, book.file.filename.to_s,
-              rails_blob_path(book.file, only_path: true) ]
+              rails_blob_path(book.file, only_path: true), book.book_pages.first.image.blob.key,
+              book.book_pages.first.image.blob.signed_id ]
 
     learner_requests.each do |verb, path, headers, params = {}, status = :ok|
       public_send(verb, path, headers: headers, params: params)
@@ -78,5 +85,8 @@ RSpec.describe "Hidden program books", type: :request do
     get learner_cohort_path(cohort)
 
     expect(response.body).to include("متن كتاب التوحيد")
+
+    get learner_cohort_lesson_path(cohort, first_lesson)
+    expect(response.body).to include(matn.book.book_pages.last.image.blob.signed_id)
   end
 end

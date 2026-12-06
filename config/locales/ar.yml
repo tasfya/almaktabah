@@ -672,6 +672,12 @@ ar:
       exam_covers: "الدروس التي يشملها"
       previous_exam: "الاختبار السابق: %{title}: %{correct} من %{total}"
       other_enrollments: "برامجك الأخرى"
+    reader:
+      close: "إغلاق المتن"
+      next: "الصفحة التالية"
+      previous: "الصفحة السابقة"
+      back_to_lesson: "عُد لصفحة الدرس"
+      counter: "ص %{page} / %{total}"
     next_step:
       lesson: "الدرس %{number}: %{title}"
       today: "درس اليوم — %{lesson}"
