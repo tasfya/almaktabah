@@ -35,4 +35,13 @@ namespace :programs do
     end
     puts "#{books.size} books, #{books.sum(&:page_count)} pages rendered#{" (dry run, nothing written)" if dry_run}"
   end
+
+  desc "Set lesson items' matn_page from a reviewed CSV (text_key,n,page,verified) next to the import manifest. " \
+       "Only fills lessons that have no page unless FORCE=1. Dry run (rolled back) unless DRY_RUN=0."
+  task :apply_matn_pages, [ :csv_path ] => :environment do |_, args|
+    path = args[:csv_path].presence || "data/imports/mtoon_altawheed/matn_pages.csv"
+    Programs::MatnPageApplier.new(path, force: ENV["FORCE"] == "1", dry_run: ENV.fetch("DRY_RUN", "1") != "0").call
+  rescue Programs::MatnPageApplier::Invalid, ActiveRecord::ActiveRecordError => e
+    abort "refused, nothing written:\n#{e.message}"
+  end
 end
