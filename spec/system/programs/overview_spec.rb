@@ -23,7 +23,7 @@ RSpec.describe "Learner overview", type: :system, js: true do
   let!(:future_lesson) { scheduled(:lesson, position: 6, on: Date.current + 7, matn_item: future_matn) }
 
   def row_id(item) = ActionView::RecordIdentifier.dom_id(item)
-  def group(item) = find("details##{ActionView::RecordIdentifier.dom_id(item, :group)}", visible: :all)
+  def group(item) = find("details#matn_group_#{item.id}", visible: :all)
 
   before do
     create(:lesson_completion, enrollment: enrollment, program_item: done_lesson)
@@ -61,7 +61,7 @@ RSpec.describe "Learner overview", type: :system, js: true do
   it "folds and unfolds a matn on tap" do
     visit learner_cohort_path(cohort)
 
-    find("##{ActionView::RecordIdentifier.dom_id(future_matn, :group_summary)}").click
+    find("#matn_group_#{future_matn.id}_summary").click
     expect(page).to have_no_css("##{row_id(future_lesson)}")
     group(future_matn).find("details > summary", text: "الأسبوع 4").click
     expect(page).to have_css("##{row_id(future_lesson)}")

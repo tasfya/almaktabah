@@ -1,6 +1,6 @@
 <%# locals: (group:) %>
 <% state = group[:state] %>
-<summary id="<%= dom_id(group[:matn], :group_summary) %>" class="flex items-center gap-3 p-3 min-h-11 cursor-pointer list-none [&::-webkit-details-marker]:hidden <%= "text-base-content/70" if state == :future %>">
+<summary id="<%= "#{group[:id]}_summary" %>" class="flex items-center gap-3 p-3 min-h-11 cursor-pointer list-none [&::-webkit-details-marker]:hidden <%= "text-base-content/70" if state == :future %>">
   <% case state %>
   <% when :done %>
     <%= icon "check-circle", class: "size-5 shrink-0 text-green-700", aria: { hidden: true } %>

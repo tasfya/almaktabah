@@ -7,12 +7,12 @@
     <% end %>
   </ol>
 <% else %>
-  <details id="<%= dom_id(group[:matn], :group) %>" class="group/matn bg-base-200/60 border border-base-300 rounded-xl" <%= "open" if group[:state] == :current %>>
+  <details id="<%= group[:id] %>" class="group/matn bg-base-200/60 border border-base-300 rounded-xl" <%= "open" if group[:state] == :current %>>
     <%= render "learner_area/cohorts/matn_group_summary", group: group %>
     <div class="flex flex-col gap-1 px-2 pb-2 sm:px-3 sm:pb-3">
       <% overview.weeks(group).each do |week| %>
         <details class="group/week" <%= "open" if week[:state] == :current %>>
-          <%= render "learner_area/cohorts/week_summary", group: group, week: week %>
+          <%= render "learner_area/cohorts/week_summary", week: week %>
           <ol class="<%= list_class %>">
             <% week[:items].each do |item| %>
               <%= render "learner_area/cohorts/item", item: item, progress: progress, cohort: cohort, scores: scores %>

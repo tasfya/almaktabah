@@ -14,7 +14,12 @@ export default class extends Controller {
   }
 
   reveal() {
-    const id = decodeURIComponent(window.location.hash.slice(1))
+    let id
+    try {
+      id = decodeURIComponent(window.location.hash.slice(1))
+    } catch {
+      return
+    }
     if (!id) return
 
     const target = document.getElementById(id)

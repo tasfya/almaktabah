@@ -1,12 +1,12 @@
-<%# locals: (group:, week:) %>
-<summary id="<%= dom_id(group[:matn], "week_#{week[:number]}") %>" class="flex items-center gap-2 px-1 min-h-11 cursor-pointer list-none [&::-webkit-details-marker]:hidden text-sm font-semibold text-base-content/80">
+<%# locals: (week:) %>
+<summary id="<%= week[:id] %>" class="flex items-center gap-2 px-1 min-h-11 cursor-pointer list-none [&::-webkit-details-marker]:hidden text-sm font-semibold text-base-content/80">
   <span class="flex-1"><%= t("programs.cohort.week", number: week[:number]) %></span>
   <% if week[:total].positive? %>
     <span class="tabular-nums font-normal">
       <% if week[:state] == :future %>
         <%= arabic_count("programs.counts.lessons", week[:total]) %>
       <% else %>
-        <%= "✓" if week[:state] == :done %> <%= t("programs.cohort.group_progress", done: week[:done], total: week[:total]) %>
+        <% if week[:state] == :done %><span aria-hidden="true">✓</span><% end %> <%= t("programs.cohort.group_progress", done: week[:done], total: week[:total]) %>
       <% end %>
     </span>
   <% end %>

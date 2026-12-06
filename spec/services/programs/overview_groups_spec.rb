@@ -15,10 +15,10 @@ RSpec.describe Programs::OverviewGroups do
     item
   end
 
-  def scheduled_exam(position:, opens: Date.new(2025, 11, 12))
+  def scheduled_exam(position:, opens: Date.new(2025, 11, 12), closes: riyadh.local(2025, 11, 18, 22))
     item = create(:program_item, :exam, program: program, position: position, exam: create(:exam, :with_questions, program: program))
     create(:cohort_slot, cohort: cohort, program_item: item, available_on: opens,
-                         opens_at: riyadh.local(opens.year, opens.month, opens.day), closes_at: riyadh.local(2025, 11, 18, 22))
+                         opens_at: riyadh.local(opens.year, opens.month, opens.day), closes_at: closes)
     item
   end
 
@@ -30,16 +30,16 @@ RSpec.describe Programs::OverviewGroups do
     described_class.new(Programs::Progress.new(enrollment, at: at)).groups
   end
 
-  let!(:matn_a) { scheduled(:book, position: 1) }
-  let!(:a1) { scheduled(:lesson, position: 2, matn_item: matn_a) }
-  let!(:transcript) { scheduled(:book, position: 3, hidden: true) }
-  let!(:a2) { scheduled(:lesson, position: 4, matn_item: matn_a, on: Date.new(2025, 11, 9)) }
-  let!(:exam) { scheduled_exam(position: 5) }
-  let!(:matn_b) { scheduled(:book, position: 6, on: Date.new(2025, 11, 15)) }
-  let!(:b1) { scheduled(:lesson, position: 7, matn_item: matn_b, on: Date.new(2025, 11, 15)) }
-  let!(:b2) { scheduled(:lesson, position: 8, matn_item: matn_b, on: Date.new(2025, 11, 22)) }
-  let!(:matn_c) { scheduled(:book, position: 9, on: Date.new(2025, 11, 29)) }
-  let!(:c1) { scheduled(:lesson, position: 10, matn_item: matn_c, on: Date.new(2025, 11, 29)) }
+  let!(:matn_a) { scheduled(:book, position: 10) }
+  let!(:a1) { scheduled(:lesson, position: 20, matn_item: matn_a) }
+  let!(:transcript) { scheduled(:book, position: 30, hidden: true) }
+  let!(:a2) { scheduled(:lesson, position: 40, matn_item: matn_a, on: Date.new(2025, 11, 9)) }
+  let!(:exam) { scheduled_exam(position: 50) }
+  let!(:matn_b) { scheduled(:book, position: 60, on: Date.new(2025, 11, 15)) }
+  let!(:b1) { scheduled(:lesson, position: 70, matn_item: matn_b, on: Date.new(2025, 11, 15)) }
+  let!(:b2) { scheduled(:lesson, position: 80, matn_item: matn_b, on: Date.new(2025, 11, 22)) }
+  let!(:matn_c) { scheduled(:book, position: 90, on: Date.new(2025, 11, 29)) }
+  let!(:c1) { scheduled(:lesson, position: 100, matn_item: matn_c, on: Date.new(2025, 11, 29)) }
 
   it "groups the items by matn in program order; the matn opens its group and exams sit where they fall" do
     expect(groups.map { _1[:matn] }).to eq([ matn_a, matn_b, matn_c ])
@@ -73,17 +73,25 @@ RSpec.describe Programs::OverviewGroups do
     expect(groups(at: riyadh.local(2025, 11, 22, 9)).map { _1[:state] }).to eq(%i[current current future])
   end
 
-  it "puts lessons with no matn in a group of their own instead of the previous matn's" do
-    stray = scheduled(:lesson, position: 11, on: Date.new(2025, 11, 29))
+  it "keeps a lesson with no matn in the group it falls in, so a matn is never split" do
+    stray = scheduled(:lesson, position: 35, on: Date.new(2025, 11, 9))
 
-    expect(groups.last).to include(matn: nil, items: [ stray ])
+    expect(groups.map { _1[:matn] }).to eq([ matn_a, matn_b, matn_c ])
+    expect(groups.first[:items]).to eq([ matn_a, a1, stray, a2, exam ])
   end
 
-  it "treats a matn hidden after linking as no matn, so its title never heads a group" do
+  it "attaches a lesson whose matn was hidden after linking to the group before it" do
     matn_c.update_column(:hidden, true)
 
-    expect(groups.map { _1[:matn] }).to eq([ matn_a, matn_b, nil ])
-    expect(groups.last[:items]).to eq([ c1 ])
+    expect(groups.map { _1[:matn] }).to eq([ matn_a, matn_b ])
+    expect(groups.last[:items]).to eq([ matn_b, b1, b2, c1 ])
+  end
+
+  it "gives each group a unique id, even when one matn's lessons come in two runs" do
+    a3 = scheduled(:lesson, position: 110, on: Date.new(2025, 11, 29), matn_item: matn_a)
+
+    expect(groups.map { _1[:matn] }).to eq([ matn_a, matn_b, matn_c, matn_a ])
+    expect(groups.map { _1[:id] }).to eq([ matn_a, matn_b, matn_c, a3 ].map { "matn_group_#{_1.id}" })
   end
 
   it "gives an unlinked program a single group, as a plain list" do
@@ -93,31 +101,39 @@ RSpec.describe Programs::OverviewGroups do
     expect(groups.first).to include(matn: nil, items: [ matn_a, a1, a2, exam, matn_b, b1, b2, matn_c, c1 ])
   end
 
-  it "attaches books and exams that come before any lesson to the first group" do
+  it "puts items that come before any lesson in a first group with no matn" do
     intro = scheduled(:book, position: 0)
 
-    expect(groups.first[:items].first).to eq(intro)
-    expect(groups.first[:matn]).to be_nil
+    expect(groups.first).to include(matn: nil, items: [ intro ])
   end
 
-  it "numbers weeks from the cohort's start date" do
-    overview = described_class.new(Programs::Progress.new(enrollment, at: today))
+  it "keeps a group current while its exam is still to open later today" do
+    tick(a1, a2)
+    exam.cohort_slots.update_all(available_on: Date.new(2025, 11, 16), opens_at: riyadh.local(2025, 11, 16, 20))
 
-    expect([ a1, a2, b1, b2 ].map { overview.week_number(_1) }).to eq([ 1, 1, 2, 3 ])
+    expect(groups.first[:state]).to eq(:current)
   end
+
   describe "#weeks" do
     def weeks_of(matn, at: today)
       overview = described_class.new(Programs::Progress.new(enrollment, at: at))
       overview.weeks(overview.groups.find { _1[:matn] == matn })
     end
 
-    it "splits a group by cohort week, counted and stated like a group" do
+    it "splits a group by cohort week, counted from the cohort's start and stated like a group" do
       tick(b1)
 
-      expect(weeks_of(matn_b).map { _1.slice(:number, :items, :done, :total, :state) }).to eq(
-        [ { number: 2, items: [ matn_b, b1 ], done: 1, total: 1, state: :done },
-          { number: 3, items: [ b2 ], done: 0, total: 1, state: :future } ]
+      expect(weeks_of(matn_b).map { _1.slice(:id, :number, :items, :done, :total, :state) }).to eq(
+        [ { id: "matn_group_#{matn_b.id}_week_1", number: 2, items: [ matn_b, b1 ], done: 1, total: 1, state: :done },
+          { id: "matn_group_#{matn_b.id}_week_2", number: 3, items: [ b2 ], done: 0, total: 1, state: :future } ]
       )
+    end
+
+    it "keeps an exam in the week of the item before it, even when it opens in the next week" do
+      late_exam = scheduled_exam(position: 75, opens: Date.new(2025, 11, 22), closes: riyadh.local(2025, 11, 25, 22))
+      b2.cohort_slots.update_all(available_on: Date.new(2025, 11, 21))
+
+      expect(weeks_of(matn_b).map { _1.slice(:number, :items) }).to eq([ { number: 2, items: [ matn_b, b1, late_exam, b2 ] } ])
     end
 
     it "keeps the week holding today open before its first lesson is released" do
