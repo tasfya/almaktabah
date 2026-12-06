@@ -1,6 +1,4 @@
 module TelegramImport
-  class PreflightError < StandardError; end
-
   # Creates the library records of an import manifest: one unpublished Series
   # per text, its Lessons (audio attached), and unpublished Books for each matn
   # and transcript PDF. Every created or linked record gets a

@@ -52,7 +52,7 @@ RSpec.describe "Learner Today screen", type: :system, js: true do
 
     within("#today_screen") do
       expect(page).to have_text(I18n.t("programs.today.todays_lesson"))
-      expect(page).to have_text("شرح ثلاثة الأصول ٢")
+      expect(page).to have_text("متن ثلاثة الأصول وأدلتها مع زيادة في العنوان ليطول السطر على الهاتف · الدرس 2")
       expect(page).to have_text("المتن · من ص 4")
       expect(page).to have_css("#today_matn img")
     end

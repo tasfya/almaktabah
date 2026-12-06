@@ -150,7 +150,8 @@ module TelegramImport
       reference = case entry.kind
       when :exam then { exam: exam }
       when :lesson then { lesson: mapping(entry.key).record, matn_item: matn_item_of(entry) }
-      else { book: mapping(entry.key).record }
+      when :book
+        { book: mapping(entry.key).record, title_override: (text_of(entry)["title"] unless entry.hidden) }
       end
       create_mapped("item:#{entry.key}") do
         ProgramItem.create!(program: program, position: position, kind: entry.kind, hidden: entry.hidden || false, **reference)
@@ -160,8 +161,11 @@ module TelegramImport
     # The lesson's own text names its matn; never the nearest book by position,
     # which is often a hidden transcript.
     def matn_item_of(entry)
-      text = @manifest["texts"].find { _1["key"] == entry.text_key }
-      mapping("item:message:#{text.dig('matn', 'message_id')}")&.record
+      mapping("item:message:#{text_of(entry).dig('matn', 'message_id')}")&.record
+    end
+
+    def text_of(entry)
+      @manifest["texts"].find { _1["key"] == entry.text_key }
     end
 
     def exam_for(program, entry)

@@ -57,6 +57,15 @@ RSpec.describe TelegramImport::ProgramBuilder, "with the committed manifest" do
       .to eq(Date.new(2026, 4, 26))
   end
 
+  it "names each matn item by its text's short title, and leaves the transcripts as their books" do
+    build
+
+    matn_titles = program.program_items.book.where(hidden: false).order(:position).map(&:display_title)
+    expect(matn_titles).to eq(manifest["texts"].map { _1["title"] })
+    expect(matn_titles).to include("واجبنا نحو ما أمرنا الله به", "كتاب الكبائر")
+    expect(program.program_items.where(hidden: true).where.not(title_override: nil)).to be_empty
+  end
+
   it "refuses to build when existing items are not a prefix of the program order" do
     build
     TelegramImportRecord.find_by(source: source, external_id: "item:exam:1").destroy!

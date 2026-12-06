@@ -138,3 +138,73 @@ RSpec.describe "programs:render_matn_pages", type: :task do
     $stdout = original_stdout
   end
 end
+
+RSpec.describe "programs:name_matn", type: :task do
+  let!(:scholar) { create(:scholar) }
+  let(:manifest) { telegram_fixture_manifest(scholar: scholar) }
+  let(:files_dir) { telegram_fixture_files(manifest) }
+  let(:manifest_path) { files_dir.join("manifest.json").to_s }
+  let(:source) { "t.me/fixture_channel" }
+  let(:task) { Rake::Task["programs:name_matn"] }
+
+  before :all do
+    Rake.application.rake_require "tasks/programs_matn"
+    Rake::Task.define_task(:environment)
+  end
+
+  before do
+    TelegramImport::LibraryImporter.new(manifest: manifest, files_dir: files_dir, dry_run: false, io: StringIO.new).call
+    TelegramImport::ProgramBuilder.new(manifest: manifest, dry_run: false, io: StringIO.new).call
+    File.write(manifest_path, JSON.generate(manifest))
+    program.program_items.update_all(title_override: nil)
+    task.reenable
+  end
+
+  after { FileUtils.rm_rf(files_dir) }
+
+  def program = TelegramImportRecord.lookup(source, "program")
+  def matn_item(text) = TelegramImportRecord.lookup(source, "item:message:#{text['matn']['message_id']}")
+
+  def run(dry_run: "0")
+    output = StringIO.new
+    original = $stdout
+    $stdout = output
+    previous = ENV["DRY_RUN"]
+    ENV["DRY_RUN"] = dry_run
+    task.invoke(manifest_path)
+    output.string
+  ensure
+    $stdout = original
+    ENV["DRY_RUN"] = previous
+  end
+
+  def other_attributes
+    ProgramItem.order(:id).map { _1.attributes.except("title_override", "updated_at") }
+  end
+
+  it "names each matn item by its text's short title and changes nothing else" do
+    before = other_attributes
+
+    output = run
+
+    manifest["texts"].each { expect(matn_item(_1).display_title).to eq(_1["title"]) }
+    expect(program.program_items.where.not(title_override: nil).count).to eq(manifest["texts"].size)
+    expect(other_attributes).to eq(before)
+    expect(output).to include("named #{manifest['texts'].size} matn items")
+  end
+
+  it "keeps a title an admin already wrote" do
+    text = manifest["texts"].first
+    matn_item(text).update!(title_override: "عنوان المشرف")
+
+    expect(run).to include("named #{manifest['texts'].size - 1} matn items")
+    expect(matn_item(text).reload.title_override).to eq("عنوان المشرف")
+  end
+
+  it "writes nothing in a dry run" do
+    output = run(dry_run: "1")
+
+    expect(program.program_items.where.not(title_override: nil)).to be_empty
+    expect(output).to include("DRY RUN", "named #{manifest['texts'].size} matn items")
+  end
+end

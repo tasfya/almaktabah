@@ -80,7 +80,7 @@ RSpec.describe "Learner Today screen", type: :request do
       tick(mon)
       at(10) { get learner_dashboard_path }
 
-      expect(html.at_css("#today_screen").text).to include("سمعتَ درس اليوم", "فاتك: الدرس 1", "شرح الأصول ١")
+      expect(html.at_css("#today_screen").text).to include("سمعتَ درس اليوم", "فاتك: الدرس 1", "متن الأصول الثلاثة · الدرس 1")
     end
 
     it "shows the done state with the next lesson and the week once everything released is heard" do
@@ -270,7 +270,7 @@ RSpec.describe "Learner Today screen", type: :request do
 
       at(10) { get learner_dashboard_path }
 
-      expect(html.at_css("#today_screen").text).to include("شرح الأصول ٣")
+      expect(html.at_css("#today_screen").text).to include("متن الأصول الثلاثة · الدرس 3")
       others = html.at_css("#other_enrollments")
       expect(others.text).to include("برنامج منتهٍ", "دفعة سابقة")
       expect(others.at_css("a[href='#{learner_cohort_path(finished_cohort)}']")).to be_present
@@ -283,8 +283,16 @@ RSpec.describe "Learner Today screen", type: :request do
 
       expect(response).to have_http_status(:ok)
       screen = html.at_css("#today_screen")
-      expect(screen.text).to include("متن الأصول الثلاثة · الدرس 1", "شرح الأصول ١", "سمعتُ الدرس")
+      expect(screen.text).to include("متن الأصول الثلاثة · الدرس 1", "سمعتُ الدرس")
       expect(screen.text).not_to include("درس اليوم")
+      expect(screen.at_css("#today_lesson").text).not_to include("شرح الأصول ١")
+    end
+
+    it "keeps a lesson title that says more than the matn's name under the heading" do
+      sat.lesson.update!(title: "باب فضل التوحيد")
+      at(10) { get learner_cohort_lesson_path(cohort, sat) }
+
+      expect(html.at_css("#today_lesson").text).to include("متن الأصول الثلاثة · الدرس 1", "باب فضل التوحيد")
     end
 
     it "is not found for a released lesson of another learner's cohort, an unreleased or hidden item, or a book" do
