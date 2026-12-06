@@ -5,6 +5,7 @@ POST /api/lessons/:id/upload_video(.:format) api/lessons#upload_video
 GET /api/transcriptions/pending(.:format) api/transcriptions#pending
 POST /api/transcriptions/:type/:id/upload(.:format) api/transcriptions#upload
 GET /robots.txt(.:format) robots#show format=text
+GET /favicon.svg(.:format) favicons#svg
 GET /sitemap.xml(.:format) sitemaps#index format=xml
 GET /sitemaps/:type(-:page).xml(.:format) sitemaps#show format=xml page=\d+ type=articles|books|lectures|series|fatwas|news|lessons|listings|static
 GET /%D8%A7%D9%84%D9%83%D8%AA%D8%A8(.:format) books#index

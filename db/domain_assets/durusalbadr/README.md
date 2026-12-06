@@ -1,11 +1,13 @@
 # durusalbadr.com logo and icons
 
 Attached to the `durusalbadr` Domain (`logo`, `favicon_ico`, `favicon_png`,
-`apple_touch_icon`). Kept here as the source of record.
+`favicon_svg`, `apple_touch_icon`). Kept here as the source of record.
 
-`favicon.svg` is kept as the vector source but not attached: Active Storage
-serves SVG uploads as `application/octet-stream`, which browsers will not use
-as an icon.
+Active Storage stores SVG uploads as binary attachments, which browsers will
+not use as an icon, so the page links `favicon.svg` through the app's
+`/favicon.svg` endpoint (`FaviconsController`), which serves it as
+`image/svg+xml` under a script-blocking CSP. `logo.svg` stays unattached: the
+header uses `logo.png`.
 
 - Wordmark «دروس البدر» and favicon «ب», set in Aref Ruqaa Bold (SIL OFL)
   and converted to outlines, so the SVGs need no font.
