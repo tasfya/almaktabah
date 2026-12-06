@@ -2,6 +2,7 @@ require "rails_helper"
 
 RSpec.describe "Reminder opt-out", type: :request do
   include_context "with tenant domain"
+  include_context "with learners enabled"
 
   let(:enrollment) { create(:enrollment, domain: domain) }
   let(:token) { enrollment.generate_token_for(:reminders_off) }

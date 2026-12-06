@@ -38,10 +38,7 @@ class ApplicationController < ActionController::Base
   end
 
   def set_domain
-    @domain = Domain.find_by_host(request.host)
-    # Portless worktree URLs (e.g. almaktabah-<branch>.localhost) match no
-    # Domain row; fall back to the main seeded site in development.
-    @domain ||= Domain.find_by_host("127.0.0.1") if Rails.env.development?
+    @domain = Domain.for_request_host(request.host)
     Current.domain = @domain
     Current.request_url_options = { host: request.host, port: request.optional_port, protocol: request.protocol }
     return render_not_found if @domain.nil? && !devise_controller?

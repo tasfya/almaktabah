@@ -230,6 +230,20 @@ RSpec.describe "SEO Meta Tags", type: :request do
       end
     end
 
+    context "when the scholar has only an own site" do
+      let!(:ilm_domain) { create(:domain, host: "ilm.example.com", name: Domain::ILM_NAME) }
+      let!(:book) do
+        scholar.update!(site_domain: domain)
+        create(:book, title: "Own Site Book", scholar: scholar, published: true, published_at: 1.day.ago)
+      end
+
+      it "is served on the own site but keeps the ilm canonical" do
+        get book_path(scholar, book)
+        expect(response).to have_http_status(:ok)
+        expect(response.body).to include('rel="canonical" href="http://ilm.example.com')
+      end
+    end
+
     context "when no scholar default_domain and no ilm domain" do
       let!(:fatwa) do
         fatwa = create(:fatwa, title: "Fallback Fatwa", scholar: scholar, published: true, published_at: 1.day.ago)

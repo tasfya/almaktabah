@@ -52,7 +52,9 @@
     <div class="card bg-base-100 border border-base-300 shadow-sm">
       <div class="card-body">
         <p class="text-base-content/80"><%= learner_t("programs.dashboard.empty") %></p>
-        <div class="card-actions"><%= link_to t("programs.dashboard.browse"), programs_path, class: "btn btn-primary btn-sm min-h-11" %></div>
+        <% if learner_signup_open? %>
+          <div class="card-actions"><%= link_to t("programs.dashboard.browse"), programs_path, class: "btn btn-primary btn-sm min-h-11" %></div>
+        <% end %>
       </div>
     </div>
   <% end %>

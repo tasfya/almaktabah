@@ -37,6 +37,7 @@ RSpec.describe "Programs", type: :request do
     end
 
     it "is cacheable for guests but not for a signed-in learner" do
+      program_on(domain)
       allow_any_instance_of(ProgramsController).to receive(:perform_caching).and_return(true) # rubocop:disable RSpec/AnyInstance
       get programs_path
       expect(response.headers["Cache-Control"]).to include("public")

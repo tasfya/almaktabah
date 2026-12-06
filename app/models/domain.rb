@@ -16,6 +16,7 @@ class Domain < ApplicationRecord
   has_one_attached :apple_touch_icon, service: Rails.application.config.public_storage
   has_many :domain_assignments, dependent: :destroy
   has_many :scholars, foreign_key: :default_domain_id, dependent: :nullify
+  has_many :site_scholars, class_name: "Scholar", foreign_key: :site_domain_id, dependent: :nullify
   has_many :enrollments, dependent: :restrict_with_error
   has_many :certificates, dependent: :restrict_with_error
 
@@ -28,6 +29,28 @@ class Domain < ApplicationRecord
 
   def self.find_by_host(host)
     find_by(host: host)
+  end
+
+  # Portless worktree URLs (e.g. almaktabah-<branch>.localhost) match no
+  # Domain row; development falls back to the main seeded site.
+  def self.for_request_host(host)
+    find_by_host(host) || (find_by_host("127.0.0.1") if Rails.env.development?)
+  end
+
+  scope :with_published_program, -> {
+    where(id: DomainAssignment.where(assignable_type: "Program", assignable_id: Program.published.select(:id)).select(:domain_id))
+  }
+
+  # Learner sign-up, enrollment and reminders run on a site only once it has a
+  # published program; LEARNERS_ENABLED stays the global kill switch.
+  def learners_enabled?
+    Rails.configuration.x.learners_enabled && self.class.with_published_program.exists?(id)
+  end
+
+  # Existing learners keep their sign-in, progress and certificates while the
+  # site's program is unpublished for a while.
+  def learner_accounts?
+    Rails.configuration.x.learners_enabled && domain_assignments.exists?(assignable_type: "Program")
   end
 
   def assigned_items

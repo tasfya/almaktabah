@@ -7,6 +7,7 @@ RSpec.describe "Learner account mail", type: :request do
 
   include_context "with tenant domain"
   let(:tenant_host) { "fawzan.3ilm.org" }
+  include_context "with learners enabled"
 
   let(:sign_up_params) do
     {

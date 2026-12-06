@@ -10,6 +10,7 @@ RSpec.describe Programs::ReminderJob do
   let(:morning) { riyadh.local(2025, 11, 19, 6, 5) }
 
   before do
+    cohort.program.update!(published: true, domains: [ enrollment.domain ])
     lesson = create(:program_item, :lesson, program: cohort.program)
     create(:cohort_slot, cohort: cohort, program_item: lesson, available_on: Date.new(2025, 11, 19))
     ActionMailer::Base.deliveries.clear
@@ -33,6 +34,14 @@ RSpec.describe Programs::ReminderJob do
       expect(deliveries.size).to eq(1)
       expect(deliveries.last.to).to eq([ enrollment.learner.email ])
       expect(ReminderDelivery.sole).to have_attributes(enrollment: enrollment, local_date: Date.new(2025, 11, 19), sent_at: be_present)
+    end
+
+    it "sends nothing when the enrollment's site no longer has a published program" do
+      cohort.program.update!(published: false)
+
+      run
+
+      expect(deliveries).to be_empty
     end
 
     it "sends nothing when the digest is empty" do
@@ -88,7 +97,7 @@ RSpec.describe Programs::ReminderJob do
 
     it "pauses the rest of the tick after the mail server refuses us, then retries next tick" do
       allow(Rails).to receive(:cache).and_return(ActiveSupport::Cache::MemoryStore.new)
-      other = create(:enrollment, cohort: cohort, learner: create(:learner, confirmed_at: Time.current))
+      other = create(:enrollment, cohort: cohort, domain: enrollment.domain, learner: create(:learner, confirmed_at: Time.current))
       failing = instance_double(ActionMailer::MessageDelivery)
       allow(failing).to receive(:deliver_now).and_raise(Net::SMTPAuthenticationError.new("535 bad credentials"))
       allow(ReminderMailer).to receive(:daily).and_return(failing)

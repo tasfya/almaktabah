@@ -6,6 +6,7 @@ RSpec.describe "Learner accounts", type: :request do
   include Devise::Test::IntegrationHelpers
 
   include_context "with tenant domain"
+  include_context "with learners enabled"
 
   let(:sign_up_params) do
     {

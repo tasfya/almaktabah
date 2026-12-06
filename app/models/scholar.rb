@@ -11,6 +11,9 @@ class Scholar < ApplicationRecord
   has_many :fatwas, dependent: :restrict_with_error
   has_many :news, dependent: :restrict_with_error
   belongs_to :default_domain, class_name: "Domain", optional: true
+  # The scholar's own site: new content is assigned there too, while the
+  # canonical URL stays on default_domain (or the ilm site).
+  belongs_to :site_domain, class_name: "Domain", optional: true
   has_rich_text :bio
 
   friendly_id :name, use: [ :slugged, :history, :sequentially_slugged ]

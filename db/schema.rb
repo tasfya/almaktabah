@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_28_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_06_054111) do
   create_table "action_logs", force: :cascade do |t|
     t.string "action"
     t.integer "actionable_id", null: false
@@ -421,8 +421,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_28_120000) do
     t.datetime "published_at"
     t.string "slug"
     t.datetime "updated_at", null: false
+    t.integer "site_domain_id"
     t.index ["default_domain_id"], name: "index_scholars_on_default_domain_id"
     t.index ["published"], name: "index_scholars_on_published"
+    t.index ["site_domain_id"], name: "index_scholars_on_site_domain_id"
     t.index ["slug"], name: "index_scholars_on_slug", unique: true
   end
 

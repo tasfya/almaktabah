@@ -28,8 +28,12 @@ module ApplicationHelper
   def programs_nav?
     return @programs_nav if defined?(@programs_nav)
 
-    @programs_nav = Rails.configuration.x.learners_enabled && @domain.present? &&
-      Program.for_domain_id(@domain.id).published.exists?
+    @programs_nav = @domain.present? && @domain.learners_enabled?
+  end
+
+  # Learner pages are never edge-cached, so this may vary per user.
+  def learner_signup_open?
+    @domain&.learners_enabled? || current_user&.admin?
   end
 
   def content_type_path(type)

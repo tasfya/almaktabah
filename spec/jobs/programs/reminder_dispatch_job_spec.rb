@@ -17,6 +17,7 @@ RSpec.describe Programs::ReminderDispatchJob do
   end
 
   before do
+    [ riyadh_enrollment, ny_enrollment ].each { |enrollment| enrollment.cohort.program.update!(published: true, domains: [ enrollment.domain ]) }
     [ Date.new(2025, 11, 19), Date.new(2025, 11, 20) ].each { |date| lesson_on(riyadh_enrollment.cohort, date) }
     [ Date.new(2025, 11, 1), Date.new(2025, 11, 3) ].each { |date| lesson_on(ny_enrollment.cohort, date) }
   end
@@ -33,6 +34,12 @@ RSpec.describe Programs::ReminderDispatchJob do
     it "enqueues a Riyadh cohort at 06:05 Riyadh, not at 05:05" do
       expect(dispatched_at(riyadh.local(2025, 11, 19, 5, 5))).not_to include([ riyadh_enrollment.id, "2025-11-19" ])
       expect(dispatched_at(riyadh.local(2025, 11, 19, 6, 5))).to eq([ [ riyadh_enrollment.id, "2025-11-19" ] ])
+    end
+
+    it "skips enrollments on a site without a published program" do
+      riyadh_enrollment.cohort.program.update!(published: false)
+
+      expect(dispatched_at(riyadh.local(2025, 11, 19, 6, 5))).to be_empty
     end
 
     it "catches up a missed 06:05 tick at 09:05 but not at 12:05" do
