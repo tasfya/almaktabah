@@ -12,7 +12,7 @@ class SeriesController < ApplicationController
 
   def show
     cache_page(duration: 1.week)
-    @lessons = @series.lessons.for_domain_id(@domain.id).published.ordered_by_lesson_number
+    @lessons = @series.lessons.for_domain_id(@domain.id).published.ordered_by_lesson_number.with_playlist_card_data
 
     description = @series.description.to_s.truncate(MetaTags.config.description_limit)
     set_meta_tags(
