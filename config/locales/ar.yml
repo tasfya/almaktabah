@@ -681,6 +681,11 @@ ar:
       finished: "أتممت دروس البرنامج واختباراته ✓"
       exam_unavailable: "%{title} غير متاح بعد"
       certificate_blocked: "انتهت الدروس والاختبارات دون استيفاء شرط الشهادة في %{title}"
+    player:
+      back: "رجوع ١٥ ثانية"
+      forward: "تقديم ٣٠ ثانية"
+      speed: "سرعة التشغيل"
+      resume_html: "تابِع من حيث توقفت · %{time}"
     dates:
       today: "اليوم"
       yesterday: "أمس"

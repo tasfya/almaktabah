@@ -82,6 +82,7 @@ RSpec.describe "Learner account", type: :request do
     it "deletes the account, its enrollments and progress, and keeps certificate numbers as revoked" do
       lesson_item = create(:program_item, :lesson, program: program, position: 1)
       create(:lesson_completion, enrollment: enrollment, program_item: lesson_item)
+      LessonPosition.create!(enrollment: enrollment, program_item: lesson_item, seconds: 90)
       exam = create(:exam, :with_questions, program: program)
       attempt = create(:exam_attempt, enrollment: enrollment, exam: exam, started_at: Time.current)
       question = exam.questions.first
@@ -95,6 +96,7 @@ RSpec.describe "Learner account", type: :request do
       expect(Learner.exists?(learner.id)).to be(false)
       expect(Enrollment.where(learner_id: learner.id)).to be_empty
       expect(LessonCompletion.count).to eq(0)
+      expect(LessonPosition.count).to eq(0)
       expect(ExamAttempt.count).to eq(0)
       expect(AttemptAnswer.count).to eq(0)
       expect(ReminderDelivery.count).to eq(0)

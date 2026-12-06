@@ -55,6 +55,7 @@ RSpec.describe "Hidden program books", type: :request do
       [ :delete, learner_cohort_completion_path(cohort, second_lesson.id), turbo_stream ],
       [ :post, learner_cohort_completions_path(cohort, program_item_id: second_lesson.id), turbo_stream ],
       [ :get, learner_cohort_exam_path(cohort, exam), {} ],
+      *[ first_lesson, second_lesson ].map { [ :patch, learner_cohort_position_path(cohort, _1), {}, { seconds: 42 }, :no_content ] },
       [ :get, learner_account_path, {} ],
       [ :get, program_path(program), {} ]
     ]
@@ -65,10 +66,10 @@ RSpec.describe "Hidden program books", type: :request do
     leaks = [ book.title, transcript.title_override, book.file.blob.key, book.file.filename.to_s,
               rails_blob_path(book.file, only_path: true) ]
 
-    learner_requests.each do |verb, path, headers|
-      public_send(verb, path, headers: headers)
+    learner_requests.each do |verb, path, headers, params = {}, status = :ok|
+      public_send(verb, path, headers: headers, params: params)
 
-      expect(response).to have_http_status(:ok), "#{verb} #{path} answered #{response.status}"
+      expect(response).to have_http_status(status), "#{verb} #{path} answered #{response.status}"
       leaks.each { |leak| expect(response.body).not_to include(leak), "#{verb} #{path} shows #{leak}" }
     end
   end
