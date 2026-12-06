@@ -181,6 +181,24 @@ module LearnerAreaHelper
     certificate_url(certificate, host: certificate.domain.host, port: nil)
   end
 
+  # enablejsapi lets the page pause the video when the audio starts, and hear
+  # when it plays; origin is the page those messages are exchanged with.
+  def lesson_video_embed_url(video_id)
+    query = { autoplay: 1, enablejsapi: 1, playsinline: 1, rel: 0, origin: request.base_url }.to_query
+    "https://www.youtube-nocookie.com/embed/#{video_id}?#{query}"
+  end
+
+  # Lesson titles are mostly «شرح <text> (N)», which only repeats the heading.
+  # Compared on the first two words, as a lesson's own wording of the text
+  # name drifts («أمر» for «أمرنا») while a chapter title starts differently.
+  def lesson_title_repeats_matn?(lesson_title, matn_title)
+    lesson_words, matn_words = [ lesson_title, matn_title ].map do |title|
+      title.to_s.gsub(/[[:punct:]()\d٠-٩]/, " ").split.drop_while { %w[شرح متن].include?(_1) }
+    end
+    count = [ 2, lesson_words.size, matn_words.size ].min
+    lesson_words.first(count) == matn_words.first(count)
+  end
+
   private
 
   def exam_result_status(score, pass_mark)

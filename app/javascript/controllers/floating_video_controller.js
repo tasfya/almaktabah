@@ -6,6 +6,22 @@ export default class extends Controller {
   connect() {
     this.setupMobileOptimizations()
     this.isMinimized = false
+    this.stayAboveAudioPlayer()
+  }
+
+  // Both players are fixed to the bottom of the screen: keep the video clear
+  // of the audio bar, which changes height (expanded, captions, stopped).
+  stayAboveAudioPlayer() {
+    const audio = document.getElementById("audio-player-container")
+    if (!audio || !("ResizeObserver" in window)) return
+
+    const update = () => {
+      const height = Math.round(audio.getBoundingClientRect().height)
+      this.element.style.bottom = height > 0 ? `${height + 8}px` : ""
+    }
+    this.audioObserver = new ResizeObserver(update)
+    this.audioObserver.observe(audio)
+    update()
   }
 
   setupMobileOptimizations() {
@@ -120,6 +136,7 @@ export default class extends Controller {
   }
 
   disconnect() {
+    this.audioObserver?.disconnect()
     window.removeEventListener("orientationchange", this.adjustForMobile)
   }
 }

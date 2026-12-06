@@ -37,6 +37,10 @@ export default class extends Controller {
     if (!this.audio.ended) this.save()
   }
 
+  pause() {
+    this.audio?.pause()
+  }
+
   back() {
     this.audio.currentTime = Math.max(this.audio.currentTime - BACK_SECONDS, 0)
   }

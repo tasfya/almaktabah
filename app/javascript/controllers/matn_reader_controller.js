@@ -185,18 +185,23 @@ export default class extends Controller {
     }
   }
 
-  // The site player sits above the reader and changes height (expanded,
-  // captions, stopped): keep the page controls clear of it.
+  // The site players sit above the reader and change height (expanded,
+  // captions, stopped, video shown or minimized): keep the page controls
+  // clear of the highest one.
   dockAbovePlayer() {
-    const player = document.getElementById("audio-player-container")
-    const update = () => {
-      const height = player && !player.classList.contains("hidden") ? player.getBoundingClientRect().height : 0
-      this.dialogTarget.style.paddingBottom = `${Math.round(height)}px`
+    const players = PLAYERS.map((id) => document.getElementById(id)).filter(Boolean)
+    const dock = () => {
+      const covered = players
+        .filter((player) => !player.classList.contains("hidden"))
+        .map((player) => window.innerHeight - player.getBoundingClientRect().top)
+      this.dialogTarget.style.paddingBottom = `${Math.round(Math.max(0, ...covered))}px`
     }
-    update()
-    if (player && "ResizeObserver" in window) {
+    // Next frame, so the video has already moved above a resized audio bar.
+    const update = () => requestAnimationFrame(dock)
+    dock()
+    if ("ResizeObserver" in window) {
       this.playerObserver = new ResizeObserver(update)
-      this.playerObserver.observe(player)
+      players.forEach((player) => this.playerObserver.observe(player))
     }
   }
 

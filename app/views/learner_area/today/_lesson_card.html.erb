@@ -7,7 +7,10 @@
 <% ticked = progress.ticked?(item) %>
 <% resume_at = progress.enrollment.lesson_positions.find_by(program_item: item)&.seconds.to_i %>
 <% following = progress.lesson_items.find { |lesson_item| lesson_item.position > item.position } %>
-<article id="today_lesson" class="card min-w-0 bg-base-100 border border-base-300 shadow-sm">
+<% video_id = youtube_video_id(lesson.youtube_url) %>
+<% heading_title = matn ? item.matn_item.display_title : item.display_title %>
+<%= tag.article id: "today_lesson", class: "card min-w-0 bg-base-100 border border-base-300 shadow-sm",
+      data: (video_id ? { controller: "lesson-mode" } : {}) do %>
   <div class="card-body min-w-0 gap-4 p-4">
     <div class="flex flex-col gap-1">
       <div class="flex flex-wrap items-center gap-2">
@@ -16,8 +19,8 @@
           <span class="text-sm text-base-content/80"><%= t("programs.today.missed_lesson", number: number, date: program_relative_date(slot.available_on, progress.today)) %></span>
         <% end %>
       </div>
-      <h2 class="text-lg font-bold leading-snug"><%= t("programs.today.heading", matn: matn ? item.matn_item.display_title : item.display_title, number: number) %></h2>
-      <% if matn %>
+      <h2 class="text-lg font-bold leading-snug"><%= t("programs.today.heading", matn: heading_title, number: number) %></h2>
+      <% if matn && !lesson_title_repeats_matn?(item.display_title, heading_title) %>
         <p class="text-base-content/90"><%= item.display_title %></p>
       <% end %>
       <p class="text-sm text-base-content/70">
@@ -25,7 +28,20 @@
       </p>
     </div>
 
-    <div class="flex flex-wrap gap-2">
+    <% if video_id %>
+      <fieldset class="join w-full" dir="rtl">
+        <legend class="sr-only"><%= t("programs.today.mode") %></legend>
+        <% %w[listen watch].each do |mode| %>
+          <label class="join-item btn flex-1 min-h-11 has-[:checked]:btn-primary has-[:focus-visible]:outline-2">
+            <input type="radio" name="lesson_mode_<%= item.id %>" value="<%= mode %>" class="sr-only" <%= "checked" if mode == "listen" %>
+                   data-lesson-mode-target="option" data-action="lesson-mode#choose">
+            <%= t("programs.today.mode_#{mode}") %>
+          </label>
+        <% end %>
+      </fieldset>
+    <% end %>
+
+    <div class="flex flex-wrap gap-2" <%= "data-lesson-mode-for=listen" if video_id %>>
       <% if lesson.has_any_audio? %>
         <%= button_to learner_cohort_play_path(cohort, item.id), method: :get, form: { data: { turbo_stream: true }, class: "flex-1" },
               class: "btn btn-secondary w-full min-h-12", aria: { label: t("programs.today.listen_label", title: item.display_title) } do %>
@@ -37,23 +53,46 @@
           </p>
         <% end %>
       <% end %>
-      <% if lesson.youtube_url.present? %>
-        <%= link_to lesson.youtube_url, target: "_blank", rel: "noopener", class: "btn btn-ghost min-h-12",
-              aria: { label: t("programs.cohort.youtube_label", title: item.display_title) } do %>
-          <%= icon "youtube", library: "lucide", class: "size-5" %> <%= t("programs.today.youtube") %>
-        <% end %>
-      <% end %>
     </div>
+
+    <% if video_id %>
+      <div data-lesson-mode-for="watch" hidden>
+        <button type="button" class="relative block w-full aspect-video overflow-hidden rounded-box bg-neutral"
+                data-action="lesson-mode#play"
+                data-lesson-mode-url-param="<%= lesson_video_embed_url(video_id) %>"
+                data-lesson-mode-title-param="<%= item.display_title %>"
+                aria-label="<%= t("programs.today.watch_label", title: item.display_title) %>">
+          <img src="https://i.ytimg.com/vi/<%= video_id %>/hqdefault.jpg" alt="" loading="lazy" class="size-full object-cover">
+          <span class="absolute inset-0 grid place-items-center" aria-hidden="true">
+            <span class="grid place-items-center size-16 rounded-full bg-black/70 text-white"><%= icon "play", class: "size-8" %></span>
+          </span>
+        </button>
+      </div>
+    <% end %>
 
     <%= render "learner_area/today/matn_preview", item: item, progress: progress %>
 
     <% if ticked %>
-      <p class="font-semibold text-green-800"><%= learner_t("programs.today.heard") %></p>
+      <p class="font-semibold text-green-800" <%= "data-lesson-mode-for=listen" if video_id %>><%= learner_t("programs.today.heard") %></p>
+      <% if video_id %>
+        <p class="font-semibold text-green-800" data-lesson-mode-for="watch" hidden><%= learner_t("programs.today.watched_done") %></p>
+      <% end %>
     <% else %>
-      <%= button_to learner_cohort_completions_path(cohort, program_item_id: item.id), class: "btn btn-primary w-full min-h-12",
-            aria: { label: t("programs.today.tick_label", title: item.display_title) },
-            data: { turbo_submits_with: t("programs.today.tick") } do %>
-        <%= t("programs.today.tick") %> <span aria-hidden="true">✓</span>
+      <% if video_id %>
+        <% { "listen" => %w[tick tick_label], "watch" => %w[watched watched_label] }.each do |mode, (text, label)| %>
+          <%= button_to learner_cohort_completions_path(cohort, program_item_id: item.id), class: "btn btn-primary w-full min-h-12",
+                form: { data: { lesson_mode_for: mode }, hidden: mode == "watch" },
+                aria: { label: t("programs.today.#{label}", title: item.display_title) },
+                data: { turbo_submits_with: t("programs.today.#{text}") } do %>
+            <%= t("programs.today.#{text}") %> <span aria-hidden="true">✓</span>
+          <% end %>
+        <% end %>
+      <% else %>
+        <%= button_to learner_cohort_completions_path(cohort, program_item_id: item.id), class: "btn btn-primary w-full min-h-12",
+              aria: { label: t("programs.today.tick_label", title: item.display_title) },
+              data: { turbo_submits_with: t("programs.today.tick") } do %>
+          <%= t("programs.today.tick") %> <span aria-hidden="true">✓</span>
+        <% end %>
       <% end %>
     <% end %>
     <% if following %>
@@ -62,4 +101,4 @@
       </p>
     <% end %>
   </div>
-</article>
+<% end %>

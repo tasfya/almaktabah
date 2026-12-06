@@ -98,14 +98,15 @@ module ApplicationHelper
   end
 
   def youtube_embed_url(url)
+    video_id = youtube_video_id(url)
+    "https://www.youtube.com/embed/#{video_id}" if video_id
+  end
+
+  def youtube_video_id(url)
     return unless url.present?
 
-    video_id = url.match(/(?:https?:\/\/)?(?:www\.)?youtu\.be\/([a-zA-Z0-9_-]+)|(?:https?:\/\/)?(?:www\.)?youtube\.com\/watch\?v=([a-zA-Z0-9_-]+)/)
-    return unless video_id
-
-    video_id = video_id[1] || video_id[2]
-
-    "https://www.youtube.com/embed/#{video_id}"
+    match = url.match(/(?:https?:\/\/)?(?:www\.)?youtu\.be\/([a-zA-Z0-9_-]+)|(?:https?:\/\/)?(?:www\.)?youtube\.com\/watch\?v=([a-zA-Z0-9_-]+)/)
+    match[1] || match[2] if match
   end
 
   def slugify_arabic(text)
