@@ -28,14 +28,12 @@
           </span>
         <% end %>
         <% pagy.series.each do |item| %>
-          <% if item.is_a?(Integer) %>
-            <% if item == pagy.page %>
-              <span aria-current="page" class="btn btn-sm join-item btn-active"><%= item %></span>
-            <% else %>
-              <%= link_to item, page_url.call(item), class: "btn btn-sm join-item" %>
-            <% end %>
-          <% else %>
+          <% if item == :gap %>
             <span class="btn btn-sm join-item btn-disabled">…</span>
+          <% elsif item.to_i == pagy.page %>
+            <span aria-current="page" class="btn btn-sm join-item btn-active"><%= item %></span>
+          <% else %>
+            <%= link_to item, page_url.call(item), class: "btn btn-sm join-item" %>
           <% end %>
         <% end %>
         <% if pagy.next %>

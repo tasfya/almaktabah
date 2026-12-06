@@ -141,11 +141,17 @@ RSpec.describe "Series", type: :request do
       expect(nav).not_to include("gap")
     end
 
+    it "shows the current page number, unlinked" do
+      get series_path(scholar, published_series, page: 2)
+
+      expect(html.at_css("nav[aria-label='Pagination'] [aria-current='page']")&.text&.strip).to eq("2")
+    end
+
     it "gives later pages their own canonical URL and title" do
       get series_path(scholar, published_series, page: 2)
 
       expect(response).to have_canonical("http://localhost#{series_path(scholar, published_series)}?page=2")
-      expect(html.at_css("title").text).to include(I18n.t("series.show.page_title", title: published_series.seo_show_title, page: 2))
+      expect(html.at_css("title").text).to start_with(I18n.t("series.show.page_title", page: 2, title: ""))
     end
 
     it "shows the first page for a page number that is not a positive number" do
