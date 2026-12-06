@@ -215,6 +215,31 @@ RSpec.describe "Avo admin for programs", type: :request do
       expect(program.program_items.find_by!(position: 9999).lesson).to eq(lesson)
     end
 
+    it "sets a lesson's matn and page, offering only visible book items of the program" do
+      item = lesson_items.first
+      matn = create(:program_item, :book, program: program, book: create(:book, title: "متن ظاهر"))
+      create(:program_item, :book, program: program, book: create(:book, title: "تفريغ مخفي"), hidden: true)
+      create(:program_item, :book, book: create(:book, title: "متن برنامج آخر"))
+
+      get "/avo/resources/program_items/#{item.id}/edit"
+      options = Nokogiri::HTML(response.body).css("select[name='program_item[matn_item_id]'] option").map(&:text)
+      expect(options).to include("متن ظاهر")
+      expect(options).not_to include("تفريغ مخفي", "متن برنامج آخر")
+      expect(response.body).to include("program_item[matn_page]")
+
+      patch "/avo/resources/program_items/#{item.id}", params: { program_item: { matn_item_id: matn.id.to_s, matn_page: "7" } }
+
+      expect(item.reload).to have_attributes(matn_item: matn, matn_page: 7)
+    end
+
+    it "shows no matn fields on a book item" do
+      book_item = create(:program_item, :book, program: program)
+
+      get "/avo/resources/program_items/#{book_item.id}/edit"
+
+      expect(response.body).not_to include("program_item[matn_item_id]", "program_item[matn_page]")
+    end
+
     it "keeps the hidden flag editable" do
       item = lesson_items.first
 

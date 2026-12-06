@@ -21,6 +21,13 @@ class Avo::Resources::ProgramItem < Avo::BaseResource
     field :book_id, as: :number, only_on: :forms, name: "رقم الكتاب (ID)", help: "ابحث عن الكتاب في Books وانسخ رقمه"
     field :exam, as: :belongs_to, name: "الاختبار", nullable: true, hide_on: :index,
       attach_scope: -> { parent.program_id ? query.where(program_id: parent.program_id) : query.none }
+    field :matn_item, as: :belongs_to, name: "المتن", nullable: true, hide_on: :index,
+      use_resource: Avo::Resources::ProgramItem,
+      visible: -> { resource.record.nil? || resource.record.lesson? },
+      attach_scope: -> { parent.program_id ? query.where(program_id: parent.program_id, kind: :book, hidden: false) : query.none }
+    field :matn_page, as: :number, name: "صفحة المتن", hide_on: :index, min: 1,
+      visible: -> { resource.record.nil? || resource.record.lesson? },
+      help: "رقم صفحة ملف PDF التي يبدأ منها الدرس"
     field :display_title, as: :text, only_on: :index, name: "العنوان"
     field :title_override, as: :text, name: "عنوان بديل", hide_on: :index
     field :hidden, as: :boolean, name: "مخفي", help: "مخفي عن الطلاب (مثل تفريغ ينتظر الإذن)"
