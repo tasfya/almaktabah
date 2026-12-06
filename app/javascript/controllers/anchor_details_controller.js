@@ -20,10 +20,13 @@ export default class extends Controller {
     const target = document.getElementById(id)
     if (!target || !this.element.contains(target)) return
 
-    const details = target.closest("details")
-    if (!details || details.open) return
-
-    details.open = true
-    target.scrollIntoView({ block: "start" })
+    let folded = false
+    for (let details = target.closest("details"); details; details = details.parentElement.closest("details")) {
+      if (!details.open) {
+        details.open = true
+        folded = true
+      }
+    }
+    if (folded) target.scrollIntoView({ block: "start" })
   }
 }

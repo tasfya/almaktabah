@@ -8,5 +8,9 @@
 <% end %>
 <% @overview.groups.select { _1[:matn] }.each do |group| %>
   <%= turbo_stream.replace dom_id(group[:matn], :group_summary), partial: "learner_area/cohorts/matn_group_summary", locals: { group: group } %>
+  <% next unless group[:items].include?(@item) %>
+  <% @overview.weeks(group).each do |week| %>
+    <%= turbo_stream.replace dom_id(group[:matn], "week_#{week[:number]}"), partial: "learner_area/cohorts/week_summary", locals: { group: group, week: week } %>
+  <% end %>
 <% end %>
 <%= turbo_stream.replace "player_tick_#{dom_id(@item)}", partial: "learner_area/plays/tick_prompt", locals: { item: @item, progress: @progress, cohort: @cohort } %>

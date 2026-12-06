@@ -563,10 +563,11 @@ RSpec.describe "Learner area", type: :request do
       it "folds finished and future matn texts and opens the current one, grouped by week" do
         get learner_cohort_path(cohort)
 
-        groups = Nokogiri::HTML(response.body).css("details")
+        groups = Nokogiri::HTML(response.body).css("details[id]")
         expect(groups.map { _1.at_css("summary").text.squish }).to eq([ "متن الأصول الستة 1 من 1", "متن القواعد الأربع 0 من 2", "متن كشف الشبهات درس واحد" ])
         expect(groups.map { _1.has_attribute?("open") }).to eq([ false, true, false ])
-        expect(group(matn).css("p").map(&:text)).to include("الأسبوع 1", "الأسبوع 2", "الأسبوع 3")
+        expect(group(matn).css("details > summary").map { _1.text.squish }).to eq([ "الأسبوع 1 0 من 1", "الأسبوع 2", "الأسبوع 3 درس واحد" ])
+        expect(group(matn).css("details").map { _1.has_attribute?("open") }).to eq([ true, false, false ])
         expect(group(matn).css("li").map { _1["id"] }).to eq([ matn, second_lesson, exam, future_lesson ].map { ActionView::RecordIdentifier.dom_id(_1) })
       end
 
@@ -582,7 +583,9 @@ RSpec.describe "Learner area", type: :request do
         tick(second_lesson)
 
         expect(response.body).to include(%(target="#{ActionView::RecordIdentifier.dom_id(matn, :group_summary)}"), "1 من 2")
-        expect(response.body).not_to include(%(target="#{ActionView::RecordIdentifier.dom_id(matn, :group)}"))
+        expect(response.body).to include(%(target="#{ActionView::RecordIdentifier.dom_id(matn, :week_1)}"))
+        expect(response.body).not_to include(%(target="#{ActionView::RecordIdentifier.dom_id(matn, :group)}"),
+                                             %(target="#{ActionView::RecordIdentifier.dom_id(first_matn, :week_1)}"))
       end
 
       it "shows an unlinked program as one plain list" do

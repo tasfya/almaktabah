@@ -12,11 +12,26 @@ module Programs
       @groups ||= build.map { |group| summarize(group) }
     end
 
+    # A group's items by cohort week, with the same counts and states as a
+    # group. The week holding today counts as current even before its first
+    # lesson is released.
+    def weeks(group)
+      group[:items].chunk_while { week_number(_1) == week_number(_2) }.map do |items|
+        week = summarize({ number: week_number(items.first), items: items })
+        week[:state] = :current if week[:state] == :future && week[:number] == week_of(@progress.today)
+        week
+      end
+    end
+
     def week_number(item)
-      (@progress.slot_for(item).available_on - @progress.enrollment.cohort.starts_on).to_i / 7 + 1
+      week_of(@progress.slot_for(item).available_on)
     end
 
     private
+
+    def week_of(date)
+      (date - @progress.enrollment.cohort.starts_on).to_i / 7 + 1
+    end
 
     def build
       groups = []

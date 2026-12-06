@@ -62,6 +62,8 @@ RSpec.describe "Learner overview", type: :system, js: true do
     visit learner_cohort_path(cohort)
 
     find("##{ActionView::RecordIdentifier.dom_id(future_matn, :group_summary)}").click
+    expect(page).to have_no_css("##{row_id(future_lesson)}")
+    group(future_matn).find("details > summary", text: "الأسبوع 4").click
     expect(page).to have_css("##{row_id(future_lesson)}")
   end
 end

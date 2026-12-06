@@ -105,4 +105,25 @@ RSpec.describe Programs::OverviewGroups do
 
     expect([ a1, a2, b1, b2 ].map { overview.week_number(_1) }).to eq([ 1, 1, 2, 3 ])
   end
+  describe "#weeks" do
+    def weeks_of(matn, at: today)
+      overview = described_class.new(Programs::Progress.new(enrollment, at: at))
+      overview.weeks(overview.groups.find { _1[:matn] == matn })
+    end
+
+    it "splits a group by cohort week, counted and stated like a group" do
+      tick(b1)
+
+      expect(weeks_of(matn_b).map { _1.slice(:number, :items, :done, :total, :state) }).to eq(
+        [ { number: 2, items: [ matn_b, b1 ], done: 1, total: 1, state: :done },
+          { number: 3, items: [ b2 ], done: 0, total: 1, state: :future } ]
+      )
+    end
+
+    it "keeps the week holding today open before its first lesson is released" do
+      b2.cohort_slots.update_all(available_on: Date.new(2025, 11, 25))
+
+      expect(weeks_of(matn_b, at: riyadh.local(2025, 11, 24, 9)).map { _1[:state] }).to eq(%i[current current])
+    end
+  end
 end
