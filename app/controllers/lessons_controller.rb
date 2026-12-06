@@ -4,12 +4,9 @@ class LessonsController < ApplicationController
 
   def show
     cache_page(duration: 1.week)
-    @related_lessons = Lesson.for_domain_id(@domain.id)
-                             .published
-                             .where(series: @lesson.series)
-                             .where.not(id: @lesson.id)
-                             .order(:position)
-                             .with_playlist_card_data
+    listed = @series.listed_lessons(@domain.id)
+    page = lessons_listed_before(listed) / Series::LESSONS_PER_PAGE + 1
+    @lessons_pagy, @series_lessons = pagy(listed, page: page, limit: Series::LESSONS_PER_PAGE, limit_extra: false)
 
     description = @lesson.description.to_s.truncate(MetaTags.config.description_limit)
     set_meta_tags(
@@ -43,6 +40,11 @@ class LessonsController < ApplicationController
   end
 
   private
+
+  def lessons_listed_before(listed)
+    listed.where("COALESCE(lessons.position, 999999) < :position OR (COALESCE(lessons.position, 999999) = :position AND lessons.id < :id)",
+                 position: @lesson.position || 999999, id: @lesson.id).count
+  end
 
   def setup_lessons_breadcrumbs
     breadcrumb_for(t("breadcrumbs.series"), series_index_path)

@@ -91,14 +91,16 @@
           </section>
         <% end %>
 
-        <% if @related_lessons.present? %>
+        <% if @series_lessons.size > 1 || @lessons_pagy.pages > 1 %>
           <section>
             <h2 class="text-2xl font-bold mb-6"><%= t('common.related_content') %></h2>
             <div class="bg-base-200 rounded-xl overflow-hidden divide-y divide-base-300">
-              <% @related_lessons.each_with_index do |lesson, idx| %>
-                <%= render "shared/playlist_card", resource: lesson, linkable: true, index: idx %>
+              <% @series_lessons.each_with_index do |lesson, idx| %>
+                <% next if lesson == @lesson %>
+                <%= render "shared/playlist_card", resource: lesson, linkable: true, index: @lessons_pagy.offset + idx %>
               <% end %>
             </div>
+            <%= render "shared/pagination", pagy: @lessons_pagy, page_url: ->(page) { series_page_path(@scholar, @series, page) } %>
             <%= render "shared/share_modal", modal_id: "playlist_share_modal", title: @series.title %>
           </section>
         <% end %>

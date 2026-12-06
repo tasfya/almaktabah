@@ -5,6 +5,8 @@ class Series < ApplicationRecord
     include DomainAssignable
     include AttachmentSerializable
 
+    LESSONS_PER_PAGE = 50
+
     has_one_attached :explainable, service: Rails.application.config.public_storage
     has_many :lessons, dependent: :destroy
     belongs_to :scholar, inverse_of: :series
@@ -90,5 +92,11 @@ class Series < ApplicationRecord
 
     def seo_show_title
       "#{title} - #{scholar.full_name}"
+    end
+
+    # The order the series page lists lessons in; the id breaks ties so every
+    # lesson lands on exactly one page.
+    def listed_lessons(domain_id)
+      lessons.for_domain_id(domain_id).published.with_playlist_card_data.order(:id)
     end
 end
