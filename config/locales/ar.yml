@@ -125,7 +125,7 @@ ar:
       lessons_in_series: "دروس في هذه السلسلة"
       no_lessons_in_series: "لا توجد دروس في هذه السلسلة حالياً"
       explainable_pdf: "الكتاب المشروح (PDF)"
-      page_title: "%{title} - الصفحة %{page}"
+      page_title: "الصفحة %{page} - %{title}"
   contacts:
     correspondence_tips:
       search_content: "ابحث في المحتوى الموجود قبل السؤال"
