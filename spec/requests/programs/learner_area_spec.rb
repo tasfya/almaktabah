@@ -544,5 +544,55 @@ RSpec.describe "Learner area", type: :request do
         end
       end
     end
+
+    describe "overview folded by matn" do
+      let!(:first_matn) { scheduled(:book, position: 0, on: Date.new(2025, 11, 8), book: create(:book, title: "متن الأصول الستة")) }
+      let!(:last_matn) { scheduled(:book, position: 6, on: Date.new(2025, 11, 29), book: create(:book, title: "متن كشف الشبهات")) }
+      let!(:last_lesson) { scheduled(:lesson, position: 7, on: Date.new(2025, 11, 29), matn_item: last_matn) }
+    
+      before do
+        first_lesson.update!(matn_item: first_matn)
+        [ second_lesson, future_lesson ].each { _1.update!(matn_item: matn) }
+        create(:lesson_completion, enrollment: enrollment, program_item: first_lesson)
+      end
+    
+      def group(matn_item)
+        Nokogiri::HTML(response.body).at_css("details##{ActionView::RecordIdentifier.dom_id(matn_item, :group)}")
+      end
+    
+      it "folds finished and future matn texts and opens the current one, grouped by week" do
+        get learner_cohort_path(cohort)
+    
+        groups = Nokogiri::HTML(response.body).css("details")
+        expect(groups.map { _1.at_css("summary").text.squish }).to eq([ "متن الأصول الستة 1 من 1", "متن القواعد الأربع 0 من 2", "متن كشف الشبهات درس واحد" ])
+        expect(groups.map { _1.has_attribute?("open") }).to eq([ false, true, false ])
+        expect(group(matn).css("p").map(&:text)).to include("الأسبوع 1", "الأسبوع 2", "الأسبوع 3")
+        expect(group(matn).css("li").map { _1["id"] }).to eq([ matn, second_lesson, exam, future_lesson ].map { ActionView::RecordIdentifier.dom_id(_1) })
+      end
+    
+      it "keeps every item row and its anchor, folded or not" do
+        get learner_cohort_path(cohort)
+    
+        expect(group(first_matn).at_css("##{ActionView::RecordIdentifier.dom_id(first_lesson)}")).to be_present
+        expect(group(last_matn).at_css("##{ActionView::RecordIdentifier.dom_id(last_lesson)}")).to be_present
+        expect(group(matn).at_css("##{ActionView::RecordIdentifier.dom_id(exam)}")).to be_present
+      end
+    
+      it "updates the matn line after a tick without replacing the open group" do
+        tick(second_lesson)
+    
+        expect(response.body).to include(%(target="#{ActionView::RecordIdentifier.dom_id(matn, :group_summary)}"), "1 من 2")
+        expect(response.body).not_to include(%(target="#{ActionView::RecordIdentifier.dom_id(matn, :group)}"))
+      end
+    
+      it "shows an unlinked program as one plain list" do
+        ProgramItem.update_all(matn_item_id: nil)
+    
+        get learner_cohort_path(cohort)
+    
+        expect(Nokogiri::HTML(response.body).css("details")).to be_empty
+        expect(Nokogiri::HTML(response.body).css("ol > li").size).to eq(8)
+      end
+    end
   end
 end

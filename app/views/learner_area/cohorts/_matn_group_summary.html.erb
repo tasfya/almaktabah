@@ -1,0 +1,21 @@
+<%# locals: (group:) %>
+<% state = group[:state] %>
+<summary id="<%= dom_id(group[:matn], :group_summary) %>" class="flex items-center gap-3 p-3 min-h-11 cursor-pointer list-none [&::-webkit-details-marker]:hidden <%= "text-base-content/70" if state == :future %>">
+  <% case state %>
+  <% when :done %>
+    <%= icon "check-circle", class: "size-5 shrink-0 text-green-700", aria: { hidden: true } %>
+  <% when :current %>
+    <%= icon "book-open", class: "size-5 shrink-0 text-primary", aria: { hidden: true } %>
+  <% else %>
+    <%= icon "lock-closed", class: "size-5 shrink-0", aria: { hidden: true } %>
+  <% end %>
+  <span class="flex-1 min-w-0 <%= state == :current ? "font-bold" : "font-semibold" %>"><%= group[:matn].display_title %></span>
+  <span class="text-sm tabular-nums text-base-content/80">
+    <% if state == :future %>
+      <%= arabic_count("programs.counts.lessons", group[:total]) %>
+    <% else %>
+      <%= t("programs.cohort.group_progress", done: group[:done], total: group[:total]) %>
+    <% end %>
+  </span>
+  <%= icon "chevron-down", class: "size-4 shrink-0 transition-transform group-open/matn:rotate-180", aria: { hidden: true } %>
+</summary>
