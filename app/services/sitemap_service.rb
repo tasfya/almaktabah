@@ -94,17 +94,44 @@ class SitemapService
 
   # Keeps the records whose canonical URL is on this domain, mirroring
   # ApplicationController#canonical_domain_for: the scholar's default domain,
-  # else the ilm domain, else the requesting domain.
+  # else the ilm domain, else the requesting domain, which also takes the
+  # records that their canonical site does not serve.
   def canonical_here(scope, type)
     scholars = Scholar.arel_table
     here = scholars[:id].eq(nil).or(scholars[:default_domain_id].eq(@domain.id))
     here = here.or(scholars[:default_domain_id].eq(nil)) if fallback_canonical_here?
+    here = here.or(not_served_at_canonical_target(type))
     scope.left_joins(type.to_sym == :lessons ? { series: :scholar } : :scholar).where(here)
   end
 
   def fallback_canonical_here?
-    ilm = Domain.find_by(name: Domain::ILM_NAME)
-    ilm.nil? || ilm.id == @domain.id
+    ilm_domain_id.nil? || ilm_domain_id == @domain.id
+  end
+
+  def ilm_domain_id
+    return @ilm_domain_id if defined?(@ilm_domain_id)
+
+    @ilm_domain_id = Domain.where(name: Domain::ILM_NAME).pick(:id)
+  end
+
+  # The scholar's canonical target (default domain, else the ilm domain)
+  # carries no page for the record. Records without that target are covered
+  # by the clauses above.
+  def not_served_at_canonical_target(type)
+    model = CONTENT_TYPES[type.to_sym][:model]
+    target = Arel::Nodes::NamedFunction.new("COALESCE", [ Scholar.arel_table[:default_domain_id], Arel::Nodes.build_quoted(ilm_domain_id) ])
+    served = assigned_to_target(model.polymorphic_name, model.arel_table[:id], target)
+    served = served.and(assigned_to_target("Series", Lesson.arel_table[:series_id], target)) if type.to_sym == :lessons
+    Arel::Nodes::Grouping.new(
+      target.not_eq(nil).and(target.not_eq(@domain.id)).and(Arel::Nodes::Not.new(Arel::Nodes::Grouping.new(served)))
+    )
+  end
+
+  def assigned_to_target(assignable_type, id_column, target)
+    da = DomainAssignment.arel_table.alias("da")
+    Arel::SelectManager.new(da).project(Arel.sql("1"))
+      .where(da[:assignable_type].eq(assignable_type).and(da[:assignable_id].eq(id_column)).and(da[:domain_id].eq(target)))
+      .exists
   end
 
   def listing_urls

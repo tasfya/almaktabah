@@ -79,6 +79,76 @@ RSpec.describe SitemapService do
       end
     end
 
+    context "with canonical URLs on another site" do
+      let!(:ilm) { create(:domain, host: "ilm.example.com", name: Domain::ILM_NAME) }
+      let(:ilm_service) { described_class.new(ilm) }
+
+      def book_on(*domains)
+        create(:book, scholar: scholar, published: true, published_at: 1.day.ago).tap { |book| book.update!(domains: domains) }
+      end
+
+      it "lists a record served on both sites only in its canonical site's sitemap" do
+        book = book_on(domain, ilm)
+
+        expect(service.urls_for(:books)).not_to include(book)
+        expect(ilm_service.urls_for(:books)).to include(book)
+      end
+
+      it "lists a record its canonical site does not serve in the serving site's sitemap" do
+        book = book_on(domain)
+
+        expect(service.urls_for(:books)).to include(book)
+        expect(ilm_service.urls_for(:books)).not_to include(book)
+      end
+
+      it "follows the scholar's default domain the same way" do
+        scholar_site = create(:domain, host: "scholar.example.com")
+        scholar.update!(default_domain: scholar_site)
+        served_there = book_on(domain, scholar_site)
+        here_only = book_on(domain)
+        here_only.update_columns(updated_at: 1.minute.ago)
+        DomainAssignment.where(assignable: here_only, domain: scholar_site).delete_all
+
+        expect(service.urls_for(:books)).to include(here_only)
+        expect(service.urls_for(:books)).not_to include(served_there)
+      end
+
+      {
+        articles: :article, books: :book, lectures: :lecture, series: :series, fatwas: :fatwa, news: :news
+      }.each do |type, factory|
+        it "moves an unserved #{type} record to the serving site's sitemap and keeps a served one on its canonical site" do
+          served_there = create(factory, scholar: scholar, published: true, published_at: 1.day.ago).tap { |r| r.update!(domains: [ domain, ilm ]) }
+          here_only = create(factory, scholar: scholar, published: true, published_at: 1.day.ago).tap { |r| r.update!(domains: [ domain ]) }
+
+          expect(described_class.new(domain).urls_for(type)).to include(here_only)
+          expect(described_class.new(domain).urls_for(type)).not_to include(served_there)
+          expect(ilm_service.urls_for(type)).to include(served_there)
+          expect(ilm_service.urls_for(type)).not_to include(here_only)
+        end
+      end
+
+      it "lists a lesson whose series is not served on the canonical site in the serving site's sitemap" do
+        series = create(:series, scholar: scholar, published: true, published_at: 1.day.ago).tap { |s| s.update!(domains: [ domain ]) }
+        lesson = create(:lesson, series: series, published: true, published_at: 1.day.ago).tap { |l| l.update!(domains: [ domain, ilm ]) }
+
+        expect(service.urls_for(:lessons)).to include(lesson)
+
+        series.assign_to(ilm)
+        expect(described_class.new(domain).urls_for(:lessons)).not_to include(lesson)
+      end
+    end
+
+    context "with a scholar default domain and no ilm site" do
+      it "lists a record the default domain does not serve in the serving site's sitemap" do
+        scholar.update!(default_domain: create(:domain, host: "scholar.example.com"))
+        book = create(:book, scholar: scholar, published: true, published_at: 1.day.ago)
+        book.domains << domain
+        DomainAssignment.where(assignable: book, domain: scholar.default_domain).delete_all
+
+        expect(service.urls_for(:books)).to include(book)
+      end
+    end
+
     context "with listings type" do
       it "only includes content types with published content on domain" do
         article = create(:article, scholar: scholar, published: true, published_at: 1.day.ago)
