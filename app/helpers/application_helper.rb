@@ -187,6 +187,12 @@ module ApplicationHelper
     end
   end
 
+  # rails_icons reads and parses the SVG file on every call; a long list repeats
+  # the same few icons per row, so reuse the markup within the request.
+  def icon(name, **options)
+    (@icon_svgs ||= {})[[ name, options ]] ||= super
+  end
+
   # strip_tags returns entity-encoded text, and truncate escapes again whenever
   # it cuts, so decode in between to escape exactly once.
   def plain_excerpt(html, length:)
