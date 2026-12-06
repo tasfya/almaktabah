@@ -19,7 +19,7 @@ from pathlib import Path
 MARKS = re.compile(r"[ـً-ٰٟ]")
 FOLD = str.maketrans("أإآٱىة", "اااايه")
 WORD = re.compile(r"[ء-ي]{2,}")
-OPENING_END = re.compile(r"اما بعد|وبعد")
+OPENING_END = re.compile(r"اما بعد|وبعد|اجمعين")
 QUERY_TOKENS = 40
 HEADING_BONUS = 0.6
 HEADING_MIN = 0.55
@@ -73,9 +73,10 @@ def heading_similarity(spoken, page_heads):
 def query_of(segments):
     text = " ".join(s["text"] for s in segments if s["start"] < 240)
     n = norm(text)
-    m = OPENING_END.search(n[:600])
-    if m:
-        n = n[m.end():]
+    # The opening praise ends with "... وأصحابه أجمعين" and/or "أما بعد"; cut after the last of them.
+    ends = list(OPENING_END.finditer(n[:600]))
+    if ends:
+        n = n[ends[-1].end():]
     toks = WORD.findall(n)
     # Skip the attribution formula ("يقول شيخ الإسلام ... في كتابه التوحيد الذي هو حق الله على العبيد").
     if "العبيد" in toks[:40]:
