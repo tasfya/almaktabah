@@ -1,0 +1,18 @@
+<%# locals: (view:, progress:) %>
+<% items = view.week_items %>
+<% if items.any? %>
+  <section class="flex flex-col gap-2">
+    <h3 class="font-semibold"><%= t("programs.today.week") %></h3>
+    <ol id="today_week" class="flex flex-wrap gap-2">
+      <% items.each do |item| %>
+        <% date = progress.slot_for(item).available_on %>
+        <% done = item.lesson? ? progress.ticked?(item) : progress.exam_state(item) == :submitted %>
+        <li class="flex-1 min-w-14 flex flex-col items-center gap-1 rounded-box border p-2 text-center text-sm <%= date == progress.today ? "border-primary bg-primary/5" : "border-base-300 bg-base-100" %>">
+          <span class="text-xs text-base-content/70"><%= l(date, format: "%A") %></span>
+          <span class="font-semibold tabular-nums"><%= item.exam? ? "📝" : progress.lesson_number(item) %></span>
+          <span aria-hidden="true"><%= done ? "✓" : "·" %></span>
+        </li>
+      <% end %>
+    </ol>
+  </section>
+<% end %>

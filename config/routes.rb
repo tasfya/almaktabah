@@ -124,6 +124,7 @@ Rails.application.routes.draw do
       resources :cohorts, only: :show, as: :learner_cohorts do
         resources :completions, only: [ :create, :destroy ]
         get "play/:program_item_id", to: "plays#show", as: :play
+        get "lessons/:program_item_id", to: "lessons#show", as: :lesson
         resource :reminders, only: :update
         resources :exams, only: :show do
           post :submit, on: :member

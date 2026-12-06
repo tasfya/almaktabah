@@ -165,6 +165,14 @@ module LearnerAreaHelper
     tag.span(text, class: EXAM_STATUS_CLASSES.fetch(tone))
   end
 
+  # Page images live on public storage: link the file itself, inline.
+  def book_page_image_url(book_page)
+    image = book_page.image
+    return direct_download_url(image) if %i[public_media_hetzner public_media_aws].include?(image.service.name)
+
+    rails_blob_path(image, disposition: :inline)
+  end
+
   # A certificate is served only on the site it was issued on, which may not be
   # the site the learner is browsing when the program is shared.
   def learner_certificate_link_target(certificate)

@@ -79,7 +79,7 @@ RSpec.describe "Learner area", type: :request do
     end
 
     describe "dashboard" do
-      it "shows only enrollments whose program is on this domain, with today's items and progress" do
+      it "shows only enrollments whose program is on this domain, opening on today's lesson with progress" do
         foreign_program = create(:program, title: "برنامج موقع آخر", published: true).tap { |p| p.update!(domains: [ other_domain ]) }
         create(:enrollment, learner: learner, cohort: create(:cohort, program: foreign_program), domain: other_domain)
 
@@ -87,8 +87,9 @@ RSpec.describe "Learner area", type: :request do
 
         expect(response.body).to include(program.title, cohort.name, learner_cohort_path(cohort))
         expect(response.body).not_to include("برنامج موقع آخر")
-        expect(response.body).to include("الدروس المسموعة: 0 من 3", "عليك درس متأخر — الدرس 1: شرح القواعد الأربع ١",
-                                         learner_cohort_path(cohort, anchor: ActionView::RecordIdentifier.dom_id(first_lesson)))
+        today = Nokogiri::HTML(response.body).at_css("#today_screen")
+        expect(today.text).to include("الدروس المسموعة: 0 من 3", "درس اليوم", "الدرس 2", "لم تسمعه بعد (1)", "شرح القواعد الأربع ١")
+        expect(today.at_css("a[href='#{learner_cohort_lesson_path(cohort, first_lesson.id)}']")).to be_present
       end
     end
 

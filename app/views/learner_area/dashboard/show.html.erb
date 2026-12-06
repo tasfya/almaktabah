@@ -10,7 +10,32 @@
   <%= render "programs/flash" %>
   <p class="font-semibold mb-4"><%= t("programs.dashboard.greeting", name: current_learner.full_name) %></p>
 
-  <% if @progresses.any? %>
+  <% if @today_progress %>
+    <%= render "learner_area/today/screen", progress: @today_progress, cohort: @today_progress.enrollment.cohort %>
+    <% others = @progresses - [ @today_progress ] %>
+    <% if others.any? %>
+      <section id="other_enrollments" class="mt-8 flex flex-col gap-2">
+        <h2 class="font-semibold"><%= t("programs.today.other_enrollments") %></h2>
+        <ul class="bg-base-100 border border-base-300 rounded-box divide-y divide-base-300">
+          <% others.each do |progress| %>
+            <% cohort = progress.enrollment.cohort %>
+            <li>
+              <%= link_to learner_cohort_path(cohort), class: "flex items-center gap-3 p-3 min-h-11 hover:bg-base-200" do %>
+                <span class="flex-1 min-w-0">
+                  <span class="block font-semibold"><%= cohort.program.title %></span>
+                  <span class="block text-sm text-base-content/70"><%= cohort.name %></span>
+                  <% unless progress.started? %>
+                    <span class="block text-sm"><%= learner_next_step(progress)[:text] %></span>
+                  <% end %>
+                </span>
+                <%= icon "chevron-left", class: "size-4 shrink-0" %>
+              <% end %>
+            </li>
+          <% end %>
+        </ul>
+      </section>
+    <% end %>
+  <% elsif @progresses.any? %>
     <div class="flex flex-col gap-4">
       <% @progresses.each do |progress| %>
         <% cohort = progress.enrollment.cohort %>

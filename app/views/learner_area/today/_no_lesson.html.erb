@@ -1,0 +1,27 @@
+<%# locals: (view:, progress:, cohort:, notice:) %>
+<% following = view.next_lesson %>
+<p id="today_no_lesson" class="rounded-box bg-base-200 p-4 font-semibold">
+  <%= following ? t("programs.today.no_lesson_next", date: program_relative_date(following[:on], progress.today)) : t("programs.today.no_lesson") %>
+</p>
+<% if notice %>
+  <%= render "learner_area/today/exam_notice", notice: notice, progress: progress, cohort: cohort, card: true %>
+  <% covers = view.exam_covers(notice[:item]) %>
+  <% if covers.any? %>
+    <section class="flex flex-col gap-2">
+      <h3 class="font-semibold"><%= t("programs.today.exam_covers") %></h3>
+      <ul id="today_exam_covers" class="bg-base-100 border border-base-300 rounded-box divide-y divide-base-300">
+        <% covers.each do |lesson_item| %>
+          <li>
+            <%= link_to learner_cohort_lesson_path(cohort, lesson_item.id), class: "flex items-center gap-3 p-3 min-h-11 hover:bg-base-200" do %>
+              <span class="text-sm font-semibold tabular-nums w-8 text-center shrink-0"><%= progress.lesson_number(lesson_item) %></span>
+              <span class="flex-1 min-w-0 truncate"><%= lesson_item.display_title %></span>
+              <% if lesson_item.matn_page && lesson_item.matn_book %>
+                <span class="text-sm text-base-content/70 shrink-0"><%= t("programs.today.page", page: lesson_item.matn_page) %></span>
+              <% end %>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    </section>
+  <% end %>
+<% end %>

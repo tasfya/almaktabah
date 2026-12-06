@@ -51,6 +51,7 @@ RSpec.describe "Hidden program books", type: :request do
       [ :get, learner_dashboard_path, {} ],
       [ :get, learner_cohort_path(cohort), {} ],
       *[ first_lesson, second_lesson ].map { [ :get, learner_cohort_play_path(cohort, _1), turbo_stream ] },
+      *[ first_lesson, second_lesson ].map { [ :get, learner_cohort_lesson_path(cohort, _1), {} ] },
       [ :delete, learner_cohort_completion_path(cohort, second_lesson.id), turbo_stream ],
       [ :post, learner_cohort_completions_path(cohort, program_item_id: second_lesson.id), turbo_stream ],
       [ :get, learner_cohort_exam_path(cohort, exam), {} ],
