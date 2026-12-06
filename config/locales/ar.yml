@@ -670,6 +670,7 @@ ar:
       exam_missed: "أُغلق %{title} ولم تقدّمه."
       exam_missed_female: "أُغلق %{title} ولم تقدّميه."
       exam_covers: "الدروس التي يشملها"
+      previous_exam: "الاختبار السابق: %{title}: %{correct} من %{total}"
       other_enrollments: "برامجك الأخرى"
     next_step:
       lesson: "الدرس %{number}: %{title}"

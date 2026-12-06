@@ -136,6 +136,21 @@ RSpec.describe Programs::OverviewGroups do
       expect(weeks_of(matn_b).map { _1.slice(:number, :items) }).to eq([ { number: 2, items: [ matn_b, b1, late_exam, b2 ] } ])
     end
 
+    it "numbers weeks from the first lesson week, starting on the first lesson weekday, like cohort ١٤٤٨" do
+      cohort.update!(starts_on: Date.new(2025, 11, 9))
+      a1.cohort_slots.update_all(available_on: Date.new(2025, 11, 9))
+      a2.cohort_slots.update_all(available_on: Date.new(2025, 11, 10))
+      b2.cohort_slots.update_all(available_on: Date.new(2025, 11, 16))
+
+      expect(weeks_of(matn_b).map { _1.slice(:number, :items) }).to eq([ { number: 2, items: [ matn_b, b1, b2 ] } ])
+    end
+
+    it "counts an item dated before the first lesson week in week 1" do
+      early = scheduled(:book, position: 5, on: Date.new(2025, 11, 1))
+
+      expect(weeks_of(nil).first.slice(:number, :items)).to eq(number: 1, items: [ early ])
+    end
+
     it "keeps the week holding today open before its first lesson is released" do
       b2.cohort_slots.update_all(available_on: Date.new(2025, 11, 25))
 

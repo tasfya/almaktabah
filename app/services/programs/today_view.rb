@@ -55,11 +55,20 @@ module Programs
       covers
     end
 
-    # Lessons and exams released in the current week, counted from the
-    # weekday the cohort started on.
+    # The exam before this one, when the learner submitted it: right answers
+    # out of its questions.
+    def previous_exam_result(exam_item)
+      previous = progress.exam_items.select { |exam| exam.position < exam_item.position }.last
+      return unless previous && progress.exam_state(previous) == :submitted
+
+      attempt = progress.enrollment.exam_attempts.find_by(exam_id: previous.exam_id)
+      correct = attempt.attempt_answers.joins(:choice).where(choices: { correct: true }).count
+      { item: previous, correct: correct, total: previous.exam.questions.size }
+    end
+
+    # Lessons and exams released in the current cohort week.
     def week_items
-      today = progress.today
-      start = today - ((today.wday - progress.enrollment.cohort.starts_on.wday) % 7)
+      start = progress.week_start_on(progress.today)
       week = start..(start + 6)
       progress.items.select { |item| !item.book? && week.cover?(progress.slot_for(item).available_on) }
               .sort_by { |item| [ progress.slot_for(item).available_on, item.position ] }

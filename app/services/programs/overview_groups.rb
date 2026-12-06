@@ -34,8 +34,15 @@ module Programs
            .each_with_object([]) { |number, numbers| numbers << (number || numbers.last) }
     end
 
+    # Week 1 is the first cohort week that holds a lesson.
     def week_of(date)
-      (date - @progress.enrollment.cohort.starts_on).to_i / 7 + 1
+      [ (@progress.week_start_on(date) - first_week_start).to_i / 7 + 1, 1 ].max
+    end
+
+    def first_week_start
+      @first_week_start ||= @progress.week_start_on(
+        @progress.lesson_items.map { |lesson| @progress.slot_for(lesson).available_on }.min || @progress.enrollment.cohort.starts_on
+      )
     end
 
     def build

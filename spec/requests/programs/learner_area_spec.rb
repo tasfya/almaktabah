@@ -340,12 +340,13 @@ RSpec.describe "Learner area", type: :request do
         expect(row(first_lesson).at_css("button[aria-label='سمعت: شرح القواعد الأربع ١']")).to be_present
       end
 
-      it "after the day's last tick, confirms and says when the next lesson comes, with an undo" do
-        tick(first_lesson)
+      it "after a tick, confirms with an undo, and leaves the next step to the header" do
         tick(second_lesson)
 
-        expect(response.body).to include("أحسن الله إليك.", "أتممت دروس اليوم ✓ — الدرس التالي الثلاثاء 25 نوفمبر",
-                                         learner_cohort_completion_path(cohort, second_lesson.id))
+        flash = Nokogiri::HTML(response.body).at_css("turbo-stream[target='program_flash']")
+        expect(flash.inner_html).to include("أحسن الله إليك.", learner_cohort_completion_path(cohort, second_lesson.id))
+        expect(flash.inner_html).not_to include("متأخر", "الدرس 1")
+        expect(response.body).to include("عليك درس متأخر")
       end
 
       it "undoes a tick" do
