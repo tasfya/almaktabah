@@ -1,6 +1,4 @@
 <%
-  # Generate unique modal ID based on resource type and ID
-  modal_id = "share_modal_#{resource.class.name.downcase}_#{resource.id}"
   show_scholar = local_assigns.fetch(:show_scholar, false)
   custom_icon = local_assigns.fetch(:custom_icon, "book-open")
   share_url = resource_share_url(resource)
@@ -67,14 +65,11 @@
     <% end %>
     <button class="btn btn-secondary btn-sm"
             data-controller="share-trigger"
-            data-share-trigger-modal-id-value="<%= modal_id %>"
+            data-share-trigger-modal-id-value="playlist_share_modal"
+            data-share-trigger-url-value="<%= share_url %>"
+            data-share-trigger-title-value="<%= resource.title %>"
             data-action="click->share-trigger#open">
       <%= icon "share", class: "size-4"%>
     </button>
   </div>
 </div>
-<%= render 'shared/share_modal',
-    modal_id: modal_id,
-    url: share_url,
-    title: resource.title,
-    text: resource.title %>

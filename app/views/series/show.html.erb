@@ -52,6 +52,7 @@
               <%= render "shared/playlist_card", resource: lesson, with_icon: true, index: idx, linkable: true %>
             <% end %>
           </div>
+          <%= render "shared/share_modal", modal_id: "playlist_share_modal", title: @series.title %>
         </section>
       </div>
     </article>

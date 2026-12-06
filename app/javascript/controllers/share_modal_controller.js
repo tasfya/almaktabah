@@ -25,6 +25,10 @@ export default class extends Controller {
     }
   }
 
+  urlValueChanged() {
+    if (this.hasUrlInputTarget) this.urlInputTarget.value = this.urlValue
+  }
+
   open() {
     this.modalTarget.showModal()
   }

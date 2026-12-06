@@ -63,7 +63,7 @@ RSpec.describe "Lessons", type: :request do
         ])
       end
 
-      it "runs the same number of queries however many lessons the series has" do
+      it "runs the same number of queries and renders one share dialog however many lessons the series has" do
         add_one_lesson_per_media_kind = lambda do
           [ [], [ :with_final_audio ], [ :without_audio, :with_video ], [ :without_audio ] ].each do |traits|
             lesson = create(:lesson, *traits, series: series, published: true, published_at: 1.day.ago)
@@ -75,9 +75,11 @@ RSpec.describe "Lessons", type: :request do
         add_one_lesson_per_media_kind.call
         visit_lesson.call
         few = visit_lesson.call
+        dialogs = response.body.scan("<dialog").size
         3.times { add_one_lesson_per_media_kind.call }
 
         expect(visit_lesson.call).to eq(few)
+        expect(response.body.scan("<dialog").size).to eq(dialogs)
       end
     end
 

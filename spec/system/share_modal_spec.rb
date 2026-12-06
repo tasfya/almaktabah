@@ -82,4 +82,32 @@ RSpec.describe "Share modal", type: :system, js: true do
     message = CGI.unescape(url.delete_prefix("https://wa.me/?text="))
     expect(message).to end_with(" #{page.current_url}")
   end
+
+  describe "on a list of lessons" do
+    let(:series) { create(:series, scholar: scholar).tap { |s| s.update!(domains: [ domain ]) } }
+    let!(:lessons) do
+      %w[First Second].map { |t| create(:lesson, title: "#{t} Lesson", series: series).tap { |l| l.update!(domains: [ domain ]) } }
+    end
+    let(:list_dialog) { "dialog#playlist_share_modal" }
+
+    it "shares the link of the row whose share button was pressed" do
+      visit series_path(scholar, series)
+
+      lessons.each do |lesson|
+        row = find("h3", text: lesson.title).ancestor("div.p-4")
+        row.find("[data-controller='share-trigger']").click
+
+        lesson_url = series_lesson_url(scholar, series, lesson, host: page.server.host, port: page.server.port)
+        record_window_open
+
+        within(list_dialog) do
+          expect(find("[data-share-modal-target='urlInput']").value).to eq(lesson_url)
+          find("button[data-action='click->share-modal#shareWhatsApp']").click
+          find("form[method='dialog'] button").click
+        end
+        expect(CGI.unescape(opened.first.first.delete_prefix("https://wa.me/?text="))).to eq("#{lesson.title} #{lesson_url}")
+        expect(page).to have_no_css("#{list_dialog}[open]")
+      end
+    end
+  end
 end
