@@ -13,10 +13,13 @@ class Cohort < ApplicationRecord
   end
 
   # Weeks begin on the first weekday of the run of lesson weekdays (Saturday
-  # for Sat–Tue lessons), whatever weekday the cohort started on. With several
-  # runs, the one after the longest gap; with no lessons, the start weekday.
+  # for Sat–Tue lessons), whatever weekday the cohort started on. A weekday
+  # with under half the lessons of the busiest one (a make-up day) does not
+  # count. With several runs, the one after the longest gap; with no lessons,
+  # the start weekday.
   def self.week_start_wday(lesson_dates, starts_on)
-    wdays = lesson_dates.map(&:wday).uniq
+    counts = lesson_dates.map(&:wday).tally
+    wdays = counts.select { |_, count| count * 2 > counts.values.max.to_i }.keys
     return starts_on.wday if wdays.empty? || wdays.size == 7
 
     wdays.max_by do |wday|

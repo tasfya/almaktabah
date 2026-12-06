@@ -100,6 +100,12 @@ RSpec.describe Cohort, type: :model do
       expect(described_class.week_start_on(Date.new(2026, 12, 9), wday)).to eq(Date.new(2026, 12, 5))
     end
 
+    it "ignores a weekday that holds only an occasional make-up lesson" do
+      weeks = [ 0, 7, 14 ].flat_map { |shift| [ 6, 7, 8, 12 ].map { |day| Date.new(2026, 12, day) + shift } }
+
+      expect(week_start(*weeks, Date.new(2026, 12, 10))).to eq(6)
+    end
+
     it "takes the run after the longest gap when lesson weekdays come in several runs" do
       expect(week_start(Date.new(2026, 12, 7), Date.new(2026, 12, 9), Date.new(2026, 12, 10))).to eq(1)
     end

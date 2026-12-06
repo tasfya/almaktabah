@@ -36,7 +36,7 @@ module Programs
 
     # Week 1 is the first cohort week that holds a lesson.
     def week_of(date)
-      (@progress.week_start_on(date) - first_week_start).to_i / 7 + 1
+      [ (@progress.week_start_on(date) - first_week_start).to_i / 7 + 1, 1 ].max
     end
 
     def first_week_start

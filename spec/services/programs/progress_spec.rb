@@ -27,6 +27,15 @@ RSpec.describe Programs::Progress do
 
   let(:first_day) { riyadh.local(2025, 11, 8, 9) }
 
+  describe "#week_start_on" do
+    it "starts weeks on the first visible lesson weekday, ignoring hidden lessons" do
+      [ 8, 9, 15, 16 ].each { |day| slot(item(:lesson), on: Date.new(2025, 11, day)) }
+      [ 13, 14, 20, 21 ].each { |day| slot(item(:lesson, hidden: true), on: Date.new(2025, 11, day)) }
+
+      expect(progress(first_day).week_start_on(Date.new(2025, 11, 14))).to eq(Date.new(2025, 11, 8))
+    end
+  end
+
   describe "#tick!" do
     let!(:lesson) { slot(item(:lesson), on: Date.new(2025, 11, 9)) }
 
