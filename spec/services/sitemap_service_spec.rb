@@ -113,6 +113,20 @@ RSpec.describe SitemapService do
         expect(service.urls_for(:books)).not_to include(served_there)
       end
 
+      {
+        articles: :article, books: :book, lectures: :lecture, series: :series, fatwas: :fatwa, news: :news
+      }.each do |type, factory|
+        it "moves an unserved #{type} record to the serving site's sitemap and keeps a served one on its canonical site" do
+          served_there = create(factory, scholar: scholar, published: true, published_at: 1.day.ago).tap { |r| r.update!(domains: [ domain, ilm ]) }
+          here_only = create(factory, scholar: scholar, published: true, published_at: 1.day.ago).tap { |r| r.update!(domains: [ domain ]) }
+
+          expect(described_class.new(domain).urls_for(type)).to include(here_only)
+          expect(described_class.new(domain).urls_for(type)).not_to include(served_there)
+          expect(ilm_service.urls_for(type)).to include(served_there)
+          expect(ilm_service.urls_for(type)).not_to include(here_only)
+        end
+      end
+
       it "lists a lesson whose series is not served on the canonical site in the serving site's sitemap" do
         series = create(:series, scholar: scholar, published: true, published_at: 1.day.ago).tap { |s| s.update!(domains: [ domain ]) }
         lesson = create(:lesson, series: series, published: true, published_at: 1.day.ago).tap { |l| l.update!(domains: [ domain, ilm ]) }
@@ -121,6 +135,17 @@ RSpec.describe SitemapService do
 
         series.assign_to(ilm)
         expect(described_class.new(domain).urls_for(:lessons)).not_to include(lesson)
+      end
+    end
+
+    context "with a scholar default domain and no ilm site" do
+      it "lists a record the default domain does not serve in the serving site's sitemap" do
+        scholar.update!(default_domain: create(:domain, host: "scholar.example.com"))
+        book = create(:book, scholar: scholar, published: true, published_at: 1.day.ago)
+        book.domains << domain
+        DomainAssignment.where(assignable: book, domain: scholar.default_domain).delete_all
+
+        expect(service.urls_for(:books)).to include(book)
       end
     end
 
