@@ -3,6 +3,7 @@
 <div data-controller="lesson-player"
      data-lesson-player-position-url-value="<%= learner_cohort_position_path(cohort, item.id) %>"
      data-lesson-player-start-at-value="<%= position&.seconds.to_i %>"
+     data-lesson-player-saved-at-value="<%= position ? (position.updated_at.to_f * 1000).to_i : 0 %>"
      data-lesson-player-storage-key-value="lesson-pos:<%= cohort.id %>:<%= item.id %>">
   <%= render "learner_area/plays/tick_prompt", item: item, progress: progress, cohort: cohort %>
   <%= render "play/player_content", resource: item.lesson %>

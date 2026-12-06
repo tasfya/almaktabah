@@ -9,7 +9,7 @@ const FORWARD_SECONDS = 30
 // connects to data-controller="lesson-player"
 export default class extends Controller {
   static targets = ["back", "forward", "speed"]
-  static values = { positionUrl: String, startAt: Number, storageKey: String }
+  static values = { positionUrl: String, startAt: Number, savedAt: Number, storageKey: String }
 
   connect() {
     this.audio = this.element.querySelector("audio")
@@ -60,10 +60,19 @@ export default class extends Controller {
 
     this.resumed = true
     this.applySpeed(this.storedSpeed())
-    const start = this.startAtValue > 0 ? this.startAtValue : Number.parseInt(this.read(this.storageKeyValue), 10)
+    const start = this.startSeconds()
     if (start > 0 && (!Number.isFinite(this.audio.duration) || start < this.audio.duration - 5)) {
       this.audio.currentTime = start
     }
+  }
+
+  // The browser copy exists only while the last save from this device failed;
+  // it wins unless the server has a newer save (e.g. from another device).
+  startSeconds() {
+    let local = null
+    try { local = JSON.parse(this.read(this.storageKeyValue)) } catch { local = null }
+    if (Number.isInteger(local?.seconds) && local.seconds > 0 && !(local.at < this.savedAtValue)) return local.seconds
+    return this.startAtValue
   }
 
   onPlay() {
@@ -95,8 +104,12 @@ export default class extends Controller {
       keepalive: true
     }).then((response) => {
       if (response.ok) this.remove(this.storageKeyValue)
-      else this.store(this.storageKeyValue, String(seconds))
-    }).catch(() => this.store(this.storageKeyValue, String(seconds)))
+      else this.keepLocally(seconds)
+    }).catch(() => this.keepLocally(seconds))
+  }
+
+  keepLocally(seconds) {
+    this.store(this.storageKeyValue, JSON.stringify({ seconds, at: Date.now() }))
   }
 
   // The site player sets 10 s handlers when it connects; the learner player

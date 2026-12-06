@@ -77,6 +77,15 @@ RSpec.describe "Learner player", type: :system, js: true do
     wait_until("did not resume") { audio_property("currentTime") >= 21 }
   end
 
+  it "resumes from this browser's copy when the last save could not reach the server" do
+    visit learner_cohort_lesson_path(cohort, lesson_item)
+    page.execute_script("localStorage.setItem('lesson-pos:#{cohort.id}:#{lesson_item.id}', JSON.stringify({ seconds: 17, at: Date.now() }))")
+
+    open_player
+    wait_until("did not resume from localStorage") { audio_property("currentTime") >= 17 }
+    expect(audio_property("currentTime")).to be < 30
+  end
+
   it "leaves the public lecture player without the learner controls" do
     scholar = create(:scholar)
     lecture = create(:lecture, scholar: scholar, video: nil).tap { |l| l.update!(domains: [ domain ]) }

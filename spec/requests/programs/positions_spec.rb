@@ -64,6 +64,28 @@ RSpec.describe "Learner listening positions", type: :request do
     expect(response).to have_http_status(:not_found)
   end
 
+  it "refuses a hidden transcript book and any other non-lesson item of the program" do
+    book = create(:program_item, :book, program: program, position: 2, hidden: true)
+    exam = create(:program_item, :exam, program: program, position: 3)
+    create(:cohort_slot, cohort: cohort, program_item: book, available_on: Date.new(2025, 11, 8))
+    create(:cohort_slot, cohort: cohort, program_item: exam, available_on: Date.new(2025, 11, 8),
+                         opens_at: riyadh.local(2025, 11, 8), closes_at: riyadh.local(2025, 11, 12, 22))
+
+    [ book, exam ].each do |item|
+      save(item, 10)
+      expect(response).to have_http_status(:not_found)
+    end
+    expect(LessonPosition.count).to eq(0)
+  end
+
+  it "saves nothing for a signed-out visitor" do
+    sign_out learner
+    save(lesson_item, 10)
+
+    expect(response).not_to have_http_status(:no_content)
+    expect(LessonPosition.count).to eq(0)
+  end
+
   it "refuses another learner's cohort" do
     other_cohort = create(:cohort, program: program, starts_on: Date.new(2025, 11, 8))
     create(:enrollment, cohort: other_cohort, domain: domain)
