@@ -5,6 +5,7 @@
 <% lesson = item.lesson %>
 <% matn = item.matn_book %>
 <% ticked = progress.ticked?(item) %>
+<% resume_at = progress.enrollment.lesson_positions.find_by(program_item: item)&.seconds.to_i %>
 <% following = progress.lesson_items.find { |lesson_item| lesson_item.position > item.position } %>
 <article id="today_lesson" class="card min-w-0 bg-base-100 border border-base-300 shadow-sm">
   <div class="card-body min-w-0 gap-4 p-4">
@@ -29,6 +30,11 @@
         <%= button_to learner_cohort_play_path(cohort, item.id), method: :get, form: { data: { turbo_stream: true }, class: "flex-1" },
               class: "btn btn-secondary w-full min-h-12", aria: { label: t("programs.today.listen_label", title: item.display_title) } do %>
           <%= icon "play", class: "size-5" %> <%= t("programs.today.listen") %>
+        <% end %>
+        <% if resume_at.positive? %>
+          <p id="today_resume" class="basis-full text-sm text-base-content/70 text-center">
+            <%= t("programs.player.resume_html", time: tag.span(format_duration(resume_at), dir: "ltr")) %>
+          </p>
         <% end %>
       <% end %>
       <% if lesson.youtube_url.present? %>

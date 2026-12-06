@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_06_180000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_06_200000) do
   create_table "action_logs", force: :cascade do |t|
     t.string "action"
     t.integer "actionable_id", null: false
@@ -324,6 +324,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_06_180000) do
     t.datetime "updated_at", null: false
     t.index ["enrollment_id", "program_item_id"], name: "index_lesson_completions_on_enrollment_id_and_program_item_id", unique: true
     t.index ["program_item_id"], name: "index_lesson_completions_on_program_item_id"
+  end
+
+  create_table "lesson_positions", force: :cascade do |t|
+    t.integer "enrollment_id", null: false
+    t.integer "program_item_id", null: false
+    t.integer "seconds", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["enrollment_id", "program_item_id"], name: "index_lesson_positions_on_enrollment_id_and_program_item_id", unique: true
+    t.index ["program_item_id"], name: "index_lesson_positions_on_program_item_id"
   end
 
   create_table "lessons", force: :cascade do |t|
@@ -659,6 +669,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_06_180000) do
   add_foreign_key "lectures", "scholars"
   add_foreign_key "lesson_completions", "enrollments"
   add_foreign_key "lesson_completions", "program_items"
+  add_foreign_key "lesson_positions", "enrollments", on_delete: :cascade
+  add_foreign_key "lesson_positions", "program_items", on_delete: :cascade
   add_foreign_key "lessons", "series"
   add_foreign_key "news", "scholars"
   add_foreign_key "program_items", "books"

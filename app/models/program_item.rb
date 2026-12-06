@@ -10,6 +10,7 @@ class ProgramItem < ApplicationRecord
   has_many :matn_lessons, class_name: "ProgramItem", foreign_key: :matn_item_id, inverse_of: :matn_item
   has_many :cohort_slots, dependent: :destroy
   has_many :lesson_completions, dependent: :restrict_with_error
+  has_many :lesson_positions, dependent: :delete_all
 
   enum :kind, { lesson: 0, book: 1, exam: 2 }
 
