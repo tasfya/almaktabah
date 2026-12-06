@@ -212,4 +212,3 @@ RSpec.describe "programs:apply_matn_pages", type: :task do
     expect(lesson1.reload.matn_page).to be_nil
   end
 end
-end
