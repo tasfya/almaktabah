@@ -1,5 +1,8 @@
 import { Controller } from "@hotwired/stimulus"
 
+const YOUTUBE_ORIGINS = ["https://www.youtube-nocookie.com", "https://www.youtube.com"]
+const PLAYING = 1
+
 export default class extends Controller {
   static targets = ["video", "youtubeIframe", "title", "videoContainer", "minimizeBtn"]
 
@@ -7,6 +10,66 @@ export default class extends Controller {
     this.setupMobileOptimizations()
     this.isMinimized = false
     this.stayAboveAudioPlayer()
+    this.syncWithAudioPlayer()
+  }
+
+  // A YouTube embed loaded with enablejsapi (the learner lesson video) and the
+  // site's audio pause each other, on whatever page the learner is: the audio
+  // starting sends the embed a pauseVideo command, and the embed starting to
+  // play dispatches floating-video:youtube-playing, which the learner player
+  // pauses on. Other embeds ignore the command and report no state.
+  syncWithAudioPlayer() {
+    this.onMediaPlay = (event) => {
+      if (event.target.closest?.("#audio-player")) this.youtubeCommand("pauseVideo")
+    }
+    this.onMessage = this.onMessage.bind(this)
+    document.addEventListener("play", this.onMediaPlay, true)
+    window.addEventListener("message", this.onMessage)
+  }
+
+  // Only a change into playing counts: a state report sent just before the
+  // embed handled a pauseVideo must not pause the audio that caused it.
+  onMessage(event) {
+    if (!YOUTUBE_ORIGINS.includes(event.origin) || event.source !== this.youtubeIframeTarget.contentWindow) return
+
+    let data
+    try { data = typeof event.data === "string" ? JSON.parse(event.data) : event.data } catch { return }
+    this.youtubeAnswered = true
+    const state = data?.event === "onStateChange" ? data.info : data?.info?.playerState
+    if (state === undefined) return
+
+    if (state === PLAYING && !this.youtubePlaying) this.dispatch("youtube-playing", { target: window })
+    this.youtubePlaying = state === PLAYING
+  }
+
+  // The embed starts reporting its state once it hears "listening", which it
+  // only does when its player is ready: ask until it answers.
+  listenToYouTube() {
+    this.stopListening()
+    this.youtubeAnswered = false
+    this.youtubePlaying = false
+    let tries = 0
+    this.listenTimer = setInterval(() => {
+      if (this.youtubeAnswered || ++tries > 40) return this.stopListening()
+      this.youtubePost({ event: "listening", id: "floating-video", channel: "widget" })
+    }, 250)
+  }
+
+  stopListening() {
+    clearInterval(this.listenTimer)
+    this.listenTimer = null
+  }
+
+  youtubeCommand(func) {
+    if (this.youtubeIframeTarget.getAttribute("src")) this.youtubePost({ event: "command", func, args: [] })
+  }
+
+  youtubePost(message) {
+    try {
+      this.youtubeIframeTarget.contentWindow?.postMessage(JSON.stringify(message), "*")
+    } catch (error) {
+      console.warn("YouTube embed unreachable:", error)
+    }
   }
 
   // Both players are fixed to the bottom of the screen: keep the video clear
@@ -60,6 +123,8 @@ export default class extends Controller {
 
     this.youtubeIframeTarget.src = youtubeUrl
     this.youtubeIframeTarget.classList.remove("hidden")
+    if (youtubeUrl.includes("enablejsapi=1")) this.listenToYouTube()
+    else this.stopListening()
 
     this.titleTarget.textContent = videoTitle
     this.show()
@@ -127,6 +192,7 @@ export default class extends Controller {
       this.videoTarget.pause()
     }
     this.videoTarget.classList.add("hidden")
+    this.stopListening()
     this.youtubeIframeTarget.src = ""
     this.youtubeIframeTarget.classList.add("hidden")
   }
@@ -137,6 +203,9 @@ export default class extends Controller {
 
   disconnect() {
     this.audioObserver?.disconnect()
+    this.stopListening()
+    document.removeEventListener("play", this.onMediaPlay, true)
+    window.removeEventListener("message", this.onMessage)
     window.removeEventListener("orientationchange", this.adjustForMobile)
   }
 }

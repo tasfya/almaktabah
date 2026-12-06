@@ -129,9 +129,32 @@ RSpec.describe "Learner watch mode", type: :system, js: true do
     start_listening
     wait_until("video not paused") { embed_messages.any? { _1["func"] == "pauseVideo" } }
 
-    embed_frame.evaluate('() => parent.postMessage(JSON.stringify({ event: "onStateChange", info: 1 }), "*")')
+    report_state = ->(message) { embed_frame.evaluate("() => parent.postMessage(JSON.stringify(#{message}), '*')") }
+    report_state.call('{ event: "onStateChange", info: 1 }')
     wait_until("audio not paused") { !audio_playing? }
-    expect(audio_playing?).to be(false)
+
+    # A report the embed sent before it handled the pause is not a new start.
+    page.execute_script("document.querySelector('#audio-player audio').play()")
+    wait_until("audio did not restart") { audio_playing? }
+    report_state.call('{ event: "infoDelivery", info: { playerState: 1 } }')
+    sleep 0.3
+    expect(audio_playing?).to be(true)
+  end
+
+  it "pauses the video from any learner page, after the lesson screen is gone" do
+    visit learner_cohort_lesson_path(cohort, video_lesson)
+    record_embed_messages
+    choose I18n.t("programs.today.mode_watch"), allow_label_click: true
+    find("button[aria-label='#{I18n.t("programs.today.watch_label", title: "شرح كتاب التوحيد ١")}']").click
+    wait_until("embed not listened to") { embed_messages.any? { _1["event"] == "listening" } }
+
+    click_link I18n.t("programs.dashboard.open_cohort")
+    expect(page).to have_no_css("#today_lesson")
+    find("form[action='#{learner_cohort_play_path(cohort, audio_lesson.id)}'] button").click
+    expect(page).to have_css("#lesson_player_controls")
+
+    wait_until("video not paused") { embed_messages.any? { _1["func"] == "pauseVideo" } }
+    expect(page).to have_css("#floating-video-player:not(.hidden)")
   end
 
   it "keeps the video through the matn reader, with the page controls clear of it" do

@@ -1,7 +1,7 @@
 <%# locals: (item:, progress:, cohort:) %>
 <% position = progress.enrollment.lesson_positions.find_by(program_item: item) %>
 <div data-controller="lesson-player"
-     data-action="lesson-mode:watch-started@window->lesson-player#pause"
+     data-action="lesson-mode:watch-started@window->lesson-player#pause floating-video:youtube-playing@window->lesson-player#pause"
      data-lesson-player-position-url-value="<%= learner_cohort_position_path(cohort, item.id) %>"
      data-lesson-player-start-at-value="<%= position&.seconds.to_i %>"
      data-lesson-player-saved-at-value="<%= position ? (position.updated_at.to_f * 1000).to_i : 0 %>"
