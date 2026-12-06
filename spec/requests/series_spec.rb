@@ -141,6 +141,12 @@ RSpec.describe "Series", type: :request do
       expect(nav).not_to include("gap")
     end
 
+    it "shows the current page number, unlinked" do
+      get series_path(scholar, published_series, page: 2)
+
+      expect(html.at_css("nav[aria-label='Pagination'] [aria-current='page']")&.text&.strip).to eq("2")
+    end
+
     it "gives later pages their own canonical URL and title" do
       get series_path(scholar, published_series, page: 2)
 
