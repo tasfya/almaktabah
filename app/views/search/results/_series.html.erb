@@ -21,7 +21,9 @@
         </div>
       </div>
     <% end %>
-    <% if series.description.present? %>
+    <% if series.snippet %>
+      <p class="text-sm line-clamp-3" data-search-snippet><%= sanitize(series.snippet, tags: %w[mark]) %></p>
+    <% elsif series.description.present? %>
       <p class="text-sm line-clamp-3"><%= plain_excerpt(series.description, length: 150) %></p>
     <% end %>
   </div>

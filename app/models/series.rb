@@ -47,6 +47,19 @@ class Series < ApplicationRecord
             Rails.application.routes.url_helpers.series_path(scholar, self)
         end
 
+        attribute :title_stem do
+          TypesenseSearch::ArabicText.stem(title)
+        end
+        attribute :scholar_stem do
+          TypesenseSearch::ArabicText.stem(scholar.name)
+        end
+        attribute :text_stem do
+          TypesenseSearch::ArabicText.stem(description)
+        end
+        attribute :rank_boost do
+          TypesenseSearch::Schema::RANK_BOOST.fetch("Series")
+        end
+
         predefined_fields [
             { "name" => "title", "type" => "string", "locale" => "ar" },
             { "name" => "description", "type" => "string", "locale" => "ar" },
@@ -61,7 +74,9 @@ class Series < ApplicationRecord
             { "name" => "domain_ids", "type" => "int32[]", "facet" => true },
             { "name" => "created_at_ts", "type" => "int64" },
             { "name" => "url", "type" => "string" }
-        ]
+        ] + TypesenseSearch::Schema.predefined_fields
+
+        metadata TypesenseSearch::Schema::METADATA
 
         symbols_to_index [ "-", "_" ]
         token_separators [ "-", "_" ]

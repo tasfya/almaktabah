@@ -24,7 +24,42 @@ RSpec.describe TypesenseSearch::MixedSearchService, type: :service do
 
   before do
     allow(TypesenseSearch::Client).to receive(:multi_search).and_return(mock_multi_search)
+    allow(TypesenseSearch::Schema).to receive(:current?).and_return(false)
   end
+
+  context "with the current schema" do
+    let(:hit) { { "document" => { "id" => "1", "title" => "الصلاة", "content_type" => "lecture" }, "highlights" => [] } }
+
+    before { allow(TypesenseSearch::Schema).to receive(:current?).and_return(true) }
+
+    it "sends the stemmed query, strict, to the stem fields, and stops when it matches" do
+      allow(mock_multi_search).to receive(:perform).and_return({ "found" => 1, "hits" => [ hit ] }, empty_facets_response)
+
+      result = described_class.new(query: "والصلاة").call
+
+      expect(mock_multi_search).to have_received(:perform).twice
+      expect(mock_multi_search).to have_received(:perform).with(
+        hash_including(searches: include(hash_including("collection" => "Lecture", "query_by" => "title_stem,scholar_stem,text_stem,transcript_stem", "num_typos" => 0, "drop_tokens_threshold" => 0))),
+        hash_including("q" => "صلاه", "sort_by" => "_text_match:desc,rank_boost:desc")
+      )
+      expect(result.grouped_hits[:mixed].first.highlighted_title).to eq("<mark>الصلاة</mark>")
+    end
+
+    it "relaxes typos and words only when the strict pass finds nothing anywhere" do
+      calls = []
+      responses = [ empty_union_response, { "found" => 1, "hits" => [ hit ] }, empty_facets_response ]
+      allow(mock_multi_search).to receive(:perform) { |*args| calls << args; responses.shift }
+
+      result = described_class.new(query: "الصلاه الكثيره").call
+
+      relaxed_union, relaxed_facets = calls.drop(1).map(&:first)
+      expect(calls.first.first[:searches]).to all(include("num_typos" => 0))
+      expect(relaxed_union[:searches]).to all(include("num_typos" => 2, "drop_tokens_threshold" => 1))
+      expect(relaxed_facets[:searches]).to all(include("num_typos" => 2))
+      expect(result.total_found).to eq(1)
+    end
+  end
+
 
   describe "#call" do
     context "with empty results" do

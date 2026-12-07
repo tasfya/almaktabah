@@ -57,6 +57,19 @@ class Book < ApplicationRecord
     end
 
     # Predefined fields with Arabic locale
+    attribute :title_stem do
+      TypesenseSearch::ArabicText.stem(title)
+    end
+    attribute :scholar_stem do
+      TypesenseSearch::ArabicText.stem(scholar.name)
+    end
+    attribute :text_stem do
+      TypesenseSearch::ArabicText.stem(description)
+    end
+    attribute :rank_boost do
+      TypesenseSearch::Schema::RANK_BOOST.fetch("Book")
+    end
+
     predefined_fields [
       { "name" => "title", "type" => "string", "locale" => "ar" },
       { "name" => "description", "type" => "string", "locale" => "ar" },
@@ -71,7 +84,9 @@ class Book < ApplicationRecord
       { "name" => "created_at_ts", "type" => "int64" },
       { "name" => "thumbnail_url", "type" => "string", "optional" => true },
       { "name" => "url", "type" => "string" }
-    ]
+    ] + TypesenseSearch::Schema.predefined_fields
+
+    metadata TypesenseSearch::Schema::METADATA
 
     # Arabic language optimizations
     symbols_to_index [ "-", "_" ]

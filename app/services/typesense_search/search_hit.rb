@@ -3,11 +3,13 @@
 module TypesenseSearch
   class SearchHit
     attr_reader :highlights, :content_type
+    attr_accessor :snippet
 
-    def initialize(hit_data, content_type)
+    def initialize(hit_data, content_type, highlighter: nil)
       @document = hit_data["document"] || {}
       @highlights = hit_data["highlights"] || []
       @content_type = content_type
+      @highlighter = highlighter
     end
 
     def id = @document["id"]
@@ -26,11 +28,18 @@ module TypesenseSearch
     def lesson_count = @document["lesson_count"]
     def url = @document["url"]
 
+    def summary_text = @document["description"].to_s
+    def body_text = @document["content_text"].to_s
+
     def highlighted_title
+      return @highlighter.mark(title) if @highlighter&.match?(title)
+
       find_highlight("title") || find_highlight("name") || title
     end
 
     def highlighted_description
+      return @highlighter.mark(description) if @highlighter&.match?(description.to_s)
+
       find_highlight("description") || find_highlight("content_text") || description
     end
 

@@ -39,6 +39,7 @@ module TypesenseIntegration
       nil
     end
     MODELS.each { |model| model.instance_variable_set(:@typesense_indexes, {}) }
+    TypesenseSearch::Schema.reset!
   end
 
   # The app's 2s request timeout suits page requests, but this harness deletes

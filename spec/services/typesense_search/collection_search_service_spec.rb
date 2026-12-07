@@ -20,7 +20,38 @@ RSpec.describe TypesenseSearch::CollectionSearchService, type: :service do
 
   before do
     allow(TypesenseSearch::Client).to receive(:multi_search).and_return(mock_multi_search)
+    allow(TypesenseSearch::Schema).to receive(:current?).and_return(false)
   end
+
+  context "with the current schema" do
+    before { allow(TypesenseSearch::Schema).to receive(:current?).and_return(true) }
+
+    it "runs a strict pass, then a relaxed one when it finds nothing" do
+      allow(mock_multi_search).to receive(:perform).and_return(empty_response)
+
+      described_class.new(collection: "fatwa", query: "الأسماء").call
+
+      expect(mock_multi_search).to have_received(:perform).with(
+        { searches: [ hash_including("query_by" => "title_stem,scholar_stem,text_stem", "num_typos" => 0) ] },
+        hash_including("q" => "اسماء")
+      )
+      expect(mock_multi_search).to have_received(:perform).with(
+        { searches: [ hash_including("num_typos" => 2, "drop_tokens_threshold" => 1) ] }, anything
+      )
+    end
+
+    it "browses newest first on the legacy fields without a query" do
+      allow(mock_multi_search).to receive(:perform).and_return(empty_response)
+
+      described_class.new(collection: "fatwa").call
+
+      expect(mock_multi_search).to have_received(:perform).once.with(
+        { searches: [ hash_including("query_by" => "title,content_text,scholar_name") ] },
+        hash_including("q" => "*", "sort_by" => "created_at_ts:desc")
+      )
+    end
+  end
+
 
   describe "#call" do
     context "with browse mode (no query)" do
