@@ -47,7 +47,7 @@ module TelegramImport
 
       match = ROW.match(line) or return
       title = TextCleaner.clean(match[:title])
-      return :placeholder unless title.match?(/\p{L}/)
+      return :placeholder if title.match?(/\A[-–]\z/)
 
       dates = match[:dates].delete(" ").split(/[-–]/).map { |d| d.split("/").map(&:to_i) }
       exam?(title) ? exam_row(title, dates) : lesson_row(title, dates.first)
@@ -71,8 +71,7 @@ module TelegramImport
       raise Error, "exam row matches no text: #{title}" if keys.empty?
 
       first, last = pairs.reverse.map { |month, day| date(month, day) }
-      range = TextCleaner.numbers(title).minmax if TextCleaner.numbers(title).size == 2
-      { "kind" => "exam", "title" => title, "text_keys" => keys, "range" => range,
+      { "kind" => "exam", "title" => title, "text_keys" => keys, "range" => range(title),
         "opens_on" => first, "closes_on" => last || first }
     end
 
@@ -80,6 +79,12 @@ module TelegramImport
     def continue_exam(row, line)
       row["title"] = "#{row['title']} #{TextCleaner.clean(line)}"
       row["text_keys"] = text_keys(row["title"])
+      row["range"] = range(row["title"])
+    end
+
+    def range(title)
+      numbers = TextCleaner.numbers(title)
+      numbers.minmax if numbers.size == 2
     end
 
     def text_keys(title)
