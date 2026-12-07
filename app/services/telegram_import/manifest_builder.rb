@@ -90,15 +90,17 @@ module TelegramImport
     end
 
     def lesson_triplets
-      @messages.each_with_index.filter_map do |message, index|
+      triplets = @messages.each_with_index.filter_map do |message, index|
         caption = TextCleaner.clean(message["text"])
         next unless message["file"].to_s.empty? && caption.match?(lesson_caption) && caption.length < 150
 
         key = text_key_for(caption) or next
         following = @messages[index + 1, 3].select { _1["id"] - message["id"] <= 4 }
                                             .take_while { !TextCleaner.clean(_1["text"]).match?(lesson_caption) }
-        audio = following.find { _1["file"].to_s.downcase.end_with?(".mp3") && _1["id"] - message["id"] <= 3 }
-        video_id = following.lazy.map { VideoId.extract(_1["text"]) }.find(&:itself)
+        override = lesson_overrides.fetch(message["id"], {})
+        audio = override_audio(override["audio_message_id"]) ||
+                following.find { _1["file"].to_s.downcase.end_with?(".mp3") && _1["id"] - message["id"] <= 3 }
+        video_id = override["video_id"] || following.lazy.map { VideoId.extract(_1["text"]) }.find(&:itself)
         next unless audio && video_id
 
         {
@@ -112,6 +114,24 @@ module TelegramImport
           "posted_on" => local_time(message["date"]).to_date.iso8601
         }
       end
+      unused = lesson_overrides.keys - triplets.map { _1["message_id"] }
+      raise Error, "lesson_overrides #{unused.join(', ')}: not a lesson caption" if unused.any?
+
+      triplets
+    end
+
+    # `lesson_overrides: {<caption message id>: {audio_message_id:, video_id:}}`
+    # names a lesson's MP3 or YouTube id when the channel posted it out of the
+    # caption → MP3 → link order.
+    def lesson_overrides = @config["lesson_overrides"] || {}
+
+    def override_audio(message_id)
+      return unless message_id
+
+      audio = @messages.find { _1["id"] == message_id }
+      raise Error, "lesson_overrides audio #{message_id} is not an MP3" unless audio && audio["file"].to_s.downcase.end_with?(".mp3")
+
+      audio
     end
 
     # The number in parentheses, «(5)», when the caption has one: a caption
@@ -253,7 +273,7 @@ module TelegramImport
       @messages.filter_map do |message|
         text = TextCleaner.clean(message["text"])
         next unless current?(message["id"]) && text.match?(/\A(ال)?اختبار/) && text.include?("docs.google.com")
-        raise Error, "exam post #{message['id']} does not close at 22:00 (العاشرة مساء)" unless text.include?("العاشرة مساء")
+        raise Error, "exam post #{message['id']} does not close at 22:00 (العاشرة مساء or ليلا)" unless text.match?(/العاشرة (مساء|ليلا)/)
 
         day, month, year = TextCleaner.latin_digits(text)[%r{الموافق\s*(\d+\s*/\s*\d+\s*/\s*\d{4})}, 1]
                             &.split("/")&.map(&:to_i)

@@ -81,6 +81,20 @@ RSpec.describe TelegramImport::ManifestBuilder do
       expect { manifest }.to raise_error(described_class::Error, "no complete recording for: qawaid 2")
     end
 
+    it "reads «العاشرة ليلا» in an exam post as closing at 22:00" do
+      post = export["messages"].find { _1["id"] == 124 }
+      post["text"] = post["text"].sub("العاشرة مساء", "العاشرة ليلا")
+
+      expect(exams.first).to include("window_source" => "announced", "closes_at" => "2025-11-25T22:00:00+03:00")
+    end
+
+    it "raises when an exam post closes at another hour" do
+      post = export["messages"].find { _1["id"] == 124 }
+      post["text"] = post["text"].sub("العاشرة مساء", "التاسعة مساء")
+
+      expect { manifest }.to raise_error(described_class::Error, /exam post 124 does not close at 22:00/)
+    end
+
     it "raises when an exam post does not open on the PDF's date" do
       export["messages"].find { _1["id"] == 124 }["date"] = Time.new(2025, 11, 26, 12, 0, 0, "+03:00").to_i
 
@@ -92,7 +106,7 @@ RSpec.describe TelegramImport::ManifestBuilder do
     let(:export) { JSON.parse(file_fixture("telegram_import/export_sample.json").read) }
     let(:config) { YAML.load_file(file_fixture("telegram_import/config.yml")) }
     let(:export_path) { Rails.root.join("tmp/telegram_import_export_#{Process.pid}.json").to_s }
-    let(:config_path) { Rails.root.join("tmp/telegram_import_config_#{Process.pid}.yml").to_s }
+    let(:config_path) { Rails.root.join("tmp/telegram_import_config_#{Process.pid}_#{SecureRandom.hex(4)}.yml").to_s }
     let(:manifest) do
       File.write(export_path, JSON.dump(export))
       File.write(config_path, config.to_yaml)
@@ -123,6 +137,30 @@ RSpec.describe TelegramImport::ManifestBuilder do
       message(107)["text"] = "شرح القواعد الأربع (1)\nمن قوله: الأولى 21-12-1435"
 
       expect(texts["qawaid"]["lessons"].first).to include("n" => 1, "title" => "شرح القواعد الأربع (1) من قوله: الأولى 21-12-1435")
+    end
+
+    it "takes a lesson's MP3 and video id from lesson_overrides when they are posted out of order" do
+      message(110).merge!("text" => "", "file" => "002.mp3")
+      message(111).merge!("text" => "شرح القواعد الأربع (2)", "file" => "")
+      message(112)["text"] = "انتهى الدرس"
+      expect { manifest }.to raise_error(described_class::Error, "no complete recording for: qawaid 2")
+
+      config["lesson_overrides"] = { 111 => { "audio_message_id" => 110, "video_id" => "AAAAAAAAAA9" } }
+      expect(texts["qawaid"]["lessons"].second).to include(
+        "n" => 2, "message_id" => 111, "audio_message_id" => 110, "audio_file" => "002.mp3", "video_id" => "AAAAAAAAAA9"
+      )
+    end
+
+    it "raises when a lesson_overrides key is not a lesson caption" do
+      config["lesson_overrides"] = { 108 => { "video_id" => "AAAAAAAAAA9" } }
+
+      expect { manifest }.to raise_error(described_class::Error, "lesson_overrides 108: not a lesson caption")
+    end
+
+    it "raises when a lesson_overrides audio is not an MP3" do
+      config["lesson_overrides"] = { 110 => { "audio_message_id" => 112 } }
+
+      expect { manifest }.to raise_error(described_class::Error, "lesson_overrides audio 112 is not an MP3")
     end
 
     it "takes a captionless matn named by matn_message_id, and none for matn: false" do
@@ -166,7 +204,7 @@ RSpec.describe TelegramImport::ManifestBuilder do
     let(:config_path) do
       config = YAML.load_file(file_fixture("telegram_import/config.yml"))
       config["texts"][1]["expected_lessons"] = 5
-      Rails.root.join("tmp/telegram_import_config_#{Process.pid}.yml").tap { File.write(_1, config.to_yaml) }.to_s
+      Rails.root.join("tmp/telegram_import_config_#{Process.pid}_#{SecureRandom.hex(4)}.yml").tap { File.write(_1, config.to_yaml) }.to_s
     end
 
     after { FileUtils.rm_f(config_path) }
