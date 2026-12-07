@@ -1,0 +1,113 @@
+# Text definitions for the دراسة العقيدة - المستوى الثالث program in
+# t.me/mton_aqeda3. The channel has run the program twice: 1442 (messages 5–669)
+# and 1445 (messages 682–1345, ending with the certificate posts). The 1445
+# cycle is the newest and complete.
+# `caption` is a regex matched against channel captions and PDF names;
+# `schedule` is matched against schedule PDF rows after TelegramImport::ArabicFold.
+source: t.me/mton_aqeda3
+scholar_id: 4
+cycle_start_message_id: 682
+cycle_end_message_id: 1345
+previous_cycle_start_message_id: 5
+schedule_start_year: 2023
+# The exam on كتاب الإيمان (post 922) went out three days after the schedule's date.
+exam_date_tolerance_days: 3
+# The first two texts are captioned «مقدمات في …» and «مدخل لدراسات …», without «شرح».
+lesson_caption: \A(شرح|مقدمات|مدخل)
+# عقيدة عبد الغني has no «تفريغ» PDFs: its transcript is the printed شرح book
+# «تذكرة المؤتسي» (433 pages), posted six times as the same file. 833, the last
+# copy, covers the whole text; 770, 784, 797, 810 and 823 are its reposts.
+transcript_caption: تفريغ|تذكرة المؤتسي
+skip_messages: [770, 784, 797, 810, 823]
+tight_lesson_numbers: true
+# The تجريد التوحيد matn (918) was posted without a caption.
+title_overrides:
+  918: متن تجريد التوحيد المفيد
+program:
+  title: برنامج العقيدة المستوى الثالث
+  description: |-
+    برنامج علمي في العقيدة (المستوى الثالث)، يدرس فيه الطالب: مقدمات في دراسة التوحيد والإيمان، ومدخلا لدراسات العقيدة الإسلامية، والرسالة التبوكية، وعقيدة الحافظ عبد الغني المقدسي، وسلم الوصول إلى علم الأصول، وكتاب الإيمان لابن أبي شيبة، وتجريد التوحيد المفيد، وكتاب النعوت للنسائي، والعبودية، والفتوى الحموية الكبرى، والعقيدة الطحاوية، من خلال شروح الشيخ عبد الرزاق بن عبد المحسن البدر.
+  cohort_key: "1448"
+  cohort_name: ١٤٤٨
+  time_zone: Asia/Riyadh
+texts:
+  # Neither cycle posted a matn for the first two texts.
+  - key: muqaddimat
+    title: مقدمات في دراسة التوحيد والإيمان
+    caption: مقدمات في دراسة التوحيد
+    schedule: مقدمات
+    expected_lessons: 6
+    matn: false
+    series_title: مقدمات في دراسة التوحيد والإيمان — برنامج العقيدة المستوى الثالث
+  - key: madkhal
+    title: مدخل لدراسات العقيدة الإسلامية
+    caption: مدخل لدراس
+    schedule: مدخل لدراسات
+    expected_lessons: 4
+    matn: false
+    series_title: مدخل لدراسات العقيدة الإسلامية — برنامج العقيدة المستوى الثالث
+  - key: tabukiya
+    title: الرسالة التبوكية (زاد المهاجر إلى ربه)
+    caption: التبوكية
+    schedule: التبوكية
+    expected_lessons: 11
+    matn_author_name: محمد بن أبي بكر ابن قيم الجوزية
+    series_title: شرح الرسالة التبوكية — برنامج العقيدة المستوى الثالث
+  - key: maqdisi
+    title: عقيدة الحافظ عبد الغني المقدسي
+    caption: عبد الغني
+    schedule: عبد الغني
+    expected_lessons: 22
+    matn_author_name: عبد الغني بن عبد الواحد المقدسي
+    series_title: شرح عقيدة الحافظ عبد الغني المقدسي — برنامج العقيدة المستوى الثالث
+  - key: sullam
+    title: منظومة سلم الوصول إلى علم الأصول
+    caption: سلم الوصول
+    schedule: سلم الوصول
+    expected_lessons: 12
+    matn_message_id: 835
+    matn_author_id: 258
+    series_title: شرح سلم الوصول إلى علم الأصول — برنامج العقيدة المستوى الثالث
+  - key: iman
+    title: كتاب الإيمان لابن أبي شيبة
+    caption: أبي شيبة
+    schedule: أبي شيبة
+    expected_lessons: 12
+    matn_author_name: عبد الله بن محمد بن أبي شيبة
+    series_title: شرح كتاب الإيمان لابن أبي شيبة — برنامج العقيدة المستوى الثالث
+  - key: tajrid
+    title: تجريد التوحيد المفيد
+    caption: تجريد التوحيد
+    schedule: تجريد التوحيد
+    expected_lessons: 14
+    matn_message_id: 918
+    matn_author_name: أحمد بن علي المقريزي
+    series_title: شرح تجريد التوحيد المفيد — برنامج العقيدة المستوى الثالث
+  - key: nuut
+    title: كتاب النعوت للنسائي
+    caption: النعوت
+    schedule: النعوت
+    expected_lessons: 27
+    matn_author_name: أحمد بن شعيب النسائي
+    series_title: شرح كتاب النعوت للنسائي — برنامج العقيدة المستوى الثالث
+  - key: ubudiya
+    title: العبودية
+    caption: العبودية
+    schedule: العبودية
+    expected_lessons: 20
+    matn_author_name: أحمد بن عبد الحليم ابن تيمية
+    series_title: شرح كتاب العبودية — برنامج العقيدة المستوى الثالث
+  - key: hamawiya
+    title: الفتوى الحموية الكبرى
+    caption: الحموية
+    schedule: الحموية
+    expected_lessons: 37
+    matn_author_name: أحمد بن عبد الحليم ابن تيمية
+    series_title: شرح الفتوى الحموية الكبرى — برنامج العقيدة المستوى الثالث
+  - key: tahawiya
+    title: العقيدة الطحاوية
+    caption: الطحاوية
+    schedule: الطحاوية
+    expected_lessons: 22
+    matn_author_name: أحمد بن محمد الطحاوي
+    series_title: شرح العقيدة الطحاوية — برنامج العقيدة المستوى الثالث

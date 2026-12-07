@@ -1,0 +1,3556 @@
+{
+  "source": "t.me/mton_aqeda3",
+  "scholar_id": 4,
+  "matn_author_name": null,
+  "program": {
+    "title": "برنامج العقيدة المستوى الثالث",
+    "description": "برنامج علمي في العقيدة (المستوى الثالث)، يدرس فيه الطالب: مقدمات في دراسة التوحيد والإيمان، ومدخلا لدراسات العقيدة الإسلامية، والرسالة التبوكية، وعقيدة الحافظ عبد الغني المقدسي، وسلم الوصول إلى علم الأصول، وكتاب الإيمان لابن أبي شيبة، وتجريد التوحيد المفيد، وكتاب النعوت للنسائي، والعبودية، والفتوى الحموية الكبرى، والعقيدة الطحاوية، من خلال شروح الشيخ عبد الرزاق بن عبد المحسن البدر.",
+    "cohort_key": "1448",
+    "cohort_name": "١٤٤٨",
+    "time_zone": "Asia/Riyadh"
+  },
+  "export_last_message_id": 1353,
+  "texts": [
+    {
+      "key": "muqaddimat",
+      "title": "مقدمات في دراسة التوحيد والإيمان",
+      "series_title": "مقدمات في دراسة التوحيد والإيمان — برنامج العقيدة المستوى الثالث",
+      "matn": null,
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 685,
+          "audio_message_id": 686,
+          "audio_file": "01.mp3",
+          "video_id": "vzQMR1nbM9I",
+          "title": "مقدمات في دراسة التوحيد و الإيمان (1)",
+          "posted_on": "2023-07-22"
+        },
+        {
+          "n": 2,
+          "message_id": 688,
+          "audio_message_id": 689,
+          "audio_file": "02.mp3",
+          "video_id": "lOS1sQ9ODD0",
+          "title": "مقدمات في دراسة التوحيد و الإيمان (2)",
+          "posted_on": "2023-07-23"
+        },
+        {
+          "n": 3,
+          "message_id": 691,
+          "audio_message_id": 692,
+          "audio_file": "03.mp3",
+          "video_id": "u-hqhOU77Ko",
+          "title": "مقدمات في دراسة التوحيد و الإيمان (3)",
+          "posted_on": "2023-07-24"
+        },
+        {
+          "n": 4,
+          "message_id": 694,
+          "audio_message_id": 695,
+          "audio_file": "04.mp3",
+          "video_id": "oRd0PO6dG04",
+          "title": "مقدمات في دراسة التوحيد و الإيمان (4)",
+          "posted_on": "2023-07-25"
+        },
+        {
+          "n": 5,
+          "message_id": 698,
+          "audio_message_id": 699,
+          "audio_file": "05.mp3",
+          "video_id": "x6qBBOhhArY",
+          "title": "مقدمات في دراسة التوحيد و الإيمان (5)",
+          "posted_on": "2023-07-29"
+        },
+        {
+          "n": 6,
+          "message_id": 701,
+          "audio_message_id": 702,
+          "audio_file": "06.mp3",
+          "video_id": "xDO9DNIQPhw",
+          "title": "مقدمات في دراسة التوحيد و الإيمان (6)",
+          "posted_on": "2023-07-30"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 697,
+          "file": "تفريغ_مقدمات_في_دراسة_التوحيد_و_الإيمان_1_4.pdf",
+          "title": "تفريغ مقدمات في دراسة التوحيد و الإيمان 1-4",
+          "from": 1,
+          "to": 4
+        },
+        {
+          "message_id": 704,
+          "file": "تفريغ_مقدمات_في_دراسة_التوحيد_و_الإيمان_5_6.pdf",
+          "title": "تفريغ مقدمات في دراسة التوحيد و الإيمان 5-6",
+          "from": 5,
+          "to": 6
+        }
+      ]
+    },
+    {
+      "key": "madkhal",
+      "title": "مدخل لدراسات العقيدة الإسلامية",
+      "series_title": "مدخل لدراسات العقيدة الإسلامية — برنامج العقيدة المستوى الثالث",
+      "matn": null,
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 705,
+          "audio_message_id": 706,
+          "audio_file": "01.mp3",
+          "video_id": "lH92XwsCMGI",
+          "title": "مدخل لدراسات العقيدة الإسلامية (1)",
+          "posted_on": "2023-07-31"
+        },
+        {
+          "n": 2,
+          "message_id": 708,
+          "audio_message_id": 709,
+          "audio_file": "02.mp3",
+          "video_id": "taQbyuuLswQ",
+          "title": "مدخل لدراسات العقيدة الإسلامية (2)",
+          "posted_on": "2023-08-01"
+        },
+        {
+          "n": 3,
+          "message_id": 712,
+          "audio_message_id": 713,
+          "audio_file": "03.mp3",
+          "video_id": "0zr8blaXFMc",
+          "title": "مدخل لدراسات العقيدة الإسلامية (3)",
+          "posted_on": "2023-08-05"
+        },
+        {
+          "n": 4,
+          "message_id": 715,
+          "audio_message_id": 716,
+          "audio_file": "04.mp3",
+          "video_id": "wTMDmlXBkbA",
+          "title": "مدخل لدراسات العقيدة الإسلامية (4)",
+          "posted_on": "2023-08-06"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 711,
+          "file": "تفريغ_مدخل_لدراسة_العقيدة_الإسلامية_1_2.pdf",
+          "title": "تفريغ مدخل لدراسة العقيدة الإسلامية 1-2",
+          "from": 1,
+          "to": 2
+        },
+        {
+          "message_id": 718,
+          "file": "تفريغ_مدخل_لدراسة_العقيدة_الإسلامية_3_4.pdf",
+          "title": "تفريغ مدخل لدراسة العقيدة الإسلامية 3-4",
+          "from": 3,
+          "to": 4
+        }
+      ]
+    },
+    {
+      "key": "tabukiya",
+      "title": "الرسالة التبوكية (زاد المهاجر إلى ربه)",
+      "series_title": "شرح الرسالة التبوكية — برنامج العقيدة المستوى الثالث",
+      "matn_author_name": "محمد بن أبي بكر ابن قيم الجوزية",
+      "matn": {
+        "message_id": 719,
+        "file": "الرسالة_التبوكية_زاد_المهاجر_إلى_ربه.pdf",
+        "title": "متن الرسالة التبوكية (زاد المهاجر إلى ربه) لابن القيم رحمه الله"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 720,
+          "audio_message_id": 721,
+          "audio_file": "01.mp3",
+          "video_id": "lPusUCpZ8yI",
+          "title": "شرح الرسالة التبوكية لابن القيم (1)",
+          "posted_on": "2023-08-07"
+        },
+        {
+          "n": 2,
+          "message_id": 723,
+          "audio_message_id": 724,
+          "audio_file": "02.mp3",
+          "video_id": "j1HIq8UesWc",
+          "title": "شرح الرسالة التبوكية لابن القيم (2)",
+          "posted_on": "2023-08-08"
+        },
+        {
+          "n": 3,
+          "message_id": 729,
+          "audio_message_id": 730,
+          "audio_file": "03.mp3",
+          "video_id": "GhjHowff0T8",
+          "title": "شرح الرسالة التبوكية لابن القيم (3)",
+          "posted_on": "2023-08-12"
+        },
+        {
+          "n": 4,
+          "message_id": 732,
+          "audio_message_id": 733,
+          "audio_file": "04.mp3",
+          "video_id": "bfzZ9rBnop8",
+          "title": "شرح الرسالة التبوكية لابن القيم (4)",
+          "posted_on": "2023-08-13"
+        },
+        {
+          "n": 5,
+          "message_id": 735,
+          "audio_message_id": 736,
+          "audio_file": "05.mp3",
+          "video_id": "ofMOmzMKYLQ",
+          "title": "شرح الرسالة التبوكية لابن القيم (5)",
+          "posted_on": "2023-08-14"
+        },
+        {
+          "n": 6,
+          "message_id": 738,
+          "audio_message_id": 739,
+          "audio_file": "06.mp3",
+          "video_id": "Gz3BW17jp9s",
+          "title": "شرح الرسالة التبوكية لابن القيم (6)",
+          "posted_on": "2023-08-15"
+        },
+        {
+          "n": 7,
+          "message_id": 743,
+          "audio_message_id": 744,
+          "audio_file": "07.mp3",
+          "video_id": "n9boYgRAyeQ",
+          "title": "شرح الرسالة التبوكية لابن القيم (7)",
+          "posted_on": "2023-08-19"
+        },
+        {
+          "n": 8,
+          "message_id": 746,
+          "audio_message_id": 747,
+          "audio_file": "08.mp3",
+          "video_id": "d7kseveWkM8",
+          "title": "شرح الرسالة التبوكية لابن القيم (8)",
+          "posted_on": "2023-08-20"
+        },
+        {
+          "n": 9,
+          "message_id": 749,
+          "audio_message_id": 750,
+          "audio_file": "09.mp3",
+          "video_id": "1shYZqqJT9c",
+          "title": "شرح الرسالة التبوكية لابن القيم (9)",
+          "posted_on": "2023-08-21"
+        },
+        {
+          "n": 10,
+          "message_id": 752,
+          "audio_message_id": 753,
+          "audio_file": "10.mp3",
+          "video_id": "uvCQvMqXCd0",
+          "title": "شرح الرسالة التبوكية لابن القيم (10)",
+          "posted_on": "2023-08-22"
+        },
+        {
+          "n": 11,
+          "message_id": 756,
+          "audio_message_id": 757,
+          "audio_file": "11.mp3",
+          "video_id": "8BLb0yNuGug",
+          "title": "شرح الرسالة التبوكية لابن القيم (11)",
+          "posted_on": "2023-08-26"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 742,
+          "file": "شرح الرسالة التبوكية-البدر- 1-6.pdf",
+          "title": "تفريغ شرح الرسالة التبوكية-البدر- 1-6",
+          "from": 1,
+          "to": 6
+        },
+        {
+          "message_id": 755,
+          "file": "شرح الرسالة التبوكية-البدر- 7-10.pdf",
+          "title": "تفريغ شرح الرسالة التبوكية-البدر- 7-10",
+          "from": 7,
+          "to": 10
+        },
+        {
+          "message_id": 759,
+          "file": "شرح الرسالة التبوكية-البدر-11.pdf",
+          "title": "تفريغ شرح الرسالة التبوكية 11",
+          "from": 11,
+          "to": 11
+        }
+      ]
+    },
+    {
+      "key": "maqdisi",
+      "title": "عقيدة الحافظ عبد الغني المقدسي",
+      "series_title": "شرح عقيدة الحافظ عبد الغني المقدسي — برنامج العقيدة المستوى الثالث",
+      "matn_author_name": "عبد الغني بن عبد الواحد المقدسي",
+      "matn": {
+        "message_id": 760,
+        "file": "عقيدة عبد الغني المقدسي.pdf",
+        "title": "متن عقيدة عبد الغني المقدسي رحمه الله"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 761,
+          "audio_message_id": 762,
+          "audio_file": "01.mp3",
+          "video_id": "Zsxp-_tdub8",
+          "title": "شرح عقيدة عبد الغني المقدسي (1)",
+          "posted_on": "2023-08-27"
+        },
+        {
+          "n": 2,
+          "message_id": 764,
+          "audio_message_id": 765,
+          "audio_file": "02.mp3",
+          "video_id": "t1fCqttQr4o",
+          "title": "شرح عقيدة عبد الغني المقدسي (2)",
+          "posted_on": "2023-08-28"
+        },
+        {
+          "n": 3,
+          "message_id": 767,
+          "audio_message_id": 768,
+          "audio_file": "03.mp3",
+          "video_id": "1wHccw-O17g",
+          "title": "شرح عقيدة عبد الغني المقدسي (3)",
+          "posted_on": "2023-08-29"
+        },
+        {
+          "n": 4,
+          "message_id": 772,
+          "audio_message_id": 773,
+          "audio_file": "04.mp3",
+          "video_id": "lbwyMKW2xds",
+          "title": "شرح عقيدة عبد الغني المقدسي (4)",
+          "posted_on": "2023-09-02"
+        },
+        {
+          "n": 5,
+          "message_id": 775,
+          "audio_message_id": 776,
+          "audio_file": "05.mp3",
+          "video_id": "vE24uReKihc",
+          "title": "شرح عقيدة عبد الغني المقدسي (5)",
+          "posted_on": "2023-09-03"
+        },
+        {
+          "n": 6,
+          "message_id": 778,
+          "audio_message_id": 779,
+          "audio_file": "06.mp3",
+          "video_id": "Hth4HgUNzOY",
+          "title": "شرح عقيدة عبد الغني المقدسي (6)",
+          "posted_on": "2023-09-04"
+        },
+        {
+          "n": 7,
+          "message_id": 781,
+          "audio_message_id": 782,
+          "audio_file": "07.mp3",
+          "video_id": "Hg_oMK7264s",
+          "title": "شرح عقيدة عبد الغني المقدسي (7)",
+          "posted_on": "2023-09-05"
+        },
+        {
+          "n": 8,
+          "message_id": 785,
+          "audio_message_id": 786,
+          "audio_file": "08.mp3",
+          "video_id": "TwXMLGWLxag",
+          "title": "شرح عقيدة عبد الغني المقدسي (8)",
+          "posted_on": "2023-09-09"
+        },
+        {
+          "n": 9,
+          "message_id": 788,
+          "audio_message_id": 789,
+          "audio_file": "09.mp3",
+          "video_id": "0okawE3sR14",
+          "title": "شرح عقيدة عبد الغني المقدسي (9)",
+          "posted_on": "2023-09-10"
+        },
+        {
+          "n": 10,
+          "message_id": 791,
+          "audio_message_id": 792,
+          "audio_file": "10.mp3",
+          "video_id": "-dpdh1XWdoo",
+          "title": "شرح عقيدة عبد الغني المقدسي (10)",
+          "posted_on": "2023-09-11"
+        },
+        {
+          "n": 11,
+          "message_id": 794,
+          "audio_message_id": 795,
+          "audio_file": "11.mp3",
+          "video_id": "cf86ZrDCv5s",
+          "title": "شرح عقيدة عبد الغني المقدسي (11)",
+          "posted_on": "2023-09-12"
+        },
+        {
+          "n": 12,
+          "message_id": 798,
+          "audio_message_id": 799,
+          "audio_file": "12.mp3",
+          "video_id": "fxsxLO6jxYc",
+          "title": "شرح عقيدة عبد الغني المقدسي (12)",
+          "posted_on": "2023-09-16"
+        },
+        {
+          "n": 13,
+          "message_id": 801,
+          "audio_message_id": 802,
+          "audio_file": "13.mp3",
+          "video_id": "0UNeh3DPVs0",
+          "title": "شرح عقيدة عبد الغني المقدسي (13)",
+          "posted_on": "2023-09-17"
+        },
+        {
+          "n": 14,
+          "message_id": 804,
+          "audio_message_id": 805,
+          "audio_file": "14.mp3",
+          "video_id": "k96oDfYBpYI",
+          "title": "شرح عقيدة عبد الغني المقدسي (14)",
+          "posted_on": "2023-09-18"
+        },
+        {
+          "n": 15,
+          "message_id": 807,
+          "audio_message_id": 808,
+          "audio_file": "15.mp3",
+          "video_id": "usNiHq4mZ1c",
+          "title": "شرح عقيدة عبد الغني المقدسي (15)",
+          "posted_on": "2023-09-19"
+        },
+        {
+          "n": 16,
+          "message_id": 811,
+          "audio_message_id": 812,
+          "audio_file": "16.mp3",
+          "video_id": "SzNZRFgo3fE",
+          "title": "شرح عقيدة عبد الغني المقدسي (16)",
+          "posted_on": "2023-09-23"
+        },
+        {
+          "n": 17,
+          "message_id": 814,
+          "audio_message_id": 815,
+          "audio_file": "17.mp3",
+          "video_id": "dFQJZA7UWic",
+          "title": "شرح عقيدة عبد الغني المقدسي (17)",
+          "posted_on": "2023-09-24"
+        },
+        {
+          "n": 18,
+          "message_id": 817,
+          "audio_message_id": 818,
+          "audio_file": "18.mp3",
+          "video_id": "HIpn7O8gdxM",
+          "title": "شرح عقيدة عبد الغني المقدسي (18)",
+          "posted_on": "2023-09-25"
+        },
+        {
+          "n": 19,
+          "message_id": 820,
+          "audio_message_id": 821,
+          "audio_file": "19.mp3",
+          "video_id": "VoxE1XthU-c",
+          "title": "شرح عقيدة عبد الغني المقدسي (19)",
+          "posted_on": "2023-09-26"
+        },
+        {
+          "n": 20,
+          "message_id": 824,
+          "audio_message_id": 825,
+          "audio_file": "20.mp3",
+          "video_id": "Rn3AZff06Og",
+          "title": "شرح عقيدة عبد الغني المقدسي (20)",
+          "posted_on": "2023-09-30"
+        },
+        {
+          "n": 21,
+          "message_id": 827,
+          "audio_message_id": 828,
+          "audio_file": "21.mp3",
+          "video_id": "3QBtKI26_0o",
+          "title": "شرح عقيدة عبد الغني المقدسي (21)",
+          "posted_on": "2023-10-01"
+        },
+        {
+          "n": 22,
+          "message_id": 830,
+          "audio_message_id": 831,
+          "audio_file": "22.mp3",
+          "video_id": "5IGNhlrzpE0",
+          "title": "شرح عقيدة عبد الغني المقدسي (22)",
+          "posted_on": "2023-10-02"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 833,
+          "file": "تذكرة_المؤتسي_شرح_عقيدة_عبد_الغني_المقديسي.pdf",
+          "title": "تفريغ تذكرة المؤتسي شرح عقيدة عبد الغني المقدسي",
+          "from": 1,
+          "to": 22
+        }
+      ]
+    },
+    {
+      "key": "sullam",
+      "title": "منظومة سلم الوصول إلى علم الأصول",
+      "series_title": "شرح سلم الوصول إلى علم الأصول — برنامج العقيدة المستوى الثالث",
+      "matn_author_id": 258,
+      "matn": {
+        "message_id": 835,
+        "file": "منظومة سلم الوصول إلى علم الأصول.pdf",
+        "title": "منظومة سلم الوصول إلى علم الأصول"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 836,
+          "audio_message_id": 837,
+          "audio_file": "01.mp3",
+          "video_id": "sutgCiYwveg",
+          "title": "شرح سلم الوصول إلى علم الأصول 1",
+          "posted_on": "2023-10-07"
+        },
+        {
+          "n": 2,
+          "message_id": 839,
+          "audio_message_id": 840,
+          "audio_file": "02.mp3",
+          "video_id": "f8UKBi_i6hU",
+          "title": "شرح سلم الوصول إلى علم الأصول 2",
+          "posted_on": "2023-10-08"
+        },
+        {
+          "n": 3,
+          "message_id": 842,
+          "audio_message_id": 843,
+          "audio_file": "03.mp3",
+          "video_id": "6z1oOR_TkYs",
+          "title": "شرح سلم الوصول إلى علم الأصول 3",
+          "posted_on": "2023-10-09"
+        },
+        {
+          "n": 4,
+          "message_id": 845,
+          "audio_message_id": 846,
+          "audio_file": "04.mp3",
+          "video_id": "iC6LlLA0HqQ",
+          "title": "شرح سلم الوصول إلى علم الأصول 4",
+          "posted_on": "2023-10-10"
+        },
+        {
+          "n": 5,
+          "message_id": 849,
+          "audio_message_id": 850,
+          "audio_file": "05.mp3",
+          "video_id": "bFuoIIymV-A",
+          "title": "شرح سلم الوصول إلى علم الأصول 5",
+          "posted_on": "2023-10-14"
+        },
+        {
+          "n": 6,
+          "message_id": 852,
+          "audio_message_id": 853,
+          "audio_file": "06.mp3",
+          "video_id": "K6lDpfl-ki0",
+          "title": "شرح سلم الوصول إلى علم الأصول 6",
+          "posted_on": "2023-10-15"
+        },
+        {
+          "n": 7,
+          "message_id": 855,
+          "audio_message_id": 856,
+          "audio_file": "07.mp3",
+          "video_id": "Hah7Zqu7Szk",
+          "title": "شرح سلم الوصول إلى علم الأصول 7",
+          "posted_on": "2023-10-16"
+        },
+        {
+          "n": 8,
+          "message_id": 858,
+          "audio_message_id": 859,
+          "audio_file": "08.mp3",
+          "video_id": "tZZo2L8qoqs",
+          "title": "شرح سلم الوصول إلى علم الأصول 8",
+          "posted_on": "2023-10-17"
+        },
+        {
+          "n": 9,
+          "message_id": 862,
+          "audio_message_id": 863,
+          "audio_file": "09.mp3",
+          "video_id": "97oPXHL93Xg",
+          "title": "شرح سلم الوصول إلى علم الأصول 9",
+          "posted_on": "2023-10-21"
+        },
+        {
+          "n": 10,
+          "message_id": 865,
+          "audio_message_id": 866,
+          "audio_file": "10.mp3",
+          "video_id": "WdsxaUAy89I",
+          "title": "شرح سلم الوصول إلى علم الأصول 10",
+          "posted_on": "2023-10-22"
+        },
+        {
+          "n": 11,
+          "message_id": 868,
+          "audio_message_id": 869,
+          "audio_file": "11.mp3",
+          "video_id": "1nJQtLzXjXk",
+          "title": "شرح سلم الوصول إلى علم الأصول 11",
+          "posted_on": "2023-10-23"
+        },
+        {
+          "n": 12,
+          "message_id": 871,
+          "audio_message_id": 872,
+          "audio_file": "12.mp3",
+          "video_id": "XmZySdR94Uw",
+          "title": "شرح سلم الوصول إلى علم الأصول 12",
+          "posted_on": "2023-10-24"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 848,
+          "file": "تفريغ_شرح_منظومة_سلم_الوصول_إلى_علم_الأصول_1_4.pdf",
+          "title": "تفريغ شرح منظومة سلم الوصول إلى علم الأصول 1-4",
+          "from": 1,
+          "to": 4
+        },
+        {
+          "message_id": 861,
+          "file": "تفريغ_شرح_منظومة_سلم_الوصول_إلى_علم_الأصول_5_8.pdf",
+          "title": "تفريغ شرح منظومة سلم الوصول إلى علم الأصول 5-8",
+          "from": 5,
+          "to": 8
+        },
+        {
+          "message_id": 874,
+          "file": "تفريغ_شرح_منظومة_سلم_الوصول_إلى_علم_الأصول_9_12.pdf",
+          "title": "تفريغ شرح منظومة سلم الوصول إلى علم الأصول 9-12",
+          "from": 9,
+          "to": 12
+        }
+      ]
+    },
+    {
+      "key": "iman",
+      "title": "كتاب الإيمان لابن أبي شيبة",
+      "series_title": "شرح كتاب الإيمان لابن أبي شيبة — برنامج العقيدة المستوى الثالث",
+      "matn_author_name": "عبد الله بن محمد بن أبي شيبة",
+      "matn": {
+        "message_id": 876,
+        "file": "كتاب الإيمان لابن أبي شيبة.pdf",
+        "title": "متن كتاب الإيمان لابن أبي شيبة رحمه الله"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 877,
+          "audio_message_id": 878,
+          "audio_file": "01.mp3",
+          "video_id": "1NuB81DIOCg",
+          "title": "شرح كتاب الإيمان لابن أبي شيبة (1)",
+          "posted_on": "2023-10-28"
+        },
+        {
+          "n": 2,
+          "message_id": 880,
+          "audio_message_id": 881,
+          "audio_file": "02.mp3",
+          "video_id": "cY-etnPcB4U",
+          "title": "شرح كتاب الإيمان لابن أبي شيبة (2)",
+          "posted_on": "2023-10-29"
+        },
+        {
+          "n": 3,
+          "message_id": 883,
+          "audio_message_id": 884,
+          "audio_file": "03.mp3",
+          "video_id": "j56KPq9bWIA",
+          "title": "شرح كتاب الإيمان لابن أبي شيبة (3)",
+          "posted_on": "2023-10-30"
+        },
+        {
+          "n": 4,
+          "message_id": 886,
+          "audio_message_id": 887,
+          "audio_file": "04.mp3",
+          "video_id": "uIC35ACeEac",
+          "title": "شرح كتاب الإيمان لابن أبي شيبة (4)",
+          "posted_on": "2023-10-31"
+        },
+        {
+          "n": 5,
+          "message_id": 891,
+          "audio_message_id": 892,
+          "audio_file": "05.mp3",
+          "video_id": "Q8Nq2o7nSmg",
+          "title": "شرح كتاب الإيمان لابن أبي شيبة (5)",
+          "posted_on": "2023-11-04"
+        },
+        {
+          "n": 6,
+          "message_id": 894,
+          "audio_message_id": 895,
+          "audio_file": "06.mp3",
+          "video_id": "1w2G5e4UqAE",
+          "title": "شرح كتاب الإيمان لابن أبي شيبة (6)",
+          "posted_on": "2023-11-05"
+        },
+        {
+          "n": 7,
+          "message_id": 897,
+          "audio_message_id": 898,
+          "audio_file": "07.mp3",
+          "video_id": "Rx9da3d1kg8",
+          "title": "شرح كتاب الإيمان لابن أبي شيبة (7)",
+          "posted_on": "2023-11-06"
+        },
+        {
+          "n": 8,
+          "message_id": 900,
+          "audio_message_id": 901,
+          "audio_file": "08.mp3",
+          "video_id": "LSeJsgcTB04",
+          "title": "شرح كتاب الإيمان لابن أبي شيبة (8)",
+          "posted_on": "2023-11-07"
+        },
+        {
+          "n": 9,
+          "message_id": 904,
+          "audio_message_id": 905,
+          "audio_file": "09.mp3",
+          "video_id": "Q0niWAv1JQg",
+          "title": "شرح كتاب الإيمان لابن أبي شيبة (9)",
+          "posted_on": "2023-11-11"
+        },
+        {
+          "n": 10,
+          "message_id": 907,
+          "audio_message_id": 908,
+          "audio_file": "10.mp3",
+          "video_id": "6pOQNs-kJME",
+          "title": "شرح كتاب الإيمان لابن أبي شيبة (10)",
+          "posted_on": "2023-11-12"
+        },
+        {
+          "n": 11,
+          "message_id": 910,
+          "audio_message_id": 911,
+          "audio_file": "11.mp3",
+          "video_id": "TxeRYty20PM",
+          "title": "شرح كتاب الإيمان لابن أبي شيبة (11)",
+          "posted_on": "2023-11-13"
+        },
+        {
+          "n": 12,
+          "message_id": 913,
+          "audio_message_id": 914,
+          "audio_file": "12.mp3",
+          "video_id": "NTJCLs9DtkU",
+          "title": "شرح كتاب الإيمان لابن أبي شيبة (12)",
+          "posted_on": "2023-11-14"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 889,
+          "file": "تفريغ_شرح_كتاب_الإيمان_لابن_أبي_شيبة_1_4.pdf",
+          "title": "تفريغ شرح كتاب الإيمان لابن أبي شيبة 1-4",
+          "from": 1,
+          "to": 4
+        },
+        {
+          "message_id": 903,
+          "file": "تفريغ_شرح_كتاب_الإيمان_لابن_أبي_شيبة_5_8.pdf",
+          "title": "تفريغ شرح كتاب الإيمان لابن أبي شيبة 5-8",
+          "from": 5,
+          "to": 8
+        },
+        {
+          "message_id": 916,
+          "file": "تفريغ_شرح_كتاب_الإيمان_لابن_أبي_شيبة_9_12.pdf",
+          "title": "تفريغ شرح كتاب الإيمان لابن أبي شيبة 9-12",
+          "from": 9,
+          "to": 12
+        }
+      ]
+    },
+    {
+      "key": "tajrid",
+      "title": "تجريد التوحيد المفيد",
+      "series_title": "شرح تجريد التوحيد المفيد — برنامج العقيدة المستوى الثالث",
+      "matn_author_name": "أحمد بن علي المقريزي",
+      "matn": {
+        "message_id": 918,
+        "file": "تجريد التوحيد المفيد (1).pdf",
+        "title": "متن تجريد التوحيد المفيد"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 919,
+          "audio_message_id": 920,
+          "audio_file": "01.mp3",
+          "video_id": "vMgMxNakKds",
+          "title": "شرح تجريد التوحيد المفيد (1)",
+          "posted_on": "2023-11-18"
+        },
+        {
+          "n": 2,
+          "message_id": 923,
+          "audio_message_id": 924,
+          "audio_file": "02.mp3",
+          "video_id": "Zrp9-c7PIUo",
+          "title": "شرح تجريد التوحيد المفيد (2)",
+          "posted_on": "2023-11-19"
+        },
+        {
+          "n": 3,
+          "message_id": 926,
+          "audio_message_id": 927,
+          "audio_file": "03.mp3",
+          "video_id": "gVRCM97auSE",
+          "title": "شرح تجريد التوحيد المفيد (3)",
+          "posted_on": "2023-11-20"
+        },
+        {
+          "n": 4,
+          "message_id": 929,
+          "audio_message_id": 930,
+          "audio_file": "04.mp3",
+          "video_id": "3DXfzgF0x3Q",
+          "title": "شرح تجريد التوحيد المفيد (4)",
+          "posted_on": "2023-11-21"
+        },
+        {
+          "n": 5,
+          "message_id": 934,
+          "audio_message_id": 935,
+          "audio_file": "05.mp3",
+          "video_id": "I73oDOkqDNg",
+          "title": "شرح تجريد التوحيد المفيد (5)",
+          "posted_on": "2023-11-25"
+        },
+        {
+          "n": 6,
+          "message_id": 937,
+          "audio_message_id": 938,
+          "audio_file": "06.mp3",
+          "video_id": "F_qENlWD5o4",
+          "title": "شرح تجريد التوحيد المفيد (6)",
+          "posted_on": "2023-11-26"
+        },
+        {
+          "n": 7,
+          "message_id": 940,
+          "audio_message_id": 941,
+          "audio_file": "07.mp3",
+          "video_id": "skzhqUzp5ic",
+          "title": "شرح تجريد التوحيد المفيد (7)",
+          "posted_on": "2023-11-27"
+        },
+        {
+          "n": 8,
+          "message_id": 943,
+          "audio_message_id": 944,
+          "audio_file": "08.mp3",
+          "video_id": "IMNhAuL2xeQ",
+          "title": "شرح تجريد التوحيد المفيد (8)",
+          "posted_on": "2023-11-28"
+        },
+        {
+          "n": 9,
+          "message_id": 947,
+          "audio_message_id": 948,
+          "audio_file": "09.mp3",
+          "video_id": "rmdtmN9wEW0",
+          "title": "شرح تجريد التوحيد المفيد (9)",
+          "posted_on": "2023-12-02"
+        },
+        {
+          "n": 10,
+          "message_id": 950,
+          "audio_message_id": 951,
+          "audio_file": "10.mp3",
+          "video_id": "bFmVjWGBA44",
+          "title": "شرح تجريد التوحيد المفيد (10)",
+          "posted_on": "2023-12-03"
+        },
+        {
+          "n": 11,
+          "message_id": 953,
+          "audio_message_id": 954,
+          "audio_file": "11.mp3",
+          "video_id": "Ud17dgGnoGA",
+          "title": "شرح تجريد التوحيد المفيد (11)",
+          "posted_on": "2023-12-04"
+        },
+        {
+          "n": 12,
+          "message_id": 956,
+          "audio_message_id": 957,
+          "audio_file": "12.mp3",
+          "video_id": "qQ_xWKRKOaE",
+          "title": "شرح تجريد التوحيد المفيد (12)",
+          "posted_on": "2023-12-05"
+        },
+        {
+          "n": 13,
+          "message_id": 960,
+          "audio_message_id": 961,
+          "audio_file": "13.mp3",
+          "video_id": "7hCbtPU7hAM",
+          "title": "شرح تجريد التوحيد المفيد (13)",
+          "posted_on": "2023-12-09"
+        },
+        {
+          "n": 14,
+          "message_id": 963,
+          "audio_message_id": 964,
+          "audio_file": "14.mp3",
+          "video_id": "4T2kTRgjrDA",
+          "title": "شرح تجريد التوحيد المفيد (14)",
+          "posted_on": "2023-12-10"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 932,
+          "file": "تفريغ شرح تجريد التوحيد المفيد 1-4.pdf",
+          "title": "تفريغ شرح تجريد التوحيد المفيد 1-4",
+          "from": 1,
+          "to": 4
+        },
+        {
+          "message_id": 946,
+          "file": "تفريغ شرح تجريد التوحيد المفيد 5-8.pdf",
+          "title": "تفريغ شرح تجريد التوحيد المفيد 5-8",
+          "from": 5,
+          "to": 8
+        },
+        {
+          "message_id": 959,
+          "file": "تفريغ_شرح_تجريد_التوحيد_المفيد_9_12.pdf",
+          "title": "تفريغ شرح تجريد التوحيد المفيد 9-12",
+          "from": 9,
+          "to": 12
+        },
+        {
+          "message_id": 966,
+          "file": "تفريغ_شرح_تجريد_التوحيد_المفيد_13_14.pdf",
+          "title": "تفريغ شرح تجريد التوحيد المفيد 13-14",
+          "from": 13,
+          "to": 14
+        }
+      ]
+    },
+    {
+      "key": "nuut",
+      "title": "كتاب النعوت للنسائي",
+      "series_title": "شرح كتاب النعوت للنسائي — برنامج العقيدة المستوى الثالث",
+      "matn_author_name": "أحمد بن شعيب النسائي",
+      "matn": {
+        "message_id": 967,
+        "file": "كتاب النعوت للنسائي.pdf",
+        "title": "متن ( كتاب النعوت للنسائي رحمه الله)"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 968,
+          "audio_message_id": 969,
+          "audio_file": "01.mp3",
+          "video_id": "Kv3-hPtQHZ8",
+          "title": "شرح كتاب النعوت للنسائي (1)",
+          "posted_on": "2023-12-11"
+        },
+        {
+          "n": 2,
+          "message_id": 971,
+          "audio_message_id": 972,
+          "audio_file": "02.mp3",
+          "video_id": "gQc6quoGx_g",
+          "title": "شرح كتاب النعوت للنسائي (2)",
+          "posted_on": "2023-12-12"
+        },
+        {
+          "n": 3,
+          "message_id": 975,
+          "audio_message_id": 976,
+          "audio_file": "03.mp3",
+          "video_id": "oYUCjBNz8ic",
+          "title": "شرح كتاب النعوت للنسائي (3)",
+          "posted_on": "2023-12-16"
+        },
+        {
+          "n": 4,
+          "message_id": 978,
+          "audio_message_id": 979,
+          "audio_file": "04.mp3",
+          "video_id": "UOG2gKQkPjY",
+          "title": "شرح كتاب النعوت للنسائي (4)",
+          "posted_on": "2023-12-17"
+        },
+        {
+          "n": 5,
+          "message_id": 981,
+          "audio_message_id": 982,
+          "audio_file": "05.mp3",
+          "video_id": "CwaOQY7q-dA",
+          "title": "شرح كتاب النعوت للنسائي (5)",
+          "posted_on": "2023-12-18"
+        },
+        {
+          "n": 6,
+          "message_id": 984,
+          "audio_message_id": 985,
+          "audio_file": "06.mp3",
+          "video_id": "LuI2wUsvj_c",
+          "title": "شرح كتاب النعوت للنسائي (6)",
+          "posted_on": "2023-12-19"
+        },
+        {
+          "n": 7,
+          "message_id": 988,
+          "audio_message_id": 989,
+          "audio_file": "07.mp3",
+          "video_id": "OonBfhcv7Og",
+          "title": "شرح كتاب النعوت للنسائي (7)",
+          "posted_on": "2023-12-23"
+        },
+        {
+          "n": 8,
+          "message_id": 991,
+          "audio_message_id": 992,
+          "audio_file": "08.mp3",
+          "video_id": "_QueUGGWiok",
+          "title": "شرح كتاب النعوت للنسائي (8)",
+          "posted_on": "2023-12-24"
+        },
+        {
+          "n": 9,
+          "message_id": 994,
+          "audio_message_id": 995,
+          "audio_file": "09.mp3",
+          "video_id": "WSu7V0--k8E",
+          "title": "شرح كتاب النعوت للنسائي (9)",
+          "posted_on": "2023-12-25"
+        },
+        {
+          "n": 10,
+          "message_id": 997,
+          "audio_message_id": 998,
+          "audio_file": "10.mp3",
+          "video_id": "FKFigX-aDnA",
+          "title": "شرح كتاب النعوت للنسائي (10)",
+          "posted_on": "2023-12-26"
+        },
+        {
+          "n": 11,
+          "message_id": 1001,
+          "audio_message_id": 1002,
+          "audio_file": "11.mp3",
+          "video_id": "LjMrA16jIXg",
+          "title": "شرح كتاب النعوت للنسائي (11)",
+          "posted_on": "2023-12-30"
+        },
+        {
+          "n": 12,
+          "message_id": 1004,
+          "audio_message_id": 1005,
+          "audio_file": "12.mp3",
+          "video_id": "MA9BREnlBcc",
+          "title": "شرح كتاب النعوت للنسائي (12)",
+          "posted_on": "2023-12-31"
+        },
+        {
+          "n": 13,
+          "message_id": 1007,
+          "audio_message_id": 1008,
+          "audio_file": "13.mp3",
+          "video_id": "92CLV5J5IuI",
+          "title": "شرح كتاب النعوت للنسائي (13)",
+          "posted_on": "2024-01-01"
+        },
+        {
+          "n": 14,
+          "message_id": 1010,
+          "audio_message_id": 1011,
+          "audio_file": "14.mp3",
+          "video_id": "Z56SskLCCsk",
+          "title": "شرح كتاب النعوت للنسائي (14)",
+          "posted_on": "2024-01-02"
+        },
+        {
+          "n": 15,
+          "message_id": 1015,
+          "audio_message_id": 1016,
+          "audio_file": "15.mp3",
+          "video_id": "YbBOvMF4wIc",
+          "title": "شرح كتاب النعوت للنسائي (15)",
+          "posted_on": "2024-01-06"
+        },
+        {
+          "n": 16,
+          "message_id": 1018,
+          "audio_message_id": 1019,
+          "audio_file": "16.mp3",
+          "video_id": "Ll9kLD1zlb0",
+          "title": "شرح كتاب النعوت للنسائي (16)",
+          "posted_on": "2024-01-07"
+        },
+        {
+          "n": 17,
+          "message_id": 1021,
+          "audio_message_id": 1022,
+          "audio_file": "17.mp3",
+          "video_id": "ho1dwURKw84",
+          "title": "شرح كتاب النعوت للنسائي (17)",
+          "posted_on": "2024-01-08"
+        },
+        {
+          "n": 18,
+          "message_id": 1024,
+          "audio_message_id": 1025,
+          "audio_file": "18.mp3",
+          "video_id": "w6s7sH-2F18",
+          "title": "شرح كتاب النعوت للنسائي (18)",
+          "posted_on": "2024-01-09"
+        },
+        {
+          "n": 19,
+          "message_id": 1028,
+          "audio_message_id": 1029,
+          "audio_file": "19.mp3",
+          "video_id": "JZNaaRVFmGM",
+          "title": "شرح كتاب النعوت للنسائي (19)",
+          "posted_on": "2024-01-13"
+        },
+        {
+          "n": 20,
+          "message_id": 1031,
+          "audio_message_id": 1032,
+          "audio_file": "20.mp3",
+          "video_id": "lCfwfd1TGnE",
+          "title": "شرح كتاب النعوت للنسائي (20)",
+          "posted_on": "2024-01-14"
+        },
+        {
+          "n": 21,
+          "message_id": 1034,
+          "audio_message_id": 1035,
+          "audio_file": "21.mp3",
+          "video_id": "8rgGdoq6J58",
+          "title": "شرح كتاب النعوت للنسائي (21)",
+          "posted_on": "2024-01-15"
+        },
+        {
+          "n": 22,
+          "message_id": 1037,
+          "audio_message_id": 1038,
+          "audio_file": "22.mp3",
+          "video_id": "uAAgtFsbezo",
+          "title": "شرح كتاب النعوت للنسائي (22)",
+          "posted_on": "2024-01-16"
+        },
+        {
+          "n": 23,
+          "message_id": 1041,
+          "audio_message_id": 1042,
+          "audio_file": "23.mp3",
+          "video_id": "kLWnsIvcyxM",
+          "title": "شرح كتاب النعوت للنسائي (23)",
+          "posted_on": "2024-01-20"
+        },
+        {
+          "n": 24,
+          "message_id": 1044,
+          "audio_message_id": 1045,
+          "audio_file": "24.mp3",
+          "video_id": "8dWeQg_VyRc",
+          "title": "شرح كتاب النعوت للنسائي (24)",
+          "posted_on": "2024-01-21"
+        },
+        {
+          "n": 25,
+          "message_id": 1047,
+          "audio_message_id": 1048,
+          "audio_file": "25.mp3",
+          "video_id": "mxCJEViNypk",
+          "title": "شرح كتاب النعوت للنسائي (25)",
+          "posted_on": "2024-01-22"
+        },
+        {
+          "n": 26,
+          "message_id": 1050,
+          "audio_message_id": 1051,
+          "audio_file": "26.mp3",
+          "video_id": "JAWDz15oBkg",
+          "title": "شرح كتاب النعوت للنسائي (26)",
+          "posted_on": "2024-01-23"
+        },
+        {
+          "n": 27,
+          "message_id": 1054,
+          "audio_message_id": 1055,
+          "audio_file": "27.mp3",
+          "video_id": "ABXEolalREc",
+          "title": "شرح كتاب النعوت للنسائي (27)",
+          "posted_on": "2024-01-27"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 987,
+          "file": "شرح كتاب النعوت للنسائي 1-6.pdf",
+          "title": "تفريغ شرح كتاب النعوت للنسائي 1-6",
+          "from": 1,
+          "to": 6
+        },
+        {
+          "message_id": 1000,
+          "file": "شرح كتاب النعوت للنسائي 7-10.pdf",
+          "title": "تفريغ شرح كتاب النعوت للنسائي 7-10",
+          "from": 7,
+          "to": 10
+        },
+        {
+          "message_id": 1013,
+          "file": "شرح كتاب النعوت للنسائي 11-14.pdf",
+          "title": "تفريغ شرح كتاب النعوت للنسائي 11-14",
+          "from": 11,
+          "to": 14
+        },
+        {
+          "message_id": 1027,
+          "file": "شرح كتاب النعوت للنسائي 15-18.pdf",
+          "title": "تفريغ شرح كتاب النعوت للنسائي 15-18",
+          "from": 15,
+          "to": 18
+        },
+        {
+          "message_id": 1040,
+          "file": "شرح كتاب النعوت للنسائي 19-22.pdf",
+          "title": "تفريغ شرح كتاب النعوت للنسائي 19-22",
+          "from": 19,
+          "to": 22
+        },
+        {
+          "message_id": 1053,
+          "file": "شرح كتاب النعوت للنسائي 23-26.pdf",
+          "title": "تفريغ شرح كتاب النعوت للنسائي 23-26",
+          "from": 23,
+          "to": 26
+        },
+        {
+          "message_id": 1057,
+          "file": "شرح كتاب النعوت للنسائي 27.pdf",
+          "title": "تفريغ شرح كتاب النعوت للنسائي 27",
+          "from": 27,
+          "to": 27
+        }
+      ]
+    },
+    {
+      "key": "ubudiya",
+      "title": "العبودية",
+      "series_title": "شرح كتاب العبودية — برنامج العقيدة المستوى الثالث",
+      "matn_author_name": "أحمد بن عبد الحليم ابن تيمية",
+      "matn": {
+        "message_id": 1058,
+        "file": "العبودية.pdf",
+        "title": "متن كتاب العبودية لشيخ الإسلام ابن تيمية رحمه الله"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 1059,
+          "audio_message_id": 1060,
+          "audio_file": "01.mp3",
+          "video_id": "kfohhNFHrLE",
+          "title": "شرح كتاب العبودية لشيخ الإسلام ابن تيمية رحمه الله (1)",
+          "posted_on": "2024-01-28"
+        },
+        {
+          "n": 2,
+          "message_id": 1062,
+          "audio_message_id": 1063,
+          "audio_file": "02.mp3",
+          "video_id": "vFg8xyUMtb0",
+          "title": "شرح كتاب العبودية لشيخ الإسلام ابن تيمية رحمه الله (2)",
+          "posted_on": "2024-01-29"
+        },
+        {
+          "n": 3,
+          "message_id": 1065,
+          "audio_message_id": 1066,
+          "audio_file": "03.mp3",
+          "video_id": "S4o6JHG2LPc",
+          "title": "شرح كتاب العبودية لشيخ الإسلام ابن تيمية رحمه الله (3)",
+          "posted_on": "2024-01-30"
+        },
+        {
+          "n": 4,
+          "message_id": 1070,
+          "audio_message_id": 1071,
+          "audio_file": "04.mp3",
+          "video_id": "uPJX0jjfi3w",
+          "title": "شرح كتاب العبودية لشيخ الإسلام ابن تيمية رحمه الله (4)",
+          "posted_on": "2024-02-03"
+        },
+        {
+          "n": 5,
+          "message_id": 1073,
+          "audio_message_id": 1074,
+          "audio_file": "05.mp3",
+          "video_id": "qT3xEIu5Ye4",
+          "title": "شرح كتاب العبودية لشيخ الإسلام ابن تيمية رحمه الله (5)",
+          "posted_on": "2024-02-04"
+        },
+        {
+          "n": 6,
+          "message_id": 1076,
+          "audio_message_id": 1077,
+          "audio_file": "06.mp3",
+          "video_id": "0dDBh4mWYsY",
+          "title": "شرح كتاب العبودية لشيخ الإسلام ابن تيمية رحمه الله (6)",
+          "posted_on": "2024-02-05"
+        },
+        {
+          "n": 7,
+          "message_id": 1079,
+          "audio_message_id": 1080,
+          "audio_file": "07.mp3",
+          "video_id": "b9Pn40dbZQU",
+          "title": "شرح كتاب العبودية لشيخ الإسلام ابن تيمية رحمه الله (7)",
+          "posted_on": "2024-02-06"
+        },
+        {
+          "n": 8,
+          "message_id": 1083,
+          "audio_message_id": 1084,
+          "audio_file": "08.mp3",
+          "video_id": "kn3VLd0yk74",
+          "title": "شرح كتاب العبودية لشيخ الإسلام ابن تيمية رحمه الله (8)",
+          "posted_on": "2024-02-10"
+        },
+        {
+          "n": 9,
+          "message_id": 1086,
+          "audio_message_id": 1087,
+          "audio_file": "09.mp3",
+          "video_id": "mdU6ZyoiyDU",
+          "title": "شرح كتاب العبودية لشيخ الإسلام ابن تيمية رحمه الله (9)",
+          "posted_on": "2024-02-11"
+        },
+        {
+          "n": 10,
+          "message_id": 1089,
+          "audio_message_id": 1090,
+          "audio_file": "10.mp3",
+          "video_id": "_w06gAE7kIk",
+          "title": "شرح كتاب العبودية لشيخ الإسلام ابن تيمية رحمه الله (10)",
+          "posted_on": "2024-02-12"
+        },
+        {
+          "n": 11,
+          "message_id": 1092,
+          "audio_message_id": 1093,
+          "audio_file": "11.mp3",
+          "video_id": "m5mzYQ1knOk",
+          "title": "شرح كتاب العبودية لشيخ الإسلام ابن تيمية رحمه الله (11)",
+          "posted_on": "2024-02-13"
+        },
+        {
+          "n": 12,
+          "message_id": 1096,
+          "audio_message_id": 1097,
+          "audio_file": "12.mp3",
+          "video_id": "oux69WDmxGU",
+          "title": "شرح كتاب العبودية لشيخ الإسلام ابن تيمية رحمه الله (12)",
+          "posted_on": "2024-02-17"
+        },
+        {
+          "n": 13,
+          "message_id": 1099,
+          "audio_message_id": 1100,
+          "audio_file": "13.mp3",
+          "video_id": "dMRl1BICi70",
+          "title": "شرح كتاب العبودية لشيخ الإسلام ابن تيمية رحمه الله (13)",
+          "posted_on": "2024-02-18"
+        },
+        {
+          "n": 14,
+          "message_id": 1102,
+          "audio_message_id": 1103,
+          "audio_file": "14.mp3",
+          "video_id": "4WIhDvDXLxw",
+          "title": "شرح كتاب العبودية لشيخ الإسلام ابن تيمية رحمه الله (14)",
+          "posted_on": "2024-02-19"
+        },
+        {
+          "n": 15,
+          "message_id": 1105,
+          "audio_message_id": 1106,
+          "audio_file": "15.mp3",
+          "video_id": "6Q58T_h4wr8",
+          "title": "شرح كتاب العبودية لشيخ الإسلام ابن تيمية رحمه الله (15)",
+          "posted_on": "2024-02-20"
+        },
+        {
+          "n": 16,
+          "message_id": 1109,
+          "audio_message_id": 1110,
+          "audio_file": "16.mp3",
+          "video_id": "vPzq8PPwRmE",
+          "title": "شرح كتاب العبودية لشيخ الإسلام ابن تيمية رحمه الله (16)",
+          "posted_on": "2024-02-24"
+        },
+        {
+          "n": 17,
+          "message_id": 1112,
+          "audio_message_id": 1113,
+          "audio_file": "17.mp3",
+          "video_id": "6GnyFwfLurI",
+          "title": "شرح كتاب العبودية لشيخ الإسلام ابن تيمية رحمه الله (17)",
+          "posted_on": "2024-02-25"
+        },
+        {
+          "n": 18,
+          "message_id": 1115,
+          "audio_message_id": 1116,
+          "audio_file": "18.mp3",
+          "video_id": "howndHpFaDo",
+          "title": "شرح كتاب العبودية لشيخ الإسلام ابن تيمية رحمه الله (18)",
+          "posted_on": "2024-02-26"
+        },
+        {
+          "n": 19,
+          "message_id": 1118,
+          "audio_message_id": 1119,
+          "audio_file": "19.mp3",
+          "video_id": "YRNj2k-L6SQ",
+          "title": "شرح كتاب العبودية لشيخ الإسلام ابن تيمية رحمه الله (19)",
+          "posted_on": "2024-02-27"
+        },
+        {
+          "n": 20,
+          "message_id": 1122,
+          "audio_message_id": 1123,
+          "audio_file": "20.mp3",
+          "video_id": "m6OaZsEW4dM",
+          "title": "شرح كتاب العبودية لشيخ الإسلام ابن تيمية رحمه الله (20)",
+          "posted_on": "2024-03-02"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 1068,
+          "file": "شرح كتاب العبودية لشيخ الإسلام 1-3.pdf",
+          "title": "تفريغ شرح كتاب العبودية لشيخ الإسلام 1-3",
+          "from": 1,
+          "to": 3
+        },
+        {
+          "message_id": 1082,
+          "file": "شرح كتاب العبودية لشيخ الإسلام 4-7.pdf",
+          "title": "تفريغ شرح كتاب العبودية لشيخ الإسلام 4-7",
+          "from": 4,
+          "to": 7
+        },
+        {
+          "message_id": 1095,
+          "file": "شرح_كتاب_العبودية_لشيخ_الإسلام_8_11.pdf",
+          "title": "تفريغ شرح كتاب العبودية لشيخ الإسلام 8-11",
+          "from": 8,
+          "to": 11
+        },
+        {
+          "message_id": 1108,
+          "file": "شرح_كتاب_العبودية_لشيخ_الإسلام_12_15.pdf",
+          "title": "تفريغ شرح كتاب العبودية لشيخ الإسلام 12-15",
+          "from": 12,
+          "to": 15
+        },
+        {
+          "message_id": 1121,
+          "file": "شرح_كتاب_العبودية_لشيخ_الإسلام_16_19.pdf",
+          "title": "تفريغ شرح كتاب العبودية لشيخ الإسلام 16-19",
+          "from": 16,
+          "to": 19
+        },
+        {
+          "message_id": 1125,
+          "file": "شرح كتاب العبودية لشيخ الإسلام 20.pdf",
+          "title": "تفريغ شرح كتاب العبودية لشيخ الإسلام 20",
+          "from": 20,
+          "to": 20
+        }
+      ]
+    },
+    {
+      "key": "hamawiya",
+      "title": "الفتوى الحموية الكبرى",
+      "series_title": "شرح الفتوى الحموية الكبرى — برنامج العقيدة المستوى الثالث",
+      "matn_author_name": "أحمد بن عبد الحليم ابن تيمية",
+      "matn": {
+        "message_id": 1126,
+        "file": "الفتوى الحموية الكبرى.pdf",
+        "title": "متن الفتوى الحموية الكبرى"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 1127,
+          "audio_message_id": 1128,
+          "audio_file": "01.mp3",
+          "video_id": "ZmvouLQvao4",
+          "title": "شرح الفتوى الحموية الكبرى (1)",
+          "posted_on": "2024-03-03"
+        },
+        {
+          "n": 2,
+          "message_id": 1130,
+          "audio_message_id": 1131,
+          "audio_file": "02.mp3",
+          "video_id": "POlFJc15V2I",
+          "title": "شرح الفتوى الحموية الكبرى (2)",
+          "posted_on": "2024-03-04"
+        },
+        {
+          "n": 3,
+          "message_id": 1133,
+          "audio_message_id": 1134,
+          "audio_file": "03.mp3",
+          "video_id": "z1FvWXVfJ0U",
+          "title": "شرح الفتوى الحموية الكبرى (3)",
+          "posted_on": "2024-03-05"
+        },
+        {
+          "n": 4,
+          "message_id": 1142,
+          "audio_message_id": 1143,
+          "audio_file": "04.mp3",
+          "video_id": "qKrdqhcGkTA",
+          "title": "شرح الفتوى الحموية الكبرى (4)",
+          "posted_on": "2024-04-13"
+        },
+        {
+          "n": 5,
+          "message_id": 1145,
+          "audio_message_id": 1146,
+          "audio_file": "05.mp3",
+          "video_id": "M2DbvsFDkx0",
+          "title": "شرح الفتوى الحموية الكبرى (5)",
+          "posted_on": "2024-04-14"
+        },
+        {
+          "n": 6,
+          "message_id": 1148,
+          "audio_message_id": 1149,
+          "audio_file": "06.mp3",
+          "video_id": "pEcpCPsKMSg",
+          "title": "شرح الفتوى الحموية الكبرى (6)",
+          "posted_on": "2024-04-15"
+        },
+        {
+          "n": 7,
+          "message_id": 1151,
+          "audio_message_id": 1152,
+          "audio_file": "07.mp3",
+          "video_id": "T-c14pn2pEs",
+          "title": "شرح الفتوى الحموية الكبرى (7)",
+          "posted_on": "2024-04-16"
+        },
+        {
+          "n": 8,
+          "message_id": 1157,
+          "audio_message_id": 1158,
+          "audio_file": "08.mp3",
+          "video_id": "AqGJdr7_KoY",
+          "title": "شرح الفتوى الحموية الكبرى (8)",
+          "posted_on": "2024-04-20"
+        },
+        {
+          "n": 9,
+          "message_id": 1160,
+          "audio_message_id": 1161,
+          "audio_file": "09.mp3",
+          "video_id": "z7QHNoXcWHg",
+          "title": "شرح الفتوى الحموية الكبرى (9)",
+          "posted_on": "2024-04-21"
+        },
+        {
+          "n": 10,
+          "message_id": 1163,
+          "audio_message_id": 1164,
+          "audio_file": "10.mp3",
+          "video_id": "ly7mu0r61C4",
+          "title": "شرح الفتوى الحموية الكبرى (10)",
+          "posted_on": "2024-04-22"
+        },
+        {
+          "n": 11,
+          "message_id": 1166,
+          "audio_message_id": 1167,
+          "audio_file": "11.mp3",
+          "video_id": "KzErg3A9_Z8",
+          "title": "شرح الفتوى الحموية الكبرى (11)",
+          "posted_on": "2024-04-23"
+        },
+        {
+          "n": 12,
+          "message_id": 1170,
+          "audio_message_id": 1171,
+          "audio_file": "12.mp3",
+          "video_id": "E7Uc1Y79bSE",
+          "title": "شرح الفتوى الحموية الكبرى (12)",
+          "posted_on": "2024-04-27"
+        },
+        {
+          "n": 13,
+          "message_id": 1173,
+          "audio_message_id": 1174,
+          "audio_file": "13.mp3",
+          "video_id": "694erD_3ahM",
+          "title": "شرح الفتوى الحموية الكبرى (13)",
+          "posted_on": "2024-04-28"
+        },
+        {
+          "n": 14,
+          "message_id": 1176,
+          "audio_message_id": 1177,
+          "audio_file": "14.mp3",
+          "video_id": "0butlYoaiyk",
+          "title": "شرح الفتوى الحموية الكبرى (14)",
+          "posted_on": "2024-04-29"
+        },
+        {
+          "n": 15,
+          "message_id": 1179,
+          "audio_message_id": 1180,
+          "audio_file": "15.mp3",
+          "video_id": "hvyqOPaeOBo",
+          "title": "شرح الفتوى الحموية الكبرى (15)",
+          "posted_on": "2024-04-30"
+        },
+        {
+          "n": 16,
+          "message_id": 1183,
+          "audio_message_id": 1184,
+          "audio_file": "16.mp3",
+          "video_id": "vlOk5IrLovo",
+          "title": "شرح الفتوى الحموية الكبرى (16)",
+          "posted_on": "2024-05-04"
+        },
+        {
+          "n": 17,
+          "message_id": 1186,
+          "audio_message_id": 1187,
+          "audio_file": "17.mp3",
+          "video_id": "xTrdYHMokcU",
+          "title": "شرح الفتوى الحموية الكبرى (17)",
+          "posted_on": "2024-05-05"
+        },
+        {
+          "n": 18,
+          "message_id": 1189,
+          "audio_message_id": 1190,
+          "audio_file": "18.mp3",
+          "video_id": "uS5QcSiZsmk",
+          "title": "شرح الفتوى الحموية الكبرى (18)",
+          "posted_on": "2024-05-06"
+        },
+        {
+          "n": 19,
+          "message_id": 1192,
+          "audio_message_id": 1193,
+          "audio_file": "19.mp3",
+          "video_id": "1jPtDNGlj2k",
+          "title": "شرح الفتوى الحموية الكبرى (19)",
+          "posted_on": "2024-05-07"
+        },
+        {
+          "n": 20,
+          "message_id": 1198,
+          "audio_message_id": 1199,
+          "audio_file": "20.mp3",
+          "video_id": "L2bJ4J_1Fio",
+          "title": "شرح الفتوى الحموية الكبرى (20)",
+          "posted_on": "2024-05-11"
+        },
+        {
+          "n": 21,
+          "message_id": 1201,
+          "audio_message_id": 1202,
+          "audio_file": "21.mp3",
+          "video_id": "29aYn-r-unM",
+          "title": "شرح الفتوى الحموية الكبرى (21)",
+          "posted_on": "2024-05-12"
+        },
+        {
+          "n": 22,
+          "message_id": 1204,
+          "audio_message_id": 1205,
+          "audio_file": "22.mp3",
+          "video_id": "dZyZikXxqVw",
+          "title": "شرح الفتوى الحموية الكبرى (22)",
+          "posted_on": "2024-05-13"
+        },
+        {
+          "n": 23,
+          "message_id": 1207,
+          "audio_message_id": 1208,
+          "audio_file": "23.mp3",
+          "video_id": "TpP0oo9HlK0",
+          "title": "شرح الفتوى الحموية الكبرى (23)",
+          "posted_on": "2024-05-14"
+        },
+        {
+          "n": 24,
+          "message_id": 1211,
+          "audio_message_id": 1212,
+          "audio_file": "24.mp3",
+          "video_id": "Kn1ViWkd3e0",
+          "title": "شرح الفتوى الحموية الكبرى (24)",
+          "posted_on": "2024-05-18"
+        },
+        {
+          "n": 25,
+          "message_id": 1214,
+          "audio_message_id": 1215,
+          "audio_file": "25.mp3",
+          "video_id": "OILv2fhMrKU",
+          "title": "شرح الفتوى الحموية الكبرى (25)",
+          "posted_on": "2024-05-19"
+        },
+        {
+          "n": 26,
+          "message_id": 1217,
+          "audio_message_id": 1218,
+          "audio_file": "26.mp3",
+          "video_id": "Zs3KCEpGTEE",
+          "title": "شرح الفتوى الحموية الكبرى (26)",
+          "posted_on": "2024-05-20"
+        },
+        {
+          "n": 27,
+          "message_id": 1220,
+          "audio_message_id": 1221,
+          "audio_file": "27.mp3",
+          "video_id": "FG02nprV9eQ",
+          "title": "شرح الفتوى الحموية الكبرى (27)",
+          "posted_on": "2024-05-21"
+        },
+        {
+          "n": 28,
+          "message_id": 1224,
+          "audio_message_id": 1225,
+          "audio_file": "28.mp3",
+          "video_id": "XN5KvtNb6hU",
+          "title": "شرح الفتوى الحموية الكبرى (28)",
+          "posted_on": "2024-05-25"
+        },
+        {
+          "n": 29,
+          "message_id": 1227,
+          "audio_message_id": 1228,
+          "audio_file": "29.mp3",
+          "video_id": "3rfMqFxoRg4",
+          "title": "شرح الفتوى الحموية الكبرى (29)",
+          "posted_on": "2024-05-26"
+        },
+        {
+          "n": 30,
+          "message_id": 1230,
+          "audio_message_id": 1231,
+          "audio_file": "30.mp3",
+          "video_id": "ia-NLJW9ugI",
+          "title": "شرح الفتوى الحموية الكبرى (30)",
+          "posted_on": "2024-05-27"
+        },
+        {
+          "n": 31,
+          "message_id": 1233,
+          "audio_message_id": 1234,
+          "audio_file": "31.mp3",
+          "video_id": "dZoiyYmtgXU",
+          "title": "شرح الفتوى الحموية الكبرى (31)",
+          "posted_on": "2024-05-28"
+        },
+        {
+          "n": 32,
+          "message_id": 1237,
+          "audio_message_id": 1238,
+          "audio_file": "32.mp3",
+          "video_id": "KBtH7PsjhQI",
+          "title": "شرح الفتوى الحموية الكبرى (32)",
+          "posted_on": "2024-06-01"
+        },
+        {
+          "n": 33,
+          "message_id": 1240,
+          "audio_message_id": 1241,
+          "audio_file": "33.mp3",
+          "video_id": "jf9vHrK-OFc",
+          "title": "شرح الفتوى الحموية الكبرى (33)",
+          "posted_on": "2024-06-02"
+        },
+        {
+          "n": 34,
+          "message_id": 1243,
+          "audio_message_id": 1244,
+          "audio_file": "34.mp3",
+          "video_id": "GwjYdUK87d8",
+          "title": "شرح الفتوى الحموية الكبرى (34)",
+          "posted_on": "2024-06-03"
+        },
+        {
+          "n": 35,
+          "message_id": 1246,
+          "audio_message_id": 1247,
+          "audio_file": "35.mp3",
+          "video_id": "tiazM6ej1J8",
+          "title": "شرح الفتوى الحموية الكبرى (35)",
+          "posted_on": "2024-06-04"
+        },
+        {
+          "n": 36,
+          "message_id": 1262,
+          "audio_message_id": 1263,
+          "audio_file": "36.mp3",
+          "video_id": "KSHisiN10Tk",
+          "title": "شرح الفتوى الحموية الكبرى (36)",
+          "posted_on": "2024-06-22"
+        },
+        {
+          "n": 37,
+          "message_id": 1265,
+          "audio_message_id": 1266,
+          "audio_file": "37.mp3",
+          "video_id": "VdgJYHaQbok",
+          "title": "شرح الفتوى الحموية الكبرى (37)",
+          "posted_on": "2024-06-23"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 1136,
+          "file": "تفريغ_شرح_الفتوى_الحموية_الكبرى_1_3.pdf",
+          "title": "تفريغ شرح الفتوى الحموية الكبرى 1- 3",
+          "from": 1,
+          "to": 3
+        },
+        {
+          "message_id": 1154,
+          "file": "تفريغ_شرح_الفتوى_الحموية_الكبرى_4_7.pdf",
+          "title": "تفريغ شرح الفتوى الحموية الكبرى 4 - 7",
+          "from": 4,
+          "to": 7
+        },
+        {
+          "message_id": 1169,
+          "file": "تفريغ_شرح_الفتوى_الحموية_الكبرى_8_11.pdf",
+          "title": "تفريغ شرح الفتوى الحموية الكبرى 8 - 11",
+          "from": 8,
+          "to": 11
+        },
+        {
+          "message_id": 1182,
+          "file": "تفريغ_شرح_الفتوى_الحموية_الكبرى_12_15.pdf",
+          "title": "تفريغ شرح الفتوى الحموية الكبرى 12 - 15",
+          "from": 12,
+          "to": 15
+        },
+        {
+          "message_id": 1196,
+          "file": "تفريغ_شرح_الفتوى_الحموية_الكبرى_16_19.pdf",
+          "title": "تفريغ شرح الفتوى الحموية الكبرى 16 - 19",
+          "from": 16,
+          "to": 19
+        },
+        {
+          "message_id": 1210,
+          "file": "تفريغ_شرح_الفتوى_الحموية_الكبرى_20_23.pdf",
+          "title": "تفريغ شرح الفتوى الحموية الكبرى 20 - 23",
+          "from": 20,
+          "to": 23
+        },
+        {
+          "message_id": 1223,
+          "file": "تفريغ_شرح_الفتوى_الحموية_الكبرى_24_27.pdf",
+          "title": "تفريغ شرح الفتوى الحموية الكبرى 24 27",
+          "from": 24,
+          "to": 27
+        },
+        {
+          "message_id": 1236,
+          "file": "تفريغ_شرح_الفتوى_الحموية_الكبرى_28_31.pdf",
+          "title": "تفريغ شرح الفتوى الحموية الكبرى 28 - 31",
+          "from": 28,
+          "to": 31
+        },
+        {
+          "message_id": 1249,
+          "file": "تفريغ_شرح_الفتوى_الحموية_الكبرى_32_35.pdf",
+          "title": "تفريغ شرح الفتوى الحموية الكبرى 32 - 35",
+          "from": 32,
+          "to": 35
+        },
+        {
+          "message_id": 1268,
+          "file": "تفريغ_شرح_الفتوى_الحموية_الكبرى_36_37.pdf",
+          "title": "تفريغ شرح الفتوى الحموية الكبرى 36 - 37",
+          "from": 36,
+          "to": 37
+        }
+      ]
+    },
+    {
+      "key": "tahawiya",
+      "title": "العقيدة الطحاوية",
+      "series_title": "شرح العقيدة الطحاوية — برنامج العقيدة المستوى الثالث",
+      "matn_author_name": "أحمد بن محمد الطحاوي",
+      "matn": {
+        "message_id": 1269,
+        "file": "متن العقيدة الطحاوية.pdf",
+        "title": "متن العقيدة الطحاوية"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 1270,
+          "audio_message_id": 1271,
+          "audio_file": "01.mp3",
+          "video_id": "KMZRZzFAeP8",
+          "title": "شرح العقيدة الطحاوية (1)",
+          "posted_on": "2024-06-24"
+        },
+        {
+          "n": 2,
+          "message_id": 1273,
+          "audio_message_id": 1274,
+          "audio_file": "02.mp3",
+          "video_id": "zwLFKguerTw",
+          "title": "شرح العقيدة الطحاوية (2)",
+          "posted_on": "2024-06-25"
+        },
+        {
+          "n": 3,
+          "message_id": 1278,
+          "audio_message_id": 1279,
+          "audio_file": "03.mp3",
+          "video_id": "yGudywyMEXs",
+          "title": "شرح العقيدة الطحاوية (3)",
+          "posted_on": "2024-06-29"
+        },
+        {
+          "n": 4,
+          "message_id": 1281,
+          "audio_message_id": 1282,
+          "audio_file": "04.mp3",
+          "video_id": "v90Jf02I4l8",
+          "title": "شرح العقيدة الطحاوية (4)",
+          "posted_on": "2024-06-30"
+        },
+        {
+          "n": 5,
+          "message_id": 1284,
+          "audio_message_id": 1285,
+          "audio_file": "05.mp3",
+          "video_id": "4rA5Aef75-M",
+          "title": "شرح العقيدة الطحاوية (5)",
+          "posted_on": "2024-07-01"
+        },
+        {
+          "n": 6,
+          "message_id": 1287,
+          "audio_message_id": 1288,
+          "audio_file": "06.mp3",
+          "video_id": "vQt0xd1zxvE",
+          "title": "شرح العقيدة الطحاوية (6)",
+          "posted_on": "2024-07-02"
+        },
+        {
+          "n": 7,
+          "message_id": 1291,
+          "audio_message_id": 1292,
+          "audio_file": "07.mp3",
+          "video_id": "5sGS2r9lMhw",
+          "title": "شرح العقيدة الطحاوية (7)",
+          "posted_on": "2024-07-06"
+        },
+        {
+          "n": 8,
+          "message_id": 1294,
+          "audio_message_id": 1295,
+          "audio_file": "08.mp3",
+          "video_id": "sjpPfFj64jc",
+          "title": "شرح العقيدة الطحاوية (8)",
+          "posted_on": "2024-07-07"
+        },
+        {
+          "n": 9,
+          "message_id": 1297,
+          "audio_message_id": 1298,
+          "audio_file": "09.mp3",
+          "video_id": "gidwkylL9Ws",
+          "title": "شرح العقيدة الطحاوية (9)",
+          "posted_on": "2024-07-08"
+        },
+        {
+          "n": 10,
+          "message_id": 1300,
+          "audio_message_id": 1301,
+          "audio_file": "10.mp3",
+          "video_id": "AW9De2JD6k8",
+          "title": "شرح العقيدة الطحاوية (10)",
+          "posted_on": "2024-07-09"
+        },
+        {
+          "n": 11,
+          "message_id": 1304,
+          "audio_message_id": 1305,
+          "audio_file": "11.mp3",
+          "video_id": "TgeQr8HsiBk",
+          "title": "شرح العقيدة الطحاوية (11)",
+          "posted_on": "2024-07-13"
+        },
+        {
+          "n": 12,
+          "message_id": 1307,
+          "audio_message_id": 1308,
+          "audio_file": "12.mp3",
+          "video_id": "d8xpvwk8rG8",
+          "title": "شرح العقيدة الطحاوية (12)",
+          "posted_on": "2024-07-14"
+        },
+        {
+          "n": 13,
+          "message_id": 1310,
+          "audio_message_id": 1311,
+          "audio_file": "13.mp3",
+          "video_id": "LlCNYmfEJRE",
+          "title": "شرح العقيدة الطحاوية (13)",
+          "posted_on": "2024-07-15"
+        },
+        {
+          "n": 14,
+          "message_id": 1313,
+          "audio_message_id": 1314,
+          "audio_file": "14.mp3",
+          "video_id": "sm46JyO-T2I",
+          "title": "شرح العقيدة الطحاوية (14)",
+          "posted_on": "2024-07-16"
+        },
+        {
+          "n": 15,
+          "message_id": 1317,
+          "audio_message_id": 1318,
+          "audio_file": "15.mp3",
+          "video_id": "bCylqlD4-6M",
+          "title": "شرح العقيدة الطحاوية (15)",
+          "posted_on": "2024-07-20"
+        },
+        {
+          "n": 16,
+          "message_id": 1320,
+          "audio_message_id": 1321,
+          "audio_file": "16.mp3",
+          "video_id": "Mi7CQAVVt9w",
+          "title": "شرح العقيدة الطحاوية (16)",
+          "posted_on": "2024-07-21"
+        },
+        {
+          "n": 17,
+          "message_id": 1323,
+          "audio_message_id": 1324,
+          "audio_file": "17.mp3",
+          "video_id": "7DMxgWTyuTc",
+          "title": "شرح العقيدة الطحاوية (17)",
+          "posted_on": "2024-07-22"
+        },
+        {
+          "n": 18,
+          "message_id": 1326,
+          "audio_message_id": 1327,
+          "audio_file": "18.mp3",
+          "video_id": "YII5JXLgiN4",
+          "title": "شرح العقيدة الطحاوية (18)",
+          "posted_on": "2024-07-23"
+        },
+        {
+          "n": 19,
+          "message_id": 1330,
+          "audio_message_id": 1331,
+          "audio_file": "19.mp3",
+          "video_id": "QWrk5PJB868",
+          "title": "شرح العقيدة الطحاوية (19)",
+          "posted_on": "2024-07-27"
+        },
+        {
+          "n": 20,
+          "message_id": 1333,
+          "audio_message_id": 1334,
+          "audio_file": "20.mp3",
+          "video_id": "FyB7QFPkyfI",
+          "title": "شرح العقيدة الطحاوية (20)",
+          "posted_on": "2024-07-28"
+        },
+        {
+          "n": 21,
+          "message_id": 1336,
+          "audio_message_id": 1337,
+          "audio_file": "21.mp3",
+          "video_id": "2ceyqtA8Ulg",
+          "title": "شرح العقيدة الطحاوية (21)",
+          "posted_on": "2024-07-29"
+        },
+        {
+          "n": 22,
+          "message_id": 1339,
+          "audio_message_id": 1340,
+          "audio_file": "22.mp3",
+          "video_id": "daIeq8qHq7M",
+          "title": "شرح العقيدة الطحاوية (22)",
+          "posted_on": "2024-07-30"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 1276,
+          "file": "تفريغ العقيدة الطحاوية 1- 2.pdf",
+          "title": "تفريغ العقيدة الطحاوية 1- 2",
+          "from": 1,
+          "to": 2
+        },
+        {
+          "message_id": 1290,
+          "file": "تفريغ العقيدة الطحاوية 3 - 6.pdf",
+          "title": "تفريغ العقيدة الطحاوية 3 - 6",
+          "from": 3,
+          "to": 6
+        },
+        {
+          "message_id": 1303,
+          "file": "تفريغ العقيدة الطحاوية 7 - 10.pdf",
+          "title": "تفريغ العقيدة الطحاوية 7 - 10",
+          "from": 7,
+          "to": 10
+        },
+        {
+          "message_id": 1316,
+          "file": "تفريغ العقيدة الطحاوية 11 - 14.pdf",
+          "title": "تفريغ العقيدة الطحاوية 11 - 14",
+          "from": 11,
+          "to": 14
+        },
+        {
+          "message_id": 1329,
+          "file": "تفريغ العقيدة الطحاوية 15 - 18.pdf",
+          "title": "تفريغ العقيدة الطحاوية 15 - 18",
+          "from": 15,
+          "to": 18
+        },
+        {
+          "message_id": 1343,
+          "file": "تفريغ العقيدة الطحاوية 19 - 22.pdf",
+          "title": "تفريغ العقيدة الطحاوية 19 - 22",
+          "from": 19,
+          "to": 22
+        }
+      ]
+    }
+  ],
+  "schedule": [
+    {
+      "kind": "lesson",
+      "text_key": "muqaddimat",
+      "n": 1,
+      "date": "2023-07-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "muqaddimat",
+      "n": 2,
+      "date": "2023-07-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "muqaddimat",
+      "n": 3,
+      "date": "2023-07-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "muqaddimat",
+      "n": 4,
+      "date": "2023-07-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "muqaddimat",
+      "n": 5,
+      "date": "2023-07-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "muqaddimat",
+      "n": 6,
+      "date": "2023-07-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "madkhal",
+      "n": 1,
+      "date": "2023-07-31"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "madkhal",
+      "n": 2,
+      "date": "2023-08-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "madkhal",
+      "n": 3,
+      "date": "2023-08-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "madkhal",
+      "n": 4,
+      "date": "2023-08-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tabukiya",
+      "n": 1,
+      "date": "2023-08-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tabukiya",
+      "n": 2,
+      "date": "2023-08-08"
+    },
+    {
+      "kind": "exam",
+      "index": 1,
+      "title": "اختبار مقدمات في دراسة التوحيد والإيمان، مدخل لدراسات العقيدة الإسلامية",
+      "text_keys": [
+        "muqaddimat",
+        "madkhal"
+      ],
+      "range": null,
+      "after": {
+        "text_key": "tabukiya",
+        "n": 2
+      },
+      "pdf_opens_on": "2023-08-09",
+      "pdf_closes_on": "2023-08-11",
+      "opens_at": "2023-08-09T14:01:48+03:00",
+      "closes_at": "2023-08-14T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 728
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tabukiya",
+      "n": 3,
+      "date": "2023-08-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tabukiya",
+      "n": 4,
+      "date": "2023-08-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tabukiya",
+      "n": 5,
+      "date": "2023-08-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tabukiya",
+      "n": 6,
+      "date": "2023-08-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tabukiya",
+      "n": 7,
+      "date": "2023-08-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tabukiya",
+      "n": 8,
+      "date": "2023-08-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tabukiya",
+      "n": 9,
+      "date": "2023-08-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tabukiya",
+      "n": 10,
+      "date": "2023-08-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tabukiya",
+      "n": 11,
+      "date": "2023-08-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maqdisi",
+      "n": 1,
+      "date": "2023-08-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maqdisi",
+      "n": 2,
+      "date": "2023-08-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maqdisi",
+      "n": 3,
+      "date": "2023-08-29"
+    },
+    {
+      "kind": "exam",
+      "index": 2,
+      "title": "اختبار الرسالة التبوكية (زاد المهاجر إلى ربه)",
+      "text_keys": [
+        "tabukiya"
+      ],
+      "range": null,
+      "after": {
+        "text_key": "maqdisi",
+        "n": 3
+      },
+      "pdf_opens_on": "2023-08-30",
+      "pdf_closes_on": "2023-09-01",
+      "opens_at": "2023-08-30T10:00:28+03:00",
+      "closes_at": "2023-09-05T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 771
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maqdisi",
+      "n": 4,
+      "date": "2023-09-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maqdisi",
+      "n": 5,
+      "date": "2023-09-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maqdisi",
+      "n": 6,
+      "date": "2023-09-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maqdisi",
+      "n": 7,
+      "date": "2023-09-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maqdisi",
+      "n": 8,
+      "date": "2023-09-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maqdisi",
+      "n": 9,
+      "date": "2023-09-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maqdisi",
+      "n": 10,
+      "date": "2023-09-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maqdisi",
+      "n": 11,
+      "date": "2023-09-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maqdisi",
+      "n": 12,
+      "date": "2023-09-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maqdisi",
+      "n": 13,
+      "date": "2023-09-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maqdisi",
+      "n": 14,
+      "date": "2023-09-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maqdisi",
+      "n": 15,
+      "date": "2023-09-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maqdisi",
+      "n": 16,
+      "date": "2023-09-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maqdisi",
+      "n": 17,
+      "date": "2023-09-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maqdisi",
+      "n": 18,
+      "date": "2023-09-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maqdisi",
+      "n": 19,
+      "date": "2023-09-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maqdisi",
+      "n": 20,
+      "date": "2023-09-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maqdisi",
+      "n": 21,
+      "date": "2023-10-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maqdisi",
+      "n": 22,
+      "date": "2023-10-02"
+    },
+    {
+      "kind": "exam",
+      "index": 3,
+      "title": "اختبار عقيدة الحافظ عبد الغني المقدسي",
+      "text_keys": [
+        "maqdisi"
+      ],
+      "range": null,
+      "after": {
+        "text_key": "maqdisi",
+        "n": 22
+      },
+      "pdf_opens_on": "2023-10-04",
+      "pdf_closes_on": "2023-10-06",
+      "opens_at": "2023-10-04T10:01:25+03:00",
+      "closes_at": "2023-10-10T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 834
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sullam",
+      "n": 1,
+      "date": "2023-10-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sullam",
+      "n": 2,
+      "date": "2023-10-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sullam",
+      "n": 3,
+      "date": "2023-10-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sullam",
+      "n": 4,
+      "date": "2023-10-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sullam",
+      "n": 5,
+      "date": "2023-10-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sullam",
+      "n": 6,
+      "date": "2023-10-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sullam",
+      "n": 7,
+      "date": "2023-10-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sullam",
+      "n": 8,
+      "date": "2023-10-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sullam",
+      "n": 9,
+      "date": "2023-10-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sullam",
+      "n": 10,
+      "date": "2023-10-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sullam",
+      "n": 11,
+      "date": "2023-10-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sullam",
+      "n": 12,
+      "date": "2023-10-24"
+    },
+    {
+      "kind": "exam",
+      "index": 4,
+      "title": "اختبار منظومة سلم الوصول إلى علم الأصول",
+      "text_keys": [
+        "sullam"
+      ],
+      "range": null,
+      "after": {
+        "text_key": "sullam",
+        "n": 12
+      },
+      "pdf_opens_on": "2023-10-25",
+      "pdf_closes_on": "2023-10-27",
+      "opens_at": "2023-10-25T10:00:35+03:00",
+      "closes_at": "2023-10-31T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 875
+    },
+    {
+      "kind": "lesson",
+      "text_key": "iman",
+      "n": 1,
+      "date": "2023-10-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "iman",
+      "n": 2,
+      "date": "2023-10-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "iman",
+      "n": 3,
+      "date": "2023-10-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "iman",
+      "n": 4,
+      "date": "2023-10-31"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "iman",
+      "n": 5,
+      "date": "2023-11-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "iman",
+      "n": 6,
+      "date": "2023-11-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "iman",
+      "n": 7,
+      "date": "2023-11-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "iman",
+      "n": 8,
+      "date": "2023-11-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "iman",
+      "n": 9,
+      "date": "2023-11-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "iman",
+      "n": 10,
+      "date": "2023-11-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "iman",
+      "n": 11,
+      "date": "2023-11-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "iman",
+      "n": 12,
+      "date": "2023-11-14"
+    },
+    {
+      "kind": "exam",
+      "index": 5,
+      "title": "اختبار كتاب الإيمان لابن أبي شيبة",
+      "text_keys": [
+        "iman"
+      ],
+      "range": null,
+      "after": {
+        "text_key": "iman",
+        "n": 12
+      },
+      "pdf_opens_on": "2023-11-15",
+      "pdf_closes_on": "2023-11-17",
+      "opens_at": "2023-11-18T09:58:29+03:00",
+      "closes_at": "2023-11-23T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 922
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tajrid",
+      "n": 1,
+      "date": "2023-11-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tajrid",
+      "n": 2,
+      "date": "2023-11-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tajrid",
+      "n": 3,
+      "date": "2023-11-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tajrid",
+      "n": 4,
+      "date": "2023-11-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tajrid",
+      "n": 5,
+      "date": "2023-11-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tajrid",
+      "n": 6,
+      "date": "2023-11-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tajrid",
+      "n": 7,
+      "date": "2023-11-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tajrid",
+      "n": 8,
+      "date": "2023-11-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tajrid",
+      "n": 9,
+      "date": "2023-12-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tajrid",
+      "n": 10,
+      "date": "2023-12-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tajrid",
+      "n": 11,
+      "date": "2023-12-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tajrid",
+      "n": 12,
+      "date": "2023-12-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tajrid",
+      "n": 13,
+      "date": "2023-12-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tajrid",
+      "n": 14,
+      "date": "2023-12-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "nuut",
+      "n": 1,
+      "date": "2023-12-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "nuut",
+      "n": 2,
+      "date": "2023-12-12"
+    },
+    {
+      "kind": "exam",
+      "index": 6,
+      "title": "اختبار تجريد التوحيد المفيد",
+      "text_keys": [
+        "tajrid"
+      ],
+      "range": null,
+      "after": {
+        "text_key": "nuut",
+        "n": 2
+      },
+      "pdf_opens_on": "2023-12-13",
+      "pdf_closes_on": "2023-12-15",
+      "opens_at": "2023-12-13T10:00:53+03:00",
+      "closes_at": "2023-12-18T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 974
+    },
+    {
+      "kind": "lesson",
+      "text_key": "nuut",
+      "n": 3,
+      "date": "2023-12-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "nuut",
+      "n": 4,
+      "date": "2023-12-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "nuut",
+      "n": 5,
+      "date": "2023-12-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "nuut",
+      "n": 6,
+      "date": "2023-12-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "nuut",
+      "n": 7,
+      "date": "2023-12-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "nuut",
+      "n": 8,
+      "date": "2023-12-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "nuut",
+      "n": 9,
+      "date": "2023-12-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "nuut",
+      "n": 10,
+      "date": "2023-12-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "nuut",
+      "n": 11,
+      "date": "2023-12-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "nuut",
+      "n": 12,
+      "date": "2023-12-31"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "nuut",
+      "n": 13,
+      "date": "2024-01-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "nuut",
+      "n": 14,
+      "date": "2024-01-02"
+    },
+    {
+      "kind": "exam",
+      "index": 7,
+      "title": "اختبار كتاب النعوت للنسائي: من الدرس 1 إلى 14",
+      "text_keys": [
+        "nuut"
+      ],
+      "range": [
+        1,
+        14
+      ],
+      "after": {
+        "text_key": "nuut",
+        "n": 14
+      },
+      "pdf_opens_on": "2024-01-03",
+      "pdf_closes_on": "2024-01-05",
+      "opens_at": "2024-01-03T10:00:31+03:00",
+      "closes_at": "2024-01-09T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 1014
+    },
+    {
+      "kind": "lesson",
+      "text_key": "nuut",
+      "n": 15,
+      "date": "2024-01-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "nuut",
+      "n": 16,
+      "date": "2024-01-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "nuut",
+      "n": 17,
+      "date": "2024-01-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "nuut",
+      "n": 18,
+      "date": "2024-01-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "nuut",
+      "n": 19,
+      "date": "2024-01-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "nuut",
+      "n": 20,
+      "date": "2024-01-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "nuut",
+      "n": 21,
+      "date": "2024-01-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "nuut",
+      "n": 22,
+      "date": "2024-01-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "nuut",
+      "n": 23,
+      "date": "2024-01-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "nuut",
+      "n": 24,
+      "date": "2024-01-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "nuut",
+      "n": 25,
+      "date": "2024-01-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "nuut",
+      "n": 26,
+      "date": "2024-01-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "nuut",
+      "n": 27,
+      "date": "2024-01-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ubudiya",
+      "n": 1,
+      "date": "2024-01-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ubudiya",
+      "n": 2,
+      "date": "2024-01-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ubudiya",
+      "n": 3,
+      "date": "2024-01-30"
+    },
+    {
+      "kind": "exam",
+      "index": 8,
+      "title": "اختبار كتاب النعوت للنسائي: من الدرس 15 إلى 27",
+      "text_keys": [
+        "nuut"
+      ],
+      "range": [
+        15,
+        27
+      ],
+      "after": {
+        "text_key": "ubudiya",
+        "n": 3
+      },
+      "pdf_opens_on": "2024-01-31",
+      "pdf_closes_on": "2024-02-02",
+      "opens_at": "2024-01-31T10:00:17+03:00",
+      "closes_at": "2024-02-06T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 1069
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ubudiya",
+      "n": 4,
+      "date": "2024-02-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ubudiya",
+      "n": 5,
+      "date": "2024-02-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ubudiya",
+      "n": 6,
+      "date": "2024-02-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ubudiya",
+      "n": 7,
+      "date": "2024-02-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ubudiya",
+      "n": 8,
+      "date": "2024-02-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ubudiya",
+      "n": 9,
+      "date": "2024-02-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ubudiya",
+      "n": 10,
+      "date": "2024-02-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ubudiya",
+      "n": 11,
+      "date": "2024-02-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ubudiya",
+      "n": 12,
+      "date": "2024-02-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ubudiya",
+      "n": 13,
+      "date": "2024-02-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ubudiya",
+      "n": 14,
+      "date": "2024-02-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ubudiya",
+      "n": 15,
+      "date": "2024-02-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ubudiya",
+      "n": 16,
+      "date": "2024-02-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ubudiya",
+      "n": 17,
+      "date": "2024-02-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ubudiya",
+      "n": 18,
+      "date": "2024-02-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ubudiya",
+      "n": 19,
+      "date": "2024-02-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ubudiya",
+      "n": 20,
+      "date": "2024-03-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamawiya",
+      "n": 1,
+      "date": "2024-03-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamawiya",
+      "n": 2,
+      "date": "2024-03-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamawiya",
+      "n": 3,
+      "date": "2024-03-05"
+    },
+    {
+      "kind": "exam",
+      "index": 9,
+      "title": "اختبار العبودية",
+      "text_keys": [
+        "ubudiya"
+      ],
+      "range": null,
+      "after": {
+        "text_key": "hamawiya",
+        "n": 3
+      },
+      "pdf_opens_on": "2024-03-06",
+      "pdf_closes_on": "2024-03-08",
+      "opens_at": "2024-03-06T10:01:56+03:00",
+      "closes_at": "2024-03-11T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 1137
+    },
+    {
+      "kind": "break",
+      "title": "إجازة رمضان وعيد الفطر"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamawiya",
+      "n": 4,
+      "date": "2024-04-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamawiya",
+      "n": 5,
+      "date": "2024-04-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamawiya",
+      "n": 6,
+      "date": "2024-04-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamawiya",
+      "n": 7,
+      "date": "2024-04-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamawiya",
+      "n": 8,
+      "date": "2024-04-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamawiya",
+      "n": 9,
+      "date": "2024-04-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamawiya",
+      "n": 10,
+      "date": "2024-04-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamawiya",
+      "n": 11,
+      "date": "2024-04-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamawiya",
+      "n": 12,
+      "date": "2024-04-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamawiya",
+      "n": 13,
+      "date": "2024-04-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamawiya",
+      "n": 14,
+      "date": "2024-04-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamawiya",
+      "n": 15,
+      "date": "2024-04-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamawiya",
+      "n": 16,
+      "date": "2024-05-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamawiya",
+      "n": 17,
+      "date": "2024-05-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamawiya",
+      "n": 18,
+      "date": "2024-05-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamawiya",
+      "n": 19,
+      "date": "2024-05-07"
+    },
+    {
+      "kind": "exam",
+      "index": 10,
+      "title": "اختبار الفتوى الحموية الكبرى: من الدرس 1 إلى 19",
+      "text_keys": [
+        "hamawiya"
+      ],
+      "range": [
+        1,
+        19
+      ],
+      "after": {
+        "text_key": "hamawiya",
+        "n": 19
+      },
+      "pdf_opens_on": "2024-05-08",
+      "pdf_closes_on": "2024-05-10",
+      "opens_at": "2024-05-08T10:01:07+03:00",
+      "closes_at": "2024-05-14T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 1197
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamawiya",
+      "n": 20,
+      "date": "2024-05-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamawiya",
+      "n": 21,
+      "date": "2024-05-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamawiya",
+      "n": 22,
+      "date": "2024-05-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamawiya",
+      "n": 23,
+      "date": "2024-05-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamawiya",
+      "n": 24,
+      "date": "2024-05-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamawiya",
+      "n": 25,
+      "date": "2024-05-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamawiya",
+      "n": 26,
+      "date": "2024-05-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamawiya",
+      "n": 27,
+      "date": "2024-05-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamawiya",
+      "n": 28,
+      "date": "2024-05-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamawiya",
+      "n": 29,
+      "date": "2024-05-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamawiya",
+      "n": 30,
+      "date": "2024-05-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamawiya",
+      "n": 31,
+      "date": "2024-05-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamawiya",
+      "n": 32,
+      "date": "2024-06-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamawiya",
+      "n": 33,
+      "date": "2024-06-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamawiya",
+      "n": 34,
+      "date": "2024-06-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamawiya",
+      "n": 35,
+      "date": "2024-06-04"
+    },
+    {
+      "kind": "break",
+      "title": "إجازة الحج وعيد األضحى"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamawiya",
+      "n": 36,
+      "date": "2024-06-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamawiya",
+      "n": 37,
+      "date": "2024-06-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tahawiya",
+      "n": 1,
+      "date": "2024-06-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tahawiya",
+      "n": 2,
+      "date": "2024-06-25"
+    },
+    {
+      "kind": "exam",
+      "index": 11,
+      "title": "اختبار الفتوى الحموية الكبرى: من الدرس 20 إلى 37",
+      "text_keys": [
+        "hamawiya"
+      ],
+      "range": [
+        20,
+        37
+      ],
+      "after": {
+        "text_key": "tahawiya",
+        "n": 2
+      },
+      "pdf_opens_on": "2024-06-26",
+      "pdf_closes_on": "2024-06-28",
+      "opens_at": "2024-06-26T10:00:41+03:00",
+      "closes_at": "2024-07-02T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 1277
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tahawiya",
+      "n": 3,
+      "date": "2024-06-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tahawiya",
+      "n": 4,
+      "date": "2024-06-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tahawiya",
+      "n": 5,
+      "date": "2024-07-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tahawiya",
+      "n": 6,
+      "date": "2024-07-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tahawiya",
+      "n": 7,
+      "date": "2024-07-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tahawiya",
+      "n": 8,
+      "date": "2024-07-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tahawiya",
+      "n": 9,
+      "date": "2024-07-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tahawiya",
+      "n": 10,
+      "date": "2024-07-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tahawiya",
+      "n": 11,
+      "date": "2024-07-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tahawiya",
+      "n": 12,
+      "date": "2024-07-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tahawiya",
+      "n": 13,
+      "date": "2024-07-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tahawiya",
+      "n": 14,
+      "date": "2024-07-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tahawiya",
+      "n": 15,
+      "date": "2024-07-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tahawiya",
+      "n": 16,
+      "date": "2024-07-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tahawiya",
+      "n": 17,
+      "date": "2024-07-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tahawiya",
+      "n": 18,
+      "date": "2024-07-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tahawiya",
+      "n": 19,
+      "date": "2024-07-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tahawiya",
+      "n": 20,
+      "date": "2024-07-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tahawiya",
+      "n": 21,
+      "date": "2024-07-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tahawiya",
+      "n": 22,
+      "date": "2024-07-30"
+    },
+    {
+      "kind": "exam",
+      "index": 12,
+      "title": "اختبار العقيدة الطحاوية",
+      "text_keys": [
+        "tahawiya"
+      ],
+      "range": null,
+      "after": {
+        "text_key": "tahawiya",
+        "n": 22
+      },
+      "pdf_opens_on": "2024-07-31",
+      "pdf_closes_on": "2024-08-02",
+      "opens_at": "2024-07-31T10:31:05+03:00",
+      "closes_at": "2024-08-06T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 1342
+    }
+  ],
+  "warnings": []
+}
