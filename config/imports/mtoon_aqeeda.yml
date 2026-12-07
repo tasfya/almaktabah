@@ -95,7 +95,7 @@ texts:
     caption: الجوهرة الفريدة
     schedule: الجوهرة الفريدة
     expected_lessons: 6
-    matn_author_name: حافظ بن أحمد الحكمي
+    matn_author_id: 258
     series_title: شرح الجوهرة الفريدة في تحقيق العقيدة — برنامج العقيدة المستوى الثاني
   - key: muzani
     title: شرح السنة للمزني
