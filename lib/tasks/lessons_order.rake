@@ -23,4 +23,21 @@ namespace :lessons do
   rescue Lessons::OrderFixApplier::Invalid, ActiveRecord::ActiveRecordError => e
     abort "refused, nothing written:\n#{e.message}"
   end
+
+  desc "Unpublish lessons IDS=1,2,3 (their pages then redirect or 404, and search drops them). Dry run (rolled back) unless DRY_RUN=0."
+  task unpublish: :environment do
+    ids = ENV["IDS"].to_s.split(",").presence || abort("usage: IDS=1,2,3 bin/rails lessons:unpublish")
+    dry_run = ENV.fetch("DRY_RUN", "1") != "0"
+    lessons = Lesson.unscoped.where(id: ids).order(:id).to_a
+    abort "lessons not found: #{(ids.map(&:to_i) - lessons.map(&:id)).join(',')}" if lessons.size != ids.size
+    ActiveRecord::Base.transaction do
+      lessons.each do |lesson|
+        was = lesson.published?
+        lesson.update!(published: false)
+        puts "series #{lesson.series_id} lesson #{lesson.id} «#{lesson.title}»: published #{was} → #{lesson.published?}"
+      end
+      raise ActiveRecord::Rollback if dry_run
+    end
+    puts "#{lessons.size} lessons#{' (dry run: nothing written)' if dry_run}"
+  end
 end
