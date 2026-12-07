@@ -80,7 +80,7 @@ RSpec.describe "Typesense indexing lifecycle", :typesense do
         "book" => create(:book, title: "Contract Book", scholar: scholar),
         "article" => create(:article, title: "Contract Article", scholar: scholar),
         "lecture" => create(:lecture, title: "Contract Lecture", scholar: scholar),
-        "series" => create(:series, title: "Contract Series", scholar: scholar).tap { |series| create(:lesson, series: series) },
+        "series" => create(:series, :with_published_lesson, title: "Contract Series", scholar: scholar),
         "fatwa" => create(:fatwa, title: "Contract Fatwa", scholar: scholar),
         "news" => create(:news, title: "Contract News", scholar: scholar)
       }

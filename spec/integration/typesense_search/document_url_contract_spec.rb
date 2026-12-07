@@ -20,7 +20,7 @@ RSpec.describe "Typesense document url contract", :typesense, type: :request do
     "Book" => [ -> { create(:book, title: "Url Book", scholar: scholar) }, ->(r) { book_path(r.scholar, r) } ],
     "Article" => [ -> { create(:article, title: "Url Article", scholar: scholar) }, ->(r) { article_path(r.scholar, r) } ],
     "Lecture" => [ -> { create(:lecture, title: "Url Lecture", scholar: scholar) }, ->(r) { lecture_path(r.scholar, r, kind: r.kind_for_url) } ],
-    "Series" => [ -> { create(:series, title: "Url Series", scholar: scholar).tap { |series| create(:lesson, series: series) } }, ->(r) { series_path(r.scholar, r) } ],
+    "Series" => [ -> { create(:series, :with_published_lesson, title: "Url Series", scholar: scholar) }, ->(r) { series_path(r.scholar, r) } ],
     "Fatwa" => [ -> { create(:fatwa, title: "Url Fatwa", scholar: scholar) }, ->(r) { fatwa_path(r.scholar, r) } ],
     "News" => [ -> { create(:news, title: "Url News", scholar: scholar) }, ->(r) { news_path(r.scholar, r) } ]
   }

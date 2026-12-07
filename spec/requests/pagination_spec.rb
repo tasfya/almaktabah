@@ -11,7 +11,7 @@ RSpec.describe "Pagination", :typesense, type: :request do
   let(:scholar) { create(:scholar, full_name: "Test Scholar") }
 
   before do
-    series = Array.new(3) { |i| create(:series, title: "Series #{i}", scholar: scholar) }
+    series = Array.new(3) { |i| create(:series, :with_published_lesson, title: "Series #{i}", scholar: scholar) }
     series.each { |s| s.update!(domains: [ domain ]) }
     index_records(series)
   end

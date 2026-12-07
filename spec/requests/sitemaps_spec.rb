@@ -89,6 +89,7 @@ RSpec.describe "Sitemaps", type: :request do
 
     it "includes series URLs" do
       series = published_on_domain(:series, scholar: scholar)
+      create(:lesson, series: series, published: true, published_at: 1.day.ago)
       get sitemap_content_path(type: "series")
       expect(response.body).to include(series_path(scholar, series))
     end
