@@ -20,10 +20,14 @@ module Api
         klass = type.constantize
         remaining = limit - results.size
 
-        # Only include items with final_audio (public R2 storage)
+        # Only include items with final_audio (public R2 storage). Ordered by
+        # id so a worker can resume from after_id: a file it could not
+        # transcribe (no speech) would otherwise come back on every call.
         records = klass
-          .where(transcription_json: [ nil, "" ])
+          .where(published: true, transcription_json: [ nil, "" ])
           .joins(:final_audio_attachment)
+          .order(:id)
+        records = records.where("#{klass.table_name}.id > ?", params[:after_id].to_i) if params[:after_id].present?
 
         # Filter by scholar_id if provided
         if scholar_id.present?
@@ -70,7 +74,14 @@ module Api
         return render json: { error: "Invalid JSON" }, status: :unprocessable_entity
       end
 
-      record.update!(transcription_json: params[:transcription_json])
+      if record.transcription_json.present? && params[:replace] != "true"
+        return render json: { error: "Already transcribed" }, status: :conflict
+      end
+
+      # Skips validations so a legacy record that fails its own does not lose
+      # the transcript, but keeps callbacks: a lecture's transcript is indexed.
+      record.transcription_json = params[:transcription_json]
+      record.save!(validate: false)
 
       render json: { success: true, id: record.id, type: type }
     end
