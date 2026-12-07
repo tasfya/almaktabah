@@ -1,0 +1,17 @@
+<%# Other items in the record's topic on this site; nothing when the topic isn't browsable. %>
+<% related = topic_catalog(type).related(record) %>
+<% if related.any? %>
+  <section class="mt-10 border-t border-base-300 pt-8" data-more-in-topic>
+    <div class="flex items-center justify-between gap-4 mb-4">
+      <h2 class="text-xl font-bold"><%= t("topics.more_in_topic") %>: <%= record.category %></h2>
+      <%= link_to t("topics.view_all"), topic_listing_path(type, record.category), class: "link link-hover text-sm shrink-0" %>
+    </div>
+    <ul class="divide-y divide-base-300">
+      <% related.each do |item| %>
+        <li class="py-3">
+          <%= link_to item.title, resource_path_for(item), class: "hover:text-primary font-medium" %>
+        </li>
+      <% end %>
+    </ul>
+  </section>
+<% end %>

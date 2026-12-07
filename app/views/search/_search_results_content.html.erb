@@ -41,9 +41,9 @@
       <%= t('search.index.no_results_description') %>
     </p>
     <%# Clear Filters Button (if filters are active) %>
-    <% if @search_filters[:scholars].present? || @search_filters[:content_types].present? || @query.present? %>
+    <% if @search_filters[:scholars].present? || @search_filters[:content_types].present? || @search_filters[:topics].present? || @query.present? %>
       <div class="flex flex-col sm:flex-row gap-3 justify-center">
-        <% if @search_filters[:scholars].present? || @search_filters[:content_types].present? %>
+        <% if @search_filters[:scholars].present? || @search_filters[:content_types].present? || @search_filters[:topics].present? %>
           <%= link_to url_for(q: @query),
               class: "btn btn-outline" do %>
             <%= t('search.filters.clear_all') %>

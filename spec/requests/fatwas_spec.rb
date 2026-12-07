@@ -18,7 +18,7 @@ RSpec.describe "Fatwas", type: :request do
       get fatwas_path
 
       expect(TypesenseSearch::CollectionSearchService).to have_received(:new).with(
-        collection: "fatwa", query: nil, domain_id: domain.id, scholars: nil, page: nil, per_page: 15
+        collection: "fatwa", query: nil, domain_id: domain.id, scholars: nil, topics: [], page: nil, per_page: 15
       )
     end
 
@@ -26,7 +26,7 @@ RSpec.describe "Fatwas", type: :request do
       get fatwas_path, params: { q: " tawhid ", scholars: [ "Scholar A" ], page: "3", per_page: "9" }
 
       expect(TypesenseSearch::CollectionSearchService).to have_received(:new).with(
-        collection: "fatwa", query: "tawhid", domain_id: domain.id, scholars: [ "Scholar A" ], page: "3", per_page: 9
+        collection: "fatwa", query: "tawhid", domain_id: domain.id, scholars: [ "Scholar A" ], topics: [], page: "3", per_page: 9
       )
     end
 

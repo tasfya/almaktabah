@@ -27,7 +27,7 @@ RSpec.describe "Lectures", type: :request do
       get lectures_path
 
       expect(TypesenseSearch::CollectionSearchService).to have_received(:new).with(
-        collection: "lecture", query: nil, domain_id: domain.id, scholars: nil, page: nil, per_page: 15
+        collection: "lecture", query: nil, domain_id: domain.id, scholars: nil, topics: [], page: nil, per_page: 15
       )
     end
 
@@ -35,7 +35,7 @@ RSpec.describe "Lectures", type: :request do
       get lectures_path, params: { q: " tawhid ", scholars: [ "Scholar A" ], page: "3", per_page: "9" }
 
       expect(TypesenseSearch::CollectionSearchService).to have_received(:new).with(
-        collection: "lecture", query: "tawhid", domain_id: domain.id, scholars: [ "Scholar A" ], page: "3", per_page: 9
+        collection: "lecture", query: "tawhid", domain_id: domain.id, scholars: [ "Scholar A" ], topics: [], page: "3", per_page: 9
       )
     end
 
@@ -68,21 +68,21 @@ RSpec.describe "Lectures", type: :request do
         expect(response.body).to include(ERB::Util.html_escape(published_lecture.title))
       end
 
-      # The show view does not render related lectures, so the query is only
-      # observable through the assigned instance variable.
-      it "assigns related lectures from the same category" do
+      it "lists other lectures in the same topic, never itself or another topic" do
         get lecture_url_for(published_lecture)
-        expect(assigns(:related_lectures)).to include(same_category)
-        expect(assigns(:related_lectures)).not_to include(published_lecture, other_category)
+
+        related = html.css("[data-more-in-topic] li a").map(&:text)
+        expect(related).to include(same_category.title)
+        expect(related).not_to include(published_lecture.title, other_category.title)
       end
 
-      it "limits related lectures to 4" do
+      it "lists at most 4 related lectures" do
         create_list(:lecture, 6, category: published_lecture.category, published: true, scholar: scholar) do |l|
           create(:domain_assignment, domain: domain, assignable: l)
         end
 
         get lecture_url_for(published_lecture)
-        expect(assigns(:related_lectures).count).to eq(4)
+        expect(html.css("[data-more-in-topic] li").size).to eq(4)
       end
 
       it "shows the lectures index and lecture breadcrumbs" do

@@ -12,12 +12,6 @@ class LecturesController < ApplicationController
 
   def show
     cache_page(duration: 1.week)
-    @related_lectures = Lecture.for_domain_id(@domain.id)
-                               .published.by_category(@lecture.category)
-                               .where.not(id: @lecture.id)
-                               .recent
-                               .limit(4)
-
     description = @lecture.description.to_s.truncate(MetaTags.config.description_limit)
     image_url = @lecture.thumbnail.attached? ? url_for(@lecture.thumbnail) : nil
     og_type = @lecture.video.attached? ? "video.other" : "music.song"
