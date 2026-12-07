@@ -75,6 +75,36 @@ RSpec.describe "One player per lesson", type: :system, js: true do
     expect(media_time(audio)).to be >= 40
   end
 
+  describe "a lesson with a video" do
+    let!(:lesson) { create(:lesson, title: "Video lesson", series: series, position: 1, audio: long_audio, video: long_video).tap { |l| l.update!(domains: [ domain ]) } }
+    let(:audio) { "#audio-player audio#lesson_#{lesson.id}" }
+
+    before do
+      start_from_list(lesson)
+      page.execute_script("document.querySelector(#{audio.to_json}).currentTime = 20")
+      open_page_of(lesson)
+    end
+
+    it "keeps the video where the visitor moved it before pressing play" do
+      page.execute_script("const v = document.querySelector('article video'); v.currentTime = 45; v.play()")
+      eventually("video did not take over") { playing == [ "VIDEO" ] }
+
+      expect(media_time("article video")).to be >= 45
+    end
+
+    it "hands a paused video's position back to the bottom player, still paused" do
+      page.execute_script("document.querySelector('article video').play()")
+      eventually("video did not take over") { playing == [ "VIDEO" ] }
+      page.execute_script("const v = document.querySelector('article video'); v.pause(); v.currentTime = 40")
+
+      find("article header a[href='#{series_path(scholar, series)}']").click
+      expect(page).to have_no_css("article video")
+
+      eventually("position not handed back") { media_time(audio) >= 40 }
+      expect(playing).to be_empty
+    end
+  end
+
   it "keeps a paused bottom player paused across a visit" do
     lesson = create(:lesson, title: "Audio lesson", series: series, position: 1, audio: long_audio).tap { |l| l.update!(domains: [ domain ]) }
 
