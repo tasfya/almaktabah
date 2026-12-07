@@ -8,11 +8,13 @@ module TelegramImport
   #
   # The PDF writes dates as M/D without a year and in visual (right-to-left)
   # order, so a window "11/21-11/19" means 19 → 21 November. Years start at
-  # `start_year` and advance whenever the month goes down.
+  # `start_year` and advance whenever the month goes down; a date written in
+  # full, "2025/1/1", sets the year.
   class ScheduleParser
     class Error < StandardError; end
 
-    ROW = %r{\A(?<title>.*?)\s{2,}(?<dates>\d+\s*/\s*\d+(?:\s*[-–]\s*\d+\s*/\s*\d+)?)\s{2,}}
+    DATE = %r{(?:\d{4}\s*/\s*)?\d+\s*/\s*\d+}
+    ROW = %r{\A(?<title>.*?)\s{2,}(?<dates>#{DATE}(?:\s*[-–]\s*#{DATE})?)\s{2,}}
     BREAK = /إجازة/
 
     # texts: [{ "key" =>, "schedule" => }]
@@ -58,19 +60,19 @@ module TelegramImport
       ArabicFold.call(title).start_with?(ArabicFold.call("اختبار"))
     end
 
-    def lesson_row(title, (month, day))
+    def lesson_row(title, date_parts)
       keys = text_keys(title)
       raise Error, "schedule row matches #{keys.size} texts: #{title}" unless keys.one?
 
       n = TextCleaner.numbers(title).last || 1
-      { "kind" => "lesson", "text_key" => keys.first, "n" => n, "date" => date(month, day) }
+      { "kind" => "lesson", "text_key" => keys.first, "n" => n, "date" => date(*date_parts) }
     end
 
     def exam_row(title, pairs)
       keys = text_keys(title)
       raise Error, "exam row matches no text: #{title}" if keys.empty?
 
-      first, last = pairs.reverse.map { |month, day| date(month, day) }
+      first, last = pairs.reverse.map { date(*_1) }
       { "kind" => "exam", "title" => title, "text_keys" => keys, "range" => range(title),
         "opens_on" => first, "closes_on" => last || first }
     end
@@ -92,8 +94,14 @@ module TelegramImport
       @matchers.select { |_, needle| folded.include?(needle) }.map(&:first)
     end
 
-    def date(month, day)
-      @year += 1 if @month && month < @month
+    def date(*parts)
+      year, month, day = parts.size == 3 ? parts : [ nil, *parts ]
+      if year
+        raise Error, "date #{parts.join('/')} is not in #{@year} or #{@year + 1}" unless year.in?(@year..@year + 1)
+
+        @year = year
+      elsif @month && month < @month then @year += 1
+      end
       @month = month
       Date.new(@year, month, day)
     end
