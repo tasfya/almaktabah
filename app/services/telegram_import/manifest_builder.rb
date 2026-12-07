@@ -103,7 +103,7 @@ module TelegramImport
 
         {
           "key" => key,
-          "n" => TextCleaner.numbers(caption).last || 1,
+          "n" => lesson_number(caption),
           "message_id" => message["id"],
           "audio_message_id" => audio["id"],
           "audio_file" => audio["file"],
@@ -114,9 +114,16 @@ module TelegramImport
       end
     end
 
+    # The number in parentheses, «(5)», when the caption has one: a caption
+    # may go on with a date or a chapter number after it.
+    def lesson_number(caption)
+      TextCleaner.latin_digits(caption)[/\(\s*(\d+)\s*\)/, 1]&.to_i || TextCleaner.numbers(caption).last || 1
+    end
+
+    # A caption's second line (the passage covered) joins the first.
     # `tight_lesson_numbers` writes «( 4 )» as «(4)».
     def lesson_title(caption)
-      title = TextCleaner.title(caption)
+      title = TextCleaner.title(caption).gsub(/\s*\n\s*/, " ")
       @config["tight_lesson_numbers"] ? title.gsub(/\(\s*(\d+)\s*\)/, '(\1)') : title
     end
 

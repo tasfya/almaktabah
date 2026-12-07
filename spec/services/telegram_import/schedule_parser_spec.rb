@@ -40,4 +40,20 @@ RSpec.describe TelegramImport::ScheduleParser do
   it "keeps breaks in order" do
     expect(rows.map { _1["kind"] }).to eq(%w[lesson] * 7 + %w[exam break lesson exam])
   end
+
+  it "reads an en-dash window, skips a «-» placeholder row and joins an exam title wrapped onto the next lines" do
+    text = <<~TEXT
+      القواعد األربع 1          1/4           7/4         السبت
+           -                    1/5           7/5         األحد
+      اختبار (القواعد األربع) و    1/10 – 1/7    7/10 – 7/7    الثالثاء إلى الجمعة
+      (األصول الستة)
+
+      الأصول الستة 1             1/11          7/11        السبت
+    TEXT
+    rows = described_class.new(text, texts: config["texts"], start_year: 2026).rows
+
+    expect(rows.map { _1["kind"] }).to eq(%w[lesson exam lesson])
+    expect(rows[1]).to include("text_keys" => %w[qawaid usul_sitta],
+                               "opens_on" => Date.new(2026, 1, 7), "closes_on" => Date.new(2026, 1, 10))
+  end
 end

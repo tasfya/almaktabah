@@ -119,6 +119,12 @@ RSpec.describe TelegramImport::ManifestBuilder do
       expect(texts["qawaid"]["lessons"].first["title"]).to eq("شرح القواعد الأربع (1)")
     end
 
+    it "numbers a lesson by its parenthesised number and joins a two-line caption into one title" do
+      message(107)["text"] = "شرح القواعد الأربع (1)\nمن قوله: الأولى 21-12-1435"
+
+      expect(texts["qawaid"]["lessons"].first).to include("n" => 1, "title" => "شرح القواعد الأربع (1) من قوله: الأولى 21-12-1435")
+    end
+
     it "takes a captionless matn named by matn_message_id, and none for matn: false" do
       message(106).merge!("text" => "", "file" => "القواعد الأربع.pdf")
       config["texts"][1]["matn_message_id"] = 106

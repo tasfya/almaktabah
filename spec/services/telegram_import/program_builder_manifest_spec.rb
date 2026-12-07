@@ -105,3 +105,26 @@ RSpec.describe TelegramImport::ProgramBuilder, "with the committed الأشبا�
     expect(items.select(&:lesson?).reject { fatiha.include?(_1) }.map(&:matn_item)).to all(be_present)
   end
 end
+
+RSpec.describe TelegramImport::ProgramBuilder, "with the committed الفقه manifest" do
+  include_context "a committed manifest built into a program", "data/imports/fiqhalbadr/manifest.json"
+
+  it "creates 80 lessons, 5 matn, 25 hidden transcripts and 6 exams, one slot per item" do
+    report = build
+
+    expect(report.created).to eq("Program" => 1, "Cohort" => 1, "Exam" => 6, "ProgramItem" => 116, "CohortSlot" => 116)
+    expect(program.program_items.group(:kind).count).to eq("lesson" => 80, "book" => 30, "exam" => 6)
+    expect(program.program_items.where(hidden: true).count).to eq(25)
+  end
+
+  it "places each exam right after the last lesson it covers, the last one covering three texts" do
+    build
+
+    items = program.program_items.to_a
+    after = items.each_with_index.select { |item, _| item.exam? }.map do |_, index|
+      items[0...index].reverse.find(&:lesson?).then { lesson_keys[_1.lesson_id] }
+    end
+    expect(after).to eq([ "durus 12", "manhaj 15", "manhaj 30", "manhaj 45", "manhaj 56", "asbab 6" ])
+    expect(program.exams.order(:id).last.title).to include("أربع قواعد", "رسالة لطيفة", "الأسباب والأعمال")
+  end
+end
