@@ -31,6 +31,18 @@ RSpec.describe "Browsing by topic", type: :request do
       expect(TopicCatalog.for(domain, "fatwa").counts).to eq("فقه" => 3, "عقيدة" => 2)
     end
 
+    it "offers a filter only when enough listed items sit outside the largest topic" do
+      9.times { fatwa("فتاوى متنوعة") }
+      2.times { fatwa("عقيدة") }
+      catalog = -> { TopicCatalog.new(domain.id, "fatwa") }
+
+      expect(catalog.call.filter_counts).to be_empty
+
+      fatwa("فقه")
+      fatwa("فقه")
+      expect(catalog.call.filter_counts).to eq(catalog.call.counts)
+    end
+
     it "counts only series with a published lesson, as the listing does" do
       listed = create_list(:series, 2, scholar: scholar, category: "شروح")
       listed.each { |series| create(:lesson, series: series, published: true, published_at: 1.day.ago) }
@@ -52,7 +64,10 @@ RSpec.describe "Browsing by topic", type: :request do
   end
 
   describe "the fatwas listing" do
-    before { 2.times { fatwa("عقيدة") } }
+    before do
+      2.times { fatwa("عقيدة") }
+      2.times { fatwa("فقه") }
+    end
 
     it "passes the chosen topics to the search" do
       get fatwas_path, params: { topics: [ "عقيدة" ] }
@@ -71,8 +86,25 @@ RSpec.describe "Browsing by topic", type: :request do
       get fatwas_path
 
       filter = html.at_css("[data-topic-filter]")
-      expect(filter.css("input[name='topics[]']").map { _1["value"] }).to eq([ "عقيدة" ])
+      expect(filter.css("input[name='topics[]']").map { _1["value"] }).to eq([ "عقيدة", "فقه" ])
       expect(filter.text).to include("2")
+    end
+
+    it "offers no topic filter when most fatwas sit in one catch-all topic or none" do
+      6.times { fatwa("فتاوى متنوعة") }
+      14.times { fatwa(nil) }
+      get fatwas_path
+
+      expect(html.at_css("[data-topic-filter]")).to be_nil
+    end
+
+    it "still shows and clears an active topic when the filter is hidden" do
+      6.times { fatwa("فتاوى متنوعة") }
+      14.times { fatwa(nil) }
+      get fatwas_path, params: { topics: [ "عقيدة" ] }
+
+      checked = html.css("[data-topic-filter] input[name='topics[]'][checked]").map { _1["value"] }.uniq
+      expect(checked).to eq([ "عقيدة" ])
     end
 
     it "keeps an active topic checked even when it isn't offered" do
