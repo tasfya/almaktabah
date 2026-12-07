@@ -93,6 +93,17 @@ RSpec.describe TelegramImport::ScheduleParser do
     expect(rows[3]).to include("text_keys" => %w[usul_sitta], "range" => nil)
   end
 
+  it "skips a «***» filler row" do
+    text = <<~TEXT
+      القواعد األربع 1          1/4           7/4         السبت
+      ***                       1/5           7/5         األحد
+      اختبار القواعد األربع      1/10 – 1/7    7/10 – 7/7    الثالثاء إلى الجمعة
+    TEXT
+    rows = described_class.new(text, texts: config["texts"], start_year: 2026).rows
+
+    expect(rows.map { _1["kind"] }).to eq(%w[lesson exam])
+  end
+
   it "reads dates, lesson numbers and exam ranges written in Arabic-Indic digits, mixed with Latin ones" do
     text = <<~TEXT
       القواعد األربع ١           ٤/٢٠          ١٠/١١        السبت

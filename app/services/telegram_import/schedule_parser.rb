@@ -49,7 +49,7 @@ module TelegramImport
 
       match = ROW.match(line) or return
       title = TextCleaner.clean(match[:title])
-      return :placeholder if title.match?(/\A[-–]\z/)
+      return :placeholder if title.match?(/\A([-–]|\*+)\z/)
 
       dates = match[:dates].delete(" ").split(/[-–]/).map { |d| d.split("/").map(&:to_i) }
       exam?(title) ? exam_row(title, dates) : lesson_row(title, dates.first)
