@@ -1,0 +1,53 @@
+# Text definitions for the العقيدة - المستوى الخامس program in t.me/aqeedaa5.
+# The channel has run the program once (the 1446–1447 cycle, messages 4–1297:
+# «آلية» post to the certificate announcement), and that cycle is complete.
+# `caption` is a regex matched against channel captions and PDF names;
+# `schedule` is matched against schedule PDF rows after TelegramImport::ArabicFold.
+source: t.me/aqeedaa5
+scholar_id: 4
+cycle_start_message_id: 4
+cycle_end_message_id: 1297
+previous_cycle_start_message_id: 4
+schedule_start_year: 2024
+# Lessons are captioned «تعليق على فتح المجيد (1)» / «تعليق على معارج القبول (1)».
+lesson_caption: \Aتعليق على
+# Nine transcript PDFs (26, 58, 242, 274, 455, 471, 487, 521, 984) are captioned
+# and named «تعليق على … 1-5», with no «تفريغ»; 702's caption misspells it «نفريغ».
+transcript_caption: تفريغ|نفريغ|\Aتعليق على
+# The channel never posted the schedule's 7th exam (معارج القبول 21–40).
+missing_exam_posts: [7]
+# The MP3s of فتح المجيد 54 (186) and معارج القبول 6 (390) were posted just
+# before their captions (187, 391).
+lesson_overrides:
+  187: { audio_message_id: 186 }
+  391: { audio_message_id: 390 }
+# 7 is captioned «📙 كتاب "…"»; 373's caption ends with its author's name;
+# 702's caption misspells «تفريغ» as «نفريغ».
+title_overrides:
+  7: فتح المجيد شرح كتاب التوحيد
+  373: معارج القبول بشرح سلم الوصول إلى علم الأصول
+  702: تفريغ تعليق على معارج القبول 96-100
+program:
+  title: برنامج العقيدة - المستوى الخامس
+  description: |-
+    برنامج علمي في العقيدة، يدرس فيه الطالب: فتح المجيد شرح كتاب التوحيد، ومعارج القبول بشرح سلم الوصول إلى علم الأصول، من خلال تعليقات الشيخ عبد الرزاق بن عبد المحسن البدر.
+  cohort_key: "1448"
+  cohort_name: ١٤٤٨
+  time_zone: Asia/Riyadh
+texts:
+  - key: fath
+    title: فتح المجيد شرح كتاب التوحيد
+    caption: فتح المجيد
+    schedule: فتح المجيد
+    expected_lessons: 110
+    matn_message_id: 7
+    matn_author_id: 150
+    series_title: التعليق على فتح المجيد شرح كتاب التوحيد — برنامج العقيدة المستوى الخامس
+  - key: maarij
+    title: معارج القبول بشرح سلم الوصول إلى علم الأصول
+    caption: معارج القبول
+    schedule: معارج القبول
+    expected_lessons: 280
+    matn_message_id: 373
+    matn_author_name: حافظ بن أحمد الحكمي
+    series_title: التعليق على معارج القبول — برنامج العقيدة المستوى الخامس
