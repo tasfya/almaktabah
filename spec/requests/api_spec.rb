@@ -279,6 +279,25 @@ RSpec.describe "API", type: :request do
       expect(json["count"]).to eq(2)
     end
 
+    it "pages lessons by id even where their position order differs" do
+      series = lesson.series
+      lesson.update_columns(position: 2)
+      later = create(:lesson, :with_final_audio, series: series, position: 1)
+
+      get "/api/transcriptions/pending", params: { type: "lesson", limit: 1 }, headers: auth_headers
+      expect(pending_ids).to eq([ [ "Lesson", lesson.id ] ])
+
+      get "/api/transcriptions/pending", params: { type: "lesson", after_id: lesson.id }, headers: auth_headers
+      expect(pending_ids).to eq([ [ "Lesson", later.id ] ])
+    end
+
+    it "refuses after_id without a type" do
+      get "/api/transcriptions/pending", params: { after_id: 1 }, headers: auth_headers
+
+      expect(response).to have_http_status(:unprocessable_entity)
+      expect(json).to eq("error" => "after_id needs a type")
+    end
+
     it "skips unpublished records" do
       fatwa.update_columns(published: false)
 

@@ -9,6 +9,11 @@ module Api
       resource_type = params[:type]&.capitalize
       scholar_id = params[:scholar_id]
 
+      # Ids are per table, so one cursor cannot page across types.
+      if params[:after_id].present? && !TRANSCRIBABLE_TYPES.include?(resource_type)
+        return render json: { error: "after_id needs a type" }, status: :unprocessable_entity
+      end
+
       results = []
 
       types_to_query = resource_type.present? && TRANSCRIBABLE_TYPES.include?(resource_type) ?
@@ -20,13 +25,14 @@ module Api
         klass = type.constantize
         remaining = limit - results.size
 
-        # Only include items with final_audio (public R2 storage). Ordered by
-        # id so a worker can resume from after_id: a file it could not
-        # transcribe (no speech) would otherwise come back on every call.
+        # Only include items with final_audio (public R2 storage). In id order,
+        # replacing Lesson's position scope, so a worker can resume from
+        # after_id: a file it could not transcribe would otherwise come back
+        # on every call.
         records = klass
           .where(published: true, transcription_json: [ nil, "" ])
           .joins(:final_audio_attachment)
-          .order(:id)
+          .reorder(:id)
         records = records.where("#{klass.table_name}.id > ?", params[:after_id].to_i) if params[:after_id].present?
 
         # Filter by scholar_id if provided
