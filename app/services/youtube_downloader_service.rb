@@ -280,42 +280,23 @@ class YoutubeDownloaderService
 
       start_time = Time.now
 
-      Open3.popen3(*command) do |stdin, stdout, stderr, wait_thr|
-        # Handle stdout in a separate thread
-        stdout_thread = Thread.new do
-          stdout.each_line do |line|
-            line = line.strip
-            next if line.empty?
+      # yt-dlp writes progress to both stdout and stderr. One merged pipe keeps
+      # the lines in the order it wrote them, so the last progress line wins;
+      # reading the two pipes in separate threads parsed them in a racy order.
+      Open3.popen2e(*command) do |stdin, output, wait_thr|
+        output.each_line do |line|
+          line = line.strip
+          next if line.empty?
 
+          if line.include?("[download]") || line.include?("%")
             print_progress(line)
-            Rails.logger.info "[yt-dlp STDOUT] #{line}"
-
-            # Parse progress information
-            parse_progress_line(line)
+          else
+            print_info(line)
           end
+
+          Rails.logger.info "[yt-dlp] #{line}"
+          parse_progress_line(line)
         end
-
-        # Handle stderr in a separate thread
-        stderr_thread = Thread.new do
-          stderr.each_line do |line|
-            line = line.strip
-            next if line.empty?
-
-            # yt-dlp often prints progress and info to stderr
-            if line.include?("[download]") || line.include?("%")
-              print_progress(line)
-            else
-              print_info(line)
-            end
-
-            Rails.logger.info "[yt-dlp STDERR] #{line}"
-            parse_progress_line(line)
-          end
-        end
-
-        # Wait for both threads to complete
-        stdout_thread.join
-        stderr_thread.join
 
         exit_status = wait_thr.value
         end_time = Time.now
