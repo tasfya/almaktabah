@@ -48,6 +48,7 @@ module TelegramImport
     def cycle_end = @config["cycle_end_message_id"] || Float::INFINITY
     def lesson_caption = Regexp.new(@config.fetch("lesson_caption", '\Aشرح'))
     def skipped_messages = @config.fetch("skip_messages", [])
+    def transcript_caption = Regexp.new(@config.fetch("transcript_caption", "تفريغ"))
 
     def matn_message_ids = @texts.filter_map { _1["matn_message_id"] }
 
@@ -157,7 +158,7 @@ module TelegramImport
         caption = TextCleaner.clean(message["text"])
         name = TextCleaner.clean(File.basename(file, ".*").tr("_", " "))
         kind = if caption.start_with?("متن") || matn_message_ids.include?(message["id"]) then "matn"
-        elsif "#{caption} #{name}".include?("تفريغ") || name.start_with?("شرح") then "transcript"
+        elsif "#{caption} #{name}".match?(transcript_caption) || name.start_with?("شرح") then "transcript"
         end
         key = text_key_for("#{caption} #{name}")
         next unless kind && key
@@ -226,7 +227,8 @@ module TelegramImport
           row.merge("date" => row["date"].iso8601)
         when "exam"
           exam_index += 1
-          exam_entry(row, exam_index, last_lesson, announcements[exam_index - 1])
+          announcement = announcements.shift unless missing_exam_posts.include?(exam_index)
+          exam_entry(row, exam_index, last_lesson, announcement)
         else
           row
         end
@@ -265,6 +267,10 @@ module TelegramImport
       title = "اختبار #{titles.join('، ')}"
       range ? "#{title}: من الدرس #{range.first} إلى #{range.last}" : title
     end
+
+    # Schedule exams (1-based) the channel never announced, so later posts
+    # still pair with their own rows.
+    def missing_exam_posts = @config.fetch("missing_exam_posts", [])
 
     # Exam posts of the current cycle, in order. Only the posting time and the
     # announced closing date are kept.

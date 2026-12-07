@@ -191,6 +191,32 @@ RSpec.describe TelegramImport::ManifestBuilder do
       expect(exams.first).to include("opens_at" => "2025-11-20T12:03:00+03:00")
     end
 
+    it "ignores a PDF named neither «تفريغ» nor «شرح» by default" do
+      message(116).merge!("text" => "تعليق على القواعد الأربع", "file" => "تعليق على القواعد الأربع.pdf")
+
+      expect(texts["qawaid"]["transcripts"]).to eq([])
+    end
+
+    it "classes a PDF as a transcript when its caption or name matches transcript_caption" do
+      message(116).merge!("text" => "تعليق على القواعد الأربع", "file" => "تعليق على القواعد الأربع.pdf")
+      config["transcript_caption"] = 'تفريغ|\Aتعليق على'
+
+      expect(texts["qawaid"]["transcripts"].map { _1.slice("message_id", "title") })
+        .to eq([ { "message_id" => 116, "title" => "تفريغ تعليق على القواعد الأربع" } ])
+    end
+
+    it "pairs later exam posts with their own rows past the missing_exam_posts" do
+      message(124).merge!("text" => message(124)["text"].sub(/\A.*$/, "اختبار الأصول الستة من الدرس 1 إلى 3:"),
+                          "date" => Time.new(2026, 1, 5, 12, 0, 0, "+03:00").to_i)
+      expect { manifest }.to raise_error(described_class::Error, /exam 1: /)
+
+      config["missing_exam_posts"] = [ 1 ]
+      expect(exams.map { _1.slice("index", "window_source", "announcement_message_id") }).to eq([
+        { "index" => 1, "window_source" => "pdf", "announcement_message_id" => nil },
+        { "index" => 2, "window_source" => "announced", "announcement_message_id" => 124 }
+      ])
+    end
+
     it "passes per-text matn authors through" do
       config["texts"][1]["matn_author_id"] = 117
       config["texts"][2]["matn_author_name"] = "مؤلف آخر"
