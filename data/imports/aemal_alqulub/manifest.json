@@ -1,0 +1,2927 @@
+{
+  "source": "t.me/aemal_alqulub",
+  "scholar_id": 4,
+  "matn_author_name": null,
+  "program": {
+    "title": "برنامج أعمال القلوب",
+    "description": "برنامج علمي في أعمال القلوب، يدرس فيه الطالب: منظومة السير إلى الله والدار الآخرة، وأدب النفوس للآجري، والقصيدة الهائية في الزهد، ورسالة ابن القيم إلى أحد إخوانه، وأحاديث إصلاح القلوب، والداء والدواء لابن القيم، من خلال شروح الشيخ عبد الرزاق بن عبد المحسن البدر.",
+    "cohort_key": "1448",
+    "cohort_name": "١٤٤٨",
+    "time_zone": "Asia/Riyadh"
+  },
+  "export_last_message_id": 1647,
+  "texts": [
+    {
+      "key": "sayr",
+      "title": "منظومة السير إلى الله والدار الآخرة",
+      "series_title": "شرح منظومة السير إلى الله والدار الآخرة — برنامج أعمال القلوب",
+      "matn_author_id": 117,
+      "matn": {
+        "message_id": 566,
+        "file": "الدرة_الفاخرة_في_التعليق_على_منظومة_السير_إلى_الله_والدار_الآخرة.pdf",
+        "title": "متن الدرة الفاخرة في التعليق على منظومة السير إلى الله والدار الآخرة"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 567,
+          "audio_message_id": 568,
+          "audio_file": "01.mp3",
+          "video_id": "qMc0_Qw7buE",
+          "title": "شرح منظومة السير إلى الله والدار الآخرة (1)",
+          "posted_on": "2023-11-25"
+        },
+        {
+          "n": 2,
+          "message_id": 570,
+          "audio_message_id": 571,
+          "audio_file": "02.mp3",
+          "video_id": "e_B5a49TcZs",
+          "title": "شرح منظومة السير إلى الله والدار الآخرة (2)",
+          "posted_on": "2023-11-26"
+        },
+        {
+          "n": 3,
+          "message_id": 573,
+          "audio_message_id": 574,
+          "audio_file": "03.mp3",
+          "video_id": "KTlCU6qCaOQ",
+          "title": "شرح منظومة السير إلى الله والدار الآخرة (3)",
+          "posted_on": "2023-11-27"
+        },
+        {
+          "n": 4,
+          "message_id": 577,
+          "audio_message_id": 578,
+          "audio_file": "04.mp3",
+          "video_id": "rLce-jnPBPM",
+          "title": "شرح منظومة السير إلى الله والدار الآخرة (4)",
+          "posted_on": "2023-12-02"
+        },
+        {
+          "n": 5,
+          "message_id": 580,
+          "audio_message_id": 581,
+          "audio_file": "05.mp3",
+          "video_id": "DZ7QC6tXi90",
+          "title": "شرح منظومة السير إلى الله والدار الآخرة (5)",
+          "posted_on": "2023-12-03"
+        },
+        {
+          "n": 6,
+          "message_id": 583,
+          "audio_message_id": 584,
+          "audio_file": "06.mp3",
+          "video_id": "G3hFI9yGf-k",
+          "title": "شرح منظومة السير إلى الله والدار الآخرة (6)",
+          "posted_on": "2023-12-04"
+        },
+        {
+          "n": 7,
+          "message_id": 587,
+          "audio_message_id": 588,
+          "audio_file": "07.mp3",
+          "video_id": "rd7WNThICMo",
+          "title": "شرح منظومة السير إلى الله والدار الآخرة (7)",
+          "posted_on": "2023-12-09"
+        },
+        {
+          "n": 8,
+          "message_id": 590,
+          "audio_message_id": 591,
+          "audio_file": "08.mp3",
+          "video_id": "j7p7qEDLahI",
+          "title": "شرح منظومة السير إلى الله والدار الآخرة (8)",
+          "posted_on": "2023-12-10"
+        },
+        {
+          "n": 9,
+          "message_id": 593,
+          "audio_message_id": 594,
+          "audio_file": "09.mp3",
+          "video_id": "2IU8oDdL5TU",
+          "title": "شرح منظومة السير إلى الله والدار الآخرة (9)",
+          "posted_on": "2023-12-11"
+        },
+        {
+          "n": 10,
+          "message_id": 597,
+          "audio_message_id": 598,
+          "audio_file": "10.mp3",
+          "video_id": "-K1E5_p6Etc",
+          "title": "شرح منظومة السير إلى الله والدار الآخرة (10)",
+          "posted_on": "2023-12-16"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 576,
+          "file": "تفريغ_شرح_منظومة_السير_إلى_الله_والدار_الآخرة_1_3.pdf",
+          "title": "تفريغ شرح منظومة السير إلى الله والدار الآخرة 1-3",
+          "from": 1,
+          "to": 3
+        },
+        {
+          "message_id": 586,
+          "file": "تفريغ_شرح_منظومة_السير_إلى_الله_والدار_الآخرة_4_6.pdf",
+          "title": "تفريغ شرح منظومة السير إلى الله والدار الآخرة 4-6",
+          "from": 4,
+          "to": 6
+        },
+        {
+          "message_id": 596,
+          "file": "تفريغ_شرح_منظومة_السير_إلى_الله_والدار_الآخرة_7_9.pdf",
+          "title": "تفريغ شرح منظومة السير إلى الله والدار الآخرة 7-9",
+          "from": 7,
+          "to": 9
+        },
+        {
+          "message_id": 600,
+          "file": "تفريغ_شرح_منظومة_السير_إلى_الله_والدار_الآخرة_10.pdf",
+          "title": "تفريغ شرح منظومة السير إلى الله والدار الآخرة 10",
+          "from": 10,
+          "to": 10
+        }
+      ]
+    },
+    {
+      "key": "adab",
+      "title": "أدب النفوس",
+      "series_title": "شرح أدب النفوس للآجري — برنامج أعمال القلوب",
+      "matn_author_name": "محمد بن الحسين الآجري",
+      "matn": {
+        "message_id": 601,
+        "file": "أدب النفوس للآجري.pdf",
+        "title": "أدب النفوس"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 602,
+          "audio_message_id": 603,
+          "audio_file": "01.mp3",
+          "video_id": "fvqvN1jTZRw",
+          "title": "شرح أدب النفوس للآجري (1)",
+          "posted_on": "2023-12-17"
+        },
+        {
+          "n": 2,
+          "message_id": 605,
+          "audio_message_id": 606,
+          "audio_file": "02.mp3",
+          "video_id": "CEk8-Xr8Uk0",
+          "title": "شرح أدب النفوس للآجري (2)",
+          "posted_on": "2023-12-18"
+        },
+        {
+          "n": 3,
+          "message_id": 608,
+          "audio_message_id": 609,
+          "audio_file": "03.mp3",
+          "video_id": "KJjOwnO63Vs",
+          "title": "شرح أدب النفوس للآجري (3)",
+          "posted_on": "2023-12-23"
+        },
+        {
+          "n": 4,
+          "message_id": 611,
+          "audio_message_id": 612,
+          "audio_file": "04.mp3",
+          "video_id": "gbUzPDdNcfc",
+          "title": "شرح أدب النفوس للآجري (4)",
+          "posted_on": "2023-12-24"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 619,
+          "file": "تفريغ أدب النفوس للآجري 1-4.pdf",
+          "title": "تفريغ أدب النفوس للآجري 1-4",
+          "from": 1,
+          "to": 4
+        }
+      ]
+    },
+    {
+      "key": "haiya",
+      "title": "القصيدة الهائية في الزهد والترغيب والترهيب",
+      "series_title": "شرح القصيدة الهائية في الزهد — برنامج أعمال القلوب",
+      "matn_author_name": "حافظ بن أحمد الحكمي",
+      "matn": {
+        "message_id": 620,
+        "file": "القصيدة_الهائية_في_الزهد_والترغيب_والترهيب_للحافظ_حكمي.pdf",
+        "title": "القصيدة الهائية في الزهد والترغيب والترهيب"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 621,
+          "audio_message_id": 627,
+          "audio_file": "01 (1).mp3",
+          "video_id": "jqgwV2BNNHM",
+          "title": "شرح القصيدة الهائية في الزهد والترغيب والترهيب للحكمي (1)",
+          "posted_on": "2023-12-25"
+        },
+        {
+          "n": 2,
+          "message_id": 628,
+          "audio_message_id": 629,
+          "audio_file": "02.mp3",
+          "video_id": "NJMn8vkal7E",
+          "title": "شرح القصيدة الهائية في الزهد والترغيب والترهيب للحكمي (2)",
+          "posted_on": "2023-12-30"
+        },
+        {
+          "n": 3,
+          "message_id": 631,
+          "audio_message_id": 632,
+          "audio_file": "03.mp3",
+          "video_id": "Ev5cvjneZ8I",
+          "title": "شرح القصيدة الهائية في الزهد والترغيب والترهيب للحكمي (3)",
+          "posted_on": "2023-12-31"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 634,
+          "file": "تفريغ_شرح_القصيدة_الهائية_في_الزهد_والترغيب_والترهيب_للحافظ_حكمي.pdf",
+          "title": "تفريغ شرح القصيدة الهائية للحافظ حكمي 1-3",
+          "from": 1,
+          "to": 3
+        }
+      ]
+    },
+    {
+      "key": "risala",
+      "title": "رسالة ابن القيم إلى أحد إخوانه",
+      "series_title": "شرح رسالة ابن القيم إلى أحد إخوانه — برنامج أعمال القلوب",
+      "matn_author_name": "محمد بن أبي بكر ابن قيم الجوزية",
+      "matn": {
+        "message_id": 635,
+        "file": "رسالة ابن القيم إلى أحد إخوانه.pdf",
+        "title": "متن رسالة ابن القيم إلى أحد إخوانه"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 636,
+          "audio_message_id": 637,
+          "audio_file": "01.mp3",
+          "video_id": "o12SS3yN_3I",
+          "title": "شرح رسالة ابن القيم إلى أحد إخوانه (1)",
+          "posted_on": "2024-01-01"
+        },
+        {
+          "n": 2,
+          "message_id": 639,
+          "audio_message_id": 640,
+          "audio_file": "02.mp3",
+          "video_id": "307zja-YO28",
+          "title": "شرح رسالة ابن القيم إلى أحد إخوانه (2)",
+          "posted_on": "2024-01-06"
+        },
+        {
+          "n": 3,
+          "message_id": 642,
+          "audio_message_id": 643,
+          "audio_file": "03.mp3",
+          "video_id": "eMr93cCzTAU",
+          "title": "شرح رسالة ابن القيم إلى أحد إخوانه (3)",
+          "posted_on": "2024-01-07"
+        },
+        {
+          "n": 4,
+          "message_id": 645,
+          "audio_message_id": 646,
+          "audio_file": "04.mp3",
+          "video_id": "AfKzgKWzmTU",
+          "title": "شرح رسالة ابن القيم إلى أحد إخوانه (4)",
+          "posted_on": "2024-01-08"
+        },
+        {
+          "n": 5,
+          "message_id": 649,
+          "audio_message_id": 650,
+          "audio_file": "05.mp3",
+          "video_id": "OgMnilDk7rY",
+          "title": "شرح رسالة ابن القيم إلى أحد إخوانه (5)",
+          "posted_on": "2024-01-13"
+        },
+        {
+          "n": 6,
+          "message_id": 652,
+          "audio_message_id": 653,
+          "audio_file": "06.mp3",
+          "video_id": "Oilu11CxJVI",
+          "title": "شرح رسالة ابن القيم إلى أحد إخوانه (6)",
+          "posted_on": "2024-01-14"
+        },
+        {
+          "n": 7,
+          "message_id": 655,
+          "audio_message_id": 656,
+          "audio_file": "07.mp3",
+          "video_id": "7QVfQ3vbGwY",
+          "title": "شرح رسالة ابن القيم إلى أحد إخوانه (7)",
+          "posted_on": "2024-01-15"
+        },
+        {
+          "n": 8,
+          "message_id": 659,
+          "audio_message_id": 660,
+          "audio_file": "08.mp3",
+          "video_id": "Qk_gX7za78U",
+          "title": "شرح رسالة ابن القيم إلى أحد إخوانه (8)",
+          "posted_on": "2024-01-20"
+        },
+        {
+          "n": 9,
+          "message_id": 662,
+          "audio_message_id": 663,
+          "audio_file": "09.mp3",
+          "video_id": "sITClFODkJI",
+          "title": "شرح رسالة ابن القيم إلى أحد إخوانه (9)",
+          "posted_on": "2024-01-21"
+        },
+        {
+          "n": 10,
+          "message_id": 665,
+          "audio_message_id": 666,
+          "audio_file": "10.mp3",
+          "video_id": "C3lSAf6o-NQ",
+          "title": "شرح رسالة ابن القيم إلى أحد إخوانه (10)",
+          "posted_on": "2024-01-22"
+        },
+        {
+          "n": 11,
+          "message_id": 669,
+          "audio_message_id": 670,
+          "audio_file": "11.mp3",
+          "video_id": "DfHNMRocSUc",
+          "title": "شرح رسالة ابن القيم إلى أحد إخوانه (11)",
+          "posted_on": "2024-01-27"
+        },
+        {
+          "n": 12,
+          "message_id": 672,
+          "audio_message_id": 673,
+          "audio_file": "12.mp3",
+          "video_id": "osDXkaTkl9g",
+          "title": "شرح رسالة ابن القيم إلى أحد إخوانه (12)",
+          "posted_on": "2024-01-28"
+        },
+        {
+          "n": 13,
+          "message_id": 675,
+          "audio_message_id": 676,
+          "audio_file": "13.mp3",
+          "video_id": "ApvPA4oanl0",
+          "title": "شرح رسالة ابن القيم إلى أحد إخوانه (13)",
+          "posted_on": "2024-01-29"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 648,
+          "file": "تفريغ_شرح_رسالة_ابن_القيم_إلى_أحد_إخوانه_1_4.pdf",
+          "title": "تفريغ شرح رسالة ابن القيم إلى أحد إخوانه 1-4",
+          "from": 1,
+          "to": 4
+        },
+        {
+          "message_id": 658,
+          "file": "تفريغ_شرح_رسالة_ابن_القيم_إلى_أحد_إخوانه_5_7.pdf",
+          "title": "تفريغ شرح رسالة ابن القيم إلى أحد إخوانه 5-7",
+          "from": 5,
+          "to": 7
+        },
+        {
+          "message_id": 668,
+          "file": "تفريغ_شرح_رسالة_ابن_القيم_إلى_أحد_إخوانه_8_10.pdf",
+          "title": "تفريغ شرح رسالة ابن القيم إلى أحد إخوانه 8-10",
+          "from": 8,
+          "to": 10
+        },
+        {
+          "message_id": 678,
+          "file": "تفريغ_شرح_رسالة_ابن_القيم_إلى_أحد_إخوانه_11_13.pdf",
+          "title": "تفريغ شرح رسالة ابن القيم إلى أحد إخوانه 11-13",
+          "from": 11,
+          "to": 13
+        }
+      ]
+    },
+    {
+      "key": "ahadith",
+      "title": "أحاديث إصلاح القلوب",
+      "series_title": "أحاديث إصلاح القلوب — برنامج أعمال القلوب",
+      "matn": null,
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 680,
+          "audio_message_id": 681,
+          "audio_file": "01.mp3",
+          "video_id": "AsJu8kOZ1Z8",
+          "title": "أحاديث إصلاح القلوب (1)",
+          "posted_on": "2024-02-03"
+        },
+        {
+          "n": 2,
+          "message_id": 683,
+          "audio_message_id": 684,
+          "audio_file": "02.mp3",
+          "video_id": "YdJaQYQwk4A",
+          "title": "أحاديث إصلاح القلوب (2)",
+          "posted_on": "2024-02-04"
+        },
+        {
+          "n": 3,
+          "message_id": 686,
+          "audio_message_id": 687,
+          "audio_file": "03.mp3",
+          "video_id": "-_tkqGNlWHg",
+          "title": "أحاديث إصلاح القلوب (3)",
+          "posted_on": "2024-02-05"
+        },
+        {
+          "n": 4,
+          "message_id": 690,
+          "audio_message_id": 691,
+          "audio_file": "04.mp3",
+          "video_id": "bT1CgsTEmfA",
+          "title": "أحاديث إصلاح القلوب (4)",
+          "posted_on": "2024-02-10"
+        },
+        {
+          "n": 5,
+          "message_id": 693,
+          "audio_message_id": 694,
+          "audio_file": "05.mp3",
+          "video_id": "V7SMpStO0P0",
+          "title": "أحاديث إصلاح القلوب (5)",
+          "posted_on": "2024-02-11"
+        },
+        {
+          "n": 6,
+          "message_id": 696,
+          "audio_message_id": 697,
+          "audio_file": "06.mp3",
+          "video_id": "5DoJr9YIUC4",
+          "title": "أحاديث إصلاح القلوب (6)",
+          "posted_on": "2024-02-12"
+        },
+        {
+          "n": 7,
+          "message_id": 700,
+          "audio_message_id": 701,
+          "audio_file": "07.mp3",
+          "video_id": "ya69tXzb5ko",
+          "title": "أحاديث إصلاح القلوب (7)",
+          "posted_on": "2024-02-17"
+        },
+        {
+          "n": 8,
+          "message_id": 703,
+          "audio_message_id": 704,
+          "audio_file": "08.mp3",
+          "video_id": "aasqJ_U6eu0",
+          "title": "أحاديث إصلاح القلوب (8)",
+          "posted_on": "2024-02-18"
+        },
+        {
+          "n": 9,
+          "message_id": 706,
+          "audio_message_id": 707,
+          "audio_file": "09.mp3",
+          "video_id": "V2TZOY42EVA",
+          "title": "أحاديث إصلاح القلوب (9)",
+          "posted_on": "2024-02-19"
+        },
+        {
+          "n": 10,
+          "message_id": 710,
+          "audio_message_id": 711,
+          "audio_file": "010.mp3",
+          "video_id": "R0ExVIhQU1A",
+          "title": "أحاديث إصلاح القلوب (10)",
+          "posted_on": "2024-02-24"
+        },
+        {
+          "n": 11,
+          "message_id": 713,
+          "audio_message_id": 714,
+          "audio_file": "11.mp3",
+          "video_id": "9T4dHyU5D68",
+          "title": "أحاديث إصلاح القلوب (11)",
+          "posted_on": "2024-02-25"
+        },
+        {
+          "n": 12,
+          "message_id": 716,
+          "audio_message_id": 717,
+          "audio_file": "12.mp3",
+          "video_id": "E8qcCYB-E2E",
+          "title": "أحاديث إصلاح القلوب (12)",
+          "posted_on": "2024-02-26"
+        },
+        {
+          "n": 13,
+          "message_id": 720,
+          "audio_message_id": 721,
+          "audio_file": "013.mp3",
+          "video_id": "Nn3Tkeb3I3g",
+          "title": "أحاديث إصلاح القلوب (13)",
+          "posted_on": "2024-03-02"
+        },
+        {
+          "n": 14,
+          "message_id": 723,
+          "audio_message_id": 724,
+          "audio_file": "014.mp3",
+          "video_id": "455TOlUndRE",
+          "title": "أحاديث إصلاح القلوب (14)",
+          "posted_on": "2024-03-03"
+        },
+        {
+          "n": 15,
+          "message_id": 726,
+          "audio_message_id": 727,
+          "audio_file": "015.mp3",
+          "video_id": "ClQ1q9i_FkU",
+          "title": "أحاديث إصلاح القلوب (15)",
+          "posted_on": "2024-03-04"
+        },
+        {
+          "n": 16,
+          "message_id": 736,
+          "audio_message_id": 737,
+          "audio_file": "016.mp3",
+          "video_id": "2w2ygXqaIbY",
+          "title": "أحاديث إصلاح القلوب (16)",
+          "posted_on": "2024-04-13"
+        },
+        {
+          "n": 17,
+          "message_id": 739,
+          "audio_message_id": 740,
+          "audio_file": "017.mp3",
+          "video_id": "7Fwl11WZHoU",
+          "title": "أحاديث إصلاح القلوب (17)",
+          "posted_on": "2024-04-14"
+        },
+        {
+          "n": 18,
+          "message_id": 742,
+          "audio_message_id": 743,
+          "audio_file": "018.mp3",
+          "video_id": "HsR3Ug3hZm4",
+          "title": "أحاديث إصلاح القلوب (18)",
+          "posted_on": "2024-04-15"
+        },
+        {
+          "n": 19,
+          "message_id": 749,
+          "audio_message_id": 750,
+          "audio_file": "019.mp3",
+          "video_id": "VerqO1UiuHc",
+          "title": "أحاديث إصلاح القلوب (19)",
+          "posted_on": "2024-04-20"
+        },
+        {
+          "n": 20,
+          "message_id": 752,
+          "audio_message_id": 753,
+          "audio_file": "020.mp3",
+          "video_id": "Df08bDMTwSQ",
+          "title": "أحاديث إصلاح القلوب (20)",
+          "posted_on": "2024-04-21"
+        },
+        {
+          "n": 21,
+          "message_id": 755,
+          "audio_message_id": 756,
+          "audio_file": "021.mp3",
+          "video_id": "ifpWvOZ91GU",
+          "title": "أحاديث إصلاح القلوب (21)",
+          "posted_on": "2024-04-22"
+        },
+        {
+          "n": 22,
+          "message_id": 759,
+          "audio_message_id": 760,
+          "audio_file": "022.mp3",
+          "video_id": "4q8TBhlRIjA",
+          "title": "أحاديث إصلاح القلوب (22)",
+          "posted_on": "2024-04-27"
+        },
+        {
+          "n": 23,
+          "message_id": 762,
+          "audio_message_id": 763,
+          "audio_file": "023.mp3",
+          "video_id": "wpLr8bkSNmY",
+          "title": "أحاديث إصلاح القلوب (23)",
+          "posted_on": "2024-04-28"
+        },
+        {
+          "n": 24,
+          "message_id": 765,
+          "audio_message_id": 766,
+          "audio_file": "024.mp3",
+          "video_id": "uCYbLtQPzGQ",
+          "title": "أحاديث إصلاح القلوب (24)",
+          "posted_on": "2024-04-29"
+        },
+        {
+          "n": 25,
+          "message_id": 769,
+          "audio_message_id": 770,
+          "audio_file": "025.mp3",
+          "video_id": "hezRpWILmOs",
+          "title": "أحاديث إصلاح القلوب (25)",
+          "posted_on": "2024-05-04"
+        },
+        {
+          "n": 26,
+          "message_id": 772,
+          "audio_message_id": 773,
+          "audio_file": "026.mp3",
+          "video_id": "_ozYFZDBE0g",
+          "title": "أحاديث إصلاح القلوب (26)",
+          "posted_on": "2024-05-05"
+        },
+        {
+          "n": 27,
+          "message_id": 775,
+          "audio_message_id": 776,
+          "audio_file": "027.mp3",
+          "video_id": "_qdpgqvbH0I",
+          "title": "أحاديث إصلاح القلوب (27)",
+          "posted_on": "2024-05-06"
+        },
+        {
+          "n": 28,
+          "message_id": 780,
+          "audio_message_id": 781,
+          "audio_file": "028.mp3",
+          "video_id": "moIfjqDBoDM",
+          "title": "أحاديث إصلاح القلوب (28)",
+          "posted_on": "2024-05-11"
+        },
+        {
+          "n": 29,
+          "message_id": 783,
+          "audio_message_id": 784,
+          "audio_file": "029.mp3",
+          "video_id": "T_bSSky6Pao",
+          "title": "أحاديث إصلاح القلوب (29)",
+          "posted_on": "2024-05-12"
+        },
+        {
+          "n": 30,
+          "message_id": 786,
+          "audio_message_id": 787,
+          "audio_file": "030.mp3",
+          "video_id": "uUERf3v_cUQ",
+          "title": "أحاديث إصلاح القلوب (30)",
+          "posted_on": "2024-05-13"
+        },
+        {
+          "n": 31,
+          "message_id": 790,
+          "audio_message_id": 791,
+          "audio_file": "031.mp3",
+          "video_id": "JdtXXX5W7uc",
+          "title": "أحاديث إصلاح القلوب (31)",
+          "posted_on": "2024-05-18"
+        },
+        {
+          "n": 32,
+          "message_id": 793,
+          "audio_message_id": 794,
+          "audio_file": "032.mp3",
+          "video_id": "fxCkI22d2Lw",
+          "title": "أحاديث إصلاح القلوب (32)",
+          "posted_on": "2024-05-19"
+        },
+        {
+          "n": 33,
+          "message_id": 796,
+          "audio_message_id": 797,
+          "audio_file": "033.mp3",
+          "video_id": "16ggBomaOnU",
+          "title": "أحاديث إصلاح القلوب (33)",
+          "posted_on": "2024-05-20"
+        },
+        {
+          "n": 34,
+          "message_id": 800,
+          "audio_message_id": 801,
+          "audio_file": "034.mp3",
+          "video_id": "6nHcDAfysBs",
+          "title": "أحاديث إصلاح القلوب (34)",
+          "posted_on": "2024-05-25"
+        },
+        {
+          "n": 35,
+          "message_id": 803,
+          "audio_message_id": 804,
+          "audio_file": "035.mp3",
+          "video_id": "-MFKKPwDGE0",
+          "title": "أحاديث إصلاح القلوب (35)",
+          "posted_on": "2024-05-26"
+        },
+        {
+          "n": 36,
+          "message_id": 806,
+          "audio_message_id": 807,
+          "audio_file": "036.mp3",
+          "video_id": "ObF3IFZTwLs",
+          "title": "أحاديث إصلاح القلوب (36)",
+          "posted_on": "2024-05-27"
+        },
+        {
+          "n": 37,
+          "message_id": 810,
+          "audio_message_id": 811,
+          "audio_file": "037.mp3",
+          "video_id": "bKaDDDj0fzU",
+          "title": "أحاديث إصلاح القلوب (37)",
+          "posted_on": "2024-06-01"
+        },
+        {
+          "n": 38,
+          "message_id": 813,
+          "audio_message_id": 814,
+          "audio_file": "038.mp3",
+          "video_id": "5vdO5c_tFgQ",
+          "title": "أحاديث إصلاح القلوب (38)",
+          "posted_on": "2024-06-02"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 689,
+          "file": "أحاديث إصلاح القلوب 1-3.pdf",
+          "title": "تفريغ أحاديث إصلاح القلوب 1-3",
+          "from": 1,
+          "to": 3
+        },
+        {
+          "message_id": 699,
+          "file": "أحاديث إصلاح القلوب 4-6.pdf",
+          "title": "تفريغ أحاديث إصلاح القلوب 4-6",
+          "from": 4,
+          "to": 6
+        },
+        {
+          "message_id": 709,
+          "file": "أحاديث إصلاح القلوب 7-9.pdf",
+          "title": "تفريغ أحاديث إصلاح القلوب 7-9",
+          "from": 7,
+          "to": 9
+        },
+        {
+          "message_id": 719,
+          "file": "أحاديث إصلاح القلوب 10-12.pdf",
+          "title": "تفريغ أحاديث إصلاح القلوب 10-12",
+          "from": 10,
+          "to": 12
+        },
+        {
+          "message_id": 729,
+          "file": "أحاديث إصلاح القلوب 13-15.pdf",
+          "title": "تفريغ أحاديث إصلاح القلوب 13-15",
+          "from": 13,
+          "to": 15
+        },
+        {
+          "message_id": 745,
+          "file": "أحاديث إصلاح القلوب 16-18.pdf",
+          "title": "تفريغ أحاديث إصلاح القلوب 16-18",
+          "from": 16,
+          "to": 18
+        },
+        {
+          "message_id": 758,
+          "file": "أحاديث إصلاح القلوب 19-21.pdf",
+          "title": "تفريغ أحاديث إصلاح القلوب 19-21",
+          "from": 19,
+          "to": 21
+        },
+        {
+          "message_id": 768,
+          "file": "أحاديث إصلاح القلوب 22-24.pdf",
+          "title": "تفريغ أحاديث إصلاح القلوب 22 - 24",
+          "from": 22,
+          "to": 24
+        },
+        {
+          "message_id": 778,
+          "file": "أحاديث إصلاح القلوب 25 - 27.pdf",
+          "title": "تفريغ أحاديث إصلاح القلوب 25 - 27",
+          "from": 25,
+          "to": 27
+        },
+        {
+          "message_id": 789,
+          "file": "أحاديث إصلاح القلوب 28 - 30.pdf",
+          "title": "تفريغ أحاديث إصلاح القلوب 28 - 30",
+          "from": 28,
+          "to": 30
+        },
+        {
+          "message_id": 799,
+          "file": "أحاديث إصلاح القلوب 31 - 33.pdf",
+          "title": "تفريغ أحاديث إصلاح القلوب 31 - 33",
+          "from": 31,
+          "to": 33
+        },
+        {
+          "message_id": 809,
+          "file": "أحاديث إصلاح القلوب 34 - 36.pdf",
+          "title": "تفريغ أحاديث إصلاح القلوب 34 - 36",
+          "from": 34,
+          "to": 36
+        },
+        {
+          "message_id": 816,
+          "file": "أحاديث إصلاح القلوب 37 - 38.pdf",
+          "title": "تفريغ أحاديث إصلاح القلوب 37 - 38",
+          "from": 37,
+          "to": 38
+        }
+      ]
+    },
+    {
+      "key": "daa",
+      "title": "الداء والدواء",
+      "series_title": "شرح الداء والدواء لابن القيم — برنامج أعمال القلوب",
+      "matn_author_name": "محمد بن أبي بكر ابن قيم الجوزية",
+      "matn": {
+        "message_id": 821,
+        "file": "الداء_والدواء_=_الجواب_الكافي_لمن_سأل_عن_الدواء_الشافي.pdf",
+        "title": "الداء والدواء = الجواب الكافي لمن سأل عن الدواء الشافي"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 817,
+          "audio_message_id": 818,
+          "audio_file": "01hq.mp3",
+          "video_id": "NpPrJAKvoA8",
+          "title": "شرح الداء والدواء لابن القيم (1)",
+          "posted_on": "2024-06-03"
+        },
+        {
+          "n": 2,
+          "message_id": 831,
+          "audio_message_id": 832,
+          "audio_file": "02hq.mp3",
+          "video_id": "n8uDbpd3hXg",
+          "title": "شرح الداء والدواء لابن القيم (2)",
+          "posted_on": "2024-06-22"
+        },
+        {
+          "n": 3,
+          "message_id": 834,
+          "audio_message_id": 835,
+          "audio_file": "03hq.mp3",
+          "video_id": "v8E1BYVMu0s",
+          "title": "شرح الداء والدواء لابن القيم (3)",
+          "posted_on": "2024-06-23"
+        },
+        {
+          "n": 4,
+          "message_id": 837,
+          "audio_message_id": 838,
+          "audio_file": "04hq.mp3",
+          "video_id": "g6WJo_cRla0",
+          "title": "شرح الداء والدواء لابن القيم (4)",
+          "posted_on": "2024-06-24"
+        },
+        {
+          "n": 5,
+          "message_id": 841,
+          "audio_message_id": 842,
+          "audio_file": "05hq.mp3",
+          "video_id": "vnViu4IaSc4",
+          "title": "شرح الداء والدواء لابن القيم (5)",
+          "posted_on": "2024-06-29"
+        },
+        {
+          "n": 6,
+          "message_id": 844,
+          "audio_message_id": 845,
+          "audio_file": "06hq.mp3",
+          "video_id": "TUHmgQsNKW4",
+          "title": "شرح الداء والدواء لابن القيم (6)",
+          "posted_on": "2024-06-30"
+        },
+        {
+          "n": 7,
+          "message_id": 847,
+          "audio_message_id": 848,
+          "audio_file": "07hq.mp3",
+          "video_id": "qOl2uvpJwd4",
+          "title": "شرح الداء والدواء لابن القيم (7)",
+          "posted_on": "2024-07-01"
+        },
+        {
+          "n": 8,
+          "message_id": 851,
+          "audio_message_id": 852,
+          "audio_file": "08hq.mp3",
+          "video_id": "z0eLss_paKg",
+          "title": "شرح الداء والدواء لابن القيم (8)",
+          "posted_on": "2024-07-06"
+        },
+        {
+          "n": 9,
+          "message_id": 854,
+          "audio_message_id": 855,
+          "audio_file": "09hq.mp3",
+          "video_id": "c7KDr_AQGeg",
+          "title": "شرح الداء والدواء لابن القيم (9)",
+          "posted_on": "2024-07-07"
+        },
+        {
+          "n": 10,
+          "message_id": 857,
+          "audio_message_id": 858,
+          "audio_file": "10hq.mp3",
+          "video_id": "AjRBDMGGIhA",
+          "title": "شرح الداء والدواء لابن القيم (10)",
+          "posted_on": "2024-07-08"
+        },
+        {
+          "n": 11,
+          "message_id": 861,
+          "audio_message_id": 862,
+          "audio_file": "11hq.mp3",
+          "video_id": "-fxRozUfz1Q",
+          "title": "شرح الداء والدواء لابن القيم (11)",
+          "posted_on": "2024-07-13"
+        },
+        {
+          "n": 12,
+          "message_id": 864,
+          "audio_message_id": 865,
+          "audio_file": "12hqn.mp3",
+          "video_id": "iiDF4WsCXNY",
+          "title": "شرح الداء والدواء لابن القيم (12)",
+          "posted_on": "2024-07-14"
+        },
+        {
+          "n": 13,
+          "message_id": 867,
+          "audio_message_id": 868,
+          "audio_file": "13hq.mp3",
+          "video_id": "gST6YkEN8U4",
+          "title": "شرح الداء والدواء لابن القيم (13)",
+          "posted_on": "2024-07-15"
+        },
+        {
+          "n": 14,
+          "message_id": 871,
+          "audio_message_id": 872,
+          "audio_file": "14hq.mp3",
+          "video_id": "4UJ8kRjaCo4",
+          "title": "شرح الداء والدواء لابن القيم (14)",
+          "posted_on": "2024-07-20"
+        },
+        {
+          "n": 15,
+          "message_id": 874,
+          "audio_message_id": 875,
+          "audio_file": "15hq.mp3",
+          "video_id": "d6Bd8PMriI8",
+          "title": "شرح الداء والدواء لابن القيم (15)",
+          "posted_on": "2024-07-21"
+        },
+        {
+          "n": 16,
+          "message_id": 877,
+          "audio_message_id": 878,
+          "audio_file": "16hq.mp3",
+          "video_id": "Xk8G8ReBNp8",
+          "title": "شرح الداء والدواء لابن القيم (16)",
+          "posted_on": "2024-07-22"
+        },
+        {
+          "n": 17,
+          "message_id": 882,
+          "audio_message_id": 883,
+          "audio_file": "17hq.mp3",
+          "video_id": "9ACql7TtrYE",
+          "title": "شرح الداء والدواء لابن القيم (17)",
+          "posted_on": "2024-07-27"
+        },
+        {
+          "n": 18,
+          "message_id": 885,
+          "audio_message_id": 886,
+          "audio_file": "18hq.mp3",
+          "video_id": "9vxZerTmeAM",
+          "title": "شرح الداء والدواء لابن القيم (18)",
+          "posted_on": "2024-07-28"
+        },
+        {
+          "n": 19,
+          "message_id": 888,
+          "audio_message_id": 889,
+          "audio_file": "19hq.mp3",
+          "video_id": "kiMq3XN9aJE",
+          "title": "شرح الداء والدواء لابن القيم (19)",
+          "posted_on": "2024-07-29"
+        },
+        {
+          "n": 20,
+          "message_id": 892,
+          "audio_message_id": 893,
+          "audio_file": "20hq.mp3",
+          "video_id": "U9OklJ0fwEo",
+          "title": "شرح الداء والدواء لابن القيم (20)",
+          "posted_on": "2024-08-03"
+        },
+        {
+          "n": 21,
+          "message_id": 895,
+          "audio_message_id": 896,
+          "audio_file": "21hq.mp3",
+          "video_id": "ySXZJZa46RM",
+          "title": "شرح الداء والدواء لابن القيم (21)",
+          "posted_on": "2024-08-04"
+        },
+        {
+          "n": 22,
+          "message_id": 898,
+          "audio_message_id": 899,
+          "audio_file": "22hq.mp3",
+          "video_id": "5sjc8Lfqm8s",
+          "title": "شرح الداء والدواء لابن القيم (22)",
+          "posted_on": "2024-08-05"
+        },
+        {
+          "n": 23,
+          "message_id": 902,
+          "audio_message_id": 903,
+          "audio_file": "23hq.mp3",
+          "video_id": "Nin29lEIG7c",
+          "title": "شرح الداء والدواء لابن القيم (23)",
+          "posted_on": "2024-08-10"
+        },
+        {
+          "n": 24,
+          "message_id": 905,
+          "audio_message_id": 906,
+          "audio_file": "24hq.mp3",
+          "video_id": "tR5m3qt1gyo",
+          "title": "شرح الداء والدواء لابن القيم (24)",
+          "posted_on": "2024-08-11"
+        },
+        {
+          "n": 25,
+          "message_id": 908,
+          "audio_message_id": 909,
+          "audio_file": "25hq.mp3",
+          "video_id": "RpvOgBFwiow",
+          "title": "شرح الداء والدواء لابن القيم (25)",
+          "posted_on": "2024-08-13"
+        },
+        {
+          "n": 26,
+          "message_id": 912,
+          "audio_message_id": 913,
+          "audio_file": "26hq.mp3",
+          "video_id": "sMhURTrMvwo",
+          "title": "شرح الداء والدواء لابن القيم (26)",
+          "posted_on": "2024-08-17"
+        },
+        {
+          "n": 27,
+          "message_id": 915,
+          "audio_message_id": 916,
+          "audio_file": "27hq.mp3",
+          "video_id": "bdgzOuHsFPk",
+          "title": "شرح الداء والدواء لابن القيم (27)",
+          "posted_on": "2024-08-18"
+        },
+        {
+          "n": 28,
+          "message_id": 918,
+          "audio_message_id": 919,
+          "audio_file": "28hq.mp3",
+          "video_id": "B8C7hpRk6b8",
+          "title": "شرح الداء والدواء لابن القيم (28)",
+          "posted_on": "2024-08-19"
+        },
+        {
+          "n": 29,
+          "message_id": 922,
+          "audio_message_id": 923,
+          "audio_file": "29hq.mp3",
+          "video_id": "iGgg6p-LnMw",
+          "title": "شرح الداء والدواء لابن القيم (29)",
+          "posted_on": "2024-08-24"
+        },
+        {
+          "n": 30,
+          "message_id": 926,
+          "audio_message_id": 927,
+          "audio_file": "30hq.mp3",
+          "video_id": "QJQqWnILGdc",
+          "title": "شرح الداء والدواء لابن القيم (30)",
+          "posted_on": "2024-08-25"
+        },
+        {
+          "n": 31,
+          "message_id": 929,
+          "audio_message_id": 930,
+          "audio_file": "31hq.mp3",
+          "video_id": "ByBUGFGsQUE",
+          "title": "شرح الداء والدواء لابن القيم (31)",
+          "posted_on": "2024-08-26"
+        },
+        {
+          "n": 32,
+          "message_id": 933,
+          "audio_message_id": 934,
+          "audio_file": "32hq.mp3",
+          "video_id": "KBaCh_DnHu0",
+          "title": "شرح الداء والدواء لابن القيم (32)",
+          "posted_on": "2024-08-31"
+        },
+        {
+          "n": 33,
+          "message_id": 936,
+          "audio_message_id": 937,
+          "audio_file": "33hq.mp3",
+          "video_id": "BJiRSXz1TW8",
+          "title": "شرح الداء والدواء لابن القيم (33)",
+          "posted_on": "2024-09-01"
+        },
+        {
+          "n": 34,
+          "message_id": 939,
+          "audio_message_id": 940,
+          "audio_file": "34hq.mp3",
+          "video_id": "KajKYHBJtZw",
+          "title": "شرح الداء والدواء لابن القيم (34)",
+          "posted_on": "2024-09-02"
+        },
+        {
+          "n": 35,
+          "message_id": 944,
+          "audio_message_id": 945,
+          "audio_file": "35hq.mp3",
+          "video_id": "mbe8-B8N-uM",
+          "title": "شرح الداء والدواء لابن القيم (35)",
+          "posted_on": "2024-09-07"
+        },
+        {
+          "n": 36,
+          "message_id": 947,
+          "audio_message_id": 948,
+          "audio_file": "36hq.mp3",
+          "video_id": "URpmqK2ZC4M",
+          "title": "شرح الداء والدواء لابن القيم (36)",
+          "posted_on": "2024-09-08"
+        },
+        {
+          "n": 37,
+          "message_id": 950,
+          "audio_message_id": 951,
+          "audio_file": "37hq.mp3",
+          "video_id": "KreK_A1kI-A",
+          "title": "شرح الداء والدواء لابن القيم (37)",
+          "posted_on": "2024-09-09"
+        },
+        {
+          "n": 38,
+          "message_id": 954,
+          "audio_message_id": 955,
+          "audio_file": "38hq.mp3",
+          "video_id": "8Xa3_FX4aVI",
+          "title": "شرح الداء والدواء لابن القيم (38)",
+          "posted_on": "2024-09-14"
+        },
+        {
+          "n": 39,
+          "message_id": 957,
+          "audio_message_id": 958,
+          "audio_file": "39hq.mp3",
+          "video_id": "fsb3jzA3ogs",
+          "title": "شرح الداء والدواء لابن القيم (39)",
+          "posted_on": "2024-09-15"
+        },
+        {
+          "n": 40,
+          "message_id": 960,
+          "audio_message_id": 961,
+          "audio_file": "40hq.mp3",
+          "video_id": "h7eVTZcKBMQ",
+          "title": "شرح الداء والدواء لابن القيم (40)",
+          "posted_on": "2024-09-16"
+        },
+        {
+          "n": 41,
+          "message_id": 964,
+          "audio_message_id": 965,
+          "audio_file": "41hq.mp3",
+          "video_id": "_kmpF9Bxono",
+          "title": "شرح الداء والدواء لابن القيم (41)",
+          "posted_on": "2024-09-21"
+        },
+        {
+          "n": 42,
+          "message_id": 967,
+          "audio_message_id": 968,
+          "audio_file": "42hq.mp3",
+          "video_id": "xAnsGwfB59M",
+          "title": "شرح الداء والدواء لابن القيم (42)",
+          "posted_on": "2024-09-22"
+        },
+        {
+          "n": 43,
+          "message_id": 970,
+          "audio_message_id": 971,
+          "audio_file": "43hq.mp3",
+          "video_id": "ay9wFPjxCWA",
+          "title": "شرح الداء والدواء لابن القيم (43)",
+          "posted_on": "2024-09-23"
+        },
+        {
+          "n": 44,
+          "message_id": 974,
+          "audio_message_id": 975,
+          "audio_file": "44hq.mp3",
+          "video_id": "UsovRrhF1HY",
+          "title": "شرح الداء والدواء لابن القيم (44)",
+          "posted_on": "2024-09-28"
+        },
+        {
+          "n": 45,
+          "message_id": 977,
+          "audio_message_id": 978,
+          "audio_file": "45hq.mp3",
+          "video_id": "CkmaKdhDpQg",
+          "title": "شرح الداء والدواء لابن القيم (45)",
+          "posted_on": "2024-09-29"
+        },
+        {
+          "n": 46,
+          "message_id": 980,
+          "audio_message_id": 981,
+          "audio_file": "46hq.mp3",
+          "video_id": "5HcqGK0fNzw",
+          "title": "شرح الداء والدواء لابن القيم (46)",
+          "posted_on": "2024-09-30"
+        },
+        {
+          "n": 47,
+          "message_id": 984,
+          "audio_message_id": 985,
+          "audio_file": "47hq.mp3",
+          "video_id": "1mUafqrSZ68",
+          "title": "شرح الداء والدواء لابن القيم (47)",
+          "posted_on": "2024-10-05"
+        },
+        {
+          "n": 48,
+          "message_id": 987,
+          "audio_message_id": 988,
+          "audio_file": "48hq.mp3",
+          "video_id": "M7yOUHMsgt4",
+          "title": "شرح الداء والدواء لابن القيم (48)",
+          "posted_on": "2024-10-06"
+        },
+        {
+          "n": 49,
+          "message_id": 990,
+          "audio_message_id": 991,
+          "audio_file": "49hq.mp3",
+          "video_id": "4X8xAhIpGao",
+          "title": "شرح الداء والدواء لابن القيم (49)",
+          "posted_on": "2024-10-07"
+        },
+        {
+          "n": 50,
+          "message_id": 994,
+          "audio_message_id": 995,
+          "audio_file": "50hq.mp3",
+          "video_id": "onUq10qRKGo",
+          "title": "شرح الداء والدواء لابن القيم (50)",
+          "posted_on": "2024-10-12"
+        },
+        {
+          "n": 51,
+          "message_id": 997,
+          "audio_message_id": 998,
+          "audio_file": "51hq.mp3",
+          "video_id": "l4sVvd7E4vY",
+          "title": "شرح الداء والدواء لابن القيم (51)",
+          "posted_on": "2024-10-13"
+        },
+        {
+          "n": 52,
+          "message_id": 1000,
+          "audio_message_id": 1001,
+          "audio_file": "52hq.mp3",
+          "video_id": "3Jaa9x2GW3M",
+          "title": "شرح الداء والدواء لابن القيم (52)",
+          "posted_on": "2024-10-14"
+        },
+        {
+          "n": 53,
+          "message_id": 1005,
+          "audio_message_id": 1006,
+          "audio_file": "53hq.mp3",
+          "video_id": "iSvo3KRKEw0",
+          "title": "شرح الداء والدواء لابن القيم (53)",
+          "posted_on": "2024-10-19"
+        },
+        {
+          "n": 54,
+          "message_id": 1008,
+          "audio_message_id": 1009,
+          "audio_file": "54hq.mp3",
+          "video_id": "tBcQ4qjfjSw",
+          "title": "شرح الداء والدواء لابن القيم (54)",
+          "posted_on": "2024-10-20"
+        },
+        {
+          "n": 55,
+          "message_id": 1011,
+          "audio_message_id": 1012,
+          "audio_file": "55hq.mp3",
+          "video_id": "dEcxRL-4pQc",
+          "title": "شرح الداء والدواء لابن القيم (55)",
+          "posted_on": "2024-10-21"
+        },
+        {
+          "n": 56,
+          "message_id": 1015,
+          "audio_message_id": 1016,
+          "audio_file": "56hq.mp3",
+          "video_id": "sKStoP9vyJY",
+          "title": "شرح الداء والدواء لابن القيم (56)",
+          "posted_on": "2024-10-26"
+        },
+        {
+          "n": 57,
+          "message_id": 1021,
+          "audio_message_id": 1022,
+          "audio_file": "57hq.mp3",
+          "video_id": "tDVD55qzGTg",
+          "title": "شرح الداء والدواء لابن القيم (57)",
+          "posted_on": "2024-10-27"
+        },
+        {
+          "n": 58,
+          "message_id": 1024,
+          "audio_message_id": 1025,
+          "audio_file": "58hq.mp3",
+          "video_id": "N567-GV8YeQ",
+          "title": "شرح الداء والدواء لابن القيم (58)",
+          "posted_on": "2024-10-28"
+        },
+        {
+          "n": 59,
+          "message_id": 1028,
+          "audio_message_id": 1029,
+          "audio_file": "59hq.mp3",
+          "video_id": "3lZs6pb_9_g",
+          "title": "شرح الداء والدواء لابن القيم (59)",
+          "posted_on": "2024-11-02"
+        },
+        {
+          "n": 60,
+          "message_id": 1031,
+          "audio_message_id": 1032,
+          "audio_file": "60hq.mp3",
+          "video_id": "2fWJVDnCxNg",
+          "title": "شرح الداء والدواء لابن القيم (60)",
+          "posted_on": "2024-11-03"
+        },
+        {
+          "n": 61,
+          "message_id": 1034,
+          "audio_message_id": 1035,
+          "audio_file": "61hq.mp3",
+          "video_id": "fTS7qNMm3y8",
+          "title": "شرح الداء والدواء لابن القيم (61)",
+          "posted_on": "2024-11-04"
+        },
+        {
+          "n": 62,
+          "message_id": 1038,
+          "audio_message_id": 1039,
+          "audio_file": "62hq.mp3",
+          "video_id": "BY-nhlZR8Fw",
+          "title": "شرح الداء والدواء لابن القيم (62)",
+          "posted_on": "2024-11-09"
+        },
+        {
+          "n": 63,
+          "message_id": 1041,
+          "audio_message_id": 1042,
+          "audio_file": "63hq.mp3",
+          "video_id": "XB-K0ziVVj4",
+          "title": "شرح الداء والدواء لابن القيم (63)",
+          "posted_on": "2024-11-10"
+        },
+        {
+          "n": 64,
+          "message_id": 1044,
+          "audio_message_id": 1045,
+          "audio_file": "64hq.mp3",
+          "video_id": "j2TJkEqQi9Q",
+          "title": "شرح الداء والدواء لابن القيم (64)",
+          "posted_on": "2024-11-11"
+        },
+        {
+          "n": 65,
+          "message_id": 1049,
+          "audio_message_id": 1050,
+          "audio_file": "65hq.mp3",
+          "video_id": "nFJUqjVg660",
+          "title": "شرح الداء والدواء لابن القيم (65)",
+          "posted_on": "2024-11-16"
+        },
+        {
+          "n": 66,
+          "message_id": 1052,
+          "audio_message_id": 1053,
+          "audio_file": "66hq.mp3",
+          "video_id": "PER5yR6EaDM",
+          "title": "شرح الداء والدواء لابن القيم (66)",
+          "posted_on": "2024-11-17"
+        },
+        {
+          "n": 67,
+          "message_id": 1058,
+          "audio_message_id": 1059,
+          "audio_file": "67hq.mp3",
+          "video_id": "NUMtly9pDvo",
+          "title": "شرح الداء والدواء لابن القيم (67)",
+          "posted_on": "2024-11-19"
+        },
+        {
+          "n": 68,
+          "message_id": 1063,
+          "audio_message_id": 1064,
+          "audio_file": "68hq.mp3",
+          "video_id": "0dxZ8NMbrDQ",
+          "title": "شرح الداء والدواء لابن القيم (68)",
+          "posted_on": "2024-11-23"
+        },
+        {
+          "n": 69,
+          "message_id": 1066,
+          "audio_message_id": 1067,
+          "audio_file": "69hq.mp3",
+          "video_id": "nE_F1nwKvVU",
+          "title": "شرح الداء والدواء لابن القيم (69)",
+          "posted_on": "2024-11-24"
+        },
+        {
+          "n": 70,
+          "message_id": 1069,
+          "audio_message_id": 1070,
+          "audio_file": "70hq.mp3",
+          "video_id": "KKEPgIGtQ24",
+          "title": "شرح الداء والدواء لابن القيم (70)",
+          "posted_on": "2024-11-25"
+        },
+        {
+          "n": 71,
+          "message_id": 1073,
+          "audio_message_id": 1074,
+          "audio_file": "71hq.mp3",
+          "video_id": "iw7NMgMgKAs",
+          "title": "شرح الداء والدواء لابن القيم (71)",
+          "posted_on": "2024-11-30"
+        },
+        {
+          "n": 72,
+          "message_id": 1076,
+          "audio_message_id": 1077,
+          "audio_file": "72hq.mp3",
+          "video_id": "qBM8zhFOmhQ",
+          "title": "شرح الداء والدواء لابن القيم (72)",
+          "posted_on": "2024-12-01"
+        },
+        {
+          "n": 73,
+          "message_id": 1079,
+          "audio_message_id": 1080,
+          "audio_file": "73hq.mp3",
+          "video_id": "v-oXNA9LYlU",
+          "title": "شرح الداء والدواء لابن القيم (73)",
+          "posted_on": "2024-12-02"
+        },
+        {
+          "n": 74,
+          "message_id": 1083,
+          "audio_message_id": 1084,
+          "audio_file": "74hq.mp3",
+          "video_id": "zYrOO5zr7Ww",
+          "title": "شرح الداء والدواء لابن القيم (74)",
+          "posted_on": "2024-12-07"
+        },
+        {
+          "n": 75,
+          "message_id": 1086,
+          "audio_message_id": 1087,
+          "audio_file": "75hq.mp3",
+          "video_id": "gVIXn607Siw",
+          "title": "شرح الداء والدواء لابن القيم (75)",
+          "posted_on": "2024-12-08"
+        },
+        {
+          "n": 76,
+          "message_id": 1089,
+          "audio_message_id": 1090,
+          "audio_file": "76hq.mp3",
+          "video_id": "czFB3H74P-w",
+          "title": "شرح الداء والدواء لابن القيم (76)",
+          "posted_on": "2024-12-09"
+        },
+        {
+          "n": 77,
+          "message_id": 1094,
+          "audio_message_id": 1095,
+          "audio_file": "77hq.mp3",
+          "video_id": "0DT3s5ISRY0",
+          "title": "شرح الداء والدواء لابن القيم (77)",
+          "posted_on": "2024-12-14"
+        },
+        {
+          "n": 78,
+          "message_id": 1097,
+          "audio_message_id": 1098,
+          "audio_file": "78hq.mp3",
+          "video_id": "SVaWp4X6jfY",
+          "title": "شرح الداء والدواء لابن القيم (78)",
+          "posted_on": "2024-12-15"
+        },
+        {
+          "n": 79,
+          "message_id": 1100,
+          "audio_message_id": 1101,
+          "audio_file": "79hq.mp3",
+          "video_id": "hxo2oXWIzdc",
+          "title": "شرح الداء والدواء لابن القيم (79)",
+          "posted_on": "2024-12-16"
+        },
+        {
+          "n": 80,
+          "message_id": 1104,
+          "audio_message_id": 1105,
+          "audio_file": "80hq.mp3",
+          "video_id": "uajaO1CpwYs",
+          "title": "شرح الداء والدواء لابن القيم (80)",
+          "posted_on": "2024-12-21"
+        },
+        {
+          "n": 81,
+          "message_id": 1107,
+          "audio_message_id": 1108,
+          "audio_file": "81hq.mp3",
+          "video_id": "Go_x2ipEy74",
+          "title": "شرح الداء والدواء لابن القيم (81)",
+          "posted_on": "2024-12-22"
+        },
+        {
+          "n": 82,
+          "message_id": 1110,
+          "audio_message_id": 1111,
+          "audio_file": "82hq.mp3",
+          "video_id": "UUTEGOJxGkg",
+          "title": "شرح الداء والدواء لابن القيم (82)",
+          "posted_on": "2024-12-23"
+        },
+        {
+          "n": 83,
+          "message_id": 1114,
+          "audio_message_id": 1115,
+          "audio_file": "83hq.mp3",
+          "video_id": "6ucP7Q5tcCI",
+          "title": "شرح الداء والدواء لابن القيم (83)",
+          "posted_on": "2024-12-28"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 840,
+          "file": "تفريغ شرح كتاب الداء والدواء 1 - 4.pdf",
+          "title": "تفريغ شرح كتاب الداء والدواء 1 - 4",
+          "from": 1,
+          "to": 4
+        },
+        {
+          "message_id": 850,
+          "file": "تفريغ شرح كتاب الداء والدواء 5 - 7.pdf",
+          "title": "تفريغ شرح كتاب الداء والدواء 5 - 7",
+          "from": 5,
+          "to": 7
+        },
+        {
+          "message_id": 860,
+          "file": "تفريغ شرح كتاب الداء والدواء 8 - 10.pdf",
+          "title": "تفريغ شرح كتاب الداء والدواء 8 - 10",
+          "from": 8,
+          "to": 10
+        },
+        {
+          "message_id": 870,
+          "file": "تفريغ شرح كتاب الداء والدواء 11 - 13.pdf",
+          "title": "تفريغ شرح كتاب الداء والدواء 11 - 13",
+          "from": 11,
+          "to": 13
+        },
+        {
+          "message_id": 880,
+          "file": "تفريغ شرح كتاب الداء والدواء  14- 16.pdf",
+          "title": "تفريغ شرح كتاب الداء والدواء 14- 16",
+          "from": 14,
+          "to": 16
+        },
+        {
+          "message_id": 891,
+          "file": "تفريغ شرح كتاب الداء والدواء 17 - 19.pdf",
+          "title": "تفريغ شرح كتاب الداء والدواء 17 - 19",
+          "from": 17,
+          "to": 19
+        },
+        {
+          "message_id": 901,
+          "file": "تفريغ شرح كتاب الداء والدواء 20 - 22.pdf",
+          "title": "تفريغ شرح كتاب الداء والدواء 20 - 22",
+          "from": 20,
+          "to": 22
+        },
+        {
+          "message_id": 911,
+          "file": "تفريغ شرح كتاب الداء والدواء 23 - 25.pdf",
+          "title": "تفريغ شرح كتاب الداء والدواء 23 - 25",
+          "from": 23,
+          "to": 25
+        },
+        {
+          "message_id": 921,
+          "file": "تفريغ شرح كتاب الداء والدواء 26 - 28.pdf",
+          "title": "تفريغ شرح كتاب الداء والدواء 26 - 28",
+          "from": 26,
+          "to": 28
+        },
+        {
+          "message_id": 932,
+          "file": "تفريغ شرح كتاب الداء والدواء 29 - 31.pdf",
+          "title": "تفريغ شرح كتاب الداء والدواء 29 - 31",
+          "from": 29,
+          "to": 31
+        },
+        {
+          "message_id": 942,
+          "file": "تفريغ شرح كتاب الداء والدواء 32 - 34.pdf",
+          "title": "تفريغ شرح كتاب الداء والدواء 32 - 34",
+          "from": 32,
+          "to": 34
+        },
+        {
+          "message_id": 953,
+          "file": "تفريغ شرح كتاب الداء والدواء 35 - 37.pdf",
+          "title": "تفريغ شرح كتاب الداء والدواء 35 - 37",
+          "from": 35,
+          "to": 37
+        },
+        {
+          "message_id": 963,
+          "file": "تفريغ شرح كتاب الداء والدواء 38 - 40.pdf",
+          "title": "تفريغ شرح كتاب الداء والدواء 38 - 40",
+          "from": 38,
+          "to": 40
+        },
+        {
+          "message_id": 973,
+          "file": "تفريغ شرح كتاب الداء والدواء 41 - 43.pdf",
+          "title": "تفريغ شرح كتاب الداء والدواء 41 - 43",
+          "from": 41,
+          "to": 43
+        },
+        {
+          "message_id": 983,
+          "file": "تفريغ شرح كتاب الداء والدواء 44 - 46.pdf",
+          "title": "تفريغ شرح كتاب الداء والدواء 44 - 46",
+          "from": 44,
+          "to": 46
+        },
+        {
+          "message_id": 993,
+          "file": "تفريغ شرح كتاب الداء والدواء 447 -49.pdf",
+          "title": "تفريغ شرح كتاب الداء والدواء 47 -49",
+          "from": 47,
+          "to": 49
+        },
+        {
+          "message_id": 1003,
+          "file": "تفريغ_شرح_كتاب_الداء_والدواء_50_52_1.pdf",
+          "title": "تفريغ شرح كتاب الداء والدواء 50 -52",
+          "from": 50,
+          "to": 52
+        },
+        {
+          "message_id": 1014,
+          "file": "تفريغ شرح كتاب الداء والدواء 53 - 55.pdf",
+          "title": "تفريغ شرح كتاب الداء والدواء 53 - 55",
+          "from": 53,
+          "to": 55
+        },
+        {
+          "message_id": 1027,
+          "file": "تفريغ شرح كتاب الداء والدواء 56- 58.pdf",
+          "title": "تفريغ شرح كتاب الداء والدواء 56- 58",
+          "from": 56,
+          "to": 58
+        },
+        {
+          "message_id": 1037,
+          "file": "تفريغ شرح كتاب الداء والدواء 59 - 61.pdf",
+          "title": "تفريغ شرح كتاب الداء والدواء 59 - 61",
+          "from": 59,
+          "to": 61
+        },
+        {
+          "message_id": 1047,
+          "file": "تفريغ شرح كتاب الداء والدواء 62 -64.pdf",
+          "title": "تفريغ شرح كتاب الداء والدواء 62 -64",
+          "from": 62,
+          "to": 64
+        },
+        {
+          "message_id": 1061,
+          "file": "تفريغ شرح كتاب الداء والدواء 65 - 67.pdf",
+          "title": "تفريغ شرح كتاب الداء والدواء 65 - 67",
+          "from": 65,
+          "to": 67
+        },
+        {
+          "message_id": 1072,
+          "file": "تفريغ شرح كتاب الداء والدواء 68 -70.pdf",
+          "title": "تفريغ شرح كتاب الداء والدواء 68 - 70",
+          "from": 68,
+          "to": 70
+        },
+        {
+          "message_id": 1082,
+          "file": "تفريغ شرح كتاب الداء والدواء 71 - 73.pdf",
+          "title": "تفريغ شرح كتاب الداء والدواء 71 - 73",
+          "from": 71,
+          "to": 73
+        },
+        {
+          "message_id": 1093,
+          "file": "تفريغ شرح كتاب الداء والدواء 74 - 76.pdf",
+          "title": "تفريغ شرح كتاب الداء والدواء 74 - 76",
+          "from": 74,
+          "to": 76
+        },
+        {
+          "message_id": 1103,
+          "file": "تفريغ شرح كتاب الداء والدواء 77 - 79.pdf",
+          "title": "تفريغ شرح كتاب الداء والدواء 77 - 79",
+          "from": 77,
+          "to": 79
+        },
+        {
+          "message_id": 1113,
+          "file": "تفريغ شرح كتاب الداء والدواء 80 - 82.pdf",
+          "title": "تفريغ شرح كتاب الداء والدواء 80 - 82",
+          "from": 80,
+          "to": 82
+        },
+        {
+          "message_id": 1117,
+          "file": "تفريغ شرح كتاب الداء والدواء 83.pdf",
+          "title": "تفريغ شرح كتاب الداء والدواء 83",
+          "from": 83,
+          "to": 83
+        }
+      ]
+    }
+  ],
+  "schedule": [
+    {
+      "kind": "lesson",
+      "text_key": "sayr",
+      "n": 1,
+      "date": "2023-11-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sayr",
+      "n": 2,
+      "date": "2023-11-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sayr",
+      "n": 3,
+      "date": "2023-11-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sayr",
+      "n": 4,
+      "date": "2023-12-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sayr",
+      "n": 5,
+      "date": "2023-12-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sayr",
+      "n": 6,
+      "date": "2023-12-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sayr",
+      "n": 7,
+      "date": "2023-12-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sayr",
+      "n": 8,
+      "date": "2023-12-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sayr",
+      "n": 9,
+      "date": "2023-12-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sayr",
+      "n": 10,
+      "date": "2023-12-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 1,
+      "date": "2023-12-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 2,
+      "date": "2023-12-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 3,
+      "date": "2023-12-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 4,
+      "date": "2023-12-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "haiya",
+      "n": 1,
+      "date": "2023-12-25"
+    },
+    {
+      "kind": "exam",
+      "index": 1,
+      "title": "اختبار منظومة السير إلى الله والدار الآخرة، أدب النفوس",
+      "text_keys": [
+        "sayr",
+        "adab"
+      ],
+      "range": null,
+      "after": {
+        "text_key": "haiya",
+        "n": 1
+      },
+      "pdf_opens_on": "2023-12-26",
+      "pdf_closes_on": "2023-12-29",
+      "opens_at": "2023-12-26T10:00:49+03:00",
+      "closes_at": "2024-01-01T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 624
+    },
+    {
+      "kind": "lesson",
+      "text_key": "haiya",
+      "n": 2,
+      "date": "2023-12-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "haiya",
+      "n": 3,
+      "date": "2023-12-31"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "risala",
+      "n": 1,
+      "date": "2024-01-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "risala",
+      "n": 2,
+      "date": "2024-01-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "risala",
+      "n": 3,
+      "date": "2024-01-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "risala",
+      "n": 4,
+      "date": "2024-01-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "risala",
+      "n": 5,
+      "date": "2024-01-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "risala",
+      "n": 6,
+      "date": "2024-01-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "risala",
+      "n": 7,
+      "date": "2024-01-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "risala",
+      "n": 8,
+      "date": "2024-01-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "risala",
+      "n": 9,
+      "date": "2024-01-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "risala",
+      "n": 10,
+      "date": "2024-01-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "risala",
+      "n": 11,
+      "date": "2024-01-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "risala",
+      "n": 12,
+      "date": "2024-01-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "risala",
+      "n": 13,
+      "date": "2024-01-29"
+    },
+    {
+      "kind": "exam",
+      "index": 2,
+      "title": "اختبار القصيدة الهائية في الزهد والترغيب والترهيب، رسالة ابن القيم إلى أحد إخوانه",
+      "text_keys": [
+        "haiya",
+        "risala"
+      ],
+      "range": null,
+      "after": {
+        "text_key": "risala",
+        "n": 13
+      },
+      "pdf_opens_on": "2024-01-30",
+      "pdf_closes_on": "2024-02-02",
+      "opens_at": "2024-01-31T07:45:27+03:00",
+      "closes_at": "2024-02-06T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 679
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ahadith",
+      "n": 1,
+      "date": "2024-02-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ahadith",
+      "n": 2,
+      "date": "2024-02-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ahadith",
+      "n": 3,
+      "date": "2024-02-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ahadith",
+      "n": 4,
+      "date": "2024-02-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ahadith",
+      "n": 5,
+      "date": "2024-02-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ahadith",
+      "n": 6,
+      "date": "2024-02-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ahadith",
+      "n": 7,
+      "date": "2024-02-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ahadith",
+      "n": 8,
+      "date": "2024-02-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ahadith",
+      "n": 9,
+      "date": "2024-02-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ahadith",
+      "n": 10,
+      "date": "2024-02-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ahadith",
+      "n": 11,
+      "date": "2024-02-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ahadith",
+      "n": 12,
+      "date": "2024-02-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ahadith",
+      "n": 13,
+      "date": "2024-03-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ahadith",
+      "n": 14,
+      "date": "2024-03-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ahadith",
+      "n": 15,
+      "date": "2024-03-04"
+    },
+    {
+      "kind": "break",
+      "title": "إجازة رمضان وعيد الفطر"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ahadith",
+      "n": 16,
+      "date": "2024-04-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ahadith",
+      "n": 17,
+      "date": "2024-04-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ahadith",
+      "n": 18,
+      "date": "2024-04-15"
+    },
+    {
+      "kind": "exam",
+      "index": 3,
+      "title": "اختبار أحاديث إصلاح القلوب: من الدرس 1 إلى 18",
+      "text_keys": [
+        "ahadith"
+      ],
+      "range": [
+        1,
+        18
+      ],
+      "after": {
+        "text_key": "ahadith",
+        "n": 18
+      },
+      "pdf_opens_on": "2024-04-16",
+      "pdf_closes_on": "2024-04-19",
+      "opens_at": "2024-04-16T14:00:58+03:00",
+      "closes_at": "2024-04-22T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 746
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ahadith",
+      "n": 19,
+      "date": "2024-04-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ahadith",
+      "n": 20,
+      "date": "2024-04-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ahadith",
+      "n": 21,
+      "date": "2024-04-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ahadith",
+      "n": 22,
+      "date": "2024-04-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ahadith",
+      "n": 23,
+      "date": "2024-04-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ahadith",
+      "n": 24,
+      "date": "2024-04-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ahadith",
+      "n": 25,
+      "date": "2024-05-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ahadith",
+      "n": 26,
+      "date": "2024-05-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ahadith",
+      "n": 27,
+      "date": "2024-05-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ahadith",
+      "n": 28,
+      "date": "2024-05-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ahadith",
+      "n": 29,
+      "date": "2024-05-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ahadith",
+      "n": 30,
+      "date": "2024-05-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ahadith",
+      "n": 31,
+      "date": "2024-05-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ahadith",
+      "n": 32,
+      "date": "2024-05-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ahadith",
+      "n": 33,
+      "date": "2024-05-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ahadith",
+      "n": 34,
+      "date": "2024-05-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ahadith",
+      "n": 35,
+      "date": "2024-05-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ahadith",
+      "n": 36,
+      "date": "2024-05-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ahadith",
+      "n": 37,
+      "date": "2024-06-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ahadith",
+      "n": 38,
+      "date": "2024-06-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 1,
+      "date": "2024-06-03"
+    },
+    {
+      "kind": "exam",
+      "index": 4,
+      "title": "اختبار أحاديث إصلاح القلوب: من الدرس 19 إلى 38",
+      "text_keys": [
+        "ahadith"
+      ],
+      "range": [
+        19,
+        38
+      ],
+      "after": {
+        "text_key": "daa",
+        "n": 1
+      },
+      "pdf_opens_on": "2024-06-04",
+      "pdf_closes_on": "2024-06-07",
+      "opens_at": "2024-06-04T10:02:16+03:00",
+      "closes_at": "2024-06-10T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 820
+    },
+    {
+      "kind": "break",
+      "title": "إجازة الحج وعيد األضحى"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 2,
+      "date": "2024-06-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 3,
+      "date": "2024-06-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 4,
+      "date": "2024-06-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 5,
+      "date": "2024-06-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 6,
+      "date": "2024-06-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 7,
+      "date": "2024-07-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 8,
+      "date": "2024-07-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 9,
+      "date": "2024-07-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 10,
+      "date": "2024-07-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 11,
+      "date": "2024-07-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 12,
+      "date": "2024-07-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 13,
+      "date": "2024-07-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 14,
+      "date": "2024-07-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 15,
+      "date": "2024-07-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 16,
+      "date": "2024-07-22"
+    },
+    {
+      "kind": "exam",
+      "index": 5,
+      "title": "اختبار الداء والدواء: من الدرس 1 إلى 16",
+      "text_keys": [
+        "daa"
+      ],
+      "range": [
+        1,
+        16
+      ],
+      "after": {
+        "text_key": "daa",
+        "n": 16
+      },
+      "pdf_opens_on": "2024-07-23",
+      "pdf_closes_on": "2024-07-26",
+      "opens_at": "2024-07-23T10:00:49+03:00",
+      "closes_at": "2024-07-29T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 881
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 17,
+      "date": "2024-07-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 18,
+      "date": "2024-07-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 19,
+      "date": "2024-07-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 20,
+      "date": "2024-08-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 21,
+      "date": "2024-08-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 22,
+      "date": "2024-08-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 23,
+      "date": "2024-08-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 24,
+      "date": "2024-08-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 25,
+      "date": "2024-08-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 26,
+      "date": "2024-08-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 27,
+      "date": "2024-08-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 28,
+      "date": "2024-08-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 29,
+      "date": "2024-08-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 30,
+      "date": "2024-08-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 31,
+      "date": "2024-08-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 32,
+      "date": "2024-08-31"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 33,
+      "date": "2024-09-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 34,
+      "date": "2024-09-02"
+    },
+    {
+      "kind": "exam",
+      "index": 6,
+      "title": "اختبار الداء والدواء: من الدرس 17 إلى 34",
+      "text_keys": [
+        "daa"
+      ],
+      "range": [
+        17,
+        34
+      ],
+      "after": {
+        "text_key": "daa",
+        "n": 34
+      },
+      "pdf_opens_on": "2024-09-03",
+      "pdf_closes_on": "2024-09-06",
+      "opens_at": "2024-09-03T10:30:24+03:00",
+      "closes_at": "2024-09-09T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 943
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 35,
+      "date": "2024-09-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 36,
+      "date": "2024-09-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 37,
+      "date": "2024-09-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 38,
+      "date": "2024-09-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 39,
+      "date": "2024-09-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 40,
+      "date": "2024-09-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 41,
+      "date": "2024-09-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 42,
+      "date": "2024-09-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 43,
+      "date": "2024-09-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 44,
+      "date": "2024-09-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 45,
+      "date": "2024-09-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 46,
+      "date": "2024-09-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 47,
+      "date": "2024-10-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 48,
+      "date": "2024-10-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 49,
+      "date": "2024-10-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 50,
+      "date": "2024-10-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 51,
+      "date": "2024-10-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 52,
+      "date": "2024-10-14"
+    },
+    {
+      "kind": "exam",
+      "index": 7,
+      "title": "اختبار الداء والدواء: من الدرس 35 إلى 52",
+      "text_keys": [
+        "daa"
+      ],
+      "range": [
+        35,
+        52
+      ],
+      "after": {
+        "text_key": "daa",
+        "n": 52
+      },
+      "pdf_opens_on": "2024-10-15",
+      "pdf_closes_on": "2024-10-18",
+      "opens_at": "2024-10-15T10:02:14+03:00",
+      "closes_at": "2024-10-21T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 1004
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 53,
+      "date": "2024-10-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 54,
+      "date": "2024-10-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 55,
+      "date": "2024-10-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 56,
+      "date": "2024-10-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 57,
+      "date": "2024-10-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 58,
+      "date": "2024-10-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 59,
+      "date": "2024-11-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 60,
+      "date": "2024-11-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 61,
+      "date": "2024-11-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 62,
+      "date": "2024-11-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 63,
+      "date": "2024-11-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 64,
+      "date": "2024-11-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 65,
+      "date": "2024-11-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 66,
+      "date": "2024-11-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 67,
+      "date": "2024-11-18"
+    },
+    {
+      "kind": "exam",
+      "index": 8,
+      "title": "اختبار الداء والدواء: من الدرس 53 إلى 67",
+      "text_keys": [
+        "daa"
+      ],
+      "range": [
+        53,
+        67
+      ],
+      "after": {
+        "text_key": "daa",
+        "n": 67
+      },
+      "pdf_opens_on": "2024-11-19",
+      "pdf_closes_on": "2024-11-22",
+      "opens_at": "2024-11-19T12:02:21+03:00",
+      "closes_at": "2024-11-25T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 1062
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 68,
+      "date": "2024-11-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 69,
+      "date": "2024-11-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 70,
+      "date": "2024-11-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 71,
+      "date": "2024-11-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 72,
+      "date": "2024-12-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 73,
+      "date": "2024-12-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 74,
+      "date": "2024-12-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 75,
+      "date": "2024-12-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 76,
+      "date": "2024-12-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 77,
+      "date": "2024-12-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 78,
+      "date": "2024-12-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 79,
+      "date": "2024-12-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 80,
+      "date": "2024-12-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 81,
+      "date": "2024-12-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 82,
+      "date": "2024-12-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "daa",
+      "n": 83,
+      "date": "2024-12-28"
+    },
+    {
+      "kind": "exam",
+      "index": 9,
+      "title": "اختبار الداء والدواء: من الدرس 68 إلى 83",
+      "text_keys": [
+        "daa"
+      ],
+      "range": [
+        68,
+        83
+      ],
+      "after": {
+        "text_key": "daa",
+        "n": 83
+      },
+      "pdf_opens_on": "2024-12-29",
+      "pdf_closes_on": "2025-01-01",
+      "opens_at": "2024-12-29T10:01:16+03:00",
+      "closes_at": "2025-01-05T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 1118
+    }
+  ],
+  "warnings": []
+}
