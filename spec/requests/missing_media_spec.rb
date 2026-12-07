@@ -88,7 +88,7 @@ RSpec.describe "Pages with missing media", type: :request do
 
   describe "video on show pages" do
     shared_examples "a video with a fallback" do
-      it "renders the player with the unavailable notice when its object is gone" do
+      it "renders the player set to disappear with its download link when its object is gone and there is audio" do
         delete_object(record.video)
 
         get path
@@ -96,6 +96,20 @@ RSpec.describe "Pages with missing media", type: :request do
         expect(response).to have_http_status(:ok)
         wrapper = html.at_css("[data-controller='media-fallback']")
         expect(wrapper.at_css("video[data-media-fallback-target='media'] source")).to be_present
+        expect(wrapper.at_css("[data-media-fallback-target='notice']")).to be_nil
+        expect(wrapper["data-media-fallback-hide-value"]).to eq("[data-video-download]")
+      end
+
+      it "renders the player with the unavailable notice when its object is gone and there is no audio" do
+        record.audio.purge
+        record.final_audio.purge if record.respond_to?(:final_audio)
+        delete_object(record.video)
+
+        get path
+
+        expect(response).to have_http_status(:ok)
+        wrapper = html.at_css("[data-controller='media-fallback']")
+        expect(wrapper["data-media-fallback-hide-value"]).to be_nil
         notice = wrapper.at_css("[data-media-fallback-target='notice']")
         expect(notice["hidden"]).not_to be_nil
         expect(notice.text).to eq(I18n.t("common.media_unavailable"))

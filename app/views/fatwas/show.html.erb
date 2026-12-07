@@ -7,7 +7,7 @@
   <div class="container mx-auto px-4 max-w-4xl">
     <article class="bg-base-100 rounded-2xl shadow-xl overflow-hidden">
       <% if @fatwa.video? %>
-        <%= render "shared/video_player", video: @fatwa.video %>
+        <%= render "shared/video_player", video: @fatwa.video, alternative: @fatwa.has_any_audio? && stored_file_available?(@fatwa.best_audio) %>
       <% end %>
 
       <div class="p-8 lg:p-12">
@@ -37,8 +37,9 @@
           <div class="flex flex-wrap items-center gap-4">
             <% if @fatwa.has_any_audio? %>
               <%= play_button(resource: @fatwa, klass: "btn btn-secondary btn-sm") %>
-              <%= link_to direct_download_url(@fatwa.best_audio), download: true, target: "_blank", class: "btn btn-secondary btn-sm" do %>
+              <%= link_to direct_download_url(@fatwa.best_audio), download: true, target: "_blank", class: "btn btn-secondary btn-sm", aria: { label: t("buttons.download_audio") } do %>
                 <%= icon "arrow-down-tray", class: "size-4" %>
+                <%= t("buttons.download_audio") %>
               <% end %>
             <% end %>
             <button class="btn btn-secondary btn-sm"
