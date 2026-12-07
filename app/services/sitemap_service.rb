@@ -83,6 +83,7 @@ class SitemapService
     config = CONTENT_TYPES[type.to_sym]
     scope = config[:model].published
     scope = scope.for_domain_id(@domain.id) if config[:domain_scoped]
+    scope = scope.where(id: Lesson.published.select(:series_id)) if type.to_sym == :series
     type.to_sym == :lessons ? scope.where(series_id: served_series_ids) : scope
   end
 

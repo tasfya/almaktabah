@@ -47,6 +47,12 @@
         </header>
 
         <section>
+          <% if @lessons_pagy.count.zero? %>
+            <div class="bg-base-200 rounded-xl p-8 text-center">
+              <p class="text-lg mb-4"><%= t(".lessons_coming_soon") %></p>
+              <%= link_to t(".back_to_series"), series_index_path, class: "btn btn-primary btn-sm" %>
+            </div>
+          <% end %>
           <div class="bg-base-200 rounded-xl overflow-hidden divide-y divide-base-300">
             <% @lessons.each_with_index do |lesson, idx| %>
               <%= render "shared/playlist_card", resource: lesson, index: @lessons_pagy.offset + idx, linkable: true %>

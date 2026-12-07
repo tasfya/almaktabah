@@ -119,12 +119,23 @@ RSpec.describe SitemapService do
         it "moves an unserved #{type} record to the serving site's sitemap and keeps a served one on its canonical site" do
           served_there = create(factory, scholar: scholar, published: true, published_at: 1.day.ago).tap { |r| r.update!(domains: [ domain, ilm ]) }
           here_only = create(factory, scholar: scholar, published: true, published_at: 1.day.ago).tap { |r| r.update!(domains: [ domain ]) }
+          [ served_there, here_only ].each { |s| create(:lesson, series: s, published: true, published_at: 1.day.ago) } if type == :series
 
           expect(described_class.new(domain).urls_for(type)).to include(here_only)
           expect(described_class.new(domain).urls_for(type)).not_to include(served_there)
           expect(ilm_service.urls_for(type)).to include(served_there)
           expect(ilm_service.urls_for(type)).not_to include(here_only)
         end
+      end
+
+      it "leaves out a series with no published lesson" do
+        empty = create(:series, scholar: scholar, published: true, published_at: 1.day.ago).tap { |s| s.update!(domains: [ domain ]) }
+        create(:lesson, series: empty, published: false)
+        listed = create(:series, scholar: scholar, published: true, published_at: 1.day.ago).tap { |s| s.update!(domains: [ domain ]) }
+        create(:lesson, series: listed, published: true, published_at: 1.day.ago)
+
+        expect(described_class.new(domain).urls_for(:series)).to include(listed)
+        expect(described_class.new(domain).urls_for(:series)).not_to include(empty)
       end
 
       it "lists a lesson whose series is not served on the canonical site in the serving site's sitemap" do

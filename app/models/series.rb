@@ -12,7 +12,7 @@ class Series < ApplicationRecord
     has_many :lessons, dependent: :destroy
     belongs_to :scholar, inverse_of: :series
 
-    typesense enqueue: true, if: :published? do
+    typesense enqueue: true, if: :listed? do
         attribute :title
         attribute :description do
             description || ""
@@ -108,6 +108,12 @@ class Series < ApplicationRecord
 
     def seo_show_title
       "#{title} - #{scholar.full_name}"
+    end
+
+    # A series with no published lesson opens to nothing: keep it out of
+    # search and listings until its first lesson is published.
+    def listed?
+      published? && lessons.published.exists?
     end
 
     # The lessons a site lists for this series, in the series order

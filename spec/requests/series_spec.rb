@@ -13,6 +13,25 @@ RSpec.describe "Series", type: :request do
   end
 
   describe "GET /:scholar_id/series/:id" do
+    it "says lessons are coming soon, links back to the series list and is not indexed while the series has no lesson" do
+      get series_path(scholar, published_series)
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include(I18n.t("series.show.lessons_coming_soon"))
+      expect(response.body).to include(%(href="#{series_index_path}"))
+      expect(response.body).to match(/<meta name="robots" content="[^"]*noindex/)
+    end
+
+    it "lists lessons without the coming-soon note once one is published here" do
+      lesson = create(:lesson, series: published_series, published: true, published_at: 1.day.ago)
+      create(:domain_assignment, domain: domain, assignable: lesson)
+
+      get series_path(scholar, published_series)
+
+      expect(response.body).not_to include(I18n.t("series.show.lessons_coming_soon"))
+      expect(response.body).not_to match(/<meta name="robots" content="[^"]*noindex/)
+    end
+
     it "shows the series" do
       get series_path(scholar, published_series)
       expect(response).to have_http_status(:ok)
