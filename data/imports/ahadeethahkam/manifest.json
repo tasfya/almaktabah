@@ -1,0 +1,2590 @@
+{
+  "source": "t.me/ahadeethahkam",
+  "scholar_id": 4,
+  "matn_author_name": null,
+  "program": {
+    "title": "برنامج أحاديث الأحكام",
+    "description": "برنامج علمي في أحاديث الأحكام (المستوى الأول)، يدرس فيه الطالب: كفاية المتعبد وتحفة المتزهد، والأربعين النووية، وعمدة الأحكام، من خلال شروح الشيخ عبد الرزاق بن عبد المحسن البدر.",
+    "cohort_key": "1448",
+    "cohort_name": "١٤٤٨",
+    "time_zone": "Asia/Riyadh"
+  },
+  "export_last_message_id": 2061,
+  "texts": [
+    {
+      "key": "kifaya",
+      "title": "كفاية المتعبد وتحفة المتزهد",
+      "series_title": "شرح كفاية المتعبد وتحفة المتزهد — برنامج أحاديث الأحكام",
+      "matn_author_id": 256,
+      "matn": {
+        "message_id": 1567,
+        "file": "متن كفاية المتعبد وتحفة المتزهد.pdf",
+        "title": "متن كفاية المتعبد وتحفة المتزهد للمنذري",
+        "book_id": 107
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 1568,
+          "audio_message_id": 1569,
+          "audio_file": "01.mp3",
+          "video_id": "08Lds1FK5y8",
+          "title": "شرح كفاية المتعبد وتحفة المتزهد للمنذري (1)",
+          "posted_on": "2024-04-20"
+        },
+        {
+          "n": 2,
+          "message_id": 1571,
+          "audio_message_id": 1572,
+          "audio_file": "02.mp3",
+          "video_id": "wGwrw2oqbGY",
+          "title": "شرح كفاية المتعبد وتحفة المتزهد للمنذري (2)",
+          "posted_on": "2024-04-21"
+        },
+        {
+          "n": 3,
+          "message_id": 1574,
+          "audio_message_id": 1575,
+          "audio_file": "03.mp3",
+          "video_id": "ZjvpBNd3MdQ",
+          "title": "شرح كفاية المتعبد وتحفة المتزهد للمنذري (3)",
+          "posted_on": "2024-04-22"
+        },
+        {
+          "n": 4,
+          "message_id": 1578,
+          "audio_message_id": 1579,
+          "audio_file": "04.mp3",
+          "video_id": "4RZ6IEwpmo4",
+          "title": "شرح كفاية المتعبد وتحفة المتزهد للمنذري (4)",
+          "posted_on": "2024-04-27"
+        },
+        {
+          "n": 5,
+          "message_id": 1581,
+          "audio_message_id": 1582,
+          "audio_file": "05.mp3",
+          "video_id": "HQqWaHhBKvE",
+          "title": "شرح كفاية المتعبد وتحفة المتزهد للمنذري (5)",
+          "posted_on": "2024-04-28"
+        },
+        {
+          "n": 6,
+          "message_id": 1584,
+          "audio_message_id": 1585,
+          "audio_file": "06.mp3",
+          "video_id": "Y80Rft28nec",
+          "title": "شرح كفاية المتعبد وتحفة المتزهد للمنذري (6)",
+          "posted_on": "2024-04-29"
+        },
+        {
+          "n": 7,
+          "message_id": 1588,
+          "audio_message_id": 1589,
+          "audio_file": "07.mp3",
+          "video_id": "r1f2dzYzwTg",
+          "title": "شرح كفاية المتعبد وتحفة المتزهد للمنذري (7)",
+          "posted_on": "2024-05-04"
+        },
+        {
+          "n": 8,
+          "message_id": 1591,
+          "audio_message_id": 1592,
+          "audio_file": "08.mp3",
+          "video_id": "U_Xz14u9_RI",
+          "title": "شرح كفاية المتعبد وتحفة المتزهد للمنذري (8)",
+          "posted_on": "2024-05-05"
+        },
+        {
+          "n": 9,
+          "message_id": 1594,
+          "audio_message_id": 1595,
+          "audio_file": "09.mp3",
+          "video_id": "Y9VQUbrcbQ4",
+          "title": "شرح كفاية المتعبد وتحفة المتزهد للمنذري (9)",
+          "posted_on": "2024-05-06"
+        },
+        {
+          "n": 10,
+          "message_id": 1599,
+          "audio_message_id": 1600,
+          "audio_file": "10.mp3",
+          "video_id": "Eu5JvINlN48",
+          "title": "شرح كفاية المتعبد وتحفة المتزهد للمنذري (10)",
+          "posted_on": "2024-05-11"
+        },
+        {
+          "n": 11,
+          "message_id": 1602,
+          "audio_message_id": 1603,
+          "audio_file": "11.mp3",
+          "video_id": "wDrcxmUPwZo",
+          "title": "شرح كفاية المتعبد وتحفة المتزهد للمنذري (11)",
+          "posted_on": "2024-05-12"
+        },
+        {
+          "n": 12,
+          "message_id": 1605,
+          "audio_message_id": 1606,
+          "audio_file": "12.mp3",
+          "video_id": "SEiFounwgGo",
+          "title": "شرح كفاية المتعبد وتحفة المتزهد للمنذري (12)",
+          "posted_on": "2024-05-13"
+        },
+        {
+          "n": 13,
+          "message_id": 1611,
+          "audio_message_id": 1612,
+          "audio_file": "13.mp3",
+          "video_id": "p6Xv97o1Kco",
+          "title": "شرح كفاية المتعبد وتحفة المتزهد للمنذري (13)",
+          "posted_on": "2024-05-18"
+        },
+        {
+          "n": 14,
+          "message_id": 1614,
+          "audio_message_id": 1615,
+          "audio_file": "14.mp3",
+          "video_id": "1okaWtsJQ_A",
+          "title": "شرح كفاية المتعبد وتحفة المتزهد للمنذري (14)",
+          "posted_on": "2024-05-19"
+        },
+        {
+          "n": 15,
+          "message_id": 1617,
+          "audio_message_id": 1618,
+          "audio_file": "15.mp3",
+          "video_id": "l05p0njix0E",
+          "title": "شرح كفاية المتعبد وتحفة المتزهد للمنذري (15)",
+          "posted_on": "2024-05-20"
+        },
+        {
+          "n": 16,
+          "message_id": 1621,
+          "audio_message_id": 1622,
+          "audio_file": "16.mp3",
+          "video_id": "BAPAjGM1DxA",
+          "title": "شرح كفاية المتعبد وتحفة المتزهد للمنذري (16)",
+          "posted_on": "2024-05-25"
+        },
+        {
+          "n": 17,
+          "message_id": 1624,
+          "audio_message_id": 1625,
+          "audio_file": "17.mp3",
+          "video_id": "2L70t11qUBg",
+          "title": "شرح كفاية المتعبد وتحفة المتزهد للمنذري (17)",
+          "posted_on": "2024-05-26"
+        },
+        {
+          "n": 18,
+          "message_id": 1627,
+          "audio_message_id": 1628,
+          "audio_file": "18.mp3",
+          "video_id": "kJuHw7YL6cY",
+          "title": "شرح كفاية المتعبد وتحفة المتزهد للمنذري (18)",
+          "posted_on": "2024-05-27"
+        },
+        {
+          "n": 19,
+          "message_id": 1631,
+          "audio_message_id": 1632,
+          "audio_file": "19.mp3",
+          "video_id": "neewoROGJBQ",
+          "title": "شرح كفاية المتعبد وتحفة المتزهد للمنذري (19)",
+          "posted_on": "2024-06-01"
+        },
+        {
+          "n": 20,
+          "message_id": 1634,
+          "audio_message_id": 1635,
+          "audio_file": "20.mp3",
+          "video_id": "VRygqz_CdFw",
+          "title": "شرح كفاية المتعبد وتحفة المتزهد للمنذري (20)",
+          "posted_on": "2024-06-02"
+        },
+        {
+          "n": 21,
+          "message_id": 1637,
+          "audio_message_id": 1638,
+          "audio_file": "21.mp3",
+          "video_id": "34pOb5tqnIg",
+          "title": "شرح كفاية المتعبد وتحفة المتزهد للمنذري (21)",
+          "posted_on": "2024-06-03"
+        },
+        {
+          "n": 22,
+          "message_id": 1650,
+          "audio_message_id": 1651,
+          "audio_file": "22.mp3",
+          "video_id": "yS9_gTLh9jI",
+          "title": "شرح كفاية المتعبد وتحفة المتزهد للمنذري (22)",
+          "posted_on": "2024-06-22"
+        },
+        {
+          "n": 23,
+          "message_id": 1653,
+          "audio_message_id": 1654,
+          "audio_file": "23.mp3",
+          "video_id": "ebW-MtdeLfU",
+          "title": "شرح كفاية المتعبد وتحفة المتزهد للمنذري (23)",
+          "posted_on": "2024-06-23"
+        },
+        {
+          "n": 24,
+          "message_id": 1656,
+          "audio_message_id": 1657,
+          "audio_file": "24.mp3",
+          "video_id": "HoUW5fo-od0",
+          "title": "شرح كفاية المتعبد وتحفة المتزهد للمنذري (24)",
+          "posted_on": "2024-06-24"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 1659,
+          "file": "شرح كفاية المتعبد وتحفة المتزهد.pdf",
+          "title": "تفريغ شرح كفاية المتعبد وتحفة المتزهد",
+          "from": 1,
+          "to": 24
+        }
+      ]
+    },
+    {
+      "key": "arbaeen",
+      "title": "الأربعون النووية",
+      "series_title": "شرح الأربعين النووية — برنامج أحاديث الأحكام",
+      "matn_author_name": "يحيى بن شرف النووي",
+      "matn": {
+        "message_id": 1661,
+        "file": "متن_الأربعين_النووية_مع_زيادة_ابن_رجب.pdf",
+        "title": "متن الأربعين النووية مع زيادة ابن رجب"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 1662,
+          "audio_message_id": 1663,
+          "audio_file": "01.mp3",
+          "video_id": "Xjia9t-YZLo",
+          "title": "شرح الأربعين النووية (1)",
+          "posted_on": "2024-06-29"
+        },
+        {
+          "n": 2,
+          "message_id": 1665,
+          "audio_message_id": 1666,
+          "audio_file": "02.mp3",
+          "video_id": "5RM9NEc22vc",
+          "title": "شرح الأربعين النووية (2)",
+          "posted_on": "2024-06-30"
+        },
+        {
+          "n": 3,
+          "message_id": 1668,
+          "audio_message_id": 1669,
+          "audio_file": "03.mp3",
+          "video_id": "MyfYhs_JDGU",
+          "title": "شرح الأربعين النووية (3)",
+          "posted_on": "2024-07-01"
+        },
+        {
+          "n": 4,
+          "message_id": 1672,
+          "audio_message_id": 1673,
+          "audio_file": "04.mp3",
+          "video_id": "bGxbGLmVOo8",
+          "title": "شرح الأربعين النووية (4)",
+          "posted_on": "2024-07-06"
+        },
+        {
+          "n": 5,
+          "message_id": 1675,
+          "audio_message_id": 1676,
+          "audio_file": "05.mp3",
+          "video_id": "r2vEUuIEJCM",
+          "title": "شرح الأربعين النووية (5)",
+          "posted_on": "2024-07-07"
+        },
+        {
+          "n": 6,
+          "message_id": 1678,
+          "audio_message_id": 1679,
+          "audio_file": "06.mp3",
+          "video_id": "RIqRNYQWS2Q",
+          "title": "شرح الأربعين النووية (6)",
+          "posted_on": "2024-07-08"
+        },
+        {
+          "n": 7,
+          "message_id": 1682,
+          "audio_message_id": 1683,
+          "audio_file": "07.mp3",
+          "video_id": "Wp8KJRknvmM",
+          "title": "شرح الأربعين النووية (7)",
+          "posted_on": "2024-07-13"
+        },
+        {
+          "n": 8,
+          "message_id": 1685,
+          "audio_message_id": 1686,
+          "audio_file": "08.mp3",
+          "video_id": "ZH7okI9DQQ0",
+          "title": "شرح الأربعين النووية (8)",
+          "posted_on": "2024-07-14"
+        },
+        {
+          "n": 9,
+          "message_id": 1688,
+          "audio_message_id": 1689,
+          "audio_file": "09.mp3",
+          "video_id": "elbJvibqE04",
+          "title": "شرح الأربعين النووية (9)",
+          "posted_on": "2024-07-15"
+        },
+        {
+          "n": 10,
+          "message_id": 1190,
+          "audio_message_id": 1191,
+          "audio_file": "10.mp3",
+          "video_id": "ZCZHIOndgR4",
+          "title": "شرح الأربعين النووية (10)",
+          "posted_on": "2022-03-26"
+        },
+        {
+          "n": 11,
+          "message_id": 1193,
+          "audio_message_id": 1194,
+          "audio_file": "11.mp3",
+          "video_id": "JniSEcqp41M",
+          "title": "شرح الأربعين النووية (11)",
+          "posted_on": "2022-03-27"
+        },
+        {
+          "n": 12,
+          "message_id": 1698,
+          "audio_message_id": 1699,
+          "audio_file": "12.mp3",
+          "video_id": "2jYNfNSvfKo",
+          "title": "شرح الأربعين النووية (12)",
+          "posted_on": "2024-07-22"
+        },
+        {
+          "n": 13,
+          "message_id": 1704,
+          "audio_message_id": 1705,
+          "audio_file": "13.mp3",
+          "video_id": "1lVy_RJLfd8",
+          "title": "شرح الأربعين النووية (13)",
+          "posted_on": "2024-07-27"
+        },
+        {
+          "n": 14,
+          "message_id": 1707,
+          "audio_message_id": 1708,
+          "audio_file": "14.mp3",
+          "video_id": "5Ez7dtjTCh4",
+          "title": "شرح الأربعين النووية (14)",
+          "posted_on": "2024-07-28"
+        },
+        {
+          "n": 15,
+          "message_id": 1710,
+          "audio_message_id": 1711,
+          "audio_file": "15.mp3",
+          "video_id": "yAK9hsLmrrQ",
+          "title": "شرح الأربعين النووية (15)",
+          "posted_on": "2024-07-29"
+        },
+        {
+          "n": 16,
+          "message_id": 1714,
+          "audio_message_id": 1715,
+          "audio_file": "16.mp3",
+          "video_id": "EV7H2Btqfnc",
+          "title": "شرح الأربعين النووية (16)",
+          "posted_on": "2024-08-03"
+        },
+        {
+          "n": 17,
+          "message_id": 1717,
+          "audio_message_id": 1718,
+          "audio_file": "17.mp3",
+          "video_id": "QWt9o1a2qPc",
+          "title": "شرح الأربعين النووية (17)",
+          "posted_on": "2024-08-04"
+        },
+        {
+          "n": 18,
+          "message_id": 1720,
+          "audio_message_id": 1721,
+          "audio_file": "18.mp3",
+          "video_id": "B3n1C1rA-Lg",
+          "title": "شرح الأربعين النووية (18)",
+          "posted_on": "2024-08-05"
+        },
+        {
+          "n": 19,
+          "message_id": 1725,
+          "audio_message_id": 1726,
+          "audio_file": "19.mp3",
+          "video_id": "JtTNXW0zlAw",
+          "title": "شرح الأربعين النووية (19)",
+          "posted_on": "2024-08-10"
+        },
+        {
+          "n": 20,
+          "message_id": 1728,
+          "audio_message_id": 1729,
+          "audio_file": "20.mp3",
+          "video_id": "-aGJx4TvloA",
+          "title": "شرح الأربعين النووية (20)",
+          "posted_on": "2024-08-11"
+        },
+        {
+          "n": 21,
+          "message_id": 1731,
+          "audio_message_id": 1732,
+          "audio_file": "21.mp3",
+          "video_id": "uqSONa8DkIo",
+          "title": "شرح الأربعين النووية (21)",
+          "posted_on": "2024-08-13"
+        },
+        {
+          "n": 22,
+          "message_id": 1735,
+          "audio_message_id": 1736,
+          "audio_file": "22.mp3",
+          "video_id": "cRA57ZozHFo",
+          "title": "شرح الأربعين النووية (22)",
+          "posted_on": "2024-08-17"
+        },
+        {
+          "n": 23,
+          "message_id": 1738,
+          "audio_message_id": 1739,
+          "audio_file": "23.mp3",
+          "video_id": "y0azvQ1OM1I",
+          "title": "شرح الأربعين النووية (23)",
+          "posted_on": "2024-08-18"
+        },
+        {
+          "n": 24,
+          "message_id": 1741,
+          "audio_message_id": 1742,
+          "audio_file": "24.mp3",
+          "video_id": "AhNvC4NrrQc",
+          "title": "شرح الأربعين النووية (24)",
+          "posted_on": "2024-08-19"
+        },
+        {
+          "n": 25,
+          "message_id": 1745,
+          "audio_message_id": 1746,
+          "audio_file": "25.mp3",
+          "video_id": "GTsf-WJIg-g",
+          "title": "شرح الأربعين النووية (25)",
+          "posted_on": "2024-08-24"
+        },
+        {
+          "n": 26,
+          "message_id": 1749,
+          "audio_message_id": 1750,
+          "audio_file": "26.mp3",
+          "video_id": "Fyl_Eywehpc",
+          "title": "شرح الأربعين النووية (26)",
+          "posted_on": "2024-08-25"
+        },
+        {
+          "n": 27,
+          "message_id": 1752,
+          "audio_message_id": 1753,
+          "audio_file": "27.mp3",
+          "video_id": "kD-6zXW4EgU",
+          "title": "شرح الأربعين النووية (27)",
+          "posted_on": "2024-08-26"
+        },
+        {
+          "n": 28,
+          "message_id": 1757,
+          "audio_message_id": 1758,
+          "audio_file": "28.mp3",
+          "video_id": "0tQwXfodTeA",
+          "title": "شرح الأربعين النووية (28)",
+          "posted_on": "2024-08-31"
+        },
+        {
+          "n": 29,
+          "message_id": 1760,
+          "audio_message_id": 1761,
+          "audio_file": "29.mp3",
+          "video_id": "iOOwV5YUfw0",
+          "title": "شرح الأربعين النووية (29)",
+          "posted_on": "2024-09-01"
+        },
+        {
+          "n": 30,
+          "message_id": 1763,
+          "audio_message_id": 1764,
+          "audio_file": "30.mp3",
+          "video_id": "90o9OAxMMTc",
+          "title": "شرح الأربعين النووية (30)",
+          "posted_on": "2024-09-02"
+        },
+        {
+          "n": 31,
+          "message_id": 1767,
+          "audio_message_id": 1768,
+          "audio_file": "31.mp3",
+          "video_id": "mbDi1sDGCHA",
+          "title": "شرح الأربعين النووية (31)",
+          "posted_on": "2024-09-07"
+        },
+        {
+          "n": 32,
+          "message_id": 1770,
+          "audio_message_id": 1771,
+          "audio_file": "32.mp3",
+          "video_id": "NmZQcOJb9z8",
+          "title": "شرح الأربعين النووية (32)",
+          "posted_on": "2024-09-08"
+        },
+        {
+          "n": 33,
+          "message_id": 1773,
+          "audio_message_id": 1774,
+          "audio_file": "33.mp3",
+          "video_id": "8DoYbg1KqOs",
+          "title": "شرح الأربعين النووية (33)",
+          "posted_on": "2024-09-09"
+        },
+        {
+          "n": 34,
+          "message_id": 1777,
+          "audio_message_id": 1778,
+          "audio_file": "34.mp3",
+          "video_id": "S_QdlOoLTH8",
+          "title": "شرح الأربعين النووية (34)",
+          "posted_on": "2024-09-14"
+        },
+        {
+          "n": 35,
+          "message_id": 1780,
+          "audio_message_id": 1781,
+          "audio_file": "35.mp3",
+          "video_id": "NCRjKiPlKOA",
+          "title": "شرح الأربعين النووية (35)",
+          "posted_on": "2024-09-15"
+        },
+        {
+          "n": 36,
+          "message_id": 1783,
+          "audio_message_id": 1784,
+          "audio_file": "36.mp3",
+          "video_id": "l-1KsQQU-8E",
+          "title": "شرح الأربعين النووية (36)",
+          "posted_on": "2024-09-16"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 1671,
+          "file": "تفريغ_شرح_الأربعين_النووية_من_الدرس_1_إلى_3.pdf",
+          "title": "تفريغ شرح الأربعين النووية من الدرس 1 إلى 3",
+          "from": 1,
+          "to": 3
+        },
+        {
+          "message_id": 1681,
+          "file": "_تفريغ_شرح_الأربعين_النووية_من_الدرس_4_إلى_6.pdf",
+          "title": "تفريغ شرح الأربعين النووية من الدرس 4 إلى 6",
+          "from": 4,
+          "to": 6
+        },
+        {
+          "message_id": 1691,
+          "file": "تفريغ_شرح_الأربعين_النووية_من_الدرس_7_إلى_9.pdf",
+          "title": "تفريغ شرح الأربعين النووية من الدرس 7 إلى 9",
+          "from": 7,
+          "to": 9
+        },
+        {
+          "message_id": 1701,
+          "file": "تفريغ_شرح_الأربعين_النووية_من_الدرس_10_إلى_12.pdf",
+          "title": "تفريغ شرح الأربعين النووية من الدرس 10 إلى 12",
+          "from": 10,
+          "to": 12
+        },
+        {
+          "message_id": 1713,
+          "file": "_تفريغ_شرح_الأربعين_النووية_من_الدرس_13_إلى_15.pdf",
+          "title": "تفريغ شرح الأربعين النووية من الدرس 13 إلى 15",
+          "from": 13,
+          "to": 15
+        },
+        {
+          "message_id": 1724,
+          "file": "_تفريغ_شرح_الأربعين_النووية_من_الدرس_16_إلى_18.pdf",
+          "title": "تفريغ شرح الأربعين النووية من الدرس 16 إلى 18",
+          "from": 16,
+          "to": 18
+        },
+        {
+          "message_id": 1734,
+          "file": "_تفريغ_شرح_الأربعين_النووية_من_الدرس_19_إلى_21.pdf",
+          "title": "تفريغ شرح الأربعين النووية من الدرس 19 إلى 21",
+          "from": 19,
+          "to": 21
+        },
+        {
+          "message_id": 1744,
+          "file": "تفريغ_شرح_الأربعين_النووية_من_الدرس_22_إلى_24.pdf",
+          "title": "تفريغ شرح الأربعين النووية من الدرس 22 إلى 24",
+          "from": 22,
+          "to": 24
+        },
+        {
+          "message_id": 1755,
+          "file": "_تفريغ_شرح_الأربعين_النووية_من_الدرس_25_إلى_27.pdf",
+          "title": "تفريغ شرح الأربعين النووية من الدرس 25 إلى 27",
+          "from": 25,
+          "to": 27
+        },
+        {
+          "message_id": 1766,
+          "file": "_تفريغ_شرح_الأربعين_النووية_من_الدرس_28_إلى_30.pdf",
+          "title": "تفريغ شرح الأربعين النووية من الدرس 28 إلى 30",
+          "from": 28,
+          "to": 30
+        },
+        {
+          "message_id": 1776,
+          "file": "_تفريغ_شرح_الأربعين_النووية_من_الدرس_31_إلى_33.pdf",
+          "title": "تفريغ شرح الأربعين النووية من الدرس 31 إلى 33",
+          "from": 31,
+          "to": 33
+        },
+        {
+          "message_id": 1786,
+          "file": "_تفريغ_شرح_الأربعين_النووية_من_الدرس_34_إلى_36.pdf",
+          "title": "تفريغ شرح الأربعين النووية من الدرس 34 إلى 36",
+          "from": 34,
+          "to": 36
+        }
+      ]
+    },
+    {
+      "key": "umda",
+      "title": "عمدة الأحكام",
+      "series_title": "شرح عمدة الأحكام — برنامج أحاديث الأحكام",
+      "matn_author_name": "عبد الغني بن عبد الواحد المقدسي",
+      "matn": {
+        "message_id": 1789,
+        "file": "عمدة الأحكام.pdf",
+        "title": "متن عمدة الأحكام"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 1788,
+          "audio_message_id": 1790,
+          "audio_file": "001.mp3",
+          "video_id": "nTNhD2OT-OQ",
+          "title": "شرح عمدة الأحكام (1)",
+          "posted_on": "2024-09-21"
+        },
+        {
+          "n": 2,
+          "message_id": 1792,
+          "audio_message_id": 1793,
+          "audio_file": "002.mp3",
+          "video_id": "ytlnjCv6R1c",
+          "title": "شرح عمدة الأحكام (2)",
+          "posted_on": "2024-09-22"
+        },
+        {
+          "n": 3,
+          "message_id": 1795,
+          "audio_message_id": 1796,
+          "audio_file": "003 (2).mp3",
+          "video_id": "-TZJuQr7DA4",
+          "title": "شرح عمدة الأحكام (3)",
+          "posted_on": "2024-09-23"
+        },
+        {
+          "n": 4,
+          "message_id": 1799,
+          "audio_message_id": 1800,
+          "audio_file": "004 (2).mp3",
+          "video_id": "4BvpsxcEZcE",
+          "title": "شرح عمدة الأحكام (4)",
+          "posted_on": "2024-09-28"
+        },
+        {
+          "n": 5,
+          "message_id": 1802,
+          "audio_message_id": 1803,
+          "audio_file": "005 (2).mp3",
+          "video_id": "rTpTXB9Jw10",
+          "title": "شرح عمدة الأحكام (5)",
+          "posted_on": "2024-09-29"
+        },
+        {
+          "n": 6,
+          "message_id": 1805,
+          "audio_message_id": 1806,
+          "audio_file": "006.mp3",
+          "video_id": "HXBS1DYzYos",
+          "title": "شرح عمدة الأحكام (6)",
+          "posted_on": "2024-09-30"
+        },
+        {
+          "n": 7,
+          "message_id": 1809,
+          "audio_message_id": 1810,
+          "audio_file": "007.mp3",
+          "video_id": "QQt4bTqCt1Y",
+          "title": "شرح عمدة الأحكام (7)",
+          "posted_on": "2024-10-05"
+        },
+        {
+          "n": 8,
+          "message_id": 1812,
+          "audio_message_id": 1813,
+          "audio_file": "008.mp3",
+          "video_id": "8B7kgxR5l08",
+          "title": "شرح عمدة الأحكام (8)",
+          "posted_on": "2024-10-06"
+        },
+        {
+          "n": 9,
+          "message_id": 1815,
+          "audio_message_id": 1816,
+          "audio_file": "009.mp3",
+          "video_id": "OKsfJiF7IgE",
+          "title": "شرح عمدة الأحكام (9)",
+          "posted_on": "2024-10-07"
+        },
+        {
+          "n": 10,
+          "message_id": 1819,
+          "audio_message_id": 1820,
+          "audio_file": "010.mp3",
+          "video_id": "pW2YYH-yeks",
+          "title": "شرح عمدة الأحكام (10)",
+          "posted_on": "2024-10-12"
+        },
+        {
+          "n": 11,
+          "message_id": 1822,
+          "audio_message_id": 1823,
+          "audio_file": "011.mp3",
+          "video_id": "FQNwlIQUkKc",
+          "title": "شرح عمدة الأحكام (11)",
+          "posted_on": "2024-10-13"
+        },
+        {
+          "n": 12,
+          "message_id": 1825,
+          "audio_message_id": 1826,
+          "audio_file": "012.mp3",
+          "video_id": "0sbnNlJh4_k",
+          "title": "شرح عمدة الأحكام (12)",
+          "posted_on": "2024-10-14"
+        },
+        {
+          "n": 13,
+          "message_id": 1829,
+          "audio_message_id": 1830,
+          "audio_file": "013 (1).mp3",
+          "video_id": "LHcindVfNWU",
+          "title": "شرح عمدة الأحكام (13)",
+          "posted_on": "2024-10-19"
+        },
+        {
+          "n": 14,
+          "message_id": 1832,
+          "audio_message_id": 1833,
+          "audio_file": "014 (2).mp3",
+          "video_id": "n_qYoSz_sgM",
+          "title": "شرح عمدة الأحكام (14)",
+          "posted_on": "2024-10-20"
+        },
+        {
+          "n": 15,
+          "message_id": 1835,
+          "audio_message_id": 1837,
+          "audio_file": "015.mp3",
+          "video_id": "75ckbRu8WAA",
+          "title": "شرح عمدة الأحكام (15)",
+          "posted_on": "2024-10-21"
+        },
+        {
+          "n": 16,
+          "message_id": 1841,
+          "audio_message_id": 1842,
+          "audio_file": "016.mp3",
+          "video_id": "9u2gBp4ezJs",
+          "title": "شرح عمدة الأحكام (16)",
+          "posted_on": "2024-10-26"
+        },
+        {
+          "n": 17,
+          "message_id": 1844,
+          "audio_message_id": 1845,
+          "audio_file": "017.mp3",
+          "video_id": "Gmo9NXk3A7M",
+          "title": "شرح عمدة الأحكام (17)",
+          "posted_on": "2024-10-27"
+        },
+        {
+          "n": 18,
+          "message_id": 1847,
+          "audio_message_id": 1848,
+          "audio_file": "018.mp3",
+          "video_id": "f4E2fCWkqV8",
+          "title": "شرح عمدة الأحكام (18)",
+          "posted_on": "2024-10-28"
+        },
+        {
+          "n": 19,
+          "message_id": 1851,
+          "audio_message_id": 1852,
+          "audio_file": "019.mp3",
+          "video_id": "9fuNMfAd8as",
+          "title": "شرح عمدة الأحكام (19)",
+          "posted_on": "2024-11-02"
+        },
+        {
+          "n": 20,
+          "message_id": 1854,
+          "audio_message_id": 1855,
+          "audio_file": "020.mp3",
+          "video_id": "eeCzWPu8_1M",
+          "title": "شرح عمدة الأحكام (20)",
+          "posted_on": "2024-11-03"
+        },
+        {
+          "n": 21,
+          "message_id": 1857,
+          "audio_message_id": 1858,
+          "audio_file": "021.mp3",
+          "video_id": "OYk5NoPQpfE",
+          "title": "شرح عمدة الأحكام (21)",
+          "posted_on": "2024-11-04"
+        },
+        {
+          "n": 22,
+          "message_id": 1861,
+          "audio_message_id": 1862,
+          "audio_file": "022.mp3",
+          "video_id": "YBvSb7ZQQTo",
+          "title": "شرح عمدة الأحكام (22)",
+          "posted_on": "2024-11-09"
+        },
+        {
+          "n": 23,
+          "message_id": 1864,
+          "audio_message_id": 1865,
+          "audio_file": "023.mp3",
+          "video_id": "58wHZRB5lAI",
+          "title": "شرح عمدة الأحكام (23)",
+          "posted_on": "2024-11-10"
+        },
+        {
+          "n": 24,
+          "message_id": 1867,
+          "audio_message_id": 1868,
+          "audio_file": "024.mp3",
+          "video_id": "43mTbyvIPKc",
+          "title": "شرح عمدة الأحكام (24)",
+          "posted_on": "2024-11-11"
+        },
+        {
+          "n": 25,
+          "message_id": 1872,
+          "audio_message_id": 1873,
+          "audio_file": "025.mp3",
+          "video_id": "Ea0PrPAsow4",
+          "title": "شرح عمدة الأحكام (25)",
+          "posted_on": "2024-11-16"
+        },
+        {
+          "n": 26,
+          "message_id": 1875,
+          "audio_message_id": 1876,
+          "audio_file": "026.mp3",
+          "video_id": "qI_KlWE6HaA",
+          "title": "شرح عمدة الأحكام (26)",
+          "posted_on": "2024-11-17"
+        },
+        {
+          "n": 27,
+          "message_id": 1878,
+          "audio_message_id": 1879,
+          "audio_file": "027.mp3",
+          "video_id": "zYLAGVThAGs",
+          "title": "شرح عمدة الأحكام (27)",
+          "posted_on": "2024-11-18"
+        },
+        {
+          "n": 28,
+          "message_id": 1882,
+          "audio_message_id": 1883,
+          "audio_file": "028.mp3",
+          "video_id": "GeABZ00NZWA",
+          "title": "شرح عمدة الأحكام (28)",
+          "posted_on": "2024-11-23"
+        },
+        {
+          "n": 29,
+          "message_id": 1888,
+          "audio_message_id": 1889,
+          "audio_file": "029_rev.mp3",
+          "video_id": "mm5nkWTvRzE",
+          "title": "شرح عمدة الأحكام (29)",
+          "posted_on": "2024-11-24"
+        },
+        {
+          "n": 30,
+          "message_id": 1891,
+          "audio_message_id": 1892,
+          "audio_file": "030_rev.mp3",
+          "video_id": "hyllO-VzJes",
+          "title": "شرح عمدة الأحكام (30)",
+          "posted_on": "2024-11-25"
+        },
+        {
+          "n": 31,
+          "message_id": 1896,
+          "audio_message_id": 1897,
+          "audio_file": "031.mp3",
+          "video_id": "dAO7RoINKFk",
+          "title": "شرح عمدة الأحكام (31)",
+          "posted_on": "2024-11-30"
+        },
+        {
+          "n": 32,
+          "message_id": 1899,
+          "audio_message_id": 1900,
+          "audio_file": "032.mp3",
+          "video_id": "ePDeaVzR_-4",
+          "title": "شرح عمدة الأحكام (32)",
+          "posted_on": "2024-12-01"
+        },
+        {
+          "n": 33,
+          "message_id": 1902,
+          "audio_message_id": 1903,
+          "audio_file": "033_rev.mp3",
+          "video_id": "sM_zmtI0DbM",
+          "title": "شرح عمدة الأحكام (33)",
+          "posted_on": "2024-12-02"
+        },
+        {
+          "n": 34,
+          "message_id": 1909,
+          "audio_message_id": 1910,
+          "audio_file": "034.mp3",
+          "video_id": "k_yrpZP-5ls",
+          "title": "شرح عمدة الأحكام (34)",
+          "posted_on": "2024-12-07"
+        },
+        {
+          "n": 35,
+          "message_id": 1912,
+          "audio_message_id": 1913,
+          "audio_file": "035.mp3",
+          "video_id": "Usi0cyGu65E",
+          "title": "شرح عمدة الأحكام (35)",
+          "posted_on": "2024-12-08"
+        },
+        {
+          "n": 36,
+          "message_id": 1915,
+          "audio_message_id": 1916,
+          "audio_file": "036.mp3",
+          "video_id": "Jf7R0bemD8w",
+          "title": "شرح عمدة الأحكام (36)",
+          "posted_on": "2024-12-09"
+        },
+        {
+          "n": 37,
+          "message_id": 1919,
+          "audio_message_id": 1920,
+          "audio_file": "037.mp3",
+          "video_id": "vk7uS953OkQ",
+          "title": "شرح عمدة الأحكام (37)",
+          "posted_on": "2024-12-14"
+        },
+        {
+          "n": 38,
+          "message_id": 1923,
+          "audio_message_id": 1924,
+          "audio_file": "038.mp3",
+          "video_id": "EvjFJJEI9v4",
+          "title": "شرح عمدة الأحكام (38)",
+          "posted_on": "2024-12-15"
+        },
+        {
+          "n": 39,
+          "message_id": 1926,
+          "audio_message_id": 1927,
+          "audio_file": "039.mp3",
+          "video_id": "FPXwRI-9dlw",
+          "title": "شرح عمدة الأحكام (39)",
+          "posted_on": "2024-12-16"
+        },
+        {
+          "n": 40,
+          "message_id": 1930,
+          "audio_message_id": 1931,
+          "audio_file": "040.mp3",
+          "video_id": "i-n6nyeYdUg",
+          "title": "شرح عمدة الأحكام (40)",
+          "posted_on": "2024-12-21"
+        },
+        {
+          "n": 41,
+          "message_id": 1933,
+          "audio_message_id": 1934,
+          "audio_file": "041.mp3",
+          "video_id": "fMTHl-FcG38",
+          "title": "شرح عمدة الأحكام (41)",
+          "posted_on": "2024-12-22"
+        },
+        {
+          "n": 42,
+          "message_id": 1936,
+          "audio_message_id": 1937,
+          "audio_file": "042.mp3",
+          "video_id": "0P-iQwvqP20",
+          "title": "شرح عمدة الأحكام (42)",
+          "posted_on": "2024-12-23"
+        },
+        {
+          "n": 43,
+          "message_id": 1940,
+          "audio_message_id": 1941,
+          "audio_file": "043.mp3",
+          "video_id": "BCz1ffWk1kc",
+          "title": "شرح عمدة الأحكام (43)",
+          "posted_on": "2024-12-28"
+        },
+        {
+          "n": 44,
+          "message_id": 1943,
+          "audio_message_id": 1944,
+          "audio_file": "044.mp3",
+          "video_id": "enB9dTSA8uE",
+          "title": "شرح عمدة الأحكام (44)",
+          "posted_on": "2024-12-29"
+        },
+        {
+          "n": 45,
+          "message_id": 1946,
+          "audio_message_id": 1947,
+          "audio_file": "045.mp3",
+          "video_id": "V2ftFaZSs0c",
+          "title": "شرح عمدة الأحكام (45)",
+          "posted_on": "2024-12-30"
+        },
+        {
+          "n": 46,
+          "message_id": 1951,
+          "audio_message_id": 1952,
+          "audio_file": "046.mp3",
+          "video_id": "n0KSTrace9o",
+          "title": "شرح عمدة الأحكام (46)",
+          "posted_on": "2025-01-04"
+        },
+        {
+          "n": 47,
+          "message_id": 1954,
+          "audio_message_id": 1955,
+          "audio_file": "047.mp3",
+          "video_id": "7lytdZjazik",
+          "title": "شرح عمدة الأحكام (47)",
+          "posted_on": "2025-01-05"
+        },
+        {
+          "n": 48,
+          "message_id": 1957,
+          "audio_message_id": 1958,
+          "audio_file": "048.mp3",
+          "video_id": "1_2OHg35ZPA",
+          "title": "شرح عمدة الأحكام (48)",
+          "posted_on": "2025-01-06"
+        },
+        {
+          "n": 49,
+          "message_id": 1961,
+          "audio_message_id": 1962,
+          "audio_file": "049.mp3",
+          "video_id": "__zZBMV-gSw",
+          "title": "شرح عمدة الأحكام (49)",
+          "posted_on": "2025-01-11"
+        },
+        {
+          "n": 50,
+          "message_id": 1964,
+          "audio_message_id": 1965,
+          "audio_file": "050.mp3",
+          "video_id": "bXdC1V0RtLE",
+          "title": "شرح عمدة الأحكام (50)",
+          "posted_on": "2025-01-12"
+        },
+        {
+          "n": 51,
+          "message_id": 1967,
+          "audio_message_id": 1968,
+          "audio_file": "051.mp3",
+          "video_id": "IG1heoQaCEg",
+          "title": "شرح عمدة الأحكام (51)",
+          "posted_on": "2025-01-13"
+        },
+        {
+          "n": 52,
+          "message_id": 1971,
+          "audio_message_id": 1972,
+          "audio_file": "052.mp3",
+          "video_id": "XjPPASu3dTE",
+          "title": "شرح عمدة الأحكام (52)",
+          "posted_on": "2025-01-18"
+        },
+        {
+          "n": 53,
+          "message_id": 1974,
+          "audio_message_id": 1975,
+          "audio_file": "053.mp3",
+          "video_id": "b7UngXmVQcg",
+          "title": "شرح عمدة الأحكام (53)",
+          "posted_on": "2025-01-19"
+        },
+        {
+          "n": 54,
+          "message_id": 1977,
+          "audio_message_id": 1978,
+          "audio_file": "054.mp3",
+          "video_id": "Gcto7OBgNlY",
+          "title": "شرح عمدة الأحكام (54)",
+          "posted_on": "2025-01-20"
+        },
+        {
+          "n": 55,
+          "message_id": 1981,
+          "audio_message_id": 1982,
+          "audio_file": "055n.mp3",
+          "video_id": "mHiToTS27xA",
+          "title": "شرح عمدة الأحكام (55)",
+          "posted_on": "2025-01-25"
+        },
+        {
+          "n": 56,
+          "message_id": 1984,
+          "audio_message_id": 1985,
+          "audio_file": "056.mp3",
+          "video_id": "lvU2ArByi5g",
+          "title": "شرح عمدة الأحكام (56)",
+          "posted_on": "2025-01-26"
+        },
+        {
+          "n": 57,
+          "message_id": 1987,
+          "audio_message_id": 1988,
+          "audio_file": "057.mp3",
+          "video_id": "iRhmaqwQAZY",
+          "title": "شرح عمدة الأحكام (57)",
+          "posted_on": "2025-01-27"
+        },
+        {
+          "n": 58,
+          "message_id": 1991,
+          "audio_message_id": 1992,
+          "audio_file": "058.mp3",
+          "video_id": "w7yRJfNgSnc",
+          "title": "شرح عمدة الأحكام (58)",
+          "posted_on": "2025-02-01"
+        },
+        {
+          "n": 59,
+          "message_id": 1994,
+          "audio_message_id": 1995,
+          "audio_file": "059.mp3",
+          "video_id": "jHvDouA_FNE",
+          "title": "شرح عمدة الأحكام (59)",
+          "posted_on": "2025-02-02"
+        },
+        {
+          "n": 60,
+          "message_id": 1997,
+          "audio_message_id": 1998,
+          "audio_file": "060.mp3",
+          "video_id": "8FjgaDTNbj0",
+          "title": "شرح عمدة الأحكام (60)",
+          "posted_on": "2025-02-03"
+        },
+        {
+          "n": 61,
+          "message_id": 2002,
+          "audio_message_id": 2003,
+          "audio_file": "061.mp3",
+          "video_id": "c2mhI123lp8",
+          "title": "شرح عمدة الأحكام (61)",
+          "posted_on": "2025-02-08"
+        },
+        {
+          "n": 62,
+          "message_id": 2006,
+          "audio_message_id": 2005,
+          "audio_file": "062.mp3",
+          "video_id": "uY_xxMLaWZ8",
+          "title": "شرح عمدة الأحكام (62)",
+          "posted_on": "2025-02-09"
+        },
+        {
+          "n": 63,
+          "message_id": 2008,
+          "audio_message_id": 2009,
+          "audio_file": "063.mp3",
+          "video_id": "uWdKpq_fC50",
+          "title": "شرح عمدة الأحكام (63)",
+          "posted_on": "2025-02-10"
+        },
+        {
+          "n": 64,
+          "message_id": 2013,
+          "audio_message_id": 2014,
+          "audio_file": "064.mp3",
+          "video_id": "pQkOKRPLEi0",
+          "title": "شرح عمدة الأحكام (64)",
+          "posted_on": "2025-02-15"
+        },
+        {
+          "n": 65,
+          "message_id": 2016,
+          "audio_message_id": 2017,
+          "audio_file": "065.mp3",
+          "video_id": "81UKzcSiSpE",
+          "title": "شرح عمدة الأحكام (65)",
+          "posted_on": "2025-02-16"
+        },
+        {
+          "n": 66,
+          "message_id": 2020,
+          "audio_message_id": 2019,
+          "audio_file": "066.mp3",
+          "video_id": "k5bmu6Z7KEQ",
+          "title": "شرح عمدة الأحكام (66)",
+          "posted_on": "2025-02-17"
+        },
+        {
+          "n": 67,
+          "message_id": 2023,
+          "audio_message_id": 2024,
+          "audio_file": "067.mp3",
+          "video_id": "9qr4_MuzwSE",
+          "title": "شرح عمدة الأحكام (67)",
+          "posted_on": "2025-02-22"
+        },
+        {
+          "n": 68,
+          "message_id": 2026,
+          "audio_message_id": 2027,
+          "audio_file": "068.mp3",
+          "video_id": "tmldi9fd8hE",
+          "title": ".شرح عمدة الأحكام (68)",
+          "posted_on": "2025-02-23"
+        },
+        {
+          "n": 69,
+          "message_id": 2032,
+          "audio_message_id": 2031,
+          "audio_file": "069.mp3",
+          "video_id": "Xnm-zrlcfRA",
+          "title": "شرح عمدة الأحكام (69)",
+          "posted_on": "2025-02-24"
+        },
+        {
+          "n": 70,
+          "message_id": 2035,
+          "audio_message_id": 2036,
+          "audio_file": "070.mp3",
+          "video_id": "LmWnGn4E0OI",
+          "title": "شرح عمدة الأحكام (70)",
+          "posted_on": "2025-04-05"
+        },
+        {
+          "n": 71,
+          "message_id": 2039,
+          "audio_message_id": 2038,
+          "audio_file": "071.mp3",
+          "video_id": "daAm9JNVI08",
+          "title": "شرح عمدة الأحكام (71)",
+          "posted_on": "2025-04-06"
+        },
+        {
+          "n": 72,
+          "message_id": 2041,
+          "audio_message_id": 2042,
+          "audio_file": "072.mp3",
+          "video_id": "gNsNyssrW70",
+          "title": "شرح عمدة الأحكام (72)",
+          "posted_on": "2025-04-07"
+        },
+        {
+          "n": 73,
+          "message_id": 2046,
+          "audio_message_id": 2045,
+          "audio_file": "073.mp3",
+          "video_id": "_-1T7lO4vsU",
+          "title": "شرح عمدة الأحكام (73)",
+          "posted_on": "2025-04-12"
+        },
+        {
+          "n": 74,
+          "message_id": 2048,
+          "audio_message_id": 2051,
+          "audio_file": "074.mp3",
+          "video_id": "mWymOHRiUro",
+          "title": "شرح عمدة الأحكام (74)",
+          "posted_on": "2025-04-13"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 1798,
+          "file": "تفريغ_شرح_عمدة_الأحكام_من_الدرس_1_إلى_3.pdf",
+          "title": "تفريغ شرح عمدة الأحكام من الدرس ١ إلى ٣",
+          "from": 1,
+          "to": 3
+        },
+        {
+          "message_id": 1808,
+          "file": "تفريغ_شرح_عمدة_الأحكام_من_الدرس_4_إلى_6.pdf",
+          "title": "تفريغ شرح عمدة الأحكام من الدرس ٤ إلى ٦",
+          "from": 4,
+          "to": 6
+        },
+        {
+          "message_id": 1818,
+          "file": "تفريغ_شرح_عمدة_الأحكام_من_الدرس_7_إلى_9.pdf",
+          "title": "تفريغ شرح عمدة الأحكام من الدرس ٧ إلى ٩",
+          "from": 7,
+          "to": 9
+        },
+        {
+          "message_id": 1828,
+          "file": "تفريغ_شرح_عمدة_الأحكام_من_الدرس_10_إلى_12.pdf",
+          "title": "تفريغ شرح عمدة الأحكام من الدرس ١٠ إلى ١٢",
+          "from": 10,
+          "to": 12
+        },
+        {
+          "message_id": 1839,
+          "file": "تفريغ_شرح_عمدة_الأحكام_من_الدرس_13_إلى_15.pdf",
+          "title": "تفريغ شرح عمدة الأحكام من الدرس ١٣ إلى ١٥",
+          "from": 13,
+          "to": 15
+        },
+        {
+          "message_id": 1850,
+          "file": "تفريغ_شرح_عمدة_الأحكام_من_الدرس_16_إلى.pdf",
+          "title": "تفريغ شرح عمدة الأحكام من الدرس ١٦ إلى ١٨",
+          "from": 16,
+          "to": 18
+        },
+        {
+          "message_id": 1860,
+          "file": "_تفريغ_شرح_عمدة_الأحكام_من_الدرس_19_إلى_21.pdf",
+          "title": "تفريغ شرح عمدة الأحكام من الدرس 19 إلى 21",
+          "from": 19,
+          "to": 21
+        },
+        {
+          "message_id": 1870,
+          "file": "_تفريغ_شرح_عمدة_الأحكام_من_الدرس_22_إلى_24.pdf",
+          "title": "تفريغ شرح عمدة الأحكام من الدرس 22 إلى 24",
+          "from": 22,
+          "to": 24
+        },
+        {
+          "message_id": 1881,
+          "file": "_تفريغ_شرح_عمدة_الأحكام_من_الدرس_25_إلى_27.pdf",
+          "title": "تفريغ شرح عمدة الأحكام من الدرس 25 إلى 27",
+          "from": 25,
+          "to": 27
+        },
+        {
+          "message_id": 1894,
+          "file": "_تفريغ_شرح_عمدة_الأحكام_من_الدرس_28_إلى_30.pdf",
+          "title": "تفريغ شرح عمدة الأحكام من الدرس 28 إلى 30",
+          "from": 28,
+          "to": 30
+        },
+        {
+          "message_id": 1908,
+          "file": "_تفريغ_شرح_عمدة_الأحكام_من_الدرس_31_إلى_33.pdf",
+          "title": "تفريغ شرح عمدة الأحكام من الدرس 31 إلى 33",
+          "from": 31,
+          "to": 33
+        },
+        {
+          "message_id": 1918,
+          "file": "_تفريغ_شرح_عمدة_الأحكام_من_الدرس_34_إلى_36.pdf",
+          "title": "تفريغ شرح عمدة الأحكام من الدرس 34 إلى 36",
+          "from": 34,
+          "to": 36
+        },
+        {
+          "message_id": 1929,
+          "file": "_تفريغ_شرح_عمدة_الأحكام_من_الدرس_37_إلى_39.pdf",
+          "title": "تفريغ شرح عمدة الأحكام من الدرس 37 إلى 39",
+          "from": 37,
+          "to": 39
+        },
+        {
+          "message_id": 1939,
+          "file": "_تفريغ_شرح_عمدة_الأحكام_من_الدرس_40_إلى_42.pdf",
+          "title": "تفريغ شرح عمدة الأحكام من الدرس 40 إلى 42",
+          "from": 40,
+          "to": 42
+        },
+        {
+          "message_id": 1949,
+          "file": "_تفريغ_شرح_عمدة_الأحكام_من_الدرس_43_إلى_45.pdf",
+          "title": "تفريغ شرح عمدة الأحكام من الدرس 43 إلى 45",
+          "from": 43,
+          "to": 45
+        },
+        {
+          "message_id": 1960,
+          "file": "_تفريغ_شرح_عمدة_الأحكام_من_الدرس_46_إلى_48.pdf",
+          "title": "تفريغ شرح عمدة الأحكام من الدرس 46 إلى 48",
+          "from": 46,
+          "to": 48
+        },
+        {
+          "message_id": 1970,
+          "file": "_تفريغ_شرح_عمدة_الأحكام_من_الدرس_49_إلى_51.pdf",
+          "title": "تفريغ شرح عمدة الأحكام من الدرس 49 إلى 51",
+          "from": 49,
+          "to": 51
+        },
+        {
+          "message_id": 1980,
+          "file": "_تفريغ_شرح_عمدة_الأحكام_من_الدرس_52_إلى_54.pdf",
+          "title": "تفريغ شرح عمدة الأحكام من الدرس 52 إلى 54",
+          "from": 52,
+          "to": 54
+        },
+        {
+          "message_id": 1990,
+          "file": "tafreegh-sharh-umdatil-ahkam-55_57.pdf",
+          "title": "تفريغ شرح عمدة الأحكام من الدرس ٥٥ إلى ٥٧",
+          "from": 55,
+          "to": 57
+        },
+        {
+          "message_id": 2000,
+          "file": "_تفريغ_شرح_عمدة_الأحكام_من_الدرس_58_إلى_60.pdf",
+          "title": "تفريغ شرح عمدة الأحكام من الدرس 58 إلى 60",
+          "from": 58,
+          "to": 60
+        },
+        {
+          "message_id": 2011,
+          "file": "_تفريغ_شرح_عمدة_الأحكام_من_الدرس_61_إلى_63.pdf",
+          "title": "تفريغ شرح عمدة الأحكام من الدرس 61 إلى 63",
+          "from": 61,
+          "to": 63
+        },
+        {
+          "message_id": 2022,
+          "file": "_تفريغ_شرح_عمدة_الأحكام_من_الدرس_64_إلى_66.pdf",
+          "title": "تفريغ شرح عمدة الأحكام من الدرس 64 إلى 66",
+          "from": 64,
+          "to": 66
+        },
+        {
+          "message_id": 2034,
+          "file": "_تفريغ_شرح_عمدة_الأحكام_من_الدرس_67_إلى_69.pdf",
+          "title": "تفريغ شرح عمدة الأحكام من الدرس 67 إلى 69",
+          "from": 67,
+          "to": 69
+        },
+        {
+          "message_id": 2044,
+          "file": "_تفريغ_شرح_عمدة_الأحكام_من_الدرس_70_إلى_72.pdf",
+          "title": "تفريغ شرح عمدة الأحكام من الدرس 70 إلى 72",
+          "from": 70,
+          "to": 72
+        },
+        {
+          "message_id": 2053,
+          "file": "_تفريغ_شرح_عمدة_الأحكام_من_الدرس_73_إلى_74.pdf",
+          "title": "تفريغ شرح عمدة الأحكام من الدرس 73 إلى 74",
+          "from": 73,
+          "to": 74
+        }
+      ]
+    }
+  ],
+  "schedule": [
+    {
+      "kind": "lesson",
+      "text_key": "kifaya",
+      "n": 1,
+      "date": "2024-04-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kifaya",
+      "n": 2,
+      "date": "2024-04-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kifaya",
+      "n": 3,
+      "date": "2024-04-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kifaya",
+      "n": 4,
+      "date": "2024-04-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kifaya",
+      "n": 5,
+      "date": "2024-04-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kifaya",
+      "n": 6,
+      "date": "2024-04-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kifaya",
+      "n": 7,
+      "date": "2024-05-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kifaya",
+      "n": 8,
+      "date": "2024-05-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kifaya",
+      "n": 9,
+      "date": "2024-05-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kifaya",
+      "n": 10,
+      "date": "2024-05-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kifaya",
+      "n": 11,
+      "date": "2024-05-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kifaya",
+      "n": 12,
+      "date": "2024-05-13"
+    },
+    {
+      "kind": "exam",
+      "index": 1,
+      "title": "اختبار كفاية المتعبد وتحفة المتزهد: من الدرس 1 إلى 12",
+      "text_keys": [
+        "kifaya"
+      ],
+      "range": [
+        1,
+        12
+      ],
+      "after": {
+        "text_key": "kifaya",
+        "n": 12
+      },
+      "pdf_opens_on": "2024-05-14",
+      "pdf_closes_on": "2024-05-17",
+      "opens_at": "2024-05-14T10:01:01+03:00",
+      "closes_at": "2024-05-20T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 1609
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kifaya",
+      "n": 13,
+      "date": "2024-05-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kifaya",
+      "n": 14,
+      "date": "2024-05-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kifaya",
+      "n": 15,
+      "date": "2024-05-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kifaya",
+      "n": 16,
+      "date": "2024-05-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kifaya",
+      "n": 17,
+      "date": "2024-05-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kifaya",
+      "n": 18,
+      "date": "2024-05-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kifaya",
+      "n": 19,
+      "date": "2024-06-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kifaya",
+      "n": 20,
+      "date": "2024-06-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kifaya",
+      "n": 21,
+      "date": "2024-06-03"
+    },
+    {
+      "kind": "break",
+      "title": "إجازة الحج وعيد األضحى"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kifaya",
+      "n": 22,
+      "date": "2024-06-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kifaya",
+      "n": 23,
+      "date": "2024-06-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kifaya",
+      "n": 24,
+      "date": "2024-06-24"
+    },
+    {
+      "kind": "exam",
+      "index": 2,
+      "title": "اختبار كفاية المتعبد وتحفة المتزهد: من الدرس 13 إلى 24",
+      "text_keys": [
+        "kifaya"
+      ],
+      "range": [
+        13,
+        24
+      ],
+      "after": {
+        "text_key": "kifaya",
+        "n": 24
+      },
+      "pdf_opens_on": "2024-06-25",
+      "pdf_closes_on": "2024-06-28",
+      "opens_at": "2024-06-25T10:00:21+03:00",
+      "closes_at": "2024-07-01T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 1660
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaeen",
+      "n": 1,
+      "date": "2024-06-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaeen",
+      "n": 2,
+      "date": "2024-06-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaeen",
+      "n": 3,
+      "date": "2024-07-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaeen",
+      "n": 4,
+      "date": "2024-07-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaeen",
+      "n": 5,
+      "date": "2024-07-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaeen",
+      "n": 6,
+      "date": "2024-07-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaeen",
+      "n": 7,
+      "date": "2024-07-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaeen",
+      "n": 8,
+      "date": "2024-07-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaeen",
+      "n": 9,
+      "date": "2024-07-15"
+    },
+    {
+      "kind": "exam",
+      "index": 3,
+      "title": "اختبار الأربعون النووية: من الدرس 1 إلى 9",
+      "text_keys": [
+        "arbaeen"
+      ],
+      "range": [
+        1,
+        9
+      ],
+      "after": {
+        "text_key": "arbaeen",
+        "n": 9
+      },
+      "pdf_opens_on": "2024-07-16",
+      "pdf_closes_on": "2024-07-19",
+      "opens_at": "2024-07-16T10:01:55+03:00",
+      "closes_at": "2024-07-22T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 1692
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaeen",
+      "n": 10,
+      "date": "2024-07-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaeen",
+      "n": 11,
+      "date": "2024-07-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaeen",
+      "n": 12,
+      "date": "2024-07-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaeen",
+      "n": 13,
+      "date": "2024-07-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaeen",
+      "n": 14,
+      "date": "2024-07-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaeen",
+      "n": 15,
+      "date": "2024-07-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaeen",
+      "n": 16,
+      "date": "2024-08-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaeen",
+      "n": 17,
+      "date": "2024-08-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaeen",
+      "n": 18,
+      "date": "2024-08-05"
+    },
+    {
+      "kind": "exam",
+      "index": 4,
+      "title": "اختبار الأربعون النووية: من الدرس 10 إلى 18",
+      "text_keys": [
+        "arbaeen"
+      ],
+      "range": [
+        10,
+        18
+      ],
+      "after": {
+        "text_key": "arbaeen",
+        "n": 18
+      },
+      "pdf_opens_on": "2024-08-06",
+      "pdf_closes_on": "2024-08-09",
+      "opens_at": "2024-08-06T10:00:27+03:00",
+      "closes_at": "2024-08-12T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 1723
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaeen",
+      "n": 19,
+      "date": "2024-08-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaeen",
+      "n": 20,
+      "date": "2024-08-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaeen",
+      "n": 21,
+      "date": "2024-08-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaeen",
+      "n": 22,
+      "date": "2024-08-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaeen",
+      "n": 23,
+      "date": "2024-08-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaeen",
+      "n": 24,
+      "date": "2024-08-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaeen",
+      "n": 25,
+      "date": "2024-08-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaeen",
+      "n": 26,
+      "date": "2024-08-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaeen",
+      "n": 27,
+      "date": "2024-08-26"
+    },
+    {
+      "kind": "exam",
+      "index": 5,
+      "title": "اختبار الأربعون النووية: من الدرس 19 إلى 27",
+      "text_keys": [
+        "arbaeen"
+      ],
+      "range": [
+        19,
+        27
+      ],
+      "after": {
+        "text_key": "arbaeen",
+        "n": 27
+      },
+      "pdf_opens_on": "2024-08-27",
+      "pdf_closes_on": "2024-08-30",
+      "opens_at": "2024-08-27T10:00:38+03:00",
+      "closes_at": "2024-09-02T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 1756
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaeen",
+      "n": 28,
+      "date": "2024-08-31"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaeen",
+      "n": 29,
+      "date": "2024-09-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaeen",
+      "n": 30,
+      "date": "2024-09-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaeen",
+      "n": 31,
+      "date": "2024-09-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaeen",
+      "n": 32,
+      "date": "2024-09-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaeen",
+      "n": 33,
+      "date": "2024-09-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaeen",
+      "n": 34,
+      "date": "2024-09-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaeen",
+      "n": 35,
+      "date": "2024-09-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaeen",
+      "n": 36,
+      "date": "2024-09-16"
+    },
+    {
+      "kind": "exam",
+      "index": 6,
+      "title": "اختبار الأربعون النووية: من الدرس 28 إلى 36",
+      "text_keys": [
+        "arbaeen"
+      ],
+      "range": [
+        28,
+        36
+      ],
+      "after": {
+        "text_key": "arbaeen",
+        "n": 36
+      },
+      "pdf_opens_on": "2024-09-17",
+      "pdf_closes_on": "2024-09-20",
+      "opens_at": "2024-09-17T10:30:48+03:00",
+      "closes_at": "2024-09-23T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 1787
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 1,
+      "date": "2024-09-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 2,
+      "date": "2024-09-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 3,
+      "date": "2024-09-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 4,
+      "date": "2024-09-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 5,
+      "date": "2024-09-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 6,
+      "date": "2024-09-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 7,
+      "date": "2024-10-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 8,
+      "date": "2024-10-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 9,
+      "date": "2024-10-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 10,
+      "date": "2024-10-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 11,
+      "date": "2024-10-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 12,
+      "date": "2024-10-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 13,
+      "date": "2024-10-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 14,
+      "date": "2024-10-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 15,
+      "date": "2024-10-21"
+    },
+    {
+      "kind": "exam",
+      "index": 7,
+      "title": "اختبار عمدة الأحكام: من الدرس 1 إلى 15",
+      "text_keys": [
+        "umda"
+      ],
+      "range": [
+        1,
+        15
+      ],
+      "after": {
+        "text_key": "umda",
+        "n": 15
+      },
+      "pdf_opens_on": "2024-10-22",
+      "pdf_closes_on": "2024-10-25",
+      "opens_at": "2024-10-22T10:01:13+03:00",
+      "closes_at": "2024-10-28T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 1840
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 16,
+      "date": "2024-10-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 17,
+      "date": "2024-10-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 18,
+      "date": "2024-10-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 19,
+      "date": "2024-11-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 20,
+      "date": "2024-11-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 21,
+      "date": "2024-11-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 22,
+      "date": "2024-11-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 23,
+      "date": "2024-11-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 24,
+      "date": "2024-11-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 25,
+      "date": "2024-11-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 26,
+      "date": "2024-11-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 27,
+      "date": "2024-11-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 28,
+      "date": "2024-11-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 29,
+      "date": "2024-11-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 30,
+      "date": "2024-11-25"
+    },
+    {
+      "kind": "exam",
+      "index": 8,
+      "title": "اختبار عمدة الأحكام: من الدرس 16 إلى 30",
+      "text_keys": [
+        "umda"
+      ],
+      "range": [
+        16,
+        30
+      ],
+      "after": {
+        "text_key": "umda",
+        "n": 30
+      },
+      "pdf_opens_on": "2024-11-26",
+      "pdf_closes_on": "2024-11-29",
+      "opens_at": "2024-11-26T10:31:15+03:00",
+      "closes_at": "2024-12-02T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 1895
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 31,
+      "date": "2024-11-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 32,
+      "date": "2024-12-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 33,
+      "date": "2024-12-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 34,
+      "date": "2024-12-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 35,
+      "date": "2024-12-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 36,
+      "date": "2024-12-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 37,
+      "date": "2024-12-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 38,
+      "date": "2024-12-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 39,
+      "date": "2024-12-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 40,
+      "date": "2024-12-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 41,
+      "date": "2024-12-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 42,
+      "date": "2024-12-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 43,
+      "date": "2024-12-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 44,
+      "date": "2024-12-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 45,
+      "date": "2024-12-30"
+    },
+    {
+      "kind": "exam",
+      "index": 9,
+      "title": "اختبار عمدة الأحكام: من الدرس 31 إلى 45",
+      "text_keys": [
+        "umda"
+      ],
+      "range": [
+        31,
+        45
+      ],
+      "after": {
+        "text_key": "umda",
+        "n": 45
+      },
+      "pdf_opens_on": "2024-12-31",
+      "pdf_closes_on": "2025-01-03",
+      "opens_at": "2024-12-31T10:30:56+03:00",
+      "closes_at": "2025-01-06T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 1950
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 46,
+      "date": "2025-01-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 47,
+      "date": "2025-01-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 48,
+      "date": "2025-01-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 49,
+      "date": "2025-01-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 50,
+      "date": "2025-01-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 51,
+      "date": "2025-01-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 52,
+      "date": "2025-01-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 53,
+      "date": "2025-01-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 54,
+      "date": "2025-01-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 55,
+      "date": "2025-01-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 56,
+      "date": "2025-01-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 57,
+      "date": "2025-01-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 58,
+      "date": "2025-02-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 59,
+      "date": "2025-02-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 60,
+      "date": "2025-02-03"
+    },
+    {
+      "kind": "exam",
+      "index": 10,
+      "title": "اختبار عمدة الأحكام: من الدرس 46 إلى 60",
+      "text_keys": [
+        "umda"
+      ],
+      "range": [
+        46,
+        60
+      ],
+      "after": {
+        "text_key": "umda",
+        "n": 60
+      },
+      "pdf_opens_on": "2025-02-04",
+      "pdf_closes_on": "2025-02-07",
+      "opens_at": "2025-02-04T10:32:01+03:00",
+      "closes_at": "2025-02-10T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 2001
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 61,
+      "date": "2025-02-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 62,
+      "date": "2025-02-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 63,
+      "date": "2025-02-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 64,
+      "date": "2025-02-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 65,
+      "date": "2025-02-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 66,
+      "date": "2025-02-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 67,
+      "date": "2025-02-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 68,
+      "date": "2025-02-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 69,
+      "date": "2025-02-24"
+    },
+    {
+      "kind": "break",
+      "title": "إجازة رمضان وعيد الفطر"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 70,
+      "date": "2025-04-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 71,
+      "date": "2025-04-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 72,
+      "date": "2025-04-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 73,
+      "date": "2025-04-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 74,
+      "date": "2025-04-13"
+    },
+    {
+      "kind": "exam",
+      "index": 11,
+      "title": "اختبار عمدة الأحكام: من الدرس 61 إلى 74",
+      "text_keys": [
+        "umda"
+      ],
+      "range": [
+        61,
+        74
+      ],
+      "after": {
+        "text_key": "umda",
+        "n": 74
+      },
+      "pdf_opens_on": "2025-04-14",
+      "pdf_closes_on": "2025-04-17",
+      "opens_at": "2025-04-14T14:13:24+03:00",
+      "closes_at": "2025-04-20T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 2054
+    }
+  ],
+  "warnings": []
+}
