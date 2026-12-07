@@ -1,0 +1,3094 @@
+{
+  "source": "t.me/mton_aqeda4",
+  "scholar_id": 4,
+  "matn_author_name": null,
+  "program": {
+    "title": "برنامج العقيدة - المستوى الرابع",
+    "description": "برنامج علمي في العقيدة، يدرس فيه الطالب: لمعة الاعتقاد لابن قدامة، وتطهير الاعتقاد من أدران الإلحاد للصنعاني، وأصول السنة للإمام أحمد، وكتاب الإيمان لأبي عبيد القاسم بن سلام، وكتاب الشريعة للآجري، من خلال شروح الشيخ عبد الرزاق بن عبد المحسن البدر.",
+    "cohort_key": "1448",
+    "cohort_name": "١٤٤٨",
+    "time_zone": "Asia/Riyadh"
+  },
+  "export_last_message_id": 605,
+  "texts": [
+    {
+      "key": "lumah",
+      "title": "لمعة الاعتقاد الهادي إلى سبيل الرشاد",
+      "series_title": "شرح لمعة الاعتقاد — برنامج العقيدة المستوى الرابع",
+      "matn_author_name": "عبد الله بن أحمد بن قدامة المقدسي",
+      "matn": {
+        "message_id": 9,
+        "file": "متن لمعة الاعتقاد.pdf",
+        "title": "متن لمعة الاعتقاد الهادي إلى سبيل الرشاد"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 10,
+          "audio_message_id": 11,
+          "audio_file": "01.mp3",
+          "video_id": "U-_4-FUZJRo",
+          "title": "شرح لمعة الاعتقاد (1)",
+          "posted_on": "2022-08-27"
+        },
+        {
+          "n": 2,
+          "message_id": 13,
+          "audio_message_id": 14,
+          "audio_file": "02.mp3",
+          "video_id": "MVGFIq4NAz4",
+          "title": "شرح لمعة الاعتقاد (2)",
+          "posted_on": "2022-08-28"
+        },
+        {
+          "n": 3,
+          "message_id": 17,
+          "audio_message_id": 18,
+          "audio_file": "03.mp3",
+          "video_id": "qM6vCY56o_s",
+          "title": "شرح لمعة الاعتقاد (3)",
+          "posted_on": "2022-08-29"
+        },
+        {
+          "n": 4,
+          "message_id": 22,
+          "audio_message_id": 23,
+          "audio_file": "04.mp3",
+          "video_id": "bXC7gZloU28",
+          "title": "شرح لمعة الاعتقاد (4)",
+          "posted_on": "2022-08-30"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 26,
+          "file": "تفريغ شرح لمعة الاعتقاد - ملونة.pdf",
+          "title": "تفريغ شرح لمعة الاعتقاد",
+          "from": 1,
+          "to": 4
+        }
+      ]
+    },
+    {
+      "key": "tathir",
+      "title": "تطهير الاعتقاد من أدران الإلحاد",
+      "series_title": "شرح تطهير الاعتقاد من أدران الإلحاد — برنامج العقيدة المستوى الرابع",
+      "matn_author_name": "محمد بن إسماعيل الأمير الصنعاني",
+      "matn": {
+        "message_id": 28,
+        "file": "تطهير الاعتقاد من أدران الإلحاد.pdf",
+        "title": "متن تطهير الاعتقاد من أدران الإلحاد"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 29,
+          "audio_message_id": 30,
+          "audio_file": "01.mp3",
+          "video_id": "h0QWZeHOOII",
+          "title": "شرح تطهير الاعتقاد من أدران الإلحاد (1)",
+          "posted_on": "2022-09-03"
+        },
+        {
+          "n": 2,
+          "message_id": 32,
+          "audio_message_id": 33,
+          "audio_file": "02.mp3",
+          "video_id": "JWsmknHXHOs",
+          "title": "شرح تطهير الاعتقاد من أدران الإلحاد (2)",
+          "posted_on": "2022-09-04"
+        },
+        {
+          "n": 3,
+          "message_id": 35,
+          "audio_message_id": 38,
+          "audio_file": "03.mp3",
+          "video_id": "PYrWhJBqNFU",
+          "title": "شرح تطهير الاعتقاد من أدران الإلحاد (3)",
+          "posted_on": "2022-09-05"
+        },
+        {
+          "n": 4,
+          "message_id": 39,
+          "audio_message_id": 40,
+          "audio_file": "04.mp3",
+          "video_id": "7VfE2C0oNdo",
+          "title": "شرح تطهير الاعتقاد من أدران الإلحاد (4)",
+          "posted_on": "2022-09-06"
+        },
+        {
+          "n": 5,
+          "message_id": 43,
+          "audio_message_id": 44,
+          "audio_file": "05.mp3",
+          "video_id": "npJgac3-vlg",
+          "title": "شرح تطهير الاعتقاد من أدران الإلحاد (5)",
+          "posted_on": "2022-09-10"
+        },
+        {
+          "n": 6,
+          "message_id": 46,
+          "audio_message_id": 47,
+          "audio_file": "06.mp3",
+          "video_id": "VbVXmskqljk",
+          "title": "شرح تطهير الاعتقاد من أدران الإلحاد (6)",
+          "posted_on": "2022-09-11"
+        },
+        {
+          "n": 7,
+          "message_id": 49,
+          "audio_message_id": 50,
+          "audio_file": "07.mp3",
+          "video_id": "pXXjWHiEvwQ",
+          "title": "شرح تطهير الاعتقاد من أدران الإلحاد (7)",
+          "posted_on": "2022-09-12"
+        },
+        {
+          "n": 8,
+          "message_id": 52,
+          "audio_message_id": 53,
+          "audio_file": "08.mp3",
+          "video_id": "-rFAzS-p_oE",
+          "title": "شرح تطهير الاعتقاد من أدران الإلحاد (8)",
+          "posted_on": "2022-09-13"
+        },
+        {
+          "n": 9,
+          "message_id": 57,
+          "audio_message_id": 58,
+          "audio_file": "09.mp3",
+          "video_id": "Nt2zgGZkwWI",
+          "title": "شرح تطهير الاعتقاد من أدران الإلحاد (9)",
+          "posted_on": "2022-09-17"
+        },
+        {
+          "n": 10,
+          "message_id": 60,
+          "audio_message_id": 61,
+          "audio_file": "10.mp3",
+          "video_id": "v4H-E_0kLko",
+          "title": "شرح تطهير الاعتقاد من أدران الإلحاد (10)",
+          "posted_on": "2022-09-18"
+        },
+        {
+          "n": 11,
+          "message_id": 63,
+          "audio_message_id": 65,
+          "audio_file": "11.mp3",
+          "video_id": "FoOqkXL9N7Q",
+          "title": "شرح تطهير الاعتقاد من أدران الإلحاد (11)",
+          "posted_on": "2022-09-19"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 42,
+          "file": "تفريغ_شرح_تطهير_الاعتقاد_من_أدران_الإلحاد_1_4.pdf",
+          "title": "تفريغ شرح تطهير الاعتقاد من أدران الإلحاد 1 - 4",
+          "from": 1,
+          "to": 4
+        },
+        {
+          "message_id": 56,
+          "file": "تفريغ_شرح_تطهير_الاعتقاد_من_أدران_الإلحاد_5_8.pdf",
+          "title": "تفريغ شرح تطهير الاعتقاد من أدران الإلحاد 5 - 8",
+          "from": 5,
+          "to": 8
+        },
+        {
+          "message_id": 72,
+          "file": "تفريغ_شرح_تطهير_الاعتقاد_من_أدران_الإلحاد_9_11.pdf",
+          "title": "تفريغ شرح تطهير الاعتقاد من أدران الإلحاد 9 - 11",
+          "from": 9,
+          "to": 11
+        }
+      ]
+    },
+    {
+      "key": "usul",
+      "title": "أصول السنة",
+      "series_title": "شرح أصول السنة للإمام أحمد — برنامج العقيدة المستوى الرابع",
+      "matn_author_name": "أحمد بن محمد بن حنبل",
+      "matn": {
+        "message_id": 67,
+        "file": "متن_أصول_السنة_للإمام_أحمد_رحمه_الله.pdf",
+        "title": "متن أصول السنة للإمام أحمد رحمه الله"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 68,
+          "audio_message_id": 69,
+          "audio_file": "01.mp3",
+          "video_id": "m6etZeWKluA",
+          "title": "شرح أصول السنة للإمام أحمد رحمه الله (1)",
+          "posted_on": "2022-09-20"
+        },
+        {
+          "n": 2,
+          "message_id": 74,
+          "audio_message_id": 75,
+          "audio_file": "02n.mp3",
+          "video_id": "sHNmv7VOiHY",
+          "title": "شرح أصول السنة للإمام أحمد رحمه الله (2)",
+          "posted_on": "2022-09-24"
+        },
+        {
+          "n": 3,
+          "message_id": 77,
+          "audio_message_id": 78,
+          "audio_file": "03.mp3",
+          "video_id": "enCsrh_OCq0",
+          "title": "شرح أصول السنة للإمام أحمد رحمه الله (3)",
+          "posted_on": "2022-09-25"
+        },
+        {
+          "n": 4,
+          "message_id": 80,
+          "audio_message_id": 81,
+          "audio_file": "04.mp3",
+          "video_id": "74zf2NZL07o",
+          "title": "شرح أصول السنة للإمام أحمد رحمه الله (4)",
+          "posted_on": "2022-09-26"
+        },
+        {
+          "n": 5,
+          "message_id": 83,
+          "audio_message_id": 84,
+          "audio_file": "05.mp3",
+          "video_id": "6xnBS0f88Y8",
+          "title": "شرح أصول السنة للإمام أحمد رحمه الله (5)",
+          "posted_on": "2022-09-27"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 86,
+          "file": "تفريغ_شرح_أصول_السنة_للإمام_أحمد_1_5.pdf",
+          "title": "تفريغ شرح أصول السنة للإمام أحمد 1 - 5",
+          "from": 1,
+          "to": 5
+        }
+      ]
+    },
+    {
+      "key": "iman",
+      "title": "كتاب الإيمان",
+      "series_title": "شرح كتاب الإيمان لأبي عبيد القاسم بن سلام — برنامج العقيدة المستوى الرابع",
+      "matn_author_name": "أبو عبيد القاسم بن سلام",
+      "matn": {
+        "message_id": 89,
+        "file": "كتاب_الإيمان_لأبي_عبيد_القاسم_بن_سلام.pdf",
+        "title": "متن كتاب الإيمان لأبي عبيد القاسم بن سلام"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 87,
+          "audio_message_id": 88,
+          "audio_file": "01.mp3",
+          "video_id": "JhllwiZn94E",
+          "title": "شرح كتاب الإيمان لأبي عبيد القاسم بن سلام (1)",
+          "posted_on": "2022-10-01"
+        },
+        {
+          "n": 2,
+          "message_id": 90,
+          "audio_message_id": 91,
+          "audio_file": "02.mp3",
+          "video_id": "Ll0jLHFesrA",
+          "title": "شرح كتاب الإيمان لأبي عبيد القاسم بن سلام (2)",
+          "posted_on": "2022-10-02"
+        },
+        {
+          "n": 3,
+          "message_id": 94,
+          "audio_message_id": 95,
+          "audio_file": "03.mp3",
+          "video_id": "KU78iLjlMNA",
+          "title": "شرح كتاب الإيمان لأبي عبيد القاسم بن سلام (3)",
+          "posted_on": "2022-10-03"
+        },
+        {
+          "n": 4,
+          "message_id": 97,
+          "audio_message_id": 98,
+          "audio_file": "04.mp3",
+          "video_id": "x3qsO3OoOH4",
+          "title": "شرح كتاب الإيمان لأبي عبيد القاسم بن سلام (4)",
+          "posted_on": "2022-10-04"
+        },
+        {
+          "n": 5,
+          "message_id": 101,
+          "audio_message_id": 102,
+          "audio_file": "05.mp3",
+          "video_id": "k-PfDrElkkU",
+          "title": "شرح كتاب الإيمان لأبي عبيد القاسم بن سلام (5)",
+          "posted_on": "2022-10-08"
+        },
+        {
+          "n": 6,
+          "message_id": 104,
+          "audio_message_id": 105,
+          "audio_file": "06.mp3",
+          "video_id": "KNLZcr8wzzw",
+          "title": "شرح كتاب الإيمان لأبي عبيد القاسم بن سلام (6)",
+          "posted_on": "2022-10-09"
+        },
+        {
+          "n": 7,
+          "message_id": 107,
+          "audio_message_id": 108,
+          "audio_file": "07.mp3",
+          "video_id": "WdYVC16qucs",
+          "title": "شرح كتاب الإيمان لأبي عبيد القاسم بن سلام (7)",
+          "posted_on": "2022-10-10"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 100,
+          "file": "تفريغ_كتاب_الإيمان_لأبي_عبيد_القاسم_بن_سلام_1_4.pdf",
+          "title": "تفريغ كتاب الإيمان لأبي عبيد القاسم بن سلام 1 - 4",
+          "from": 1,
+          "to": 4
+        },
+        {
+          "message_id": 110,
+          "file": "تفريغ_كتاب_الإيمان_لأبي_عبيد_القاسم_بن_سلام_5_7.pdf",
+          "title": "تفريغ كتاب الإيمان لأبي عبيد القاسم بن سلام 5 - 7",
+          "from": 5,
+          "to": 7
+        }
+      ]
+    },
+    {
+      "key": "sharia",
+      "title": "الشريعة",
+      "series_title": "شرح كتاب الشريعة للآجري — برنامج العقيدة المستوى الرابع",
+      "matn_author_name": "محمد بن الحسين الآجري",
+      "matn": {
+        "message_id": 111,
+        "file": "الشريعة للآجري.pdf",
+        "title": "متن كتاب الشريعة للآجري رحمه الله"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 112,
+          "audio_message_id": 113,
+          "audio_file": "001.mp3",
+          "video_id": "4ynL_NOO86c",
+          "title": "شرح كتاب الشريعة للآجري (1)",
+          "posted_on": "2022-10-11"
+        },
+        {
+          "n": 2,
+          "message_id": 116,
+          "audio_message_id": 117,
+          "audio_file": "002.mp3",
+          "video_id": "vqJ1-ZPQ9SQ",
+          "title": "شرح كتاب الشريعة للآجري (2)",
+          "posted_on": "2022-10-15"
+        },
+        {
+          "n": 3,
+          "message_id": 119,
+          "audio_message_id": 120,
+          "audio_file": "003.mp3",
+          "video_id": "IedsjWmic50",
+          "title": "شرح كتاب الشريعة للآجري (3)",
+          "posted_on": "2022-10-16"
+        },
+        {
+          "n": 4,
+          "message_id": 122,
+          "audio_message_id": 123,
+          "audio_file": "004.mp3",
+          "video_id": "OXWgrGUf9EY",
+          "title": "شرح كتاب الشريعة للآجري (4)",
+          "posted_on": "2022-10-17"
+        },
+        {
+          "n": 5,
+          "message_id": 125,
+          "audio_message_id": 126,
+          "audio_file": "005.mp3",
+          "video_id": "CGijhLZPUY4",
+          "title": "شرح كتاب الشريعة للآجري (5)",
+          "posted_on": "2022-10-18"
+        },
+        {
+          "n": 6,
+          "message_id": 129,
+          "audio_message_id": 130,
+          "audio_file": "006.mp3",
+          "video_id": "HrrQ2a9WAmU",
+          "title": "شرح كتاب الشريعة للآجري (6)",
+          "posted_on": "2022-10-22"
+        },
+        {
+          "n": 7,
+          "message_id": 132,
+          "audio_message_id": 133,
+          "audio_file": "007.mp3",
+          "video_id": "RAOlomsZl2g",
+          "title": "شرح كتاب الشريعة للآجري (7)",
+          "posted_on": "2022-10-23"
+        },
+        {
+          "n": 8,
+          "message_id": 135,
+          "audio_message_id": 136,
+          "audio_file": "008.mp3",
+          "video_id": "awWpGKpj1To",
+          "title": "شرح كتاب الشريعة للآجري (8)",
+          "posted_on": "2022-10-24"
+        },
+        {
+          "n": 9,
+          "message_id": 138,
+          "audio_message_id": 139,
+          "audio_file": "009.mp3",
+          "video_id": "I8QtoRUhI5o",
+          "title": "شرح كتاب الشريعة للآجري (9)",
+          "posted_on": "2022-10-25"
+        },
+        {
+          "n": 10,
+          "message_id": 142,
+          "audio_message_id": 143,
+          "audio_file": "010.mp3",
+          "video_id": "ELn69t5ROXY",
+          "title": "شرح كتاب الشريعة للآجري (10)",
+          "posted_on": "2022-10-29"
+        },
+        {
+          "n": 11,
+          "message_id": 145,
+          "audio_message_id": 146,
+          "audio_file": "011.mp3",
+          "video_id": "Th0Al-v-lU0",
+          "title": "شرح كتاب الشريعة للآجري (11)",
+          "posted_on": "2022-10-30"
+        },
+        {
+          "n": 12,
+          "message_id": 148,
+          "audio_message_id": 149,
+          "audio_file": "012.mp3",
+          "video_id": "Jj-xZzEDciw",
+          "title": "شرح كتاب الشريعة للآجري (12)",
+          "posted_on": "2022-10-31"
+        },
+        {
+          "n": 13,
+          "message_id": 151,
+          "audio_message_id": 152,
+          "audio_file": "013.mp3",
+          "video_id": "BqgX4g0sEKs",
+          "title": "شرح كتاب الشريعة للآجري (13)",
+          "posted_on": "2022-11-01"
+        },
+        {
+          "n": 14,
+          "message_id": 155,
+          "audio_message_id": 156,
+          "audio_file": "014.mp3",
+          "video_id": "LUqFy0LXTk4",
+          "title": "شرح كتاب الشريعة للآجري (14)",
+          "posted_on": "2022-11-05"
+        },
+        {
+          "n": 15,
+          "message_id": 158,
+          "audio_message_id": 159,
+          "audio_file": "015.mp3",
+          "video_id": "SlwDGUwGpsY",
+          "title": "شرح كتاب الشريعة للآجري (15)",
+          "posted_on": "2022-11-06"
+        },
+        {
+          "n": 16,
+          "message_id": 161,
+          "audio_message_id": 162,
+          "audio_file": "016.mp3",
+          "video_id": "bXXZB8lW5u8",
+          "title": "شرح كتاب الشريعة للآجري (16)",
+          "posted_on": "2022-11-07"
+        },
+        {
+          "n": 17,
+          "message_id": 164,
+          "audio_message_id": 165,
+          "audio_file": "017.mp3",
+          "video_id": "qv1d8jxzi0w",
+          "title": "شرح كتاب الشريعة للآجري (17)",
+          "posted_on": "2022-11-08"
+        },
+        {
+          "n": 18,
+          "message_id": 169,
+          "audio_message_id": 170,
+          "audio_file": "018.mp3",
+          "video_id": "aRcltU0Y8_Q",
+          "title": "شرح كتاب الشريعة للآجري (18)",
+          "posted_on": "2022-11-12"
+        },
+        {
+          "n": 19,
+          "message_id": 172,
+          "audio_message_id": 173,
+          "audio_file": "019.mp3",
+          "video_id": "n8lvp4syC3I",
+          "title": "شرح كتاب الشريعة للآجري (19)",
+          "posted_on": "2022-11-13"
+        },
+        {
+          "n": 20,
+          "message_id": 175,
+          "audio_message_id": 176,
+          "audio_file": "020.mp3",
+          "video_id": "BB_L0Pi8S9A",
+          "title": "شرح كتاب الشريعة للآجري (20)",
+          "posted_on": "2022-11-14"
+        },
+        {
+          "n": 21,
+          "message_id": 178,
+          "audio_message_id": 179,
+          "audio_file": "021.mp3",
+          "video_id": "rs7e87L0POc",
+          "title": "شرح كتاب الشريعة للآجري (21)",
+          "posted_on": "2022-11-15"
+        },
+        {
+          "n": 22,
+          "message_id": 183,
+          "audio_message_id": 184,
+          "audio_file": "022.mp3",
+          "video_id": "1u10_rj8TKA",
+          "title": "شرح كتاب الشريعة للآجري (22)",
+          "posted_on": "2022-11-19"
+        },
+        {
+          "n": 23,
+          "message_id": 187,
+          "audio_message_id": 186,
+          "audio_file": "023.mp3",
+          "video_id": "1nJPw5ctv6w",
+          "title": "شرح كتاب الشريعة للآجري (23)",
+          "posted_on": "2022-11-20"
+        },
+        {
+          "n": 24,
+          "message_id": 189,
+          "audio_message_id": 190,
+          "audio_file": "024.mp3",
+          "video_id": "qerfaR00aDY",
+          "title": "شرح كتاب الشريعة للآجري (24)",
+          "posted_on": "2022-11-21"
+        },
+        {
+          "n": 25,
+          "message_id": 194,
+          "audio_message_id": 195,
+          "audio_file": "025.mp3",
+          "video_id": "HAhpQuvLB64",
+          "title": "شرح كتاب الشريعة للآجري (25)",
+          "posted_on": "2022-11-22"
+        },
+        {
+          "n": 26,
+          "message_id": 198,
+          "audio_message_id": 199,
+          "audio_file": "026.mp3",
+          "video_id": "WPzVhgGW-Ac",
+          "title": "شرح كتاب الشريعة للآجري (26)",
+          "posted_on": "2022-11-26"
+        },
+        {
+          "n": 27,
+          "message_id": 201,
+          "audio_message_id": 202,
+          "audio_file": "027.mp3",
+          "video_id": "JS0KFaIYRNw",
+          "title": "شرح كتاب الشريعة للآجري (27)",
+          "posted_on": "2022-11-27"
+        },
+        {
+          "n": 28,
+          "message_id": 204,
+          "audio_message_id": 205,
+          "audio_file": "028.mp3",
+          "video_id": "NT3OnVSOhAI",
+          "title": "شرح كتاب الشريعة للآجري (28)",
+          "posted_on": "2022-11-28"
+        },
+        {
+          "n": 29,
+          "message_id": 207,
+          "audio_message_id": 208,
+          "audio_file": "029.mp3",
+          "video_id": "Q5apoGRi1RI",
+          "title": "شرح كتاب الشريعة للآجري (29)",
+          "posted_on": "2022-11-29"
+        },
+        {
+          "n": 30,
+          "message_id": 211,
+          "audio_message_id": 212,
+          "audio_file": "030.mp3",
+          "video_id": "VEoWJbvs-NU",
+          "title": "شرح كتاب الشريعة للآجري (30)",
+          "posted_on": "2022-12-03"
+        },
+        {
+          "n": 31,
+          "message_id": 214,
+          "audio_message_id": 215,
+          "audio_file": "031.mp3",
+          "video_id": "PlJm-wRmJUA",
+          "title": "شرح كتاب الشريعة للآجري (31)",
+          "posted_on": "2022-12-04"
+        },
+        {
+          "n": 32,
+          "message_id": 217,
+          "audio_message_id": 218,
+          "audio_file": "032.mp3",
+          "video_id": "l6qvBanzzo4",
+          "title": "شرح كتاب الشريعة للآجري (32)",
+          "posted_on": "2022-12-05"
+        },
+        {
+          "n": 33,
+          "message_id": 220,
+          "audio_message_id": 221,
+          "audio_file": "033.mp3",
+          "video_id": "OBaAQQSI_2g",
+          "title": "شرح كتاب الشريعة للآجري (33)",
+          "posted_on": "2022-12-06"
+        },
+        {
+          "n": 34,
+          "message_id": 224,
+          "audio_message_id": 225,
+          "audio_file": "034.mp3",
+          "video_id": "M-szcwfKkKg",
+          "title": "شرح كتاب الشريعة للآجري (34)",
+          "posted_on": "2022-12-10"
+        },
+        {
+          "n": 35,
+          "message_id": 227,
+          "audio_message_id": 228,
+          "audio_file": "035.mp3",
+          "video_id": "lWa9RiSlhqs",
+          "title": "شرح كتاب الشريعة للآجري (35)",
+          "posted_on": "2022-12-11"
+        },
+        {
+          "n": 36,
+          "message_id": 230,
+          "audio_message_id": 231,
+          "audio_file": "036.mp3",
+          "video_id": "qOyai6LUOoU",
+          "title": "شرح كتاب الشريعة للآجري (36)",
+          "posted_on": "2022-12-12"
+        },
+        {
+          "n": 37,
+          "message_id": 233,
+          "audio_message_id": 234,
+          "audio_file": "037.mp3",
+          "video_id": "hV6WwIsSb48",
+          "title": "شرح كتاب الشريعة للآجري (37)",
+          "posted_on": "2022-12-13"
+        },
+        {
+          "n": 38,
+          "message_id": 237,
+          "audio_message_id": 238,
+          "audio_file": "038.mp3",
+          "video_id": "FSjGdtATMPU",
+          "title": "شرح كتاب الشريعة للآجري (38)",
+          "posted_on": "2022-12-17"
+        },
+        {
+          "n": 39,
+          "message_id": 240,
+          "audio_message_id": 241,
+          "audio_file": "039.mp3",
+          "video_id": "M_WLyZLNDRA",
+          "title": "شرح كتاب الشريعة للآجري (39)",
+          "posted_on": "2022-12-18"
+        },
+        {
+          "n": 40,
+          "message_id": 243,
+          "audio_message_id": 244,
+          "audio_file": "040.mp3",
+          "video_id": "wXZaRdznqcQ",
+          "title": "شرح كتاب الشريعة للآجري (40)",
+          "posted_on": "2022-12-19"
+        },
+        {
+          "n": 41,
+          "message_id": 246,
+          "audio_message_id": 247,
+          "audio_file": "041.mp3",
+          "video_id": "vsFwXFY24l8",
+          "title": "شرح كتاب الشريعة للآجري (41)",
+          "posted_on": "2022-12-20"
+        },
+        {
+          "n": 42,
+          "message_id": 251,
+          "audio_message_id": 252,
+          "audio_file": "042.mp3",
+          "video_id": "MTsvjQc4fOg",
+          "title": "شرح كتاب الشريعة للآجري (42)",
+          "posted_on": "2022-12-24"
+        },
+        {
+          "n": 43,
+          "message_id": 254,
+          "audio_message_id": 255,
+          "audio_file": "043.mp3",
+          "video_id": "Onhwy7H7nIo",
+          "title": "شرح كتاب الشريعة للآجري (43)",
+          "posted_on": "2022-12-25"
+        },
+        {
+          "n": 44,
+          "message_id": 257,
+          "audio_message_id": 258,
+          "audio_file": "044.mp3",
+          "video_id": "dWY22m4c2EM",
+          "title": "شرح كتاب الشريعة للآجري (44)",
+          "posted_on": "2022-12-26"
+        },
+        {
+          "n": 45,
+          "message_id": 260,
+          "audio_message_id": 261,
+          "audio_file": "045.mp3",
+          "video_id": "3iL12HxcN4s",
+          "title": "شرح كتاب الشريعة للآجري (45)",
+          "posted_on": "2022-12-27"
+        },
+        {
+          "n": 46,
+          "message_id": 264,
+          "audio_message_id": 265,
+          "audio_file": "046.mp3",
+          "video_id": "7Xjc3uYuxgY",
+          "title": "شرح كتاب الشريعة للآجري (46)",
+          "posted_on": "2022-12-31"
+        },
+        {
+          "n": 47,
+          "message_id": 267,
+          "audio_message_id": 268,
+          "audio_file": "047.mp3",
+          "video_id": "n9URL6Y9-HA",
+          "title": "شرح كتاب الشريعة للآجري (47)",
+          "posted_on": "2023-01-01"
+        },
+        {
+          "n": 48,
+          "message_id": 270,
+          "audio_message_id": 271,
+          "audio_file": "048.mp3",
+          "video_id": "eULdZUUvFgo",
+          "title": "شرح كتاب الشريعة للآجري (48)",
+          "posted_on": "2023-01-02"
+        },
+        {
+          "n": 49,
+          "message_id": 273,
+          "audio_message_id": 274,
+          "audio_file": "049.mp3",
+          "video_id": "FGnLBBoRzVY",
+          "title": "شرح كتاب الشريعة للآجري (49)",
+          "posted_on": "2023-01-03"
+        },
+        {
+          "n": 50,
+          "message_id": 277,
+          "audio_message_id": 278,
+          "audio_file": "050.mp3",
+          "video_id": "JX7325nBT00",
+          "title": "شرح كتاب الشريعة للآجري (50)",
+          "posted_on": "2023-01-07"
+        },
+        {
+          "n": 51,
+          "message_id": 280,
+          "audio_message_id": 281,
+          "audio_file": "051.mp3",
+          "video_id": "0ggkxS5PlC4",
+          "title": "شرح كتاب الشريعة للآجري (51)",
+          "posted_on": "2023-01-08"
+        },
+        {
+          "n": 52,
+          "message_id": 283,
+          "audio_message_id": 284,
+          "audio_file": "052.mp3",
+          "video_id": "6W2R7gdpex8",
+          "title": "شرح كتاب الشريعة للآجري (52)",
+          "posted_on": "2023-01-09"
+        },
+        {
+          "n": 53,
+          "message_id": 286,
+          "audio_message_id": 287,
+          "audio_file": "053.mp3",
+          "video_id": "Twy48eRWU78",
+          "title": "شرح كتاب الشريعة للآجري (53)",
+          "posted_on": "2023-01-10"
+        },
+        {
+          "n": 54,
+          "message_id": 290,
+          "audio_message_id": 291,
+          "audio_file": "054.mp3",
+          "video_id": "BTOs5kykZs0",
+          "title": "شرح كتاب الشريعة للآجري (54)",
+          "posted_on": "2023-01-14"
+        },
+        {
+          "n": 55,
+          "message_id": 293,
+          "audio_message_id": 294,
+          "audio_file": "055.mp3",
+          "video_id": "_aOkVQn4Pns",
+          "title": "شرح كتاب الشريعة للآجري (55)",
+          "posted_on": "2023-01-15"
+        },
+        {
+          "n": 56,
+          "message_id": 296,
+          "audio_message_id": 297,
+          "audio_file": "056.mp3",
+          "video_id": "fXWukqsRCtA",
+          "title": "شرح كتاب الشريعة للآجري (56)",
+          "posted_on": "2023-01-16"
+        },
+        {
+          "n": 57,
+          "message_id": 299,
+          "audio_message_id": 300,
+          "audio_file": "057.mp3",
+          "video_id": "5dyv5DT3TpQ",
+          "title": "شرح كتاب الشريعة للآجري (57)",
+          "posted_on": "2023-01-17"
+        },
+        {
+          "n": 58,
+          "message_id": 303,
+          "audio_message_id": 304,
+          "audio_file": "058.mp3",
+          "video_id": "V-O2-ARLcwE",
+          "title": "شرح كتاب الشريعة للآجري (58)",
+          "posted_on": "2023-01-21"
+        },
+        {
+          "n": 59,
+          "message_id": 306,
+          "audio_message_id": 307,
+          "audio_file": "059.mp3",
+          "video_id": "l4Xmpkcei1Q",
+          "title": "شرح كتاب الشريعة للآجري (59)",
+          "posted_on": "2023-01-22"
+        },
+        {
+          "n": 60,
+          "message_id": 309,
+          "audio_message_id": 310,
+          "audio_file": "060.mp3",
+          "video_id": "OR28Rq5kLg8",
+          "title": "شرح كتاب الشريعة للآجري (60)",
+          "posted_on": "2023-01-23"
+        },
+        {
+          "n": 61,
+          "message_id": 312,
+          "audio_message_id": 313,
+          "audio_file": "061.mp3",
+          "video_id": "guU82Nx7uPo",
+          "title": "شرح كتاب الشريعة للآجري (61)",
+          "posted_on": "2023-01-24"
+        },
+        {
+          "n": 62,
+          "message_id": 317,
+          "audio_message_id": 318,
+          "audio_file": "062.mp3",
+          "video_id": "BdSU7pOjgvU",
+          "title": "شرح كتاب الشريعة للآجري (62)",
+          "posted_on": "2023-01-28"
+        },
+        {
+          "n": 63,
+          "message_id": 320,
+          "audio_message_id": 321,
+          "audio_file": "063.mp3",
+          "video_id": "U85mSdGAdTg",
+          "title": "شرح كتاب الشريعة للآجري (63)",
+          "posted_on": "2023-01-29"
+        },
+        {
+          "n": 64,
+          "message_id": 323,
+          "audio_message_id": 324,
+          "audio_file": "064.mp3",
+          "video_id": "MlDSxZ3IBVg",
+          "title": "شرح كتاب الشريعة للآجري (64)",
+          "posted_on": "2023-01-30"
+        },
+        {
+          "n": 65,
+          "message_id": 326,
+          "audio_message_id": 327,
+          "audio_file": "065.mp3",
+          "video_id": "x4LelAB37Lw",
+          "title": "شرح كتاب الشريعة للآجري (65)",
+          "posted_on": "2023-01-31"
+        },
+        {
+          "n": 66,
+          "message_id": 330,
+          "audio_message_id": 331,
+          "audio_file": "066.mp3",
+          "video_id": "uaQNJ-lvXtI",
+          "title": "شرح كتاب الشريعة للآجري (66)",
+          "posted_on": "2023-02-04"
+        },
+        {
+          "n": 67,
+          "message_id": 333,
+          "audio_message_id": 334,
+          "audio_file": "شرح_كتاب_الشريعة_للآجري_067_باب_سيرة_عمر_بن_عبد_العزيز_رحمه_الله.mp3",
+          "video_id": "-FjUtBs30Io",
+          "title": "شرح كتاب الشريعة للآجري (67)",
+          "posted_on": "2023-02-05"
+        },
+        {
+          "n": 68,
+          "message_id": 336,
+          "audio_message_id": 337,
+          "audio_file": "شرح_كتاب_الشريعة_للآجري_068_باب_سيرة_عمر_بن_عبد_العزيز_رحمه_الله.mp3",
+          "video_id": "oXIbkZ3zuOg",
+          "title": "شرح كتاب الشريعة للآجري (68)",
+          "posted_on": "2023-02-06"
+        },
+        {
+          "n": 69,
+          "message_id": 339,
+          "audio_message_id": 340,
+          "audio_file": "069.mp3",
+          "video_id": "R-vH7e5EADc",
+          "title": "شرح كتاب الشريعة للآجري (69)",
+          "posted_on": "2023-02-07"
+        },
+        {
+          "n": 70,
+          "message_id": 343,
+          "audio_message_id": 344,
+          "audio_file": "070.mp3",
+          "video_id": "VXnbRplPyzc",
+          "title": "شرح كتاب الشريعة للآجري (70)",
+          "posted_on": "2023-02-11"
+        },
+        {
+          "n": 71,
+          "message_id": 346,
+          "audio_message_id": 347,
+          "audio_file": "071.mp3",
+          "video_id": "h4q8fh5hDt0",
+          "title": "شرح كتاب الشريعة للآجري (71)",
+          "posted_on": "2023-02-12"
+        },
+        {
+          "n": 72,
+          "message_id": 349,
+          "audio_message_id": 350,
+          "audio_file": "072.mp3",
+          "video_id": "sM-0LzD3DTI",
+          "title": "شرح كتاب الشريعة للآجري (72)",
+          "posted_on": "2023-02-13"
+        },
+        {
+          "n": 73,
+          "message_id": 352,
+          "audio_message_id": 353,
+          "audio_file": "073.mp3",
+          "video_id": "xyntX58rWqg",
+          "title": "شرح كتاب الشريعة للآجري (73)",
+          "posted_on": "2023-02-14"
+        },
+        {
+          "n": 74,
+          "message_id": 356,
+          "audio_message_id": 357,
+          "audio_file": "074.mp3",
+          "video_id": "aLaTRHZwZSw",
+          "title": "شرح كتاب الشريعة للآجري (74)",
+          "posted_on": "2023-02-18"
+        },
+        {
+          "n": 75,
+          "message_id": 359,
+          "audio_message_id": 360,
+          "audio_file": "075.mp3",
+          "video_id": "DGkUC5szz70",
+          "title": "شرح كتاب الشريعة للآجري (75)",
+          "posted_on": "2023-02-19"
+        },
+        {
+          "n": 76,
+          "message_id": 362,
+          "audio_message_id": 363,
+          "audio_file": "076.mp3",
+          "video_id": "vHBKTPJjI8M",
+          "title": "شرح كتاب الشريعة للآجري (76)",
+          "posted_on": "2023-02-20"
+        },
+        {
+          "n": 77,
+          "message_id": 365,
+          "audio_message_id": 366,
+          "audio_file": "077.mp3",
+          "video_id": "fJomH-ln-zY",
+          "title": "شرح كتاب الشريعة للآجري (77)",
+          "posted_on": "2023-02-21"
+        },
+        {
+          "n": 78,
+          "message_id": 369,
+          "audio_message_id": 370,
+          "audio_file": "078.mp3",
+          "video_id": "5j0_o1TbywY",
+          "title": "شرح كتاب الشريعة للآجري (78)",
+          "posted_on": "2023-02-25"
+        },
+        {
+          "n": 79,
+          "message_id": 372,
+          "audio_message_id": 373,
+          "audio_file": "079.mp3",
+          "video_id": "z5OK2pDYykM",
+          "title": "شرح كتاب الشريعة للآجري (79)",
+          "posted_on": "2023-02-26"
+        },
+        {
+          "n": 80,
+          "message_id": 375,
+          "audio_message_id": 376,
+          "audio_file": "080.mp3",
+          "video_id": "y1M2grIbteo",
+          "title": "شرح كتاب الشريعة للآجري (80)",
+          "posted_on": "2023-02-27"
+        },
+        {
+          "n": 81,
+          "message_id": 378,
+          "audio_message_id": 379,
+          "audio_file": "081.mp3",
+          "video_id": "MBhHxQSYdjc",
+          "title": "شرح كتاب الشريعة للآجري (81)",
+          "posted_on": "2023-02-28"
+        },
+        {
+          "n": 82,
+          "message_id": 383,
+          "audio_message_id": 384,
+          "audio_file": "082.mp3",
+          "video_id": "UxsK4snQnAo",
+          "title": "شرح كتاب الشريعة للآجري (82)",
+          "posted_on": "2023-03-04"
+        },
+        {
+          "n": 83,
+          "message_id": 386,
+          "audio_message_id": 387,
+          "audio_file": "083.mp3",
+          "video_id": "0EjOnOLpM-Q",
+          "title": "شرح كتاب الشريعة للآجري (83)",
+          "posted_on": "2023-03-05"
+        },
+        {
+          "n": 84,
+          "message_id": 389,
+          "audio_message_id": 390,
+          "audio_file": "084.mp3",
+          "video_id": "QnehzDiG8SM",
+          "title": "شرح كتاب الشريعة للآجري (84)",
+          "posted_on": "2023-03-06"
+        },
+        {
+          "n": 85,
+          "message_id": 392,
+          "audio_message_id": 393,
+          "audio_file": "085.mp3",
+          "video_id": "OQyvdLuEVro",
+          "title": "شرح كتاب الشريعة للآجري (85)",
+          "posted_on": "2023-03-07"
+        },
+        {
+          "n": 86,
+          "message_id": 396,
+          "audio_message_id": 397,
+          "audio_file": "086.mp3",
+          "video_id": "jwfa9uxp6FY",
+          "title": "شرح كتاب الشريعة للآجري (86)",
+          "posted_on": "2023-03-11"
+        },
+        {
+          "n": 87,
+          "message_id": 399,
+          "audio_message_id": 400,
+          "audio_file": "087.mp3",
+          "video_id": "JjAqEaiSK9o",
+          "title": "شرح كتاب الشريعة للآجري (87)",
+          "posted_on": "2023-03-12"
+        },
+        {
+          "n": 88,
+          "message_id": 402,
+          "audio_message_id": 403,
+          "audio_file": "088.mp3",
+          "video_id": "NeaElOB3nfE",
+          "title": "شرح كتاب الشريعة للآجري (88)",
+          "posted_on": "2023-03-13"
+        },
+        {
+          "n": 89,
+          "message_id": 405,
+          "audio_message_id": 406,
+          "audio_file": "089.mp3",
+          "video_id": "NFyG7QLjpDs",
+          "title": "شرح كتاب الشريعة للآجري (89)",
+          "posted_on": "2023-03-14"
+        },
+        {
+          "n": 90,
+          "message_id": 409,
+          "audio_message_id": 410,
+          "audio_file": "090.mp3",
+          "video_id": "24c8SZbv34Y",
+          "title": "شرح كتاب الشريعة للآجري (90)",
+          "posted_on": "2023-03-18"
+        },
+        {
+          "n": 91,
+          "message_id": 412,
+          "audio_message_id": 413,
+          "audio_file": "091.mp3",
+          "video_id": "Osvigc97H2s",
+          "title": "شرح كتاب الشريعة للآجري (91)",
+          "posted_on": "2023-03-19"
+        },
+        {
+          "n": 92,
+          "message_id": 415,
+          "audio_message_id": 416,
+          "audio_file": "092.mp3",
+          "video_id": "Ywub69NjdC0",
+          "title": "شرح كتاب الشريعة للآجري (92)",
+          "posted_on": "2023-03-20"
+        },
+        {
+          "n": 93,
+          "message_id": 418,
+          "audio_message_id": 419,
+          "audio_file": "093.mp3",
+          "video_id": "Zv_eP_rhQ7Q",
+          "title": "شرح كتاب الشريعة للآجري (93)",
+          "posted_on": "2023-03-21"
+        },
+        {
+          "n": 94,
+          "message_id": 427,
+          "audio_message_id": 428,
+          "audio_file": "094.mp3",
+          "video_id": "dbDuwpvPsoE",
+          "title": "شرح كتاب الشريعة للآجري (94)",
+          "posted_on": "2023-04-29"
+        },
+        {
+          "n": 95,
+          "message_id": 430,
+          "audio_message_id": 431,
+          "audio_file": "095.mp3",
+          "video_id": "BMUd27oo6tE",
+          "title": "شرح كتاب الشريعة للآجري (95)",
+          "posted_on": "2023-04-30"
+        },
+        {
+          "n": 96,
+          "message_id": 433,
+          "audio_message_id": 434,
+          "audio_file": "096.mp3",
+          "video_id": "Ixe_IFazfY4",
+          "title": "شرح كتاب الشريعة للآجري (96)",
+          "posted_on": "2023-05-01"
+        },
+        {
+          "n": 97,
+          "message_id": 436,
+          "audio_message_id": 437,
+          "audio_file": "097.mp3",
+          "video_id": "HszBe4qTwr8",
+          "title": "شرح كتاب الشريعة للآجري (97)",
+          "posted_on": "2023-05-02"
+        },
+        {
+          "n": 98,
+          "message_id": 440,
+          "audio_message_id": 441,
+          "audio_file": "098.mp3",
+          "video_id": "v1SXu6tZShU",
+          "title": "شرح كتاب الشريعة للآجري (98)",
+          "posted_on": "2023-05-06"
+        },
+        {
+          "n": 99,
+          "message_id": 443,
+          "audio_message_id": 444,
+          "audio_file": "099.mp3",
+          "video_id": "8C2pPBxuPXs",
+          "title": "شرح كتاب الشريعة للآجري (99)",
+          "posted_on": "2023-05-07"
+        },
+        {
+          "n": 100,
+          "message_id": 446,
+          "audio_message_id": 447,
+          "audio_file": "100.mp3",
+          "video_id": "2gXHMwlNzJQ",
+          "title": "شرح كتاب الشريعة للآجري (100)",
+          "posted_on": "2023-05-08"
+        },
+        {
+          "n": 101,
+          "message_id": 449,
+          "audio_message_id": 450,
+          "audio_file": "101.mp3",
+          "video_id": "7DxMju7OVAM",
+          "title": "شرح كتاب الشريعة للآجري (101)",
+          "posted_on": "2023-05-09"
+        },
+        {
+          "n": 102,
+          "message_id": 455,
+          "audio_message_id": 454,
+          "audio_file": "102.mp3",
+          "video_id": "e1QAOqjMXF4",
+          "title": "شرح كتاب الشريعة للآجري (102)",
+          "posted_on": "2023-05-13"
+        },
+        {
+          "n": 103,
+          "message_id": 457,
+          "audio_message_id": 458,
+          "audio_file": "103.mp3",
+          "video_id": "TcMU0xnY0TE",
+          "title": "شرح كتاب الشريعة للآجري (103)",
+          "posted_on": "2023-05-14"
+        },
+        {
+          "n": 104,
+          "message_id": 460,
+          "audio_message_id": 461,
+          "audio_file": "104.mp3",
+          "video_id": "OxGGpG6pQnA",
+          "title": "شرح كتاب الشريعة للآجري (104)",
+          "posted_on": "2023-05-15"
+        },
+        {
+          "n": 105,
+          "message_id": 463,
+          "audio_message_id": 464,
+          "audio_file": "105.mp3",
+          "video_id": "Y1Fe9U6ARFs",
+          "title": "شرح كتاب الشريعة للآجري (105)",
+          "posted_on": "2023-05-16"
+        },
+        {
+          "n": 106,
+          "message_id": 467,
+          "audio_message_id": 468,
+          "audio_file": "106.mp3",
+          "video_id": "Ffs_pmiyUD0",
+          "title": "شرح كتاب الشريعة للآجري (106)",
+          "posted_on": "2023-05-20"
+        },
+        {
+          "n": 107,
+          "message_id": 470,
+          "audio_message_id": 471,
+          "audio_file": "107.mp3",
+          "video_id": "_v8DaXA3aoY",
+          "title": "شرح كتاب الشريعة للآجري (107)",
+          "posted_on": "2023-05-21"
+        },
+        {
+          "n": 108,
+          "message_id": 473,
+          "audio_message_id": 474,
+          "audio_file": "108.mp3",
+          "video_id": "iHdIDieflm8",
+          "title": "شرح كتاب الشريعة للآجري (108)",
+          "posted_on": "2023-05-22"
+        },
+        {
+          "n": 109,
+          "message_id": 476,
+          "audio_message_id": 477,
+          "audio_file": "109.mp3",
+          "video_id": "q5lm6dwuikY",
+          "title": "شرح كتاب الشريعة للآجري (109)",
+          "posted_on": "2023-05-23"
+        },
+        {
+          "n": 110,
+          "message_id": 481,
+          "audio_message_id": 482,
+          "audio_file": "110.mp3",
+          "video_id": "T_5HLDasGAU",
+          "title": "شرح كتاب الشريعة للآجري (110)",
+          "posted_on": "2023-05-27"
+        },
+        {
+          "n": 111,
+          "message_id": 484,
+          "audio_message_id": 485,
+          "audio_file": "111.mp3",
+          "video_id": "-E9Nl51aEGE",
+          "title": "شرح كتاب الشريعة للآجري (111)",
+          "posted_on": "2023-05-28"
+        },
+        {
+          "n": 112,
+          "message_id": 487,
+          "audio_message_id": 488,
+          "audio_file": "112.mp3",
+          "video_id": "7Me7ikag550",
+          "title": "شرح كتاب الشريعة للآجري (112)",
+          "posted_on": "2023-05-29"
+        },
+        {
+          "n": 113,
+          "message_id": 490,
+          "audio_message_id": 491,
+          "audio_file": "113.mp3",
+          "video_id": "R27YbUtNwow",
+          "title": "شرح كتاب الشريعة للآجري (113)",
+          "posted_on": "2023-05-30"
+        },
+        {
+          "n": 114,
+          "message_id": 494,
+          "audio_message_id": 495,
+          "audio_file": "114.mp3",
+          "video_id": "YWfn1U37kwM",
+          "title": "شرح كتاب الشريعة للآجري (114)",
+          "posted_on": "2023-06-03"
+        },
+        {
+          "n": 115,
+          "message_id": 497,
+          "audio_message_id": 498,
+          "audio_file": "115.mp3",
+          "video_id": "pWl9iAcF754",
+          "title": "شرح كتاب الشريعة للآجري (115)",
+          "posted_on": "2023-06-04"
+        },
+        {
+          "n": 116,
+          "message_id": 500,
+          "audio_message_id": 501,
+          "audio_file": "116.mp3",
+          "video_id": "dXEAOQBUKb0",
+          "title": "شرح كتاب الشريعة للآجري (116)",
+          "posted_on": "2023-06-05"
+        },
+        {
+          "n": 117,
+          "message_id": 503,
+          "audio_message_id": 504,
+          "audio_file": "117.mp3",
+          "video_id": "eKpYHRnsAS0",
+          "title": "شرح كتاب الشريعة للآجري (117)",
+          "posted_on": "2023-06-06"
+        },
+        {
+          "n": 118,
+          "message_id": 507,
+          "audio_message_id": 508,
+          "audio_file": "118.mp3",
+          "video_id": "DVDO6HymivY",
+          "title": "شرح كتاب الشريعة للآجري (118)",
+          "posted_on": "2023-06-10"
+        },
+        {
+          "n": 119,
+          "message_id": 510,
+          "audio_message_id": 511,
+          "audio_file": "119.mp3",
+          "video_id": "slWLlD-u15w",
+          "title": "شرح كتاب الشريعة للآجري (119)",
+          "posted_on": "2023-06-11"
+        },
+        {
+          "n": 120,
+          "message_id": 513,
+          "audio_message_id": 514,
+          "audio_file": "120.mp3",
+          "video_id": "tJqt20mqhss",
+          "title": "شرح كتاب الشريعة للآجري (120)",
+          "posted_on": "2023-06-12"
+        },
+        {
+          "n": 121,
+          "message_id": 516,
+          "audio_message_id": 517,
+          "audio_file": "121.mp3",
+          "video_id": "86OrjESBCs0",
+          "title": "شرح كتاب الشريعة للآجري (121)",
+          "posted_on": "2023-06-13"
+        },
+        {
+          "n": 122,
+          "message_id": 521,
+          "audio_message_id": 522,
+          "audio_file": "122.mp3",
+          "video_id": "LyBbqWQKCdU",
+          "title": "شرح كتاب الشريعة للآجري (122)",
+          "posted_on": "2023-06-17"
+        },
+        {
+          "n": 123,
+          "message_id": 524,
+          "audio_message_id": 525,
+          "audio_file": "123.mp3",
+          "video_id": "OLPeEtoV9kk",
+          "title": "شرح كتاب الشريعة للآجري (123)",
+          "posted_on": "2023-06-18"
+        },
+        {
+          "n": 124,
+          "message_id": 527,
+          "audio_message_id": 528,
+          "audio_file": "124.mp3",
+          "video_id": "087NMfvF4yE",
+          "title": "شرح كتاب الشريعة للآجري (124)",
+          "posted_on": "2023-06-19"
+        },
+        {
+          "n": 125,
+          "message_id": 530,
+          "audio_message_id": 531,
+          "audio_file": "125.mp3",
+          "video_id": "jPYd6o7wi_8",
+          "title": "شرح كتاب الشريعة للآجري (125)",
+          "posted_on": "2023-06-20"
+        },
+        {
+          "n": 126,
+          "message_id": 537,
+          "audio_message_id": 538,
+          "audio_file": "126.mp3",
+          "video_id": "JROmb5YKgE4",
+          "title": "شرح كتاب الشريعة للآجري (126)",
+          "posted_on": "2023-07-01"
+        },
+        {
+          "n": 127,
+          "message_id": 540,
+          "audio_message_id": 541,
+          "audio_file": "127.mp3",
+          "video_id": "IBs323e2G1E",
+          "title": "شرح كتاب الشريعة للآجري (127)",
+          "posted_on": "2023-07-02"
+        },
+        {
+          "n": 128,
+          "message_id": 543,
+          "audio_message_id": 544,
+          "audio_file": "128.mp3",
+          "video_id": "l4mNVqz-1us",
+          "title": "شرح كتاب الشريعة للآجري (128)",
+          "posted_on": "2023-07-03"
+        },
+        {
+          "n": 129,
+          "message_id": 546,
+          "audio_message_id": 547,
+          "audio_file": "129.mp3",
+          "video_id": "eA9rrHzCqoI",
+          "title": "شرح كتاب الشريعة للآجري (129)",
+          "posted_on": "2023-07-04"
+        },
+        {
+          "n": 130,
+          "message_id": 550,
+          "audio_message_id": 551,
+          "audio_file": "130.mp3",
+          "video_id": "Sgs70OmgX14",
+          "title": "شرح كتاب الشريعة للآجري (130)",
+          "posted_on": "2023-07-08"
+        },
+        {
+          "n": 131,
+          "message_id": 553,
+          "audio_message_id": 554,
+          "audio_file": "131.mp3",
+          "video_id": "JWPZOARGz1E",
+          "title": "شرح كتاب الشريعة للآجري (131)",
+          "posted_on": "2023-07-09"
+        },
+        {
+          "n": 132,
+          "message_id": 556,
+          "audio_message_id": 557,
+          "audio_file": "132.mp3",
+          "video_id": "MOHjB7In7-k",
+          "title": "شرح كتاب الشريعة للآجري (132)",
+          "posted_on": "2023-07-10"
+        },
+        {
+          "n": 133,
+          "message_id": 559,
+          "audio_message_id": 560,
+          "audio_file": "133.mp3",
+          "video_id": "by5UFtH46hg",
+          "title": "شرح كتاب الشريعة للآجري (133)",
+          "posted_on": "2023-07-11"
+        },
+        {
+          "n": 134,
+          "message_id": 565,
+          "audio_message_id": 566,
+          "audio_file": "134.mp3",
+          "video_id": "yGJrPOtDu3I",
+          "title": "شرح كتاب الشريعة للآجري (134)",
+          "posted_on": "2023-07-15"
+        },
+        {
+          "n": 135,
+          "message_id": 568,
+          "audio_message_id": 569,
+          "audio_file": "135.mp3",
+          "video_id": "QUK-cvWKFew",
+          "title": "شرح كتاب الشريعة للآجري (135)",
+          "posted_on": "2023-07-16"
+        },
+        {
+          "n": 136,
+          "message_id": 571,
+          "audio_message_id": 572,
+          "audio_file": "136.mp3",
+          "video_id": "OmldGRKgcS8",
+          "title": "شرح كتاب الشريعة للآجري (136)",
+          "posted_on": "2023-07-17"
+        },
+        {
+          "n": 137,
+          "message_id": 574,
+          "audio_message_id": 575,
+          "audio_file": "137.mp3",
+          "video_id": "zs7YXXbojMA",
+          "title": "شرح كتاب الشريعة للآجري (137)",
+          "posted_on": "2023-07-18"
+        },
+        {
+          "n": 138,
+          "message_id": 578,
+          "audio_message_id": 580,
+          "audio_file": "138.mp3",
+          "video_id": "Bfa7spjvGLo",
+          "title": "شرح كتاب الشريعة للآجري (138)",
+          "posted_on": "2023-07-22"
+        },
+        {
+          "n": 139,
+          "message_id": 582,
+          "audio_message_id": 583,
+          "audio_file": "139.mp3",
+          "video_id": "Lsd44KIdDyo",
+          "title": "شرح كتاب الشريعة للآجري (139)",
+          "posted_on": "2023-07-23"
+        },
+        {
+          "n": 140,
+          "message_id": 585,
+          "audio_message_id": 586,
+          "audio_file": "140.mp3",
+          "video_id": "_xmhZTgLq9E",
+          "title": "شرح كتاب الشريعة للآجري (140)",
+          "posted_on": "2023-07-24"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 128,
+          "file": "تفريغ شرح كتاب الشريعة للآجري 1 - 5.pdf",
+          "title": "تفريغ شرح كتاب الشريعة للآجري 1 - 5",
+          "from": 1,
+          "to": 5
+        },
+        {
+          "message_id": 141,
+          "file": "تفريغ شرح كتاب الشريعة للآجري 6 - 9.pdf",
+          "title": "تفريغ شرح كتاب الشريعة للآجري 6 - 9",
+          "from": 6,
+          "to": 9
+        },
+        {
+          "message_id": 154,
+          "file": "تفريغ_شرح_كتاب_الشريعة_للآجري_10_13.pdf",
+          "title": "تفريغ شرح كتاب الشريعة للآجري 10 - 13",
+          "from": 10,
+          "to": 13
+        },
+        {
+          "message_id": 168,
+          "file": "تفريغ_شرح_كتاب_الشريعة_للآجري_14_17.pdf",
+          "title": "تفريغ شرح كتاب الشريعة للآجري 14 - 17",
+          "from": 14,
+          "to": 17
+        },
+        {
+          "message_id": 181,
+          "file": "تفريغ_شرح_كتاب_الشريعة_للآجري_18_21.pdf",
+          "title": "تفريغ شرح كتاب الشريعة للآجري 18 - 21",
+          "from": 18,
+          "to": 21
+        },
+        {
+          "message_id": 197,
+          "file": "تفريغ_شرح_كتاب_الشريعة_للآجري_22_25.pdf",
+          "title": "تفريغ شرح كتاب الشريعة للآجري 22 - 25",
+          "from": 22,
+          "to": 25
+        },
+        {
+          "message_id": 210,
+          "file": "تفريغ_شرح_كتاب_الشريعة_للآجري_26_29.pdf",
+          "title": "تفريغ شرح كتاب الشريعة للآجري 26 - 29",
+          "from": 26,
+          "to": 29
+        },
+        {
+          "message_id": 223,
+          "file": "تفريغ_شرح_كتاب_الشريعة_للآجري_30_33.pdf",
+          "title": "تفريغ شرح كتاب الشريعة للآجري 30 - 33",
+          "from": 30,
+          "to": 33
+        },
+        {
+          "message_id": 236,
+          "file": "تفريغ_شرح_كتاب_الشريعة_للآجري_34_37.pdf",
+          "title": "تفريغ شرح كتاب الشريعة للآجري 34 - 37",
+          "from": 34,
+          "to": 37
+        },
+        {
+          "message_id": 249,
+          "file": "تفريغ_شرح_كتاب_الشريعة_للآجري_38_41.pdf",
+          "title": "تفريغ شرح كتاب الشريعة للآجري 38 - 41",
+          "from": 38,
+          "to": 41
+        },
+        {
+          "message_id": 263,
+          "file": "تفريغ_شرح_كتاب_الشريعة_للآجري_42_45.pdf",
+          "title": "تفريغ شرح كتاب الشريعة للآجري 42 - 45",
+          "from": 42,
+          "to": 45
+        },
+        {
+          "message_id": 276,
+          "file": "تفريغ_شرح_كتاب_الشريعة_للآجري_46_49.pdf",
+          "title": "تفريغ شرح كتاب الشريعة للآجري 46 - 49",
+          "from": 46,
+          "to": 49
+        },
+        {
+          "message_id": 289,
+          "file": "تفريغ_شرح_كتاب_الشريعة_للآجري_50_53.pdf",
+          "title": "تفريغ شرح كتاب الشريعة للآجري 50 - 53",
+          "from": 50,
+          "to": 53
+        },
+        {
+          "message_id": 302,
+          "file": "تفريغ_شرح_كتاب_الشريعة_للآجري_54_57.pdf",
+          "title": "تفريغ شرح كتاب الشريعة للآجري 54 - 57",
+          "from": 54,
+          "to": 57
+        },
+        {
+          "message_id": 315,
+          "file": "تفريغ_شرح_كتاب_الشريعة_للآجري_58_61.pdf",
+          "title": "تفريغ شرح كتاب الشريعة للآجري 58 - 61",
+          "from": 58,
+          "to": 61
+        },
+        {
+          "message_id": 329,
+          "file": "تفريغ_شرح_كتاب_الشريعة_للآجري_62_65.pdf",
+          "title": "تفريغ شرح كتاب الشريعة للآجري 62 - 65",
+          "from": 62,
+          "to": 65
+        },
+        {
+          "message_id": 342,
+          "file": "تفريغ_شرح_كتاب_الشريعة_للآجري_66_69.pdf",
+          "title": "تفريغ شرح كتاب الشريعة للآجري 66 - 69",
+          "from": 66,
+          "to": 69
+        },
+        {
+          "message_id": 355,
+          "file": "تفريغ_شرح_كتاب_الشريعة_للآجري_70_73.pdf",
+          "title": "تفريغ شرح كتاب الشريعة للآجري 70 - 73",
+          "from": 70,
+          "to": 73
+        },
+        {
+          "message_id": 368,
+          "file": "تفريغ_شرح_كتاب_الشريعة_للآجري_74_77.pdf",
+          "title": "تفريغ شرح كتاب الشريعة للآجري 74 - 77",
+          "from": 74,
+          "to": 77
+        },
+        {
+          "message_id": 381,
+          "file": "تفريغ_شرح_كتاب_الشريعة_للآجري_78_81.pdf",
+          "title": "تفريغ شرح كتاب الشريعة للآجري 78 - 81",
+          "from": 78,
+          "to": 81
+        },
+        {
+          "message_id": 395,
+          "file": "تفريغ_شرح_كتاب_الشريعة_للآجري_82_85.pdf",
+          "title": "تفريغ شرح كتاب الشريعة للآجري 82 - 85",
+          "from": 82,
+          "to": 85
+        },
+        {
+          "message_id": 408,
+          "file": "تفريغ_شرح_كتاب_الشريعة_للآجري_86_89.pdf",
+          "title": "تفريغ شرح كتاب الشريعة للآجري 86 - 89",
+          "from": 86,
+          "to": 89
+        },
+        {
+          "message_id": 421,
+          "file": "تفريغ_شرح_كتاب_الشريعة_للآجري_90_93.pdf",
+          "title": "تفريغ شرح كتاب الشريعة للآجري 90 - 93",
+          "from": 90,
+          "to": 93
+        },
+        {
+          "message_id": 439,
+          "file": "تفريغ_شرح_كتاب_الشريعة_للآجري_94_97.pdf",
+          "title": "تفريغ شرح كتاب الشريعة للآجري 94 - 97",
+          "from": 94,
+          "to": 97
+        },
+        {
+          "message_id": 452,
+          "file": "تفريغ_شرح_كتاب_الشريعة_للآجري_98_101.pdf",
+          "title": "تفريغ شرح كتاب الشريعة للآجري 98 - 101",
+          "from": 98,
+          "to": 101
+        },
+        {
+          "message_id": 466,
+          "file": "تفريغ_شرح_كتاب_الشريعة_للآجري_102_105.pdf",
+          "title": "تفريغ شرح كتاب الشريعة للآجري 102 - 105",
+          "from": 102,
+          "to": 105
+        },
+        {
+          "message_id": 479,
+          "file": "تفريغ_شرح_كتاب_الشريعة_للآجري_106_109.pdf",
+          "title": "تفريغ شرح كتاب الشريعة للآجري 106 - 109",
+          "from": 106,
+          "to": 109
+        },
+        {
+          "message_id": 493,
+          "file": "تفريغ_شرح_كتاب_الشريعة_للآجري_110_113.pdf",
+          "title": "تفريغ شرح كتاب الشريعة للآجري 110 - 113",
+          "from": 110,
+          "to": 113
+        },
+        {
+          "message_id": 506,
+          "file": "تفريغ_شرح_كتاب_الشريعة_للآجري_114_117.pdf",
+          "title": "تفريغ شرح كتاب الشريعة للآجري 114 - 117",
+          "from": 114,
+          "to": 117
+        },
+        {
+          "message_id": 520,
+          "file": "تفريغ_شرح_كتاب_الشريعة_للآجري_118_120.pdf",
+          "title": "تفريغ شرح كتاب الشريعة للآجري 118 - 120",
+          "from": 118,
+          "to": 120
+        },
+        {
+          "message_id": 533,
+          "file": "تفريغ_شرح_كتاب_الشريعة_للآجري_122_124.pdf",
+          "title": "تفريغ شرح كتاب الشريعة للآجري 122 - 125",
+          "from": 122,
+          "to": 125
+        },
+        {
+          "message_id": 549,
+          "file": "تفريغ_شرح_كتاب_الشريعة_للآجري_126_129.pdf",
+          "title": "تفريغ شرح كتاب الشريعة للآجري 126 - 129",
+          "from": 126,
+          "to": 129
+        },
+        {
+          "message_id": 562,
+          "file": "تفريغ_شرح_كتاب_الشريعة_للآجري_130_133.pdf",
+          "title": "تفريغ شرح كتاب الشريعة للآجري 130 - 133",
+          "from": 130,
+          "to": 133
+        },
+        {
+          "message_id": 577,
+          "file": "تفريغ_شرح_كتاب_الشريعة_للآجري_134_137.pdf",
+          "title": "تفريغ شرح كتاب الشريعة للآجري 134 - 137",
+          "from": 134,
+          "to": 137
+        },
+        {
+          "message_id": 589,
+          "file": "تفريغ_شرح_كتاب_الشريعة_للآجري_138_140.pdf",
+          "title": "تفريغ شرح كتاب الشريعة للآجري 138 - 140",
+          "from": 138,
+          "to": 140
+        }
+      ]
+    }
+  ],
+  "schedule": [
+    {
+      "kind": "lesson",
+      "text_key": "lumah",
+      "n": 1,
+      "date": "2022-08-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "lumah",
+      "n": 2,
+      "date": "2022-08-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "lumah",
+      "n": 3,
+      "date": "2022-08-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "lumah",
+      "n": 4,
+      "date": "2022-08-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tathir",
+      "n": 1,
+      "date": "2022-09-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tathir",
+      "n": 2,
+      "date": "2022-09-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tathir",
+      "n": 3,
+      "date": "2022-09-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tathir",
+      "n": 4,
+      "date": "2022-09-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tathir",
+      "n": 5,
+      "date": "2022-09-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tathir",
+      "n": 6,
+      "date": "2022-09-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tathir",
+      "n": 7,
+      "date": "2022-09-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tathir",
+      "n": 8,
+      "date": "2022-09-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tathir",
+      "n": 9,
+      "date": "2022-09-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tathir",
+      "n": 10,
+      "date": "2022-09-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tathir",
+      "n": 11,
+      "date": "2022-09-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 1,
+      "date": "2022-09-20"
+    },
+    {
+      "kind": "exam",
+      "index": 1,
+      "title": "اختبار لمعة الاعتقاد الهادي إلى سبيل الرشاد، تطهير الاعتقاد من أدران الإلحاد",
+      "text_keys": [
+        "lumah",
+        "tathir"
+      ],
+      "range": null,
+      "after": {
+        "text_key": "usul",
+        "n": 1
+      },
+      "pdf_opens_on": "2022-09-21",
+      "pdf_closes_on": "2022-09-23",
+      "opens_at": "2022-09-21T14:01:42+03:00",
+      "closes_at": "2022-09-26T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 73
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 2,
+      "date": "2022-09-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 3,
+      "date": "2022-09-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 4,
+      "date": "2022-09-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 5,
+      "date": "2022-09-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "iman",
+      "n": 1,
+      "date": "2022-10-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "iman",
+      "n": 2,
+      "date": "2022-10-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "iman",
+      "n": 3,
+      "date": "2022-10-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "iman",
+      "n": 4,
+      "date": "2022-10-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "iman",
+      "n": 5,
+      "date": "2022-10-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "iman",
+      "n": 6,
+      "date": "2022-10-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "iman",
+      "n": 7,
+      "date": "2022-10-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 1,
+      "date": "2022-10-11"
+    },
+    {
+      "kind": "exam",
+      "index": 2,
+      "title": "اختبار أصول السنة، كتاب الإيمان",
+      "text_keys": [
+        "usul",
+        "iman"
+      ],
+      "range": null,
+      "after": {
+        "text_key": "sharia",
+        "n": 1
+      },
+      "pdf_opens_on": "2022-10-12",
+      "pdf_closes_on": "2022-10-14",
+      "opens_at": "2022-10-12T14:30:42+03:00",
+      "closes_at": "2022-10-17T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 115
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 2,
+      "date": "2022-10-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 3,
+      "date": "2022-10-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 4,
+      "date": "2022-10-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 5,
+      "date": "2022-10-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 6,
+      "date": "2022-10-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 7,
+      "date": "2022-10-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 8,
+      "date": "2022-10-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 9,
+      "date": "2022-10-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 10,
+      "date": "2022-10-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 11,
+      "date": "2022-10-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 12,
+      "date": "2022-10-31"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 13,
+      "date": "2022-11-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 14,
+      "date": "2022-11-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 15,
+      "date": "2022-11-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 16,
+      "date": "2022-11-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 17,
+      "date": "2022-11-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 18,
+      "date": "2022-11-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 19,
+      "date": "2022-11-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 20,
+      "date": "2022-11-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 21,
+      "date": "2022-11-15"
+    },
+    {
+      "kind": "exam",
+      "index": 3,
+      "title": "اختبار الشريعة: من الدرس 1 إلى 21",
+      "text_keys": [
+        "sharia"
+      ],
+      "range": [
+        1,
+        21
+      ],
+      "after": {
+        "text_key": "sharia",
+        "n": 21
+      },
+      "pdf_opens_on": "2022-11-16",
+      "pdf_closes_on": "2022-11-18",
+      "opens_at": "2022-11-16T20:39:21+03:00",
+      "closes_at": "2022-11-22T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 182
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 22,
+      "date": "2022-11-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 23,
+      "date": "2022-11-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 24,
+      "date": "2022-11-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 25,
+      "date": "2022-11-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 26,
+      "date": "2022-11-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 27,
+      "date": "2022-11-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 28,
+      "date": "2022-11-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 29,
+      "date": "2022-11-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 30,
+      "date": "2022-12-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 31,
+      "date": "2022-12-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 32,
+      "date": "2022-12-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 33,
+      "date": "2022-12-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 34,
+      "date": "2022-12-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 35,
+      "date": "2022-12-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 36,
+      "date": "2022-12-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 37,
+      "date": "2022-12-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 38,
+      "date": "2022-12-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 39,
+      "date": "2022-12-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 40,
+      "date": "2022-12-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 41,
+      "date": "2022-12-20"
+    },
+    {
+      "kind": "exam",
+      "index": 4,
+      "title": "اختبار الشريعة: من الدرس 22 إلى 41",
+      "text_keys": [
+        "sharia"
+      ],
+      "range": [
+        22,
+        41
+      ],
+      "after": {
+        "text_key": "sharia",
+        "n": 41
+      },
+      "pdf_opens_on": "2022-12-21",
+      "pdf_closes_on": "2022-12-23",
+      "opens_at": "2022-12-21T21:30:18+03:00",
+      "closes_at": "2022-12-26T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 250
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 42,
+      "date": "2022-12-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 43,
+      "date": "2022-12-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 44,
+      "date": "2022-12-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 45,
+      "date": "2022-12-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 46,
+      "date": "2022-12-31"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 47,
+      "date": "2023-01-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 48,
+      "date": "2023-01-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 49,
+      "date": "2023-01-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 50,
+      "date": "2023-01-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 51,
+      "date": "2023-01-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 52,
+      "date": "2023-01-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 53,
+      "date": "2023-01-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 54,
+      "date": "2023-01-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 55,
+      "date": "2023-01-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 56,
+      "date": "2023-01-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 57,
+      "date": "2023-01-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 58,
+      "date": "2023-01-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 59,
+      "date": "2023-01-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 60,
+      "date": "2023-01-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 61,
+      "date": "2023-01-24"
+    },
+    {
+      "kind": "exam",
+      "index": 5,
+      "title": "اختبار الشريعة: من الدرس 42 إلى 61",
+      "text_keys": [
+        "sharia"
+      ],
+      "range": [
+        42,
+        61
+      ],
+      "after": {
+        "text_key": "sharia",
+        "n": 61
+      },
+      "pdf_opens_on": "2023-01-25",
+      "pdf_closes_on": "2023-01-27",
+      "opens_at": "2023-01-25T17:05:04+03:00",
+      "closes_at": "2023-01-30T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 316
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 62,
+      "date": "2023-01-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 63,
+      "date": "2023-01-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 64,
+      "date": "2023-01-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 65,
+      "date": "2023-01-31"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 66,
+      "date": "2023-02-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 67,
+      "date": "2023-02-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 68,
+      "date": "2023-02-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 69,
+      "date": "2023-02-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 70,
+      "date": "2023-02-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 71,
+      "date": "2023-02-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 72,
+      "date": "2023-02-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 73,
+      "date": "2023-02-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 74,
+      "date": "2023-02-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 75,
+      "date": "2023-02-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 76,
+      "date": "2023-02-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 77,
+      "date": "2023-02-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 78,
+      "date": "2023-02-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 79,
+      "date": "2023-02-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 80,
+      "date": "2023-02-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 81,
+      "date": "2023-02-28"
+    },
+    {
+      "kind": "exam",
+      "index": 6,
+      "title": "اختبار الشريعة: من الدرس 62 إلى 81",
+      "text_keys": [
+        "sharia"
+      ],
+      "range": [
+        62,
+        81
+      ],
+      "after": {
+        "text_key": "sharia",
+        "n": 81
+      },
+      "pdf_opens_on": "2023-03-01",
+      "pdf_closes_on": "2023-03-03",
+      "opens_at": "2023-03-01T15:39:10+03:00",
+      "closes_at": "2023-03-06T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 382
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 82,
+      "date": "2023-03-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 83,
+      "date": "2023-03-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 84,
+      "date": "2023-03-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 85,
+      "date": "2023-03-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 86,
+      "date": "2023-03-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 87,
+      "date": "2023-03-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 88,
+      "date": "2023-03-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 89,
+      "date": "2023-03-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 90,
+      "date": "2023-03-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 91,
+      "date": "2023-03-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 92,
+      "date": "2023-03-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 93,
+      "date": "2023-03-21"
+    },
+    {
+      "kind": "break",
+      "title": "إجازة رمضان وعيد الفطر"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 94,
+      "date": "2023-04-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 95,
+      "date": "2023-04-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 96,
+      "date": "2023-05-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 97,
+      "date": "2023-05-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 98,
+      "date": "2023-05-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 99,
+      "date": "2023-05-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 100,
+      "date": "2023-05-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 101,
+      "date": "2023-05-09"
+    },
+    {
+      "kind": "exam",
+      "index": 7,
+      "title": "اختبار الشريعة: من الدرس 82 إلى 101",
+      "text_keys": [
+        "sharia"
+      ],
+      "range": [
+        82,
+        101
+      ],
+      "after": {
+        "text_key": "sharia",
+        "n": 101
+      },
+      "pdf_opens_on": "2023-05-10",
+      "pdf_closes_on": "2023-05-12",
+      "opens_at": "2023-05-10T18:01:42+03:00",
+      "closes_at": "2023-05-16T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 453
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 102,
+      "date": "2023-05-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 103,
+      "date": "2023-05-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 104,
+      "date": "2023-05-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 105,
+      "date": "2023-05-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 106,
+      "date": "2023-05-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 107,
+      "date": "2023-05-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 108,
+      "date": "2023-05-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 109,
+      "date": "2023-05-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 110,
+      "date": "2023-05-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 111,
+      "date": "2023-05-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 112,
+      "date": "2023-05-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 113,
+      "date": "2023-05-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 114,
+      "date": "2023-06-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 115,
+      "date": "2023-06-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 116,
+      "date": "2023-06-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 117,
+      "date": "2023-06-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 118,
+      "date": "2023-06-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 119,
+      "date": "2023-06-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 120,
+      "date": "2023-06-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 121,
+      "date": "2023-06-13"
+    },
+    {
+      "kind": "exam",
+      "index": 8,
+      "title": "اختبار الشريعة: من الدرس 102 إلى 121",
+      "text_keys": [
+        "sharia"
+      ],
+      "range": [
+        102,
+        121
+      ],
+      "after": {
+        "text_key": "sharia",
+        "n": 121
+      },
+      "pdf_opens_on": "2023-06-14",
+      "pdf_closes_on": "2023-06-16",
+      "opens_at": "2023-06-14T10:00:14+03:00",
+      "closes_at": "2023-06-20T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 519
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 122,
+      "date": "2023-06-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 123,
+      "date": "2023-06-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 124,
+      "date": "2023-06-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 125,
+      "date": "2023-06-20"
+    },
+    {
+      "kind": "break",
+      "title": "إجازة الحج وعيد األضحى"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 126,
+      "date": "2023-07-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 127,
+      "date": "2023-07-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 128,
+      "date": "2023-07-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 129,
+      "date": "2023-07-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 130,
+      "date": "2023-07-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 131,
+      "date": "2023-07-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 132,
+      "date": "2023-07-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 133,
+      "date": "2023-07-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 134,
+      "date": "2023-07-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 135,
+      "date": "2023-07-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 136,
+      "date": "2023-07-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 137,
+      "date": "2023-07-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 138,
+      "date": "2023-07-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 139,
+      "date": "2023-07-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "sharia",
+      "n": 140,
+      "date": "2023-07-24"
+    },
+    {
+      "kind": "exam",
+      "index": 9,
+      "title": "اختبار الشريعة: من الدرس 122 إلى 140",
+      "text_keys": [
+        "sharia"
+      ],
+      "range": [
+        122,
+        140
+      ],
+      "after": {
+        "text_key": "sharia",
+        "n": 140
+      },
+      "pdf_opens_on": "2023-07-25",
+      "pdf_closes_on": "2023-07-28",
+      "opens_at": "2023-07-26T17:00:06+03:00",
+      "closes_at": "2023-08-01T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 588
+    }
+  ],
+  "warnings": []
+}
