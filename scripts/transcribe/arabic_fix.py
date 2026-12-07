@@ -22,10 +22,26 @@ MIN_LENGTH = 2
 
 HAMZA_ALEFS = "أإآ"
 # Bare spellings that are words in their own right: فان (perishing), the
-# imperatives اعلم / اخرج / انزل (hamzat al-wasl), اما (also إما), and ال
+# imperatives اعلم / اخرج / انزل / احمده (hamzat al-wasl), اما (also إما), and ال
 # (a split-off article far more often than آل), امنا (أمنا, آمنا), انس (أنس,
 # إنس) and ات (a fragment, or the imperative ائت).
-AMBIGUOUS = {"ال", "ات", "فان", "اعلم", "اخرج", "انزل", "اما", "امنا", "انس"}
+AMBIGUOUS = {"ال", "ات", "فان", "اعلم", "اخرج", "انزل", "احمده", "اما", "امنا", "انس"}
+# A stem of alef and three letters is also the spelling of a first-form
+# imperative, which is correct without hamza (اللهم اشهد, احذر, اعمل): only
+# these, checked by hand, cannot be one. Pronouns and particles, plurals and
+# nouns, elatives, first-person forms of hollow verbs (an imperative there is
+# short: قل), and verbs ending in ى.
+SAFE_SHORT_STEMS = set("""
+ايها اليه اليك انما ايضا اياه اياك انتم اليس افلا افلم اولم ايما ايهم ايكم انهم اننا انني انها اهلا
+ايام امور ايات اخرى احدا احدى اولى اولي اولا اولو اوله امته امتي امتك اهله اهلك امير اجرا اجرة
+اربع اسفل ابيه ابيك ابوك ابوه اخيه اخيك اخاه اخاك اخوك ائمة اشهر اداب انثى ايدي اثار اناس الفا
+اسوة الها الهة اصلا ادلة اسرة امان اثمة اذية اصبع انفس اباء اناث اثام ازار اوان اكلة امين اجور
+اثيم اخرة افات ايوب اخوف اهون احوج
+اكبر اعظم افضل اكثر احسن اصدق اقرب ارضى اشرف اعلى ابعد اطيب اعمى اجمل ادنى اقصر اقوى ازكى اصغر
+اسهل اقبح ارجى ايسر ابغض اثقل ابيض احمر اسود اقصى انبل
+اقول اكون اريد اخاف اتوب اصوم اعوذ ادعو ارجو اجيب
+اعطى اهدى اوصى اخشى ابقى القى اوحى اضحى اغنى احيا
+""".split())
 # What may come before a word's own first letter.
 PREFIXES = {"", "و", "ف", "ب", "ك", "ل", "ال", "وال", "فال", "بال", "كال", "لل", "وب", "فب", "ول", "فل"}
 
@@ -38,12 +54,24 @@ def key(word):
     return word.translate(_FOLD)
 
 
-def repairs(bare, spelled):
-    """True when `spelled` is `bare` with hamza restored at the word's start only."""
+def stem(bare, spelled):
+    """The word after its prefix, when `spelled` is `bare` with hamza restored at its start only."""
     if len(bare) != len(spelled) or len(bare) < MIN_LENGTH or any(c in bare for c in HAMZA_ALEFS):
-        return False
+        return None
     diffs = [i for i, (a, b) in enumerate(zip(bare, spelled)) if a != b]
-    return len(diffs) == 1 and bare[diffs[0]] == "ا" and spelled[:diffs[0]] in PREFIXES
+    if len(diffs) == 1 and bare[diffs[0]] == "ا" and spelled[:diffs[0]] in PREFIXES:
+        return bare[diffs[0]:]
+    return None
+
+
+def repairs(bare, spelled):
+    word = stem(bare, spelled)
+    if not word or word in AMBIGUOUS or bare in AMBIGUOUS:
+        return False
+    # Forms VIII and X are written with a plain alef (احتسب, استغفر).
+    if word.startswith("است") or (len(word) >= 5 and word[2] == "ت"):
+        return False
+    return len(word) != 4 or word in SAFE_SHORT_STEMS
 
 
 def build(counts):
@@ -60,7 +88,7 @@ def build(counts):
         # The bare spelling the model would write, whether or not the site
         # ever wrote it: the hamza alef at the word's start made plain.
         bare = next((best[:i] + "ا" + best[i + 1:] for i, c in enumerate(best) if c in HAMZA_ALEFS), None)
-        if bare and bare not in AMBIGUOUS and repairs(bare, best):
+        if bare and repairs(bare, best):
             table[bare] = best
     return table
 

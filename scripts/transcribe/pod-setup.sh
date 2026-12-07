@@ -33,7 +33,7 @@ command -v runpodctl >/dev/null || { echo "no runpodctl on the pod: no dead-man 
 [ -n "${RUNPOD_POD_ID:-}" ] || { echo "no RUNPOD_POD_ID on the pod: no dead-man switch" >&2; exit 1; }
 # The image's runpodctl may predate `pod delete`; the old spelling still works there.
 setsid nohup bash -c 'while sleep 60; do
-  if [ $(( $(date +%s) - $(stat -c %Y /root/heartbeat) )) -gt 1200 ]; then
+  if [ $(( $(date +%s) - $(stat -c %Y /root/heartbeat 2>/dev/null || echo 0) )) -gt 1200 ]; then
     date; runpodctl pod delete "$RUNPOD_POD_ID" || runpodctl remove pod "$RUNPOD_POD_ID"
   fi
 done' </dev/null >/root/deadman.log 2>&1 &

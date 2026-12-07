@@ -18,8 +18,10 @@ import pathlib
 import queue
 import subprocess
 import sys
+import tempfile
 import threading
 import time
+import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
@@ -39,7 +41,7 @@ PIECE_SECONDS = 300
 CUT_WINDOW_SECONDS = 15
 HEARTBEAT = pathlib.Path("/root/heartbeat")
 DOWNLOAD_TIMEOUT = 120  # seconds without data before a download is abandoned
-DECODE_TIMEOUT = 1800
+DECODE_TIMEOUT = 600  # well under the dead-man switch's 20 minutes
 MAX_FAILURES = 5
 
 # Same rules as ElevenLabs::TranscriptFormatter, so the player shows
@@ -174,7 +176,9 @@ class Transcriber:
 
 
 def rms(x):
-    return float(np.sqrt(np.mean(np.square(x, dtype=np.float64)))) if len(x) else 0.0
+    # Every 16th sample is plenty for loudness, and keeps hour-long files cheap.
+    x = x[::16]
+    return float(np.sqrt(np.mean(np.square(x)))) if len(x) else 0.0
 
 
 def mono(stereo):
@@ -185,20 +189,35 @@ def mono(stereo):
     """
     left, right = stereo[:, 0], stereo[:, 1]
     mix = (left + right) / 2
-    loudest = max(rms(left), rms(right))
-    if loudest and rms(mix) < 0.5 * loudest:
-        return left if rms(left) >= rms(right) else right
+    loud_left, loud_right = rms(left), rms(right)
+    if max(loud_left, loud_right) and rms(mix) < 0.5 * max(loud_left, loud_right):
+        # A copy, so the two-channel buffer is freed.
+        return np.ascontiguousarray(left if loud_left >= loud_right else right)
     return mix
 
 
+def download(url, path):
+    # Downloaded in full first: ffmpeg reading the URL itself takes a dropped
+    # connection for the end of the file and transcribes half a recording.
+    # http.client raises IncompleteRead when fewer bytes arrive than announced.
+    # The bucket's CDN refuses urllib's default user agent.
+    request = urllib.request.Request(url, headers={"User-Agent": "almaktabah-transcriber/1"})
+    with urllib.request.urlopen(request, timeout=DOWNLOAD_TIMEOUT) as response, open(path, "wb") as out:
+        expected = response.headers.get("Content-Length")
+        out.write(response.read())
+        if expected is not None and out.tell() != int(expected):
+            raise OSError(f"got {out.tell()} of {expected} bytes")
+
+
 def decode(url):
-    # Two channels, so mono() can see a phase-inverted pair; ffmpeg turns a
-    # mono file into two identical ones.
-    done = subprocess.run(
-        ["ffmpeg", "-nostdin", "-v", "error", "-rw_timeout", str(DOWNLOAD_TIMEOUT * 1_000_000), "-i", url,
-         "-f", "f32le", "-ac", "2", "-ar", str(SAMPLE_RATE), "-"],
-        capture_output=True, timeout=DECODE_TIMEOUT,
-    )
+    with tempfile.NamedTemporaryFile(dir="/root", suffix=".audio") as f:
+        download(url, f.name)
+        # Two channels, so mono() can see a phase-inverted pair; ffmpeg turns
+        # a mono file into two identical ones.
+        done = subprocess.run(
+            ["ffmpeg", "-nostdin", "-v", "error", "-i", f.name, "-f", "f32le", "-ac", "2", "-ar", str(SAMPLE_RATE), "-"],
+            capture_output=True, timeout=DECODE_TIMEOUT,
+        )
     if done.returncode:
         raise RuntimeError(f"ffmpeg: {done.stderr.decode(errors='replace').strip()[-300:]}")
     return mono(np.frombuffer(done.stdout, dtype=np.float32).reshape(-1, 2))
@@ -224,7 +243,29 @@ def main():
 
     transcriber = Transcriber()
     log(f"model loaded on {torch.cuda.get_device_name(0)}")
-    ready = queue.Queue(maxsize=64)
+    # Bounded small: an item is a whole decoded recording, and a lesson can be hours.
+    ready = queue.Queue(maxsize=16)
+    last_input = [time.time()]
+
+    def next_item(timeout=None):
+        """The next decoded job; keeps the heartbeat fresh while the dev box is talking.
+
+        The heartbeat stops once nothing has come from the dev box for 10
+        minutes: if that machine died without closing the connection, ssh can
+        keep stdin open for hours, and the dead-man switch must still fire.
+        """
+        deadline = None if timeout is None else time.time() + timeout
+        while True:
+            if time.time() - last_input[0] < 600:
+                HEARTBEAT.touch()
+            wait = 60 if deadline is None else min(60, deadline - time.time())
+            if wait <= 0:
+                raise queue.Empty
+            try:
+                return ready.get(timeout=wait)
+            except queue.Empty:
+                if deadline is not None and time.time() >= deadline:
+                    raise
 
     def produce():
         # A sliding window rather than pool.map, which reads all of stdin
@@ -232,6 +273,7 @@ def main():
         pending = collections.deque()
         with ThreadPoolExecutor(max_workers=8) as pool:
             for line in sys.stdin:
+                last_input[0] = time.time()
                 if line.strip():
                     pending.append(pool.submit(fetch, json.loads(line)))
                 while len(pending) >= 16 or (pending and pending[0].done()):
@@ -245,15 +287,7 @@ def main():
     failures = 0  # files in a row that failed even on their own
     done = False
     while not done:
-        while True:
-            # The heartbeat says "this worker is alive", even while it waits
-            # for the dev box to send more work.
-            HEARTBEAT.touch()
-            try:
-                item = ready.get(timeout=60)
-                break
-            except queue.Empty:
-                pass
+        item = next_item()
         batch, seconds = [], 0.0
         while item is not None:
             job_id, audio, error = item
@@ -265,7 +299,7 @@ def main():
             if seconds >= BATCH_SECONDS:
                 break
             try:
-                item = ready.get(timeout=2 if batch else None)
+                item = next_item(timeout=2 if batch else None)
             except queue.Empty:
                 break
         done = item is None
@@ -273,6 +307,7 @@ def main():
             started = time.time()
             try:
                 results = transcriber.batch(batch)
+                failures = 0
             except Exception as e:  # noqa: BLE001 — retried file by file below
                 log(f"batch of {len(batch)} failed ({type(e).__name__}: {e}); retrying one file at a time")
                 results = []

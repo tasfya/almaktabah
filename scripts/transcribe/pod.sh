@@ -53,8 +53,10 @@ our_pods() {
 
 gone() {
   local id="$1" status
-  if status=$(runpodctl pod get "$id" 2>/dev/null | jq -r '.desiredStatus // empty'); then
-    [ -z "$status" ] || [ "$status" = TERMINATED ]
+  # Gone means TERMINATED, or absent from the full list: anything else,
+  # an unexpected answer included, counts as still there.
+  if status=$(runpodctl pod get "$id" 2>/dev/null | jq -er '.desiredStatus'); then
+    [ "$status" = TERMINATED ]
   else
     runpodctl pod list --all | jq -e --arg id "$id" 'map(select(.id == $id)) | length == 0' >/dev/null
   fi

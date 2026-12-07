@@ -141,6 +141,9 @@ class Run:
         if self.args.dry_run:
             out = STATE / "dry" / f"{self.args.type}-{result['id']}.json"
             out.parent.mkdir(exist_ok=True)
+            if result["status"] == "ok":
+                # What would be uploaded, next to the model's own text.
+                result = {**result, "repaired": self.repaired(result["transcription"])}
             out.write_text(json.dumps(result, ensure_ascii=False, indent=1))
             status = "dry_" + result["status"]
         else:
