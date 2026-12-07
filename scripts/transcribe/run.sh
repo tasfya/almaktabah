@@ -27,6 +27,8 @@ fi
 systemctl --user reset-failed "$UNIT" 2>/dev/null || true
 systemd-run --user --unit "$UNIT" --collect \
   --setenv=PATH="$PATH" --setenv=HOME="$HOME" \
+  ${SSH_KEY:+--setenv=SSH_KEY="$SSH_KEY"} ${GPU_CHOICES:+--setenv=GPU_CHOICES="$GPU_CHOICES"} \
+  -p TimeoutStopSec=300 \
   -p ExecStopPost="$HERE/pod.sh down" \
   bash -c "$(printf '%q ' "$HERE/pod.sh" up) && exec $(printf '%q ' "$HERE/run.py" "$@")"
 echo "run.sh: started; follow with: journalctl --user -fu $UNIT"

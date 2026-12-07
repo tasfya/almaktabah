@@ -17,6 +17,7 @@ of every outcome live in the main checkout's tmp/transcribe/.
 
 import argparse
 import json
+import os
 import pathlib
 import subprocess
 import sys
@@ -25,6 +26,8 @@ import time
 import urllib.parse
 
 import requests
+
+import arabic_fix
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = pathlib.Path(subprocess.check_output(
@@ -61,6 +64,7 @@ class Run:
         self.stop = threading.Event()
         self.counts = {}
         self.audio_seconds = 0.0
+        self.fixes = arabic_fix.load()
 
     def pending(self, after_id, limit):
         r = self.api.get(f"{self.args.server}/api/transcriptions/pending",
@@ -68,33 +72,55 @@ class Run:
         r.raise_for_status()
         return r.json()["pending"]
 
+    def items(self):
+        """Pages of pending records: from the cursor, or the ids listed in --ids."""
+        if not self.args.ids:
+            last, remaining = self.cursor, self.args.limit or float("inf")
+            while remaining > 0:
+                page = self.pending(last, int(min(PAGE, remaining)))
+                if not page:
+                    return
+                yield page
+                last, remaining = page[-1]["id"], remaining - len(page)
+            return
+        for record_id in [int(x) for x in pathlib.Path(self.args.ids).read_text().split()][: self.args.limit or None]:
+            page = [i for i in self.pending(record_id - 1, 1) if i["id"] == record_id]
+            if page:
+                yield page
+            else:
+                log(f"{self.kind} {record_id} is not pending, skipped")
+
     def feed(self, worker):
-        last, remaining = self.cursor, self.args.limit
         deadline = time.time() + self.args.hours * 3600
         try:
-            while remaining > 0 and not self.stop.is_set() and time.time() < deadline:
-                with self.lock:
-                    in_flight = len(self.sent) - len(self.done)
-                if in_flight >= LOW_WATER:
+            for page in self.items():
+                while True:
+                    with self.lock:
+                        in_flight = len(self.sent) - len(self.done)
+                    if in_flight < LOW_WATER or self.stop.is_set():
+                        break
                     time.sleep(1)
-                    continue
-                page = self.pending(last, min(PAGE, remaining))
-                if not page:
-                    log("nothing left to transcribe")
+                if self.stop.is_set() or time.time() > deadline:
                     break
                 for item in page:
                     with self.lock:
                         self.sent.append(item["id"])
                     worker.stdin.write(json.dumps({"id": item["id"], "url": encode(item["audio_url"])}) + "\n")
                 worker.stdin.flush()
-                last, remaining = page[-1]["id"], remaining - len(page)
+            else:
+                log("no more records to send")
         except Exception as e:  # noqa: BLE001 — stop feeding, let the worker drain
             log(f"feeding stopped: {type(e).__name__}: {e}")
         finally:
             worker.stdin.close()
 
+    def repaired(self, transcription):
+        text = arabic_fix.fix(transcription["text"], self.fixes)
+        segments = [{**s, "text": arabic_fix.fix(s["text"], self.fixes)} for s in transcription["segments"]]
+        return {**transcription, "text": text, "segments": segments}
+
     def upload(self, result):
-        payload = {"transcription_json": json.dumps(result["transcription"], ensure_ascii=False)}
+        payload = {"transcription_json": json.dumps(self.repaired(result["transcription"]), ensure_ascii=False)}
         url = f"{self.args.server}/api/transcriptions/{self.args.type}/{result['id']}/upload"
         for attempt in range(3):
             try:
@@ -112,7 +138,13 @@ class Run:
         return "upload_failed"
 
     def handle(self, result):
-        status = self.upload(result) if result["status"] == "ok" else result["status"]
+        if self.args.dry_run:
+            out = STATE / "dry" / f"{self.args.type}-{result['id']}.json"
+            out.parent.mkdir(exist_ok=True)
+            out.write_text(json.dumps(result, ensure_ascii=False, indent=1))
+            status = "dry_" + result["status"]
+        else:
+            status = self.upload(result) if result["status"] == "ok" else result["status"]
         self.audio_seconds += result.get("duration") or 0
         self.counts[status] = self.counts.get(status, 0) + 1
         entry = {"type": self.kind, "id": result["id"], "status": status, "duration": result.get("duration"),
@@ -127,7 +159,11 @@ class Run:
             while self.sent and self.sent[0] in self.done:
                 self.cursor = self.sent.pop(0)
                 self.done.discard(self.cursor)
-        self.cursor_file.write_text(str(self.cursor))
+        # A dry run or a hand-picked list says nothing about what comes next.
+        if not (self.args.dry_run or self.args.ids):
+            tmp = self.cursor_file.with_suffix(".tmp")
+            tmp.write_text(str(self.cursor))
+            os.replace(tmp, self.cursor_file)
 
     def main(self):
         pod = json.loads((STATE / "pod.json").read_text())
@@ -143,7 +179,12 @@ class Run:
         started = time.time()
         try:
             for line in worker.stdout:
-                self.handle(json.loads(line))
+                try:
+                    result = json.loads(line)
+                except json.JSONDecodeError:
+                    log(f"pod said: {line.rstrip()}")
+                    continue
+                self.handle(result)
                 total = sum(self.counts.values())
                 if total % 25 == 0:
                     self.report(started)
@@ -167,10 +208,13 @@ class Run:
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--type", default="fatwa", choices=["fatwa", "lecture", "lesson"])
-    parser.add_argument("--limit", type=int, default=100, help="records to send this run")
+    parser.add_argument("--limit", type=int, default=0, help="records to send this run (default: no limit)")
     parser.add_argument("--hours", type=float, default=12, help="stop sending after this long")
+    parser.add_argument("--ids", help="file of record ids to send instead of paging from the cursor")
+    parser.add_argument("--dry-run", action="store_true",
+                        help="save results under tmp/transcribe/dry/ instead of uploading; the cursor does not move")
     parser.add_argument("--server", default="https://durusalbadr.com")
-    parser.add_argument("--ssh-key", default="~/.ssh/id_ed25519")
+    parser.add_argument("--ssh-key", default=os.environ.get("SSH_KEY", "~/.ssh/id_ed25519"))
     sys.exit(Run(parser.parse_args()).main())
 
 

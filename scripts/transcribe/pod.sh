@@ -44,27 +44,44 @@ pod_ssh() {
     -o ServerAliveInterval=30 -o ConnectTimeout=15 "root@$(record_field host)" "$@"
 }
 
-# Deletes a pod and proves it went: exit 0 from `pod delete` is a claim, not
-# the outcome, and a silent no-op here is the one failure that costs money.
-delete_verified() {
+# Every pod of ours that is not terminated, stopped ones included (a stopped
+# pod still bills its disk). Fails when the list cannot be read.
+our_pods() {
+  runpodctl pod list --all --name "$NAME" | jq -r --arg name "$NAME" \
+    '.[] | select(.name == $name and .desiredStatus != "TERMINATED") | .id'
+}
+
+gone() {
   local id="$1" status
-  runpodctl pod delete "$id" >/dev/null || { log "pod delete $id failed"; return 1; }
   if status=$(runpodctl pod get "$id" 2>/dev/null | jq -r '.desiredStatus // empty'); then
-    [ -z "$status" ] || [ "$status" = TERMINATED ] && return 0
-    log "pod $id still reports '$status' after delete"; return 1
+    [ -z "$status" ] || [ "$status" = TERMINATED ]
+  else
+    runpodctl pod list --all | jq -e --arg id "$id" 'map(select(.id == $id)) | length == 0' >/dev/null
   fi
-  if runpodctl pod list | jq -e --arg id "$id" 'map(select(.id == $id)) | length == 0' >/dev/null; then
-    return 0
-  fi
+}
+
+# Deletes a pod and proves it went: the exit code of `pod delete` is a claim,
+# not the outcome (it fails on a pod the dead-man switch already deleted, and
+# succeeds before the pod is gone), and a silent no-op here costs money.
+delete_verified() {
+  local id="$1"
+  runpodctl pod delete "$id" >/dev/null 2>&1 || true
+  for _ in 1 2 3 4 5 6; do
+    gone "$id" && return 0
+    sleep 5
+  done
   log "could not confirm that pod $id is gone"; return 1
 }
 
-leak_scan() {
-  local recorded list
-  recorded=$(record_field id)
-  list=$(runpodctl pod list) || { log "pod list did not answer: leak scan could not be trusted"; return 1; }
-  echo "$list" | jq -r --arg name "$NAME" --arg rec "$recorded" \
-    '.[] | select(.name == $name and .id != $rec and .desiredStatus != "TERMINATED") | "pod: UNRECORDED pod \(.id) is \(.desiredStatus) — delete it: runpodctl pod delete \(.id)"' >&2
+# Deletes every pod of ours. One pod at a time is the rule, so a pod with our
+# name that is not recorded was lost between create and record: it goes too.
+delete_all() {
+  local ids id failed=0
+  ids=$(our_pods) || { log "pod list did not answer: cannot prove no pod is billing"; return 1; }
+  for id in $ids; do
+    if delete_verified "$id"; then log "pod $id deleted"; else failed=1; fi
+  done
+  return $failed
 }
 
 up() {
@@ -74,7 +91,7 @@ up() {
     log "pod $(record_field id) is already recorded; run 'pod.sh down' first"; exit 1
   fi
   local existing
-  existing=$(runpodctl pod list | jq -r --arg name "$NAME" '.[] | select(.name == $name and .desiredStatus != "TERMINATED") | .id')
+  existing=$(our_pods)
   if [ -n "$existing" ]; then
     log "a pod named $NAME already exists ($existing) without a record; delete it first"; exit 1
   fi
@@ -89,9 +106,8 @@ up() {
         --image "$IMAGE" --container-disk-in-gb 40 --ports "22/tcp" --min-cuda-version "$MIN_CUDA" \
         --wait --wait-timeout 10m 2>"$STATE/create.err"); then
       log "no pod: $(tail -c 300 "$STATE/create.err")"
-      # A --wait timeout keeps the pod and names it in the error.
-      id=$(grep -oiE 'pod[^a-z0-9]+[a-z0-9]{14}' "$STATE/create.err" | grep -oE '[a-z0-9]{14}$' | head -1 || true)
-      [ -z "$id" ] || delete_verified "$id" || log "pod $id may be billing: check 'pod.sh status'"
+      # A --wait timeout keeps the pod it created.
+      delete_all || { log "a pod may be billing: check 'pod.sh status'"; exit 1; }
       continue
     fi
     id=$(echo "$json" | jq -r '.id')
@@ -106,7 +122,8 @@ up() {
       return 0
     fi
     log "pod $id failed to prepare; deleting it"
-    delete_verified "$id" && rm -f "$RECORD"
+    delete_all || { log "pod $id may still be billing; the record is kept"; exit 1; }
+    rm -f "$RECORD"
   done
   log "no GPU in '$GPU_CHOICES' could be rented and prepared"; exit 1
 }
@@ -126,21 +143,20 @@ prepare() {
 down() {
   local id
   id=$(record_field id)
-  if [ -z "$id" ]; then
-    log "no pod recorded"
-  elif delete_verified "$id"; then
-    log "pod $id deleted"
-    rm -f "$RECORD"
-  else
-    log "pod $id may still be billing; the record is kept"; leak_scan || true; exit 1
+  if [ -n "$id" ] && ! delete_verified "$id"; then
+    log "pod $id may still be billing; the record is kept"; exit 1
   fi
-  leak_scan
+  [ -z "$id" ] || log "pod $id deleted"
+  rm -f "$RECORD"
+  delete_all || { log "a pod named $NAME may still be billing"; exit 1; }
 }
 
 status() {
   if [ -f "$RECORD" ]; then cat "$RECORD"; else log "no pod recorded"; fi
   runpodctl user | jq -c '{balance: .clientBalance, spend_per_hour: .currentSpendPerHr}'
-  leak_scan
+  local ids
+  ids=$(our_pods) || { log "pod list did not answer"; return 1; }
+  [ -z "$ids" ] || log "pods named $NAME on the account: $ids"
 }
 
 case "${1:-}" in

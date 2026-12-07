@@ -27,14 +27,15 @@ MODEL_REVISION=$MODEL_REVISION /root/v/bin/python worker.py --smoke
 touch /root/heartbeat
 # An ssh session does not see the container's environment; its first process does.
 eval "$(tr '\0' '\n' </proc/1/environ | grep -E '^RUNPOD_(POD_ID|API_KEY)=' | sed 's/^/export /')"
-if command -v runpodctl >/dev/null && [ -n "${RUNPOD_POD_ID:-}" ]; then
-  setsid nohup bash -c 'while sleep 60; do
-    if [ $(( $(date +%s) - $(stat -c %Y /root/heartbeat) )) -gt 1200 ]; then
-      runpodctl remove pod "$RUNPOD_POD_ID"
-    fi
-  done' </dev/null >/root/deadman.log 2>&1 &
-  echo "dead-man switch armed for pod $RUNPOD_POD_ID"
-else
-  echo "WARNING: no runpodctl or RUNPOD_POD_ID on the pod; no dead-man switch"
-fi
+# Without the switch, a dead dev box leaves the pod billing: fail the setup,
+# and pod.sh deletes the pod.
+command -v runpodctl >/dev/null || { echo "no runpodctl on the pod: no dead-man switch" >&2; exit 1; }
+[ -n "${RUNPOD_POD_ID:-}" ] || { echo "no RUNPOD_POD_ID on the pod: no dead-man switch" >&2; exit 1; }
+# The image's runpodctl may predate `pod delete`; the old spelling still works there.
+setsid nohup bash -c 'while sleep 60; do
+  if [ $(( $(date +%s) - $(stat -c %Y /root/heartbeat) )) -gt 1200 ]; then
+    date; runpodctl pod delete "$RUNPOD_POD_ID" || runpodctl remove pod "$RUNPOD_POD_ID"
+  fi
+done' </dev/null >/root/deadman.log 2>&1 &
+echo "dead-man switch armed for pod $RUNPOD_POD_ID ($(runpodctl version 2>/dev/null | head -1))"
 nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv,noheader

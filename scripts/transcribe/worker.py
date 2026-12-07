@@ -38,6 +38,8 @@ BATCH_SECONDS = float(os.environ.get("BATCH_SECONDS", 1800))
 PIECE_SECONDS = 300
 CUT_WINDOW_SECONDS = 15
 HEARTBEAT = pathlib.Path("/root/heartbeat")
+DOWNLOAD_TIMEOUT = 120  # seconds without data before a download is abandoned
+MAX_FAILURES = 5
 
 # Same rules as ElevenLabs::TranscriptFormatter, so the player shows
 # segments of the same shape whichever provider made them.
@@ -109,12 +111,14 @@ class Transcriber:
         try:
             return self._generate(audios)
         except torch.cuda.OutOfMemoryError:
-            torch.cuda.empty_cache()
             if len(audios) == 1:
                 raise
-            half = len(audios) // 2
-            log(f"out of memory on {len(audios)} pieces, splitting")
-            return self.pieces(audios[:half]) + self.pieces(audios[half:])
+        # Out of the except block, so the failed attempt's tensors, which its
+        # traceback still references, are freed before the retry.
+        torch.cuda.empty_cache()
+        half = len(audios) // 2
+        log(f"out of memory on {len(audios)} pieces, splitting")
+        return self.pieces(audios[:half]) + self.pieces(audios[half:])
 
     def _generate(self, audios):
         inputs = self.processor.apply_transcription_request(audios, language="ar")
@@ -170,8 +174,10 @@ class Transcriber:
 
 def fetch(job):
     try:
-        audio = load_audio(job["url"], sampling_rate=SAMPLE_RATE)
-        return job["id"], np.asarray(audio, dtype=np.float32), None
+        audio = np.asarray(load_audio(job["url"], sampling_rate=SAMPLE_RATE, timeout=DOWNLOAD_TIMEOUT), dtype=np.float32)
+        if len(audio) < SAMPLE_RATE // 2:
+            return job["id"], None, f"audio too short ({len(audio)} samples)"
+        return job["id"], audio, None
     except Exception as e:  # noqa: BLE001 — any download/decode failure is reported per job
         return job["id"], None, f"{type(e).__name__}: {e}"
 
@@ -204,10 +210,18 @@ def main():
 
     threading.Thread(target=produce, daemon=True).start()
 
+    failures = 0  # files in a row that failed even on their own
     done = False
     while not done:
-        HEARTBEAT.touch()
-        item = ready.get()
+        while True:
+            # The heartbeat says "this worker is alive", even while it waits
+            # for the dev box to send more work.
+            HEARTBEAT.touch()
+            try:
+                item = ready.get(timeout=60)
+                break
+            except queue.Empty:
+                pass
         batch, seconds = [], 0.0
         while item is not None:
             job_id, audio, error = item
@@ -226,11 +240,26 @@ def main():
         if batch:
             started = time.time()
             try:
-                for result in transcriber.batch(batch):
-                    emit(result)
-            except Exception as e:  # noqa: BLE001 — one bad batch must not stop the run
-                for job_id, _ in batch:
-                    emit({"id": job_id, "status": "error", "error": f"{type(e).__name__}: {e}"})
+                results = transcriber.batch(batch)
+            except Exception as e:  # noqa: BLE001 — retried file by file below
+                log(f"batch of {len(batch)} failed ({type(e).__name__}: {e}); retrying one file at a time")
+                results = []
+                for job in batch:
+                    try:
+                        results += transcriber.batch([job])
+                        failures = 0
+                    except Exception as e:  # noqa: BLE001 — reported for this file only
+                        results.append({"id": job[0], "status": "error", "error": f"{type(e).__name__}: {e}"})
+                        failures += 1
+                        if failures >= MAX_FAILURES:
+                            # The GPU is likely broken (a CUDA fault poisons the
+                            # context): stop rather than mark every file as failed.
+                            for result in results:
+                                emit(result)
+                            log(f"{failures} files failed in a row; stopping")
+                            sys.exit(3)
+            for result in results:
+                emit(result)
             log(f"{len(batch)} files, {seconds / 60:.1f} min audio in {time.time() - started:.1f}s")
     log("stdin closed, exiting")
 
