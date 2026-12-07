@@ -10,7 +10,7 @@
             <% if @article.scholar.present? %>
               <div class="flex items-center gap-2 text-base-content/70">
                 <%= icon "user", class: "size-4" %>
-                <span class="font-medium"><%= @article.scholar.name %></span>
+                <span class="font-medium"><%= scholar_name_link(@article.scholar.name, @article.scholar.slug) %></span>
               </div>
             <% end %>
             <% if @article.scholar.present? && @article.published_at.present? %>

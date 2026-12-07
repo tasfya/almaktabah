@@ -21,6 +21,21 @@ RSpec.describe "Typesense domain isolation", :typesense do
     Array(result.facets[field]).to_h { |f| [ f[:value], f[:count] ] }
   end
 
+  describe ScholarCountsService do
+    it "counts each scholar's items per type on the domain only" do
+      on(domain, create(:book, title: "Mine 1", scholar: scholar))
+      on(domain, create(:fatwa, title: "Mine Fatwa", scholar: scholar))
+      on(domain, create(:fatwa, title: "Other Fatwa", scholar: other_scholar))
+      on(other_domain, create(:lecture, title: "Their Lecture", scholar: scholar))
+
+      expect(described_class.for_domain(domain.id)).to eq(
+        scholar.id => { "book" => 1, "fatwa" => 1 },
+        other_scholar.id => { "fatwa" => 1 }
+      )
+      expect(described_class.for_domain(domain.id, scholar_id: other_scholar.id)).to eq(other_scholar.id => { "fatwa" => 1 })
+    end
+  end
+
   describe DomainContentTypesService do
     it "lists only the content types indexed on the domain, with their counts" do
       on(domain, create(:book, title: "Mine 1", scholar: scholar))

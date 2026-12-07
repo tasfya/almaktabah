@@ -26,6 +26,7 @@ Rails.application.routes.draw do
   resources :lectures, only: [ :index ], path: I18n.t("routes.lectures", default: "lectures")
   resources :series, only: [ :index ], path: I18n.t("routes.series", default: "series")
   resources :articles, only: [ :index ], path: I18n.t("routes.articles", default: "articles")
+  get I18n.t("routes.scholars", default: "scholars"), to: "scholars#index", as: :scholars
 
   scope ":scholar_id" do
     resources :books, only: [ :show ], path: I18n.t("routes.books", default: "books")
@@ -138,6 +139,12 @@ Rails.application.routes.draw do
   root "home#index"
 
   get "/podcasts/feed", to: "podcasts#feed", as: "podcast_feed", defaults: { format: "xml" }
+
+  # A scholar's landing page; also the prefix of every item URL. Drawn after
+  # every other one-segment path so it never shadows them.
+  # turbo-rails draws its one-segment *_historical_location routes after these.
+  get ":scholar_id", to: "scholars#show", as: :scholar, format: false,
+    constraints: ->(request) { !request.path.end_with?("_historical_location") }
 
   # Last, so it only catches paths nothing above matched. Active Storage
   # (/rails/) and turbo-rails (/*_historical_location) draw their routes after

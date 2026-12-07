@@ -48,6 +48,13 @@ class ApplicationController < ActionController::Base
     render file: Rails.public_path.join("404.html"), status: :not_found, layout: false, content_type: "text/html"
   end
 
+  # The site's Arabic 404 page, for paths that match nothing on this site.
+  def render_page_not_found
+    no_store
+    set_meta_tags(title: t("not_found_page.title"), noindex: true)
+    render "not_found/show", formats: :html, status: :not_found
+  end
+
   # A real 404 (not a redirect to the listing) so search engines drop the URL.
   # Never cached: the record may be published later.
   def render_record_not_found(message, back_path)

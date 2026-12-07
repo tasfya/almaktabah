@@ -1,0 +1,28 @@
+<div class="container mx-auto px-4 max-w-4xl">
+  <article class="bg-base-100 rounded-2xl shadow-xl p-8 lg:p-12">
+    <header class="mb-8">
+      <h1 class="text-3xl lg:text-4xl font-bold leading-tight mb-4"><%= @scholar.name %></h1>
+      <% if @site_domain %>
+        <%= link_to "#{request.protocol}#{@site_domain.host}/", class: "btn btn-primary btn-sm" do %>
+          <%= icon "globe-alt", class: "size-4" %><%= t("scholars.show.visit_site") %>
+        <% end %>
+      <% end %>
+    </header>
+
+    <% if @scholar.bio.present? %>
+      <div class="prose max-w-none mb-10"><%= @scholar.bio %></div>
+    <% end %>
+
+    <h2 class="text-xl font-semibold mb-4"><%= t("scholars.show.content") %></h2>
+    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3" data-scholar-content>
+      <% scholar_content_types(@counts).each do |type, count| %>
+        <li>
+          <%= link_to scholar_listing_path(type, @scholar), class: "flex items-center justify-between rounded-xl border border-base-300 px-4 py-3 hover:border-primary hover:text-primary" do %>
+            <span class="font-medium"><%= t("navigation.#{content_type_nav_key(type)}") %></span>
+            <span class="badge badge-secondary"><%= number_with_delimiter(count) %></span>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  </article>
+</div>

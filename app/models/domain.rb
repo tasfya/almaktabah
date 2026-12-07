@@ -23,6 +23,11 @@ class Domain < ApplicationRecord
   validate :template_name_must_be_valid
   validates :youtube_url, :x_url, format: { with: %r{\Ahttps?://\S+\z}, allow_blank: true }
 
+  # 3ilm.org: the library of many scholars, as opposed to one scholar's site.
+  def hub?
+    name == ILM_NAME
+  end
+
   def site_name
     title.presence || name.presence || host
   end

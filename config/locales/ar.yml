@@ -65,6 +65,8 @@ ar:
     contact_description: "للاستفسارات والتواصل"
     email_label: "البريد الإلكتروني"
     copyright: "جميع الحقوق محفوظة - موقع فضيلة الشيخ"
+    hub_copyright: "جميع الحقوق محفوظة - %{site}"
+    hub_description: "مكتبة تجمع دروس علماء أهل السنة والجماعة ومحاضراتهم وكتبهم وفتاواهم."
   books:
     index:
       title: "الكتب"
@@ -265,6 +267,7 @@ ar:
     mobile_menu: "القائمة الجانبية"
     programs: "البرامج العلمية"
     my_programs: "برامجي"
+    scholars: "العلماء"
   not_found_page:
     title: "الصفحة غير موجودة"
     message: "لم نجد الصفحة التي تبحث عنها. ربما تغيّر رابطها أو حُذفت. ابحث عمّا تريد أو تصفّح أقسام الموقع."
@@ -865,7 +868,13 @@ ar:
     news_not_found: "الخبر غير موجود"
     invalid_resource: "المحتوى غير موجود"
   scholars:
+    index:
+      title: "العلماء"
+      description: "تصفّح دروس كل عالم ومحاضراته وكتبه وفتاواه."
     show:
+      description: "دروس الشيخ %{name} ومحاضراته وكتبه وفتاواه."
+      content: "المحتوى"
+      visit_site: "زيارة موقع الشيخ"
       lessons_count:
         zero: "لا توجد دروس"
         one: "درس واحد"
@@ -884,6 +893,7 @@ ar:
     articles: "المقالات"
     about: "حول"
     contact: "اتصل بنا"
+    scholars: "العلماء"
   datetime:
     distance_in_words:
       half_a_minute: "نصف دقيقة"
@@ -948,3 +958,4 @@ ar:
     lessons: "الدروس"
     programs: "البرامج"
     certificates: "الشهادات"
+    scholars: "العلماء"

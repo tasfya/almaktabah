@@ -8,7 +8,7 @@
                      name_class: "text-2xl" %>
         </div>
         <p class="text-sm text-primary-content">
-          <%= t('sheikh.description') %>
+          <%= @domain&.hub? ? t('footer.hub_description') : t('sheikh.description') %>
         </p>
       </div>
       <% if available_content_types.any? || programs_nav? %>
@@ -19,6 +19,9 @@
             <li><%= link_to t('navigation.home'), root_path, class: "btn hover:underline btn-primary" %></li>
             <% available_content_types.each do |ct| %>
               <li><%= link_to t("navigation.#{content_type_nav_key(ct[:type])}"), content_type_path(ct[:type]), class: "btn hover:underline btn-primary" %></li>
+            <% end %>
+            <% if @domain&.hub? %>
+              <li><%= link_to t("navigation.scholars"), scholars_path, class: "btn hover:underline btn-primary" %></li>
             <% end %>
             <% if programs_nav? %>
               <li><%= link_to t("navigation.programs"), programs_path, class: "btn hover:underline btn-primary" %></li>
@@ -47,7 +50,7 @@
     </div>
   <div class="border-t border-base-300 mt-8 pt-8 text-center">
     <p class="text-sm text-primary-content">
-      &copy; <%= Date.current.year %> <%= t('footer.copyright') %>
+      &copy; <%= Date.current.year %> <%= @domain&.hub? ? t('footer.hub_copyright', site: @domain.site_name) : t('footer.copyright') %>
     </p>
   </div>
 </div>

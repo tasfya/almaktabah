@@ -1,0 +1,26 @@
+<div class="container mx-auto px-4 max-w-6xl">
+  <header class="mb-8">
+    <h1 class="text-3xl font-bold mb-2"><%= t("scholars.index.title") %></h1>
+    <p class="text-base-content/70"><%= t("scholars.index.description") %></p>
+  </header>
+
+  <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" data-scholars>
+    <% @scholars.each do |scholar| %>
+      <li class="card card-border bg-base-100 relative shadow-sm hover:shadow-lg transition-shadow">
+        <div class="card-body">
+          <h2 class="card-title">
+            <%= link_to scholar.name, scholar_home_url(scholar), class: "hover:text-primary stretched-link" %>
+          </h2>
+          <% if (site = scholar.own_site_domain) %>
+            <p class="text-sm text-base-content/70" dir="ltr"><%= site.host %></p>
+          <% end %>
+          <ul class="flex flex-wrap gap-2 mt-2">
+            <% scholar_content_types(@counts.fetch(scholar.id, {})).each do |type, count| %>
+              <li class="badge badge-outline"><%= t("navigation.#{content_type_nav_key(type)}") %>: <%= number_with_delimiter(count) %></li>
+            <% end %>
+          </ul>
+        </div>
+      </li>
+    <% end %>
+  </ul>
+</div>
