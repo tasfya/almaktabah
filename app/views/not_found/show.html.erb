@@ -1,0 +1,19 @@
+<div class="container mx-auto px-4 py-16 max-w-2xl text-center">
+  <h1 class="text-2xl font-bold mb-4"><%= t("not_found_page.title") %></h1>
+  <p class="mb-8 text-base-content/80"><%= t("not_found_page.message") %></p>
+
+  <%= form_with url: root_path, method: :get, class: "flex items-center gap-2 mb-10", html: { role: "search" } do %>
+    <input type="search" name="q" placeholder="<%= t("forms.search_placeholder") %>" aria-label="<%= t("navigation.search") %>" class="input input-bordered flex-1" />
+    <button type="submit" class="btn btn-primary"><%= t("navigation.search") %></button>
+  <% end %>
+
+  <nav aria-label="<%= t("not_found_page.sections") %>">
+    <h2 class="text-lg font-semibold mb-4"><%= t("not_found_page.sections") %></h2>
+    <ul class="flex flex-wrap justify-center gap-2">
+      <li><%= link_to t("navigation.home"), root_path, class: "btn btn-outline btn-sm" %></li>
+      <% available_content_types.each do |ct| %>
+        <li><%= link_to t("navigation.#{content_type_nav_key(ct[:type])}"), content_type_path(ct[:type]), class: "btn btn-outline btn-sm" %></li>
+      <% end %>
+    </ul>
+  </nav>
+</div>
