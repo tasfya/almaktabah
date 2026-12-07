@@ -1,0 +1,93 @@
+# Text definitions for the التفسير وعلوم القرآن program in t.me/tafser7.
+# The channel has run the program four times. The newest cycle (1446–1447,
+# messages 2095–2767: matn of فضائل القرآن and its first two lessons, the
+# schedule PDF 2102 and «آلية» post 2104, up to the certificate announcement)
+# is complete; 2768 onwards announce other programs. The previous cycle starts
+# at the «آلية» post 1396.
+# `caption` is a regex matched against channel captions and PDF names;
+# `schedule` is matched against schedule PDF rows after TelegramImport::ArabicFold.
+source: t.me/tafser7
+scholar_id: 4
+cycle_start_message_id: 2095
+cycle_end_message_id: 2767
+previous_cycle_start_message_id: 1396
+schedule_start_year: 2024
+# Captions mix «( 4 )» and «(4)», even within one text.
+tight_lesson_numbers: true
+# Lessons of من هدايات سورة الفاتحة and دروس وفوائد من آية الكرسي are captioned
+# with the text's name, not «شرح».
+lesson_caption: \A(شرح|من هدايات سورة الفاتحة|دروس وفوائد من آية الكرسي)
+# The channel never posted the schedule's 4th exam (القواعد الحسان 18–31) nor
+# its 5th (من هدايات سورة الفاتحة).
+missing_exam_posts: [4, 5]
+# 2169 (transcript of أصول وكليات 1–3) is superseded by 2182 (1–7), and 2385
+# reposts 2359 (transcript of آية الكرسي 1–14, same file).
+skip_messages: [2169, 2385]
+# The MP3 of فضائل القرآن 10 (2128) was posted just before its caption (2129).
+lesson_overrides:
+  2129: { audio_message_id: 2128 }
+# 2303 has no caption; its file name gives «… 30 31».
+title_overrides:
+  2303: تفريغ شرح القواعد الحسان المتعلقة بتفسير القرآن 30 - 31
+program:
+  title: برنامج التفسير وعلوم القرآن
+  description: |-
+    برنامج علمي في التفسير وعلوم القرآن، يدرس فيه الطالب: فضائل القرآن، وذخيرة الإخوان في اختصار الاستغناء بالقرآن في تحصيل العلم والإيمان، وأصول وكليات من أصول التفسير وكلياته، والقواعد الحسان المتعلقة بتفسير القرآن، ومن هدايات سورة الفاتحة، ودروس وفوائد من آية الكرسي، وتفسير آيات من القرآن الكريم، من خلال شروح الشيخ عبد الرزاق بن عبد المحسن البدر.
+  cohort_key: "1448"
+  cohort_name: ١٤٤٨
+  time_zone: Asia/Riyadh
+texts:
+  - key: fadail
+    title: فضائل القرآن
+    caption: فضائل القرآن
+    schedule: فضائل القرآن
+    expected_lessons: 11
+    matn_author_id: 255
+    series_title: شرح فضائل القرآن — برنامج التفسير وعلوم القرآن
+  # Ibn Rajab's «الاستغناء بالقرآن» as abridged by محمد بن عمر بحرق الحضرمي.
+  - key: dhakhira
+    title: ذخيرة الإخوان في اختصار الاستغناء بالقرآن في تحصيل العلم والإيمان
+    caption: ذخيرة
+    schedule: ذخيرة
+    expected_lessons: 6
+    matn_author_name: محمد بن عمر بحرق الحضرمي
+    series_title: شرح ذخيرة الإخوان في اختصار الاستغناء بالقرآن — برنامج التفسير وعلوم القرآن
+  - key: usul
+    title: أصول وكليات من أصول التفسير وكلياته
+    caption: أصول وكليات
+    schedule: أصول وكليات
+    expected_lessons: 10
+    matn_author_id: 117
+    series_title: شرح أصول وكليات من أصول التفسير وكلياته — برنامج التفسير وعلوم القرآن
+  - key: qawaid
+    title: القواعد الحسان المتعلقة بتفسير القرآن
+    caption: القواعد الحسان
+    schedule: القواعد الحسان
+    expected_lessons: 31
+    matn_author_id: 117
+    series_title: شرح القواعد الحسان المتعلقة بتفسير القرآن — برنامج التفسير وعلوم القرآن
+  # The matn is the Shaykh's own book (2304, captioned with its title only;
+  # 2339 reposts the same file).
+  - key: fatiha
+    title: من هدايات سورة الفاتحة
+    caption: سورة الفاتحة
+    schedule: سورة الفاتحة
+    expected_lessons: 12
+    matn_message_id: 2304
+    matn_author_id: 4
+    series_title: من هدايات سورة الفاتحة — برنامج التفسير وعلوم القرآن
+  # No matn PDF in any cycle: the lessons comment on the verse itself.
+  - key: kursi
+    title: دروس وفوائد من آية الكرسي
+    caption: آية الكرسي
+    schedule: آية الكرسي
+    expected_lessons: 27
+    matn: false
+    series_title: دروس وفوائد من آية الكرسي — برنامج التفسير وعلوم القرآن
+  - key: ayat
+    title: تفسير آيات من القرآن الكريم
+    caption: تفسير آيات
+    schedule: تفسير آيات
+    expected_lessons: 101
+    matn_author_id: 255
+    series_title: شرح تفسير آيات من القرآن الكريم — برنامج التفسير وعلوم القرآن

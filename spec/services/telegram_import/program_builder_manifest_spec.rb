@@ -245,3 +245,26 @@ RSpec.describe TelegramImport::ProgramBuilder, "with the committed الآداب 
     expect(program.exams.order(:id).first.title).to include("حسن الخلق", "عنوان الحكم", "الإلبيري")
   end
 end
+
+RSpec.describe TelegramImport::ProgramBuilder, "with the committed التفسير وعلوم القرآن manifest" do
+  include_context "a committed manifest built into a program", "data/imports/tafser7/manifest.json"
+
+  it "creates 198 lessons, 6 matn, 42 hidden transcripts and 12 exams, one slot per item" do
+    report = build
+
+    expect(report.created).to eq("Program" => 1, "Cohort" => 1, "Exam" => 12, "ProgramItem" => 258, "CohortSlot" => 258)
+    expect(program.program_items.group(:kind).count).to eq("lesson" => 198, "book" => 48, "exam" => 12)
+    expect(program.program_items.where(hidden: true).count).to eq(42)
+  end
+
+  it "places each exam right after the last lesson it covers" do
+    build
+
+    items = program.program_items.to_a
+    after = items.each_with_index.select { |item, _| item.exam? }.map do |_, index|
+      items[0...index].reverse.find(&:lesson?).then { lesson_keys[_1.lesson_id] }
+    end
+    expect(after).to eq([ "fadail 11", "usul 10", "qawaid 17", "qawaid 31", "fatiha 12", "kursi 14", "kursi 27",
+                          "ayat 20", "ayat 40", "ayat 60", "ayat 80", "ayat 101" ])
+  end
+end
