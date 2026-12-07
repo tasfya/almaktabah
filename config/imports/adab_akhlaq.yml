@@ -1,6 +1,6 @@
 # Text definitions for the الآداب والأخلاق program in t.me/adab_akhlaq.
 # The channel re-broadcasts the program yearly. The newest cycle is 1446–1447:
-# it opens at 2102 (the حسن الخلق matn and lesson, posted before the schedule
+# it opens at 2102 (the حسن الخلق matn PDFs and lesson 2104, posted before the schedule
 # 2111 and the «آلية» post 2113) and ends with the certificate announcement 2779.
 # The cycle before it starts at the 1444 welcome post 1402.
 # `caption` is a regex matched against channel captions and PDF names;
