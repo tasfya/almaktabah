@@ -147,6 +147,18 @@ RSpec.describe "Series", type: :request do
       expect(html.at_css("nav[aria-label='Pagination'] [aria-current='page']")&.text&.strip).to eq("2")
     end
 
+    it "shows the page number out of the number of pages" do
+      get series_path(scholar, published_series, page: 2)
+
+      expect(response.body).to include(I18n.t("common.pagination_page_of", page: 2, pages: 3))
+    end
+
+    it "numbers the lessons from the start of the series" do
+      get series_path(scholar, published_series, page: 2)
+
+      expect(html.css("div.p-4 span.w-8").map { |span| span.text.strip }).to eq(%w[4 5 6])
+    end
+
     it "gives later pages their own canonical URL and title" do
       get series_path(scholar, published_series, page: 2)
 

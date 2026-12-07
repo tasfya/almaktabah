@@ -295,6 +295,7 @@ ar:
     library_audio: "المكتبة الصوتية للشيخ"
     direct_contact: "للتواصل المباشر مع الشيخ"
     pagination_showing: "عرض %{from}-%{to} من %{count} نتيجة"
+    pagination_page_of: "الصفحة %{page} من %{pages}"
     copy_success: "تم نسخ الرابط بنجاح!"
     copy_error: "خطأ في نسخ الرابط: "
     share: "مشاركة"
