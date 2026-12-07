@@ -40,4 +40,14 @@ namespace :lessons do
     end
     puts "#{lessons.size} lessons#{' (dry run: nothing written)' if dry_run}"
   end
+
+  desc "Move lessons filed under the wrong scholar into their scholar's series, from a reviewed CSV " \
+       "(data/fixes/843_reattribution.csv). SERIES=1,2 limits it to those source series. Dry run (rolled back) unless DRY_RUN=0."
+  task :reattribute, [ :csv_path ] => :environment do |_, args|
+    path = args[:csv_path].presence || abort("usage: bin/rails 'lessons:reattribute[data/fixes/843_reattribution.csv]'")
+    series_ids = ENV["SERIES"].presence&.split(",")
+    Lessons::Reattribution.new(path, dry_run: ENV.fetch("DRY_RUN", "1") != "0", series_ids: series_ids).call
+  rescue Lessons::Reattribution::Invalid, ActiveRecord::ActiveRecordError => e
+    abort "refused, nothing written:\n#{e.message}"
+  end
 end
