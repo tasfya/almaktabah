@@ -16,6 +16,7 @@ import json
 import os
 import pathlib
 import queue
+import subprocess
 import sys
 import threading
 import time
@@ -24,7 +25,6 @@ from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 import torch
 from transformers import AutoModelForSpeechSeq2Seq, AutoProcessor
-from transformers.audio_utils import load_audio
 
 MODEL_ID = "CohereLabs/cohere-transcribe-2.0"
 MODEL_REVISION = os.environ["MODEL_REVISION"]
@@ -39,6 +39,7 @@ PIECE_SECONDS = 300
 CUT_WINDOW_SECONDS = 15
 HEARTBEAT = pathlib.Path("/root/heartbeat")
 DOWNLOAD_TIMEOUT = 120  # seconds without data before a download is abandoned
+DECODE_TIMEOUT = 1800
 MAX_FAILURES = 5
 
 # Same rules as ElevenLabs::TranscriptFormatter, so the player shows
@@ -172,9 +173,40 @@ class Transcriber:
         return results
 
 
+def rms(x):
+    return float(np.sqrt(np.mean(np.square(x, dtype=np.float64)))) if len(x) else 0.0
+
+
+def mono(stereo):
+    """Mixes two channels down, unless they cancel each other out.
+
+    Some old recordings have one channel phase-inverted: each side is loud,
+    but their sum is near silence, and the model then hears no speech at all.
+    """
+    left, right = stereo[:, 0], stereo[:, 1]
+    mix = (left + right) / 2
+    loudest = max(rms(left), rms(right))
+    if loudest and rms(mix) < 0.5 * loudest:
+        return left if rms(left) >= rms(right) else right
+    return mix
+
+
+def decode(url):
+    # Two channels, so mono() can see a phase-inverted pair; ffmpeg turns a
+    # mono file into two identical ones.
+    done = subprocess.run(
+        ["ffmpeg", "-nostdin", "-v", "error", "-rw_timeout", str(DOWNLOAD_TIMEOUT * 1_000_000), "-i", url,
+         "-f", "f32le", "-ac", "2", "-ar", str(SAMPLE_RATE), "-"],
+        capture_output=True, timeout=DECODE_TIMEOUT,
+    )
+    if done.returncode:
+        raise RuntimeError(f"ffmpeg: {done.stderr.decode(errors='replace').strip()[-300:]}")
+    return mono(np.frombuffer(done.stdout, dtype=np.float32).reshape(-1, 2))
+
+
 def fetch(job):
     try:
-        audio = np.asarray(load_audio(job["url"], sampling_rate=SAMPLE_RATE, timeout=DOWNLOAD_TIMEOUT), dtype=np.float32)
+        audio = decode(job["url"])
         if len(audio) < SAMPLE_RATE // 2:
             return job["id"], None, f"audio too short ({len(audio)} samples)"
         return job["id"], audio, None

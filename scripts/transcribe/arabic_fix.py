@@ -23,8 +23,9 @@ MIN_LENGTH = 2
 HAMZA_ALEFS = "أإآ"
 # Bare spellings that are words in their own right: فان (perishing), the
 # imperatives اعلم / اخرج / انزل (hamzat al-wasl), اما (also إما), and ال
-# (a split-off article far more often than آل).
-AMBIGUOUS = {"ال", "فان", "اعلم", "اخرج", "انزل", "اما"}
+# (a split-off article far more often than آل), امنا (أمنا, آمنا), انس (أنس,
+# إنس) and ات (a fragment, or the imperative ائت).
+AMBIGUOUS = {"ال", "ات", "فان", "اعلم", "اخرج", "انزل", "اما", "امنا", "انس"}
 # What may come before a word's own first letter.
 PREFIXES = {"", "و", "ف", "ب", "ك", "ل", "ال", "وال", "فال", "بال", "كال", "لل", "وب", "فب", "ول", "فل"}
 
@@ -56,9 +57,11 @@ def build(counts):
         best, n = max(spellings.items(), key=lambda item: item[1])
         if n < MIN_COUNT or n / total < MIN_SHARE:
             continue
-        for word in spellings:
-            if word not in AMBIGUOUS and repairs(word, best):
-                table[word] = best
+        # The bare spelling the model would write, whether or not the site
+        # ever wrote it: the hamza alef at the word's start made plain.
+        bare = next((best[:i] + "ا" + best[i + 1:] for i, c in enumerate(best) if c in HAMZA_ALEFS), None)
+        if bare and bare not in AMBIGUOUS and repairs(bare, best):
+            table[bare] = best
     return table
 
 

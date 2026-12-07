@@ -63,6 +63,13 @@ To rebuild the table, export a word list ("word<TAB>count", every Arabic word
 of the rich texts and ElevenLabs transcripts, tashkeel removed, count ≥ 3)
 from production and run `build_fixes.py <list>`.
 
+## Audio
+
+The worker decodes every file to two channels and mixes them itself: some old
+recordings have one channel phase-inverted, so the usual mono mix cancels the
+voice and the model hears nothing (it returns an empty transcript). When the
+mix is much quieter than the louder channel, that channel is used alone.
+
 ## Safety
 
 - The API token never leaves the dev box: the pod only sees public audio URLs.
