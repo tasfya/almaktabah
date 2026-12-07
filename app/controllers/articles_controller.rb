@@ -48,6 +48,6 @@ class ArticlesController < ApplicationController
       redirect_to article_path(@scholar, @article), status: :moved_permanently
     end
   rescue ActiveRecord::RecordNotFound
-    render_record_not_found(t("messages.article_not_found"), articles_path)
+    redirect_to_serving_site(@scholar&.articles) || render_record_not_found(t("messages.article_not_found"), articles_path)
   end
 end

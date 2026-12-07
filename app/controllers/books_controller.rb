@@ -63,6 +63,6 @@ class BooksController < ApplicationController
       redirect_to book_path(@scholar, @book), status: :moved_permanently
     end
   rescue ActiveRecord::RecordNotFound
-    render_record_not_found(t("messages.book_not_found"), books_path)
+    redirect_to_serving_site(@scholar&.books) || render_record_not_found(t("messages.book_not_found"), books_path)
   end
 end
