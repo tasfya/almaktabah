@@ -50,6 +50,24 @@
               <%= icon "share", class: "size-4" %>
             </button>
           </div>
+          <% if @previous_lesson || @next_lesson %>
+            <nav class="flex items-center justify-between gap-2 mt-4" aria-label="<%= t(".series_navigation") %>">
+              <% if @previous_lesson %>
+                <%= link_to series_lesson_path(@scholar, @series, @previous_lesson), rel: "prev", class: "btn btn-ghost btn-sm min-h-11", data: { series_nav: "previous" } do %>
+                  <%= icon "chevron-right", class: "size-4" %>
+                  <%= t(".previous_lesson") %>
+                <% end %>
+              <% else %>
+                <span></span>
+              <% end %>
+              <% if @next_lesson %>
+                <%= link_to series_lesson_path(@scholar, @series, @next_lesson), rel: "next", class: "btn btn-ghost btn-sm min-h-11", data: { series_nav: "next" } do %>
+                  <%= t(".next_lesson") %>
+                  <%= icon "chevron-left", class: "size-4" %>
+                <% end %>
+              <% end %>
+            </nav>
+          <% end %>
         </div>
 
         <% if @lesson.description.present? %>
@@ -69,27 +87,31 @@
         <% end %>
 
         <% if @lesson.transcription_json.present? %>
-          <section class="mb-10">
-            <div class="collapse collapse-arrow collapse-open bg-base-200 rounded-xl">
-              <input type="checkbox" checked />
-              <div class="collapse-title text-xl font-bold flex items-center gap-3">
-                <%= icon "document-text", class: "size-5" %>
-                <%= t('lectures.show.transcription') %>
+          <section class="mb-10" data-controller="expandable"
+                   data-expandable-collapsed-class="max-h-48 overflow-hidden"
+                   data-expandable-more-label-value="<%= t(".show_more") %>"
+                   data-expandable-less-label-value="<%= t(".show_less") %>">
+            <h2 class="text-xl font-bold flex items-center gap-3 mb-2">
+              <%= icon "document-text", class: "size-5" %>
+              <%= t('lectures.show.transcription') %>
+            </h2>
+            <p class="text-sm text-base-content/60 italic mb-4">
+              <%= t('common.ai_transcript_disclaimer') %>
+            </p>
+            <% begin %>
+              <% paragraphs = transcript_paragraphs(JSON.parse(@lesson.transcription_json)) %>
+              <div id="lesson_transcript" class="bg-base-200 rounded-xl p-4 sm:p-6 leading-relaxed space-y-4 max-h-48 overflow-hidden" data-expandable-target="content">
+                <% paragraphs.each do |paragraph| %>
+                  <p><%= paragraph %></p>
+                <% end %>
               </div>
-              <div class="collapse-content">
-                <p class="text-sm text-base-content/60 italic mb-4">
-                  <%= t('common.ai_transcript_disclaimer') %>
-                </p>
-                <div class="bg-base-100 rounded-lg p-6">
-                  <% begin %>
-                    <% transcription = JSON.parse(@lesson.transcription_json) %>
-                    <p class="whitespace-pre-wrap leading-relaxed"><%= transcription['text'] %></p>
-                  <% rescue JSON::ParserError %>
-                    <p class="text-error"><%= t('common.transcription_parse_error') %></p>
-                  <% end %>
-                </div>
-              </div>
-            </div>
+              <button type="button" class="btn btn-ghost btn-sm mt-2" aria-expanded="false" aria-controls="lesson_transcript"
+                      data-expandable-target="button" data-action="expandable#toggle">
+                <span data-expandable-target="label"><%= t(".show_more") %></span>
+              </button>
+            <% rescue JSON::ParserError %>
+              <p class="text-error"><%= t('common.transcription_parse_error') %></p>
+            <% end %>
           </section>
         <% end %>
 
@@ -98,8 +120,7 @@
             <h2 class="text-2xl font-bold mb-6"><%= t('common.related_content') %></h2>
             <div class="bg-base-200 rounded-xl overflow-hidden divide-y divide-base-300">
               <% @series_lessons.each_with_index do |lesson, idx| %>
-                <% next if lesson == @lesson %>
-                <%= render "shared/playlist_card", resource: lesson, linkable: true, index: @lessons_pagy.offset + idx %>
+                <%= render "shared/playlist_card", resource: lesson, linkable: true, index: @lessons_pagy.offset + idx, current: lesson == @lesson %>
               <% end %>
             </div>
             <%= render "shared/pagination", pagy: @lessons_pagy, page_url: ->(page) { series_page_path(@scholar, @series, page) } %>

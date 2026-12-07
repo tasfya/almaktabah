@@ -98,6 +98,13 @@ ar:
       no_articles: "لا توجد مقالات متاحة حالياً"
     show:
       share_article: "شارك المقال"
+  lessons:
+    show:
+      previous_lesson: "الدرس السابق"
+      next_lesson: "الدرس التالي"
+      series_navigation: "التنقل بين دروس السلسلة"
+      show_more: "عرض المزيد"
+      show_less: "عرض أقل"
   lectures:
     index:
       title: "الخطب والمحاضرات والفوائد"

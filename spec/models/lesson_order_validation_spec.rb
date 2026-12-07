@@ -65,4 +65,24 @@ RSpec.describe Lesson, "titles and positions" do
       expect(series.lessons.listed_before(missing).count).to eq(3)
     end
   end
+
+  describe "#previous_in_series and #next_in_series" do
+    let(:domain) { create(:domain) }
+
+    def listed(**attrs)
+      create(:lesson, series: series, **attrs).tap { |l| l.update!(domains: [ domain ]) }
+    end
+
+    it "follows the series order across ties and missing positions, and skips unlisted lessons" do
+      first = listed(position: 2)
+      tie = listed(position: 5).tap { _1.update_column(:position, 2) }
+      missing = listed.tap { _1.update_column(:position, nil) }
+      start = listed(position: 1)
+      create(:lesson, series: series, position: 3)
+      listed(position: 4, published: false)
+
+      expect([ start, first, tie, missing ].map { _1.previous_in_series(domain.id) }).to eq([ nil, start, first, tie ])
+      expect([ start, first, tie, missing ].map { _1.next_in_series(domain.id) }).to eq([ first, tie, missing, nil ])
+    end
+  end
 end

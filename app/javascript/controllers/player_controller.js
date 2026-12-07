@@ -5,7 +5,8 @@ export default class extends ApplicationController {
     title: String,
     artist: String,
     artwork: String,
-    domain: String
+    domain: String,
+    nextUrl: String
   }
 
   connect() {
@@ -51,6 +52,13 @@ export default class extends ApplicationController {
         console.warn("Playback failed:", error)
       })
     }
+  }
+
+  async playNext() {
+    if (!this.nextUrlValue) return
+
+    const response = await fetch(this.nextUrlValue, { headers: { Accept: "text/vnd.turbo-stream.html" } })
+    if (response.ok) Turbo.renderStreamMessage(await response.text())
   }
 
   toggle() {

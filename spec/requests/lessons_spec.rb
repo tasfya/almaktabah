@@ -38,19 +38,19 @@ RSpec.describe "Lessons", type: :request do
         expect(response.body).to include(ERB::Util.html_escape(published_lesson.title))
       end
 
-      it "lists related lessons from the same series" do
+      it "lists the lessons of the same series, the current one included" do
         get series_lesson_path(scholar, series, published_lesson)
         expect(related_lesson_links).to include(series_lesson_path(scholar, series, other_lesson))
-        expect(related_lesson_links).not_to include(series_lesson_path(scholar, series, published_lesson))
+        expect(related_lesson_links).to include(series_lesson_path(scholar, series, published_lesson))
       end
 
-      it "lists every other published lesson in the series" do
+      it "lists every published lesson in the series" do
         more_lessons = create_list(:lesson, 6, series: series, published: true, published_at: 1.day.ago) do |l|
           create(:domain_assignment, domain: domain, assignable: l)
         end
 
         get series_lesson_path(scholar, series, published_lesson)
-        expected = [ other_lesson, *more_lessons ].map { |l| series_lesson_path(scholar, series, l) }
+        expected = [ published_lesson, other_lesson, *more_lessons ].map { |l| series_lesson_path(scholar, series, l) }
         expect(related_lesson_links).to match_array(expected)
       end
 
