@@ -106,7 +106,7 @@ RSpec.describe TelegramImport::ManifestBuilder do
     let(:export) { JSON.parse(file_fixture("telegram_import/export_sample.json").read) }
     let(:config) { YAML.load_file(file_fixture("telegram_import/config.yml")) }
     let(:export_path) { Rails.root.join("tmp/telegram_import_export_#{Process.pid}.json").to_s }
-    let(:config_path) { Rails.root.join("tmp/telegram_import_config_#{Process.pid}.yml").to_s }
+    let(:config_path) { Rails.root.join("tmp/telegram_import_config_#{Process.pid}_#{SecureRandom.hex(4)}.yml").to_s }
     let(:manifest) do
       File.write(export_path, JSON.dump(export))
       File.write(config_path, config.to_yaml)
@@ -204,7 +204,7 @@ RSpec.describe TelegramImport::ManifestBuilder do
     let(:config_path) do
       config = YAML.load_file(file_fixture("telegram_import/config.yml"))
       config["texts"][1]["expected_lessons"] = 5
-      Rails.root.join("tmp/telegram_import_config_#{Process.pid}.yml").tap { File.write(_1, config.to_yaml) }.to_s
+      Rails.root.join("tmp/telegram_import_config_#{Process.pid}_#{SecureRandom.hex(4)}.yml").tap { File.write(_1, config.to_yaml) }.to_s
     end
 
     after { FileUtils.rm_f(config_path) }
