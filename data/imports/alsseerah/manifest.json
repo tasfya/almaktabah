@@ -1,0 +1,1871 @@
+{
+  "source": "t.me/alsseerah",
+  "scholar_id": 4,
+  "matn_author_name": null,
+  "program": {
+    "title": "برنامج السيرة النبوية",
+    "description": "برنامج علمي في السيرة النبوية، يدرس فيه الطالب: الأرجوزة الميئية في ذكر حال أشرف البرية، والفصول في سيرة الرسول ﷺ، وشمائل النبي ﷺ، من خلال شروح الشيخ عبد الرزاق بن عبد المحسن البدر.",
+    "cohort_key": "1448",
+    "cohort_name": "١٤٤٨",
+    "time_zone": "Asia/Riyadh"
+  },
+  "export_last_message_id": 2737,
+  "texts": [
+    {
+      "key": "urjuza",
+      "title": "الأرجوزة الميئية",
+      "series_title": "شرح الأرجوزة الميئية — برنامج السيرة النبوية",
+      "matn_author_id": 257,
+      "matn": {
+        "message_id": 2277,
+        "file": "متن الأرجوزة الميئية.pdf",
+        "title": "الأرجوزة الميئية في ذكر حال أشرف البرية",
+        "book_id": 117
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 2278,
+          "audio_message_id": 2279,
+          "audio_file": "01.mp3",
+          "video_id": "IiafMtkPcxk",
+          "title": "شرح الأرجوزة الميئية (1)",
+          "posted_on": "2025-06-28"
+        },
+        {
+          "n": 2,
+          "message_id": 2281,
+          "audio_message_id": 2282,
+          "audio_file": "02.mp3",
+          "video_id": "7PUegXRxLQE",
+          "title": "شرح الأرجوزة الميئية (2)",
+          "posted_on": "2025-06-29"
+        },
+        {
+          "n": 3,
+          "message_id": 2284,
+          "audio_message_id": 2285,
+          "audio_file": "03.mp3",
+          "video_id": "NyKgh-3uYNQ",
+          "title": "شرح الأرجوزة الميئية (3)",
+          "posted_on": "2025-06-30"
+        },
+        {
+          "n": 4,
+          "message_id": 2290,
+          "audio_message_id": 2291,
+          "audio_file": "04.mp3",
+          "video_id": "htlaR17O70E",
+          "title": "شرح الأرجوزة الميئية (4)",
+          "posted_on": "2025-07-05"
+        },
+        {
+          "n": 5,
+          "message_id": 2293,
+          "audio_message_id": 2294,
+          "audio_file": "05.mp3",
+          "video_id": "L1rCiV0pWLI",
+          "title": "شرح الأرجوزة الميئية (5)",
+          "posted_on": "2025-07-06"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 2287,
+          "file": "شرح_الأرجوزة_الميئية_في_ذكر_حال_أشرف_البرية.pdf",
+          "title": "تفريغ شرح الأرجوزة الميئية في ذكر حال أشرف البرية",
+          "from": 1,
+          "to": 5,
+          "book_id": 118
+        }
+      ]
+    },
+    {
+      "key": "fusul",
+      "title": "الفصول في سيرة الرسول ﷺ",
+      "series_title": "شرح الفصول في سيرة الرسول ﷺ — برنامج السيرة النبوية",
+      "matn_author_id": 115,
+      "matn": {
+        "message_id": 2299,
+        "file": "الفصول في سيرة الرسول.pdf",
+        "title": "الفصول في سيرة الرسول"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 2300,
+          "audio_message_id": 2301,
+          "audio_file": "01.mp3",
+          "video_id": "F0tPkgLK5ZU",
+          "title": "شرح الفصول في سيرة الرسول ﷺ ١",
+          "posted_on": "2025-07-12"
+        },
+        {
+          "n": 2,
+          "message_id": 2303,
+          "audio_message_id": 2304,
+          "audio_file": "02.mp3",
+          "video_id": "8LX1omu6_vc",
+          "title": "شرح الفصول في سيرة الرسول ﷺ 2",
+          "posted_on": "2025-07-13"
+        },
+        {
+          "n": 3,
+          "message_id": 2306,
+          "audio_message_id": 2307,
+          "audio_file": "03.mp3",
+          "video_id": "TxyVMSu9Aig",
+          "title": "شرح الفصول في سيرة الرسول ﷺ 3",
+          "posted_on": "2025-07-14"
+        },
+        {
+          "n": 4,
+          "message_id": 2310,
+          "audio_message_id": 2311,
+          "audio_file": "04.mp3",
+          "video_id": "GasMuIO8C6I",
+          "title": "شرح الفصول في سيرة الرسول ﷺ 4",
+          "posted_on": "2025-07-19"
+        },
+        {
+          "n": 5,
+          "message_id": 2313,
+          "audio_message_id": 2314,
+          "audio_file": "05.mp3",
+          "video_id": "hHarh3QBc9g",
+          "title": "شرح الفصول في سيرة الرسول ﷺ 5",
+          "posted_on": "2025-07-20"
+        },
+        {
+          "n": 6,
+          "message_id": 2316,
+          "audio_message_id": 2317,
+          "audio_file": "06.mp3",
+          "video_id": "UyLodA2_6pE",
+          "title": "شرح الفصول في سيرة الرسول ﷺ 6",
+          "posted_on": "2025-07-21"
+        },
+        {
+          "n": 7,
+          "message_id": 2323,
+          "audio_message_id": 2324,
+          "audio_file": "07.mp3",
+          "video_id": "FbnkFOxes5o",
+          "title": "شرح كتاب الفصول في سيرة الرسول لابن كثير (7)",
+          "posted_on": "2025-07-26"
+        },
+        {
+          "n": 8,
+          "message_id": 2326,
+          "audio_message_id": 2327,
+          "audio_file": "08.mp3",
+          "video_id": "MxBQ9fx1qZk",
+          "title": "شرح كتاب الفصول في سيرة الرسول لابن كثير (8)",
+          "posted_on": "2025-07-27"
+        },
+        {
+          "n": 9,
+          "message_id": 2329,
+          "audio_message_id": 2330,
+          "audio_file": "09.mp3",
+          "video_id": "W01TmaGh6ZY",
+          "title": "شرح كتاب الفصول في سيرة الرسول لابن كثير (9)",
+          "posted_on": "2025-07-29"
+        },
+        {
+          "n": 10,
+          "message_id": 2333,
+          "audio_message_id": 2334,
+          "audio_file": "10.mp3",
+          "video_id": "C18PG4V6tQk",
+          "title": "شرح كتاب الفصول في سيرة الرسول لابن كثير (10)",
+          "posted_on": "2025-08-02"
+        },
+        {
+          "n": 11,
+          "message_id": 2336,
+          "audio_message_id": 2337,
+          "audio_file": "11.mp3",
+          "video_id": "-AOMrctGamQ",
+          "title": "شرح كتاب الفصول في سيرة الرسول لابن كثير (11)",
+          "posted_on": "2025-08-03"
+        },
+        {
+          "n": 12,
+          "message_id": 2339,
+          "audio_message_id": 2340,
+          "audio_file": "12.mp3",
+          "video_id": "liRFUg69RkQ",
+          "title": "شرح كتاب الفصول في سيرة الرسول لابن كثير (12)",
+          "posted_on": "2025-08-04"
+        },
+        {
+          "n": 13,
+          "message_id": 2344,
+          "audio_message_id": 2345,
+          "audio_file": "13.mp3",
+          "video_id": "iqrbvzOntt0",
+          "title": "شرح كتاب الفصول في سيرة الرسول لابن كثير (13)",
+          "posted_on": "2025-08-09"
+        },
+        {
+          "n": 14,
+          "message_id": 2347,
+          "audio_message_id": 2348,
+          "audio_file": "14.mp3",
+          "video_id": "pV9QSEZAFiY",
+          "title": "شرح كتاب الفصول في سيرة الرسول لابن كثير (14)",
+          "posted_on": "2025-08-10"
+        },
+        {
+          "n": 15,
+          "message_id": 2350,
+          "audio_message_id": 2351,
+          "audio_file": "15.mp3",
+          "video_id": "RlDO8xlFhGo",
+          "title": "شرح كتاب الفصول في سيرة الرسول لابن كثير (15)",
+          "posted_on": "2025-08-11"
+        },
+        {
+          "n": 16,
+          "message_id": 2354,
+          "audio_message_id": 2355,
+          "audio_file": "16.mp3",
+          "video_id": "B6rYRQXN19c",
+          "title": "شرح كتاب الفصول في سيرة الرسول لابن كثير (16)",
+          "posted_on": "2025-08-16"
+        },
+        {
+          "n": 17,
+          "message_id": 2357,
+          "audio_message_id": 2358,
+          "audio_file": "17.mp3",
+          "video_id": "EqUoTrrksyg",
+          "title": "شرح كتاب الفصول في سيرة الرسول لابن كثير (17)",
+          "posted_on": "2025-08-17"
+        },
+        {
+          "n": 18,
+          "message_id": 2360,
+          "audio_message_id": 2361,
+          "audio_file": "18.mp3",
+          "video_id": "6iuOcJ07MhA",
+          "title": "شرح كتاب الفصول في سيرة الرسول لابن كثير (18)",
+          "posted_on": "2025-08-18"
+        },
+        {
+          "n": 19,
+          "message_id": 2364,
+          "audio_message_id": 2365,
+          "audio_file": "19.mp3",
+          "video_id": "WUu4mXfmM-M",
+          "title": "شرح كتاب الفصول في سيرة الرسول لابن كثير (19)",
+          "posted_on": "2025-08-23"
+        },
+        {
+          "n": 20,
+          "message_id": 2367,
+          "audio_message_id": 2368,
+          "audio_file": "20.mp3",
+          "video_id": "VpJOUi16dsk",
+          "title": "شرح كتاب الفصول في سيرة الرسول لابن كثير (20)",
+          "posted_on": "2025-08-24"
+        },
+        {
+          "n": 21,
+          "message_id": 2370,
+          "audio_message_id": 2371,
+          "audio_file": "21.mp3",
+          "video_id": "sMFdOTcvrOc",
+          "title": "شرح كتاب الفصول في سيرة الرسول لابن كثير (21)",
+          "posted_on": "2025-08-25"
+        },
+        {
+          "n": 22,
+          "message_id": 2374,
+          "audio_message_id": 2375,
+          "audio_file": "22.mp3",
+          "video_id": "SMtX3gzVSXM",
+          "title": "شرح كتاب الفصول في سيرة الرسول لابن كثير (22)",
+          "posted_on": "2025-08-30"
+        },
+        {
+          "n": 23,
+          "message_id": 2379,
+          "audio_message_id": 2380,
+          "audio_file": "23.mp3",
+          "video_id": "gyhNqrChy_k",
+          "title": "شرح كتاب الفصول في سيرة الرسول لابن كثير (23)",
+          "posted_on": "2025-08-31"
+        },
+        {
+          "n": 24,
+          "message_id": 2382,
+          "audio_message_id": 2383,
+          "audio_file": "24.mp3",
+          "video_id": "cjAFoM7j7yg",
+          "title": "شرح كتاب الفصول في سيرة الرسول لابن كثير (24)",
+          "posted_on": "2025-09-01"
+        },
+        {
+          "n": 25,
+          "message_id": 2387,
+          "audio_message_id": 2388,
+          "audio_file": "25.mp3",
+          "video_id": "D1YUFj7pUKI",
+          "title": "شرح كتاب الفصول في سيرة الرسول لابن كثير (25)",
+          "posted_on": "2025-09-06"
+        },
+        {
+          "n": 26,
+          "message_id": 2390,
+          "audio_message_id": 2391,
+          "audio_file": "26.mp3",
+          "video_id": "j_s3B09mM8o",
+          "title": "شرح كتاب الفصول في سيرة الرسول لابن كثير (26)",
+          "posted_on": "2025-09-07"
+        },
+        {
+          "n": 27,
+          "message_id": 2393,
+          "audio_message_id": 2394,
+          "audio_file": "27.mp3",
+          "video_id": "Rld0GFGQwpg",
+          "title": "شرح كتاب الفصول في سيرة الرسول لابن كثير (27)",
+          "posted_on": "2025-09-08"
+        },
+        {
+          "n": 28,
+          "message_id": 2397,
+          "audio_message_id": 2398,
+          "audio_file": "28.mp3",
+          "video_id": "2O6XJYcp614",
+          "title": "شرح كتاب الفصول في سيرة الرسول لابن كثير (28)",
+          "posted_on": "2025-09-13"
+        },
+        {
+          "n": 29,
+          "message_id": 2400,
+          "audio_message_id": 2401,
+          "audio_file": "29.mp3",
+          "video_id": "JVY0wgBC3yw",
+          "title": "شرح كتاب الفصول في سيرة الرسول لابن كثير (29)",
+          "posted_on": "2025-09-14"
+        },
+        {
+          "n": 30,
+          "message_id": 2403,
+          "audio_message_id": 2404,
+          "audio_file": "30.mp3",
+          "video_id": "U_0fYmP8s5E",
+          "title": "شرح كتاب الفصول في سيرة الرسول لابن كثير (30)",
+          "posted_on": "2025-09-15"
+        },
+        {
+          "n": 31,
+          "message_id": 2407,
+          "audio_message_id": 2408,
+          "audio_file": "31.mp3",
+          "video_id": "NucAGx-FzO4",
+          "title": "شرح كتاب الفصول في سيرة الرسول لابن كثير (31)",
+          "posted_on": "2025-09-20"
+        },
+        {
+          "n": 32,
+          "message_id": 2410,
+          "audio_message_id": 2411,
+          "audio_file": "32.mp3",
+          "video_id": "Bp8qeub4SF0",
+          "title": "شرح كتاب الفصول في سيرة الرسول لابن كثير (32)",
+          "posted_on": "2025-09-21"
+        },
+        {
+          "n": 33,
+          "message_id": 2413,
+          "audio_message_id": 2414,
+          "audio_file": "33.mp3",
+          "video_id": "p0p2pll9kGg",
+          "title": "شرح كتاب الفصول في سيرة الرسول لابن كثير (33)",
+          "posted_on": "2025-09-22"
+        },
+        {
+          "n": 34,
+          "message_id": 2417,
+          "audio_message_id": 2418,
+          "audio_file": "34.mp3",
+          "video_id": "8IGnqO6pDVA",
+          "title": "شرح كتاب الفصول في سيرة الرسول لابن كثير (34)",
+          "posted_on": "2025-09-27"
+        },
+        {
+          "n": 35,
+          "message_id": 2420,
+          "audio_message_id": 2421,
+          "audio_file": "35.mp3",
+          "video_id": "O8FytFRR58U",
+          "title": "شرح كتاب الفصول في سيرة الرسول لابن كثير (35)",
+          "posted_on": "2025-09-28"
+        },
+        {
+          "n": 36,
+          "message_id": 2423,
+          "audio_message_id": 2424,
+          "audio_file": "36.mp3",
+          "video_id": "kn8BpuyCVT8",
+          "title": "شرح كتاب الفصول في سيرة الرسول لابن كثير (36)",
+          "posted_on": "2025-09-29"
+        },
+        {
+          "n": 37,
+          "message_id": 2428,
+          "audio_message_id": 2429,
+          "audio_file": "37.mp3",
+          "video_id": "3AsMiz_M74c",
+          "title": "شرح كتاب الفصول في سيرة الرسول لابن كثير (37)",
+          "posted_on": "2025-10-04"
+        },
+        {
+          "n": 38,
+          "message_id": 2431,
+          "audio_message_id": 2432,
+          "audio_file": "38.mp3",
+          "video_id": "S_dUGDJYyH0",
+          "title": "شرح كتاب الفصول في سيرة الرسول لابن كثير (38)",
+          "posted_on": "2025-10-05"
+        },
+        {
+          "n": 39,
+          "message_id": 2434,
+          "audio_message_id": 2435,
+          "audio_file": "39.mp3",
+          "video_id": "vbbQTCXNGXI",
+          "title": "شرح كتاب الفصول في سيرة الرسول لابن كثير (39)",
+          "posted_on": "2025-10-06"
+        },
+        {
+          "n": 40,
+          "message_id": 2438,
+          "audio_message_id": 2439,
+          "audio_file": "40.mp3",
+          "video_id": "MAHKa189Mgk",
+          "title": "شرح كتاب الفصول في سيرة الرسول لابن كثير (40)",
+          "posted_on": "2025-10-11"
+        },
+        {
+          "n": 41,
+          "message_id": 2441,
+          "audio_message_id": 2442,
+          "audio_file": "41.mp3",
+          "video_id": "hedxQu6DsTg",
+          "title": "شرح كتاب الفصول في سيرة الرسول لابن كثير (41)",
+          "posted_on": "2025-10-12"
+        },
+        {
+          "n": 42,
+          "message_id": 2444,
+          "audio_message_id": 2445,
+          "audio_file": "42.mp3",
+          "video_id": "_N8JyKdxLpk",
+          "title": "شرح كتاب الفصول في سيرة الرسول لابن كثير (42)",
+          "posted_on": "2025-10-13"
+        },
+        {
+          "n": 43,
+          "message_id": 2448,
+          "audio_message_id": 2449,
+          "audio_file": "43.mp3",
+          "video_id": "6HDOmnuMJIw",
+          "title": "شرح كتاب الفصول في سيرة الرسول لابن كثير (43)",
+          "posted_on": "2025-10-18"
+        },
+        {
+          "n": 44,
+          "message_id": 2451,
+          "audio_message_id": 2452,
+          "audio_file": "44.mp3",
+          "video_id": "sihBV4tWAIU",
+          "title": "شرح كتاب الفصول في سيرة الرسول لابن كثير (44)",
+          "posted_on": "2025-10-19"
+        },
+        {
+          "n": 45,
+          "message_id": 2454,
+          "audio_message_id": 2455,
+          "audio_file": "45.mp3",
+          "video_id": "fnLKTpLBQXs",
+          "title": "شرح كتاب الفصول في سيرة الرسول لابن كثير (45)",
+          "posted_on": "2025-10-20"
+        },
+        {
+          "n": 46,
+          "message_id": 2458,
+          "audio_message_id": 2459,
+          "audio_file": "46.mp3",
+          "video_id": "3UhH0NUYMlA",
+          "title": "شرح كتاب الفصول في سيرة الرسول لابن كثير (46)",
+          "posted_on": "2025-10-25"
+        },
+        {
+          "n": 47,
+          "message_id": 2461,
+          "audio_message_id": 2462,
+          "audio_file": "47.mp3",
+          "video_id": "yz6veSVwXRE",
+          "title": "شرح كتاب الفصول في سيرة الرسول لابن كثير (47)",
+          "posted_on": "2025-10-26"
+        },
+        {
+          "n": 48,
+          "message_id": 2464,
+          "audio_message_id": 2465,
+          "audio_file": "48.mp3",
+          "video_id": "8rf76Wtkr1A",
+          "title": "شرح كتاب الفصول في سيرة الرسول لابن كثير (48)",
+          "posted_on": "2025-10-27"
+        },
+        {
+          "n": 49,
+          "message_id": 2468,
+          "audio_message_id": 2469,
+          "audio_file": "49.mp3",
+          "video_id": "5pNI7aSVqwk",
+          "title": "شرح كتاب الفصول في سيرة الرسول لابن كثير (49)",
+          "posted_on": "2025-11-01"
+        },
+        {
+          "n": 50,
+          "message_id": 2471,
+          "audio_message_id": 2472,
+          "audio_file": "50.mp3",
+          "video_id": "8lhvthirMbs",
+          "title": "شرح كتاب الفصول في سيرة الرسول لابن كثير (50)",
+          "posted_on": "2025-11-02"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 2309,
+          "file": "تفريغ_شرح_الفصول_في_سيرة_الرسول_1_إلى_3.pdf",
+          "title": "تفريغ شرح الفصول في سيرة الرسول 1 إلى 3",
+          "from": 1,
+          "to": 3
+        },
+        {
+          "message_id": 2319,
+          "file": "_تفريغ_شرح_الفصول_في_سيرة_الرسول_4_إلى_6.pdf",
+          "title": "تفريغ شرح الفصول في سيرة الرسول 4 إلى 6",
+          "from": 4,
+          "to": 6
+        },
+        {
+          "message_id": 2332,
+          "file": "_تفريغ_شرح_الفصول_في_سيرة_الرسول_7_إلى_9.pdf",
+          "title": "تفريغ شرح الفصول في سيرة الرسول 7 إلى 9",
+          "from": 7,
+          "to": 9
+        },
+        {
+          "message_id": 2342,
+          "file": "_تفريغ_شرح_الفصول_في_سيرة_الرسول_10_إلى_12.pdf",
+          "title": "تفريغ شرح الفصول في سيرة الرسول 10 إلى 12",
+          "from": 10,
+          "to": 12
+        },
+        {
+          "message_id": 2353,
+          "file": "_تفريغ_شرح_الفصول_في_سيرة_الرسول_13_إلى_15.pdf",
+          "title": "تفريغ شرح الفصول في سيرة الرسول 13 إلى 15",
+          "from": 13,
+          "to": 15
+        },
+        {
+          "message_id": 2363,
+          "file": "_تفريغ_شرح_الفصول_في_سيرة_الرسول_16_إلى_18.pdf",
+          "title": "تفريغ شرح الفصول في سيرة الرسول 16 إلى 18",
+          "from": 16,
+          "to": 18
+        },
+        {
+          "message_id": 2373,
+          "file": "_تفريغ_شرح_الفصول_في_سيرة_الرسول_19_إلى_21.pdf",
+          "title": "تفريغ شرح الفصول في سيرة الرسول 19 إلى 21",
+          "from": 19,
+          "to": 21
+        },
+        {
+          "message_id": 2385,
+          "file": "_تفريغ_شرح_الفصول_في_سيرة_الرسول_22_إلى_24.pdf",
+          "title": "تفريغ شرح الفصول في سيرة الرسول 22 إلى 24",
+          "from": 22,
+          "to": 24
+        },
+        {
+          "message_id": 2396,
+          "file": "_تفريغ_شرح_الفصول_في_سيرة_الرسول_25_إلى_27.pdf",
+          "title": "تفريغ شرح الفصول في سيرة الرسول 25 إلى 27",
+          "from": 25,
+          "to": 27
+        },
+        {
+          "message_id": 2406,
+          "file": "_تفريغ_شرح_الفصول_في_سيرة_الرسول_28_إلى_30.pdf",
+          "title": "تفريغ شرح الفصول في سيرة الرسول 28 إلى 30",
+          "from": 28,
+          "to": 30
+        },
+        {
+          "message_id": 2416,
+          "file": "_تفريغ_شرح_الفصول_في_سيرة_الرسول_31_إلى_33.pdf",
+          "title": "تفريغ شرح الفصول في سيرة الرسول 31 إلى 33",
+          "from": 31,
+          "to": 33
+        },
+        {
+          "message_id": 2426,
+          "file": "_تفريغ_شرح_الفصول_في_سيرة_الرسول_34_إلى_36.pdf",
+          "title": "تفريغ شرح الفصول في سيرة الرسول 34 إلى 36",
+          "from": 34,
+          "to": 36
+        },
+        {
+          "message_id": 2437,
+          "file": "_تفريغ_شرح_الفصول_في_سيرة_الرسول_37_إلى_39.pdf",
+          "title": "تفريغ شرح الفصول في سيرة الرسول 37 إلى 39",
+          "from": 37,
+          "to": 39
+        },
+        {
+          "message_id": 2447,
+          "file": "_تفريغ_شرح_الفصول_في_سيرة_الرسول_40_إلى_42.pdf",
+          "title": "تفريغ شرح الفصول في سيرة الرسول 40 إلى 42",
+          "from": 40,
+          "to": 42
+        },
+        {
+          "message_id": 2457,
+          "file": "_تفريغ_شرح_الفصول_في_سيرة_الرسول_43_إلى_45.pdf",
+          "title": "تفريغ شرح الفصول في سيرة الرسول 43 إلى 45",
+          "from": 43,
+          "to": 45
+        },
+        {
+          "message_id": 2467,
+          "file": "_تفريغ_شرح_الفصول_في_سيرة_الرسول_46_إلى_48.pdf",
+          "title": "تفريغ شرح الفصول في سيرة الرسول 46 إلى 48",
+          "from": 46,
+          "to": 48
+        },
+        {
+          "message_id": 2475,
+          "file": "_تفريغ_شرح_الفصول_في_سيرة_الرسول_49_إلى_50.pdf",
+          "title": "تفريغ شرح الفصول في سيرة الرسول 49 إلى 50",
+          "from": 49,
+          "to": 50
+        }
+      ]
+    },
+    {
+      "key": "shamail",
+      "title": "شمائل النبي ﷺ",
+      "series_title": "شرح شمائل النبي ﷺ — برنامج السيرة النبوية",
+      "matn_author_name": "محمد بن عيسى الترمذي",
+      "matn": {
+        "message_id": 2476,
+        "file": "متن شمائل النبي للترمذي.pdf",
+        "title": "متن شمائل النبي للترمذي"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 2477,
+          "audio_message_id": 2478,
+          "audio_file": "01.mp3",
+          "video_id": "Cqq_2fUgx2o",
+          "title": "شرح شمائل النبي ﷺ (1)",
+          "posted_on": "2025-11-03"
+        },
+        {
+          "n": 2,
+          "message_id": 2483,
+          "audio_message_id": 2484,
+          "audio_file": "02.mp3",
+          "video_id": "suZdrWtuF6k",
+          "title": "شرح شمائل النبي ﷺ (2)",
+          "posted_on": "2025-11-08"
+        },
+        {
+          "n": 3,
+          "message_id": 2486,
+          "audio_message_id": 2487,
+          "audio_file": "03.mp3",
+          "video_id": "FW8HdlDv8kE",
+          "title": "شرح شمائل النبي ﷺ (3)",
+          "posted_on": "2025-11-09"
+        },
+        {
+          "n": 4,
+          "message_id": 2492,
+          "audio_message_id": 2493,
+          "audio_file": "04.mp3",
+          "video_id": "3oEU-1hzb_o",
+          "title": "شرح شمائل النبي ﷺ (4)",
+          "posted_on": "2025-11-10"
+        },
+        {
+          "n": 5,
+          "message_id": 2496,
+          "audio_message_id": 2497,
+          "audio_file": "05.mp3",
+          "video_id": "x87mTQfh73o",
+          "title": "شرح شمائل النبي ﷺ (5)",
+          "posted_on": "2025-11-15"
+        },
+        {
+          "n": 6,
+          "message_id": 2499,
+          "audio_message_id": 2500,
+          "audio_file": "06.mp3",
+          "video_id": "_QN4Kx2U7jc",
+          "title": "شرح شمائل النبي ﷺ (6)",
+          "posted_on": "2025-11-16"
+        },
+        {
+          "n": 7,
+          "message_id": 2502,
+          "audio_message_id": 2503,
+          "audio_file": "07.mp3",
+          "video_id": "cutR00MItVo",
+          "title": "شرح شمائل النبي ﷺ (7)",
+          "posted_on": "2025-11-17"
+        },
+        {
+          "n": 8,
+          "message_id": 2506,
+          "audio_message_id": 2507,
+          "audio_file": "08.mp3",
+          "video_id": "Um6pkofm5dg",
+          "title": "شرح شمائل النبي ﷺ (8)",
+          "posted_on": "2025-11-22"
+        },
+        {
+          "n": 9,
+          "message_id": 2509,
+          "audio_message_id": 2510,
+          "audio_file": "09.mp3",
+          "video_id": "k6TUpEMY2XU",
+          "title": "شرح شمائل النبي ﷺ (9)",
+          "posted_on": "2025-11-23"
+        },
+        {
+          "n": 10,
+          "message_id": 2512,
+          "audio_message_id": 2513,
+          "audio_file": "10.mp3",
+          "video_id": "hf3F33S7CVc",
+          "title": "شرح شمائل النبي ﷺ (10)",
+          "posted_on": "2025-11-24"
+        },
+        {
+          "n": 11,
+          "message_id": 2516,
+          "audio_message_id": 2517,
+          "audio_file": "11.mp3",
+          "video_id": "2Uez7hCZ39I",
+          "title": "شرح شمائل النبي ﷺ 11",
+          "posted_on": "2025-11-29"
+        },
+        {
+          "n": 12,
+          "message_id": 2519,
+          "audio_message_id": 2520,
+          "audio_file": "12.mp3",
+          "video_id": "5SMGSv19jtU",
+          "title": "شرح شمائل النبي ﷺ (12)",
+          "posted_on": "2025-11-30"
+        },
+        {
+          "n": 13,
+          "message_id": 2522,
+          "audio_message_id": 2523,
+          "audio_file": "13.mp3",
+          "video_id": "pV479SXm2TA",
+          "title": "شرح شمائل النبي ﷺ (13)",
+          "posted_on": "2025-12-01"
+        },
+        {
+          "n": 14,
+          "message_id": 2526,
+          "audio_message_id": 2527,
+          "audio_file": "14.mp3",
+          "video_id": "av3Zw0EUhRk",
+          "title": "شرح شمائل النبي ﷺ (14)",
+          "posted_on": "2025-12-06"
+        },
+        {
+          "n": 15,
+          "message_id": 2529,
+          "audio_message_id": 2530,
+          "audio_file": "15.mp3",
+          "video_id": "k8JjB0_kHic",
+          "title": "شرح شمائل النبي ﷺ (15)",
+          "posted_on": "2025-12-07"
+        },
+        {
+          "n": 16,
+          "message_id": 2532,
+          "audio_message_id": 2533,
+          "audio_file": "16.mp3",
+          "video_id": "z7ZvPddpGjQ",
+          "title": "شرح شمائل النبي ﷺ (16)",
+          "posted_on": "2025-12-08"
+        },
+        {
+          "n": 17,
+          "message_id": 2537,
+          "audio_message_id": 2538,
+          "audio_file": "17.mp3",
+          "video_id": "9WM_POltngE",
+          "title": "شرح شمائل النبي ﷺ (17)",
+          "posted_on": "2025-12-13"
+        },
+        {
+          "n": 18,
+          "message_id": 2540,
+          "audio_message_id": 2541,
+          "audio_file": "18.mp3",
+          "video_id": "yVZRBwGtpvE",
+          "title": "شرح شمائل النبي ﷺ (18)",
+          "posted_on": "2025-12-14"
+        },
+        {
+          "n": 19,
+          "message_id": 2543,
+          "audio_message_id": 2544,
+          "audio_file": "19.mp3",
+          "video_id": "Cno-NZ0MLPg",
+          "title": "شرح شمائل النبي ﷺ (19)",
+          "posted_on": "2025-12-15"
+        },
+        {
+          "n": 20,
+          "message_id": 2547,
+          "audio_message_id": 2548,
+          "audio_file": "20.mp3",
+          "video_id": "EG3UyCNdNTo",
+          "title": "شرح شمائل النبي ﷺ (20)",
+          "posted_on": "2025-12-20"
+        },
+        {
+          "n": 21,
+          "message_id": 2550,
+          "audio_message_id": 2551,
+          "audio_file": "21.mp3",
+          "video_id": "DoQ9Rgtbsn0",
+          "title": "شرح شمائل النبي ﷺ (21)",
+          "posted_on": "2025-12-21"
+        },
+        {
+          "n": 22,
+          "message_id": 2553,
+          "audio_message_id": 2554,
+          "audio_file": "22.mp3",
+          "video_id": "goOe59iAGsE",
+          "title": "شرح شمائل النبي ﷺ (22)",
+          "posted_on": "2025-12-22"
+        },
+        {
+          "n": 23,
+          "message_id": 2557,
+          "audio_message_id": 2558,
+          "audio_file": "23.mp3",
+          "video_id": "aTlBvlNMafg",
+          "title": "شرح شمائل النبي ﷺ (23)",
+          "posted_on": "2025-12-27"
+        },
+        {
+          "n": 24,
+          "message_id": 2560,
+          "audio_message_id": 2561,
+          "audio_file": "24.mp3",
+          "video_id": "sTVvkNgXENE",
+          "title": "شرح شمائل النبي ﷺ (24)",
+          "posted_on": "2025-12-28"
+        },
+        {
+          "n": 25,
+          "message_id": 2563,
+          "audio_message_id": 2564,
+          "audio_file": "25.mp3",
+          "video_id": "0CPtOKdHcEc",
+          "title": "شرح شمائل النبي ﷺ (25)",
+          "posted_on": "2025-12-29"
+        },
+        {
+          "n": 26,
+          "message_id": 2567,
+          "audio_message_id": 2568,
+          "audio_file": "26.mp3",
+          "video_id": "Z8531B3qpo0",
+          "title": "شرح شمائل النبي ﷺ (26)",
+          "posted_on": "2026-01-03"
+        },
+        {
+          "n": 27,
+          "message_id": 2570,
+          "audio_message_id": 2571,
+          "audio_file": "27.mp3",
+          "video_id": "rdb0af6svEQ",
+          "title": "شرح شمائل النبي ﷺ (27)",
+          "posted_on": "2026-01-04"
+        },
+        {
+          "n": 28,
+          "message_id": 2573,
+          "audio_message_id": 2574,
+          "audio_file": "28.mp3",
+          "video_id": "hTHmrFk1UGo",
+          "title": "شرح شمائل النبي ﷺ (28)",
+          "posted_on": "2026-01-05"
+        },
+        {
+          "n": 29,
+          "message_id": 2577,
+          "audio_message_id": 2578,
+          "audio_file": "29.mp3",
+          "video_id": "kSD-mRinJHM",
+          "title": "شرح شمائل النبي ﷺ (29)",
+          "posted_on": "2026-01-10"
+        },
+        {
+          "n": 30,
+          "message_id": 2580,
+          "audio_message_id": 2581,
+          "audio_file": "30.mp3",
+          "video_id": "6EX--38cMFc",
+          "title": "شرح شمائل النبي ﷺ (30)",
+          "posted_on": "2026-01-11"
+        },
+        {
+          "n": 31,
+          "message_id": 2583,
+          "audio_message_id": 2584,
+          "audio_file": "31.mp3",
+          "video_id": "U_08hTdhTKM",
+          "title": "شرح شمائل النبي ﷺ (31)",
+          "posted_on": "2026-01-12"
+        },
+        {
+          "n": 32,
+          "message_id": 2588,
+          "audio_message_id": 2589,
+          "audio_file": "32.mp3",
+          "video_id": "SrL-dmlgIf8",
+          "title": "شرح شمائل النبي ﷺ (32)",
+          "posted_on": "2026-01-17"
+        },
+        {
+          "n": 33,
+          "message_id": 2591,
+          "audio_message_id": 2592,
+          "audio_file": "33.mp3",
+          "video_id": "4tkBb7VRhIc",
+          "title": "شرح شمائل النبي ﷺ (33)",
+          "posted_on": "2026-01-18"
+        },
+        {
+          "n": 34,
+          "message_id": 2594,
+          "audio_message_id": 2595,
+          "audio_file": "34.mp3",
+          "video_id": "3MKMu6AKSqc",
+          "title": "شرح شمائل النبي ﷺ (34)",
+          "posted_on": "2026-01-19"
+        },
+        {
+          "n": 35,
+          "message_id": 2598,
+          "audio_message_id": 2599,
+          "audio_file": "35.mp3",
+          "video_id": "A5rN8stfMlk",
+          "title": "شرح شمائل النبي ﷺ (35)",
+          "posted_on": "2026-01-24"
+        },
+        {
+          "n": 36,
+          "message_id": 2601,
+          "audio_message_id": 2602,
+          "audio_file": "36.mp3",
+          "video_id": "xp-nf4-kTg8",
+          "title": "شرح شمائل النبي ﷺ (36)",
+          "posted_on": "2026-01-25"
+        },
+        {
+          "n": 37,
+          "message_id": 2604,
+          "audio_message_id": 2605,
+          "audio_file": "37.mp3",
+          "video_id": "E56CcN3NzrQ",
+          "title": "شرح شمائل النبي ﷺ (37)",
+          "posted_on": "2026-01-26"
+        },
+        {
+          "n": 38,
+          "message_id": 2608,
+          "audio_message_id": 2609,
+          "audio_file": "38.mp3",
+          "video_id": "LS6TKcQYszI",
+          "title": "شرح شمائل النبي ﷺ (38)",
+          "posted_on": "2026-01-31"
+        },
+        {
+          "n": 39,
+          "message_id": 2611,
+          "audio_message_id": 2612,
+          "audio_file": "39.mp3",
+          "video_id": "d2YDk_zf5Yg",
+          "title": "شرح شمائل النبي ﷺ (39)",
+          "posted_on": "2026-02-01"
+        },
+        {
+          "n": 40,
+          "message_id": 2614,
+          "audio_message_id": 2615,
+          "audio_file": "40.mp3",
+          "video_id": "LlZBWFUwwYQ",
+          "title": "شرح شمائل النبي ﷺ (40)",
+          "posted_on": "2026-02-02"
+        },
+        {
+          "n": 41,
+          "message_id": 2618,
+          "audio_message_id": 2619,
+          "audio_file": "41.mp3",
+          "video_id": "XvxsfRCjeb8",
+          "title": "شرح شمائل النبي ﷺ (41)",
+          "posted_on": "2026-02-07"
+        },
+        {
+          "n": 42,
+          "message_id": 2621,
+          "audio_message_id": 2622,
+          "audio_file": "42.mp3",
+          "video_id": "6EBBVAxOnQE",
+          "title": "شرح شمائل النبي ﷺ (42)",
+          "posted_on": "2026-02-08"
+        },
+        {
+          "n": 43,
+          "message_id": 2624,
+          "audio_message_id": 2625,
+          "audio_file": "43.mp3",
+          "video_id": "zB1bZauLQgM",
+          "title": "شرح شمائل النبي ﷺ (43)",
+          "posted_on": "2026-02-09"
+        },
+        {
+          "n": 44,
+          "message_id": 2628,
+          "audio_message_id": 2629,
+          "audio_file": "44.mp3",
+          "video_id": "yxmwd3BJYXk",
+          "title": "شرح شمائل النبي ﷺ (44)",
+          "posted_on": "2026-02-14"
+        },
+        {
+          "n": 45,
+          "message_id": 2634,
+          "audio_message_id": 2635,
+          "audio_file": "45.mp3",
+          "video_id": "54e5m5C89ZI",
+          "title": "شرح شمائل النبي ﷺ (45)",
+          "posted_on": "2026-02-15"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 2637,
+          "file": "شرح_شمائل_النبي_صلى_الله_عليه_وسلم.pdf",
+          "title": "تفريغ شرح شمائل النبي صلى الله عليه وسلم",
+          "from": 1,
+          "to": 45
+        }
+      ]
+    }
+  ],
+  "schedule": [
+    {
+      "kind": "lesson",
+      "text_key": "urjuza",
+      "n": 1,
+      "date": "2025-06-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "urjuza",
+      "n": 2,
+      "date": "2025-06-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "urjuza",
+      "n": 3,
+      "date": "2025-06-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "urjuza",
+      "n": 4,
+      "date": "2025-07-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "urjuza",
+      "n": 5,
+      "date": "2025-07-06"
+    },
+    {
+      "kind": "exam",
+      "index": 1,
+      "title": "اختبار الأرجوزة الميئية",
+      "text_keys": [
+        "urjuza"
+      ],
+      "range": null,
+      "after": {
+        "text_key": "urjuza",
+        "n": 5
+      },
+      "pdf_opens_on": "2025-07-08",
+      "pdf_closes_on": "2025-07-11",
+      "opens_at": "2025-07-08T12:01:01+03:00",
+      "closes_at": "2025-07-14T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 2297
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fusul",
+      "n": 1,
+      "date": "2025-07-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fusul",
+      "n": 2,
+      "date": "2025-07-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fusul",
+      "n": 3,
+      "date": "2025-07-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fusul",
+      "n": 4,
+      "date": "2025-07-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fusul",
+      "n": 5,
+      "date": "2025-07-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fusul",
+      "n": 6,
+      "date": "2025-07-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fusul",
+      "n": 7,
+      "date": "2025-07-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fusul",
+      "n": 8,
+      "date": "2025-07-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fusul",
+      "n": 9,
+      "date": "2025-07-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fusul",
+      "n": 10,
+      "date": "2025-08-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fusul",
+      "n": 11,
+      "date": "2025-08-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fusul",
+      "n": 12,
+      "date": "2025-08-04"
+    },
+    {
+      "kind": "exam",
+      "index": 2,
+      "title": "اختبار الفصول في سيرة الرسول ﷺ: من الدرس 1 إلى 12",
+      "text_keys": [
+        "fusul"
+      ],
+      "range": [
+        1,
+        12
+      ],
+      "after": {
+        "text_key": "fusul",
+        "n": 12
+      },
+      "pdf_opens_on": "2025-08-05",
+      "pdf_closes_on": "2025-08-08",
+      "opens_at": "2025-08-05T12:00:40+03:00",
+      "closes_at": "2025-08-11T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 2343
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fusul",
+      "n": 13,
+      "date": "2025-08-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fusul",
+      "n": 14,
+      "date": "2025-08-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fusul",
+      "n": 15,
+      "date": "2025-08-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fusul",
+      "n": 16,
+      "date": "2025-08-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fusul",
+      "n": 17,
+      "date": "2025-08-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fusul",
+      "n": 18,
+      "date": "2025-08-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fusul",
+      "n": 19,
+      "date": "2025-08-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fusul",
+      "n": 20,
+      "date": "2025-08-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fusul",
+      "n": 21,
+      "date": "2025-08-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fusul",
+      "n": 22,
+      "date": "2025-08-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fusul",
+      "n": 23,
+      "date": "2025-08-31"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fusul",
+      "n": 24,
+      "date": "2025-09-01"
+    },
+    {
+      "kind": "exam",
+      "index": 3,
+      "title": "اختبار الفصول في سيرة الرسول ﷺ: من الدرس 13 إلى 24",
+      "text_keys": [
+        "fusul"
+      ],
+      "range": [
+        13,
+        24
+      ],
+      "after": {
+        "text_key": "fusul",
+        "n": 24
+      },
+      "pdf_opens_on": "2025-09-02",
+      "pdf_closes_on": "2025-09-05",
+      "opens_at": "2025-09-02T12:13:01+03:00",
+      "closes_at": "2025-09-08T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 2386
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fusul",
+      "n": 25,
+      "date": "2025-09-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fusul",
+      "n": 26,
+      "date": "2025-09-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fusul",
+      "n": 27,
+      "date": "2025-09-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fusul",
+      "n": 28,
+      "date": "2025-09-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fusul",
+      "n": 29,
+      "date": "2025-09-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fusul",
+      "n": 30,
+      "date": "2025-09-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fusul",
+      "n": 31,
+      "date": "2025-09-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fusul",
+      "n": 32,
+      "date": "2025-09-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fusul",
+      "n": 33,
+      "date": "2025-09-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fusul",
+      "n": 34,
+      "date": "2025-09-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fusul",
+      "n": 35,
+      "date": "2025-09-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fusul",
+      "n": 36,
+      "date": "2025-09-29"
+    },
+    {
+      "kind": "exam",
+      "index": 4,
+      "title": "اختبار الفصول في سيرة الرسول ﷺ: من الدرس 25 إلى 36",
+      "text_keys": [
+        "fusul"
+      ],
+      "range": [
+        25,
+        36
+      ],
+      "after": {
+        "text_key": "fusul",
+        "n": 36
+      },
+      "pdf_opens_on": "2025-09-30",
+      "pdf_closes_on": "2025-10-03",
+      "opens_at": "2025-09-30T13:20:31+03:00",
+      "closes_at": "2025-10-06T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 2427
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fusul",
+      "n": 37,
+      "date": "2025-10-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fusul",
+      "n": 38,
+      "date": "2025-10-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fusul",
+      "n": 39,
+      "date": "2025-10-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fusul",
+      "n": 40,
+      "date": "2025-10-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fusul",
+      "n": 41,
+      "date": "2025-10-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fusul",
+      "n": 42,
+      "date": "2025-10-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fusul",
+      "n": 43,
+      "date": "2025-10-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fusul",
+      "n": 44,
+      "date": "2025-10-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fusul",
+      "n": 45,
+      "date": "2025-10-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fusul",
+      "n": 46,
+      "date": "2025-10-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fusul",
+      "n": 47,
+      "date": "2025-10-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fusul",
+      "n": 48,
+      "date": "2025-10-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fusul",
+      "n": 49,
+      "date": "2025-11-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fusul",
+      "n": 50,
+      "date": "2025-11-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "shamail",
+      "n": 1,
+      "date": "2025-11-03"
+    },
+    {
+      "kind": "exam",
+      "index": 5,
+      "title": "اختبار الفصول في سيرة الرسول ﷺ: من الدرس 37 إلى 50",
+      "text_keys": [
+        "fusul"
+      ],
+      "range": [
+        37,
+        50
+      ],
+      "after": {
+        "text_key": "shamail",
+        "n": 1
+      },
+      "pdf_opens_on": "2025-11-04",
+      "pdf_closes_on": "2025-11-07",
+      "opens_at": "2025-11-04T12:00:41+03:00",
+      "closes_at": "2025-11-10T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 2482
+    },
+    {
+      "kind": "lesson",
+      "text_key": "shamail",
+      "n": 2,
+      "date": "2025-11-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "shamail",
+      "n": 3,
+      "date": "2025-11-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "shamail",
+      "n": 4,
+      "date": "2025-11-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "shamail",
+      "n": 5,
+      "date": "2025-11-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "shamail",
+      "n": 6,
+      "date": "2025-11-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "shamail",
+      "n": 7,
+      "date": "2025-11-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "shamail",
+      "n": 8,
+      "date": "2025-11-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "shamail",
+      "n": 9,
+      "date": "2025-11-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "shamail",
+      "n": 10,
+      "date": "2025-11-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "shamail",
+      "n": 11,
+      "date": "2025-11-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "shamail",
+      "n": 12,
+      "date": "2025-11-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "shamail",
+      "n": 13,
+      "date": "2025-12-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "shamail",
+      "n": 14,
+      "date": "2025-12-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "shamail",
+      "n": 15,
+      "date": "2025-12-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "shamail",
+      "n": 16,
+      "date": "2025-12-08"
+    },
+    {
+      "kind": "exam",
+      "index": 6,
+      "title": "اختبار شمائل النبي ﷺ: من الدرس 1 إلى 15",
+      "text_keys": [
+        "shamail"
+      ],
+      "range": [
+        1,
+        15
+      ],
+      "after": {
+        "text_key": "shamail",
+        "n": 16
+      },
+      "pdf_opens_on": "2025-12-09",
+      "pdf_closes_on": "2025-12-12",
+      "opens_at": "2025-12-09T12:08:01+03:00",
+      "closes_at": "2025-12-15T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 2536
+    },
+    {
+      "kind": "lesson",
+      "text_key": "shamail",
+      "n": 17,
+      "date": "2025-12-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "shamail",
+      "n": 18,
+      "date": "2025-12-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "shamail",
+      "n": 19,
+      "date": "2025-12-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "shamail",
+      "n": 20,
+      "date": "2025-12-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "shamail",
+      "n": 21,
+      "date": "2025-12-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "shamail",
+      "n": 22,
+      "date": "2025-12-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "shamail",
+      "n": 23,
+      "date": "2025-12-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "shamail",
+      "n": 24,
+      "date": "2025-12-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "shamail",
+      "n": 25,
+      "date": "2025-12-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "shamail",
+      "n": 26,
+      "date": "2026-01-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "shamail",
+      "n": 27,
+      "date": "2026-01-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "shamail",
+      "n": 28,
+      "date": "2026-01-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "shamail",
+      "n": 29,
+      "date": "2026-01-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "shamail",
+      "n": 30,
+      "date": "2026-01-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "shamail",
+      "n": 31,
+      "date": "2026-01-12"
+    },
+    {
+      "kind": "exam",
+      "index": 7,
+      "title": "اختبار شمائل النبي ﷺ: من الدرس 16 إلى 30",
+      "text_keys": [
+        "shamail"
+      ],
+      "range": [
+        16,
+        30
+      ],
+      "after": {
+        "text_key": "shamail",
+        "n": 31
+      },
+      "pdf_opens_on": "2026-01-13",
+      "pdf_closes_on": "2026-01-16",
+      "opens_at": "2026-01-13T12:03:43+03:00",
+      "closes_at": "2026-01-19T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 2587
+    },
+    {
+      "kind": "lesson",
+      "text_key": "shamail",
+      "n": 32,
+      "date": "2026-01-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "shamail",
+      "n": 33,
+      "date": "2026-01-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "shamail",
+      "n": 34,
+      "date": "2026-01-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "shamail",
+      "n": 35,
+      "date": "2026-01-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "shamail",
+      "n": 36,
+      "date": "2026-01-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "shamail",
+      "n": 37,
+      "date": "2026-01-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "shamail",
+      "n": 38,
+      "date": "2026-01-31"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "shamail",
+      "n": 39,
+      "date": "2026-02-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "shamail",
+      "n": 40,
+      "date": "2026-02-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "shamail",
+      "n": 41,
+      "date": "2026-02-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "shamail",
+      "n": 42,
+      "date": "2026-02-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "shamail",
+      "n": 43,
+      "date": "2026-02-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "shamail",
+      "n": 44,
+      "date": "2026-02-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "shamail",
+      "n": 45,
+      "date": "2026-02-15"
+    },
+    {
+      "kind": "exam",
+      "index": 8,
+      "title": "اختبار شمائل النبي ﷺ: من الدرس 31 إلى 45",
+      "text_keys": [
+        "shamail"
+      ],
+      "range": [
+        31,
+        45
+      ],
+      "after": {
+        "text_key": "shamail",
+        "n": 45
+      },
+      "pdf_opens_on": "2026-02-16",
+      "pdf_closes_on": "2026-02-19",
+      "opens_at": "2026-02-16T12:06:01+03:00",
+      "closes_at": "2026-02-23T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 2638
+    }
+  ],
+  "warnings": []
+}

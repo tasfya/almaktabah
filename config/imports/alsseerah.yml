@@ -1,0 +1,58 @@
+# Text definitions for the السيرة النبوية program in t.me/alsseerah.
+# The channel re-broadcasts the program once a year. The 1447 cycle (messages
+# 2273–2640: «آلية» post to the certificate announcement) is the newest
+# complete one; the 1448 cycle that starts at 2645 is still running, so
+# cycle_end_message_id keeps it out.
+# `caption` is a regex matched against channel captions and PDF names;
+# `schedule` is matched against schedule PDF rows after TelegramImport::ArabicFold.
+source: t.me/alsseerah
+scholar_id: 4
+cycle_start_message_id: 2273
+cycle_end_message_id: 2640
+previous_cycle_start_message_id: 1893
+schedule_start_year: 2025
+# 2276 is a pocket edition of the الأرجوزة matn (2277). 2495, 2505, 2586,
+# 2617 and 2627 are the same file as 2637 (the whole printed شرح شمائل النبي),
+# reposted several times during the cycle.
+skip_messages: [2276, 2495, 2505, 2586, 2617, 2627]
+# The الأرجوزة matn (2277) and its printed شرح (2287) are the files the
+# الأشبال program (t.me/Alashbal1) already brought into the library.
+existing_books:
+  2277: 117
+  2287: 118
+# Lessons are captioned «شرح شمائل النبي ﷺ ( 1 )».
+tight_lesson_numbers: true
+program:
+  title: برنامج السيرة النبوية
+  description: |-
+    برنامج علمي في السيرة النبوية، يدرس فيه الطالب: الأرجوزة الميئية في ذكر حال أشرف البرية، والفصول في سيرة الرسول ﷺ، وشمائل النبي ﷺ، من خلال شروح الشيخ عبد الرزاق بن عبد المحسن البدر.
+  # The import dates this cohort from the 1447 schedule; it is then moved to
+  # its real start and regenerated with Programs::ScheduleGenerator.
+  cohort_key: "1448"
+  cohort_name: ١٤٤٨
+  time_zone: Asia/Riyadh
+texts:
+  - key: urjuza
+    title: الأرجوزة الميئية
+    caption: الأرجوزة الميئية
+    schedule: الأرجوزة الميئية
+    expected_lessons: 5
+    matn_message_id: 2277
+    matn_author_id: 257
+    series_title: شرح الأرجوزة الميئية — برنامج السيرة النبوية
+  - key: fusul
+    title: الفصول في سيرة الرسول ﷺ
+    caption: الفصول في سيرة الرسول
+    schedule: الفصول
+    expected_lessons: 50
+    matn_message_id: 2299
+    matn_author_id: 115
+    series_title: شرح الفصول في سيرة الرسول ﷺ — برنامج السيرة النبوية
+  - key: shamail
+    title: شمائل النبي ﷺ
+    caption: شمائل النبي
+    schedule: شمائل النبي
+    expected_lessons: 45
+    matn_message_id: 2476
+    matn_author_name: محمد بن عيسى الترمذي
+    series_title: شرح شمائل النبي ﷺ — برنامج السيرة النبوية
