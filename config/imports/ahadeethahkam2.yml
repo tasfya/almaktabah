@@ -22,8 +22,16 @@ lesson_caption: \A(شرح|تعليق)
 # is supporting reading, not a matn, so it is not imported.
 # 900 is captioned «1 - 4» but is the program's full electronic edition of the
 # كتاب الكبائر شرح (271 pages): titled without numbers, it covers the whole text.
+# The other كتاب الكبائر transcripts name al-Dhahabi, to tell them from the
+# transcripts of Ibn Abd al-Wahhab's book of the same name.
 title_overrides:
   900: تفريغ شرح كتاب الكبائر للذهبي
+  922: تفريغ شرح كتاب الكبائر للذهبي 5 - 10
+  935: تفريغ شرح كتاب الكبائر للذهبي 11 - 13
+  946: تفريغ شرح كتاب الكبائر للذهبي 14 - 16
+  956: تفريغ شرح كتاب الكبائر للذهبي 17 - 19
+  966: تفريغ شرح كتاب الكبائر للذهبي 20 - 22
+  973: تفريغ شرح كتاب الكبائر للذهبي 23 - 24
 program:
   title: برنامج أحاديث الأحكام - المستوى الثاني
   description: |-
