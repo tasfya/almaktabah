@@ -21,7 +21,7 @@ class Lecture < ApplicationRecord
   validates :title, presence: true
   validates :source_url, uniqueness: true, allow_blank: true
 
-  typesense enqueue: true, if: :published? do
+  typesense enqueue: true, if: [ :published?, :linkable? ] do
     attribute :title
     attribute :description do
       description || ""

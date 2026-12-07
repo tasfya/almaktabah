@@ -12,7 +12,7 @@ class Series < ApplicationRecord
     has_many :lessons, dependent: :destroy
     belongs_to :scholar, inverse_of: :series
 
-    typesense enqueue: true, if: :listed? do
+    typesense enqueue: true, if: [ :listed?, :linkable? ] do
         attribute :title
         attribute :description do
             description || ""
