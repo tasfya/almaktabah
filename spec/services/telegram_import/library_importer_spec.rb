@@ -144,6 +144,16 @@ RSpec.describe TelegramImport::LibraryImporter do
       expect(import.created.values.sum).to eq(0)
     end
 
+    it "needs no matn author for a linked matn and creates none" do
+      manifest["matn_author_name"] = nil
+      manifest["texts"].each { _1["matn"] = nil unless _1["key"] == "qawaid" }
+
+      report = import
+
+      expect(report.linked).to eq("Book" => 2)
+      expect(report.created).not_to have_key("Scholar")
+    end
+
     it "refuses a book_id that does not exist before writing" do
       manifest["texts"][1]["matn"]["book_id"] = Book.maximum(:id) + 1
       before = counts

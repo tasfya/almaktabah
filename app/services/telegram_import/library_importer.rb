@@ -49,7 +49,8 @@ module TelegramImport
       scholar or problems << "scholar #{@manifest['scholar_id']} not found"
 
       texts.each do |text|
-        if (id = text["matn_author_id"]) && !Scholar.exists?(id)
+        if text.dig("matn", "book_id") then nil
+        elsif (id = text["matn_author_id"]) && !Scholar.exists?(id)
           problems << "matn author #{id} of #{text['key']} not found"
         elsif text["matn"] && !text["matn_author_id"] && matn_author_name(text).blank?
           problems << "#{text['key']} has a matn but no matn author"
