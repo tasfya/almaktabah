@@ -78,7 +78,7 @@ texts:
     caption: حملة القرآن
     schedule: حملة القرآن
     expected_lessons: 18
-    matn_author_name: محمد بن الحسين الآجري
+    matn_author_id: 263
     series_title: شرح أخلاق حملة القرآن — برنامج الآداب والأخلاق
   - key: adab
     title: الأدب المفرد
