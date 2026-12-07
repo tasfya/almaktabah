@@ -82,15 +82,14 @@ RSpec.describe "Search results page", type: :request do
 
     it "lists the site's most used topics, linked to a search" do
       scholar = create(:scholar)
-      2.times { create(:fatwa, category: "الصلاة", scholar: scholar, audio: nil, video: nil).update!(domains: [ domain ]) }
-      create(:fatwa, category: "الزكاة", scholar: scholar, audio: nil, video: nil).update!(domains: [ domain ])
-      create(:fatwa, category: "خارج الموقع", scholar: scholar, audio: nil, video: nil).update!(domains: [ create(:domain, host: "other.example.com") ])
+      other_site = create(:domain, host: "other.example.com")
+      add = ->(category, site = domain) { create(:fatwa, category: category, scholar: scholar, audio: nil, video: nil).update!(domains: [ site ]) }
+      2.times { add.("الصلاة") }
+      [ "الزكاة", " الزكاه ", "الزكاة" ].each(&add)
+      3.times { add.("غير مصنف") }
+      add.("الحج")
+      2.times { add.("خارج الموقع", other_site) }
       stub_mixed({})
-
-      get root_path, params: { q: "prayer" }
-
-      create(:fatwa, category: " الزكاه ", scholar: scholar, audio: nil, video: nil).update!(domains: [ domain ])
-      create(:fatwa, category: "الزكاة", scholar: scholar, audio: nil, video: nil).update!(domains: [ domain ])
 
       get root_path, params: { q: "prayer" }
 
