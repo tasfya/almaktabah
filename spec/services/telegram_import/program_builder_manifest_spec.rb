@@ -268,3 +268,28 @@ RSpec.describe TelegramImport::ProgramBuilder, "with the committed التفسي�
                           "ayat 20", "ayat 40", "ayat 60", "ayat 80", "ayat 101" ])
   end
 end
+
+RSpec.describe TelegramImport::ProgramBuilder, "with the committed العقيدة المستوى الثاني manifest" do
+  include_context "a committed manifest built into a program", "data/imports/mtoon_aqeeda/manifest.json"
+
+  it "creates 188 lessons, 20 matn, 47 hidden transcripts and 12 exams, one slot per item" do
+    report = build
+
+    expect(report.created).to eq("Program" => 1, "Cohort" => 1, "Exam" => 12, "ProgramItem" => 267, "CohortSlot" => 267)
+    expect(program.program_items.group(:kind).count).to eq("lesson" => 188, "book" => 67, "exam" => 12)
+    expect(program.program_items.where(hidden: true).count).to eq(47)
+  end
+
+  it "places each exam right after the last lesson it covers, الواسطية in three parts" do
+    build
+
+    items = program.program_items.to_a
+    after = items.each_with_index.select { |item, _| item.exam? }.map do |_, index|
+      items[0...index].reverse.find(&:lesson?).then { lesson_keys[_1.lesson_id] }
+    end
+    expect(after).to eq([
+      "itiqad 1", "qayrawani 5", "usul 14", "muzani 8", "qalb 4", "shajara 19",
+      "wasitiya 16", "wasitiya 32", "wasitiya 50", "sarih 4", "muthla 16", "adilla 12"
+    ])
+  end
+end
