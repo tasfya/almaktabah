@@ -6,17 +6,20 @@
 
   linkable = local_assigns[:linkable].present? ? local_assigns[:linkable] : false
   current = local_assigns.fetch(:current, false)
+  in_series = local_assigns.fetch(:in_series, false)
+  display_title = in_series ? lesson_display_title(resource) : resource.title
+  duration = in_series ? lesson_duration_label(resource.try(:duration)) : nil
 %>
-<div class="p-4 transition <%= current ? "bg-primary/10 border-s-4 border-primary" : "hover:bg-gray-50" %>" <%= tag.attributes(data: { current_lesson: (true if current) }) %>>
+<div class="px-3 py-3 sm:p-4 transition <%= current ? "bg-primary/10 border-s-4 border-primary" : "hover:bg-gray-50" %>" <%= tag.attributes(data: { playlist_card: true, current_lesson: (true if current) }) %>>
   <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-    <div class="flex items-center gap-4 flex-1 min-w-0">
+    <div class="flex items-center gap-2 sm:gap-4 flex-1 min-w-0">
       <% if local_assigns[:with_icon].present? %>
         <div class="p-2 rounded border border-base-300 flex-shrink-0">
           <%= icon custom_icon, class: "size-5" %>
         </div>
       <% else %>
         <% if local_assigns[:index].present? %>
-          <span class="text-gray-500 w-8 text-center text-base font-medium flex-shrink-0"><%= local_assigns[:index] + 1 %></span>
+          <span class="text-gray-500 w-6 sm:w-8 text-center text-base font-medium flex-shrink-0" data-lesson-index><%= local_assigns[:index] + 1 %></span>
         <% end %>
       <% end %>
       <div class="flex-1 min-w-0">
@@ -31,11 +34,14 @@
       
         <div class="flex items-center gap-2 flex-wrap">
           <% if linkable %>
-            <%= link_to resource_link, aria: { current: ("page" if current) } do %>
-              <h3 class="font-medium text-lg hover:link"><%= resource.title %></h3>
+            <%= link_to resource_link, aria: { current: ("page" if current) }, title: (resource.title if display_title != resource.title) do %>
+              <h3 class="font-medium text-base sm:text-lg hover:link"><%= display_title %></h3>
             <% end %>
           <% else %>
-            <h3 class="font-medium text-lg"><%= resource.title %></h3>
+            <h3 class="font-medium text-base sm:text-lg"><%= display_title %></h3>
+          <% end %>
+          <% if duration %>
+            <span class="text-sm text-base-content/60 tabular-nums" dir="ltr" data-lesson-duration><%= duration %></span>
           <% end %>
           <% if local_assigns[:show_category].present? && resource.respond_to?(:category) && resource.category.present? %>
             <span class="badge badge-primary badge-sm"><%= resource.category %></span>

@@ -2,9 +2,9 @@
 <%= json_ld_tag(series_json_ld(@series)) %>
 
 <div class="min-h-screen">
-  <div class="container mx-auto px-4 max-w-4xl">
-    <article class="bg-base-100 rounded-2xl shadow-xl overflow-hidden">
-      <div class="p-8 lg:p-12">
+  <div class="container mx-auto px-0 sm:px-4 max-w-4xl">
+    <article class="bg-base-100 sm:rounded-2xl sm:shadow-xl overflow-hidden">
+      <div class="px-4 py-6 sm:p-8 lg:p-12">
         <header class="mb-10">
           <div class="flex flex-col md:flex-row gap-8 items-start">
             <div class="w-32 h-32 bg-base-200 rounded-xl overflow-hidden flex-shrink-0">
@@ -51,9 +51,9 @@
               <%= link_to t(".back_to_series"), series_index_path, class: "btn btn-primary btn-sm" %>
             </div>
           <% end %>
-          <div class="bg-base-200 rounded-xl overflow-hidden divide-y divide-base-300">
+          <div class="bg-base-200 -mx-4 sm:mx-0 sm:rounded-xl overflow-hidden divide-y divide-base-300">
             <% @lessons.each_with_index do |lesson, idx| %>
-              <%= render "shared/playlist_card", resource: lesson, index: @lessons_pagy.offset + idx, linkable: true %>
+              <%= render "shared/playlist_card", resource: lesson, index: @lessons_pagy.offset + idx, linkable: true, in_series: true %>
             <% end %>
           </div>
           <%= render "shared/pagination", pagy: @lessons_pagy, page_url: ->(page) { series_page_path(@scholar, @series, page) } %>
