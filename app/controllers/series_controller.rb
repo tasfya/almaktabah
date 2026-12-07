@@ -27,6 +27,7 @@ class SeriesController < ApplicationController
       title: @title,
       description: description,
       canonical: canonical,
+      noindex: @lessons_pagy.count.zero?,
       og: {
         title: @title,
         description: description,

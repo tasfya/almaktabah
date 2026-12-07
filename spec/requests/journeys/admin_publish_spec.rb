@@ -52,7 +52,7 @@ RSpec.describe "Journey: publish and unpublish in Avo", :typesense, type: :reque
     "lectures" => [ -> { create(:lecture, title: "Draft Lecture", scholar: scholar, published: false) },
                     ->(r) { lecture_path(scholar, r, kind: r.kind_for_url) }, -> { lectures_path },
                     Avo::Actions::PublishLecture, Avo::Actions::UnpublishLecture ],
-    "series" => [ -> { create(:series, title: "Draft Series", scholar: scholar, published: false) },
+    "series" => [ -> { create(:series, :with_published_lesson, title: "Draft Series", scholar: scholar, published: false) },
                   ->(r) { series_path(scholar, r) }, -> { series_index_path },
                   Avo::Actions::PublishSeries, Avo::Actions::UnpublishSeries ],
     "books" => [ -> { create(:book, title: "Draft Book", scholar: scholar, published: false) },

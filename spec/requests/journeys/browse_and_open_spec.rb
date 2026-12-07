@@ -16,7 +16,7 @@ RSpec.describe "Journey: browse a listing and open a record", :typesense, type: 
     {
       book: create(:book, title: "Journey Book", scholar: scholar),
       lecture: create(:lecture, title: "Journey Lecture Tawhid", scholar: scholar),
-      series: create(:series, title: "Journey Series", scholar: scholar),
+      series: create(:series, :with_published_lesson, title: "Journey Series", scholar: scholar),
       article: create(:article, title: "Journey Article", scholar: scholar),
       fatwa: create(:fatwa, title: "Journey Fatwa", scholar: scholar),
       news: create(:news, title: "Journey News", scholar: scholar, published_at: 1.day.ago)

@@ -36,6 +36,27 @@ RSpec.describe "Typesense indexing lifecycle", :typesense do
     end
   end
 
+  describe "series without a published lesson (if: :listed?)" do
+    def search_series
+      TypesenseSearch::CollectionSearchService.new(collection: "series").call
+    end
+
+    it "keeps an empty series out of search until its first lesson is published, and drops it with its last" do
+      series = create(:series, title: "Empty Series", scholar: scholar)
+      lesson = create(:lesson, series: series, published: false)
+      index_records(series)
+      expect(search_series.total_found).to eq(0)
+
+      lesson.update!(published: true, published_at: 1.day.ago)
+      index_records(series)
+      expect(search_series.total_found).to eq(1)
+
+      lesson.destroy!
+      index_records(series)
+      expect(search_series.total_found).to eq(0)
+    end
+  end
+
   describe "nil-safe attribute blocks" do
     it "indexes a book with a nil description without error" do
       book = create(:book, title: "No Description Book", description: nil, scholar: scholar)
@@ -59,7 +80,7 @@ RSpec.describe "Typesense indexing lifecycle", :typesense do
         "book" => create(:book, title: "Contract Book", scholar: scholar),
         "article" => create(:article, title: "Contract Article", scholar: scholar),
         "lecture" => create(:lecture, title: "Contract Lecture", scholar: scholar),
-        "series" => create(:series, title: "Contract Series", scholar: scholar),
+        "series" => create(:series, :with_published_lesson, title: "Contract Series", scholar: scholar),
         "fatwa" => create(:fatwa, title: "Contract Fatwa", scholar: scholar),
         "news" => create(:news, title: "Contract News", scholar: scholar)
       }

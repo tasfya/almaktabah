@@ -18,6 +18,8 @@ class Lesson < ApplicationRecord
   has_many :program_items, dependent: :restrict_with_error
   delegate :scholar, to: :series
 
+  after_commit :refresh_series_listing, if: -> { destroyed? || saved_change_to_published? || saved_change_to_series_id? }
+
   validates :title, presence: true
   validate :title_is_not_placeholder, if: :will_save_change_to_title?
   before_validation :append_to_series, on: :create, if: -> { position.nil? && series }
@@ -127,6 +129,13 @@ class Lesson < ApplicationRecord
 
   def scholar
     series.scholar
+  end
+
+  # Series#listed? depends on the series' published lessons.
+  def refresh_series_listing
+    Series.where(id: [ series_id, series_id_previously_was ].compact).find_each do |series|
+      Typesense::TypesenseJob.perform_later(series, "typesense_index!")
+    end
   end
 
   # LessonsController finds the series on the site before the lesson.

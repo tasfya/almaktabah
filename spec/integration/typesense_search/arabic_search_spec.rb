@@ -90,7 +90,7 @@ RSpec.describe "Arabic search", :typesense do
 
     it "puts a series above news that match as well" do
       news = Array.new(3) { |i| create(:news, title: "خبر عن التوحيد #{i}", description: nil, content: "نص الخبر", scholar: scholar) }
-      series = create(:series, title: "شرح كتاب التوحيد", description: nil, scholar: scholar)
+      series = create(:series, :with_published_lesson, title: "شرح كتاب التوحيد", description: nil, scholar: scholar)
       index_records(news, series)
 
       expect(titles("التوحيد").first).to eq("شرح كتاب التوحيد")

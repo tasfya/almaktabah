@@ -124,6 +124,8 @@ ar:
       series_label: "سلسلة"
       lessons_in_series: "دروس في هذه السلسلة"
       no_lessons_in_series: "لا توجد دروس في هذه السلسلة حالياً"
+      lessons_coming_soon: "دروس هذه السلسلة قادمة قريباً إن شاء الله"
+      back_to_series: "تصفح السلاسل العلمية"
       explainable_pdf: "الكتاب المشروح (PDF)"
       page_title: "الصفحة %{page} - %{title}"
   contacts:

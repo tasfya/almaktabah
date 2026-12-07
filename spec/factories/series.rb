@@ -21,6 +21,13 @@ FactoryBot.define do
       end
     end
 
+    # Series#listed? needs a published lesson before the series is searchable.
+    trait :with_published_lesson do
+      after(:create) do |serie|
+        create(:lesson, series: serie, published: true, published_at: 1.day.ago)
+      end
+    end
+
     trait :without_domain do
       assign_domain { false }
     end
