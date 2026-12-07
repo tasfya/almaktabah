@@ -18,6 +18,10 @@ module SearchPage
 
     @popular_topics = PopularTopics.for(@domain)
     converted = TypesenseSearch::KeyboardLayout.to_arabic(@query)
-    @did_you_mean = converted if converted.present? && !yield(converted).empty?
+    return if converted.blank?
+
+    # Only an exact match: the relaxed pass finds something for most strings.
+    suggestion = yield(converted)
+    @did_you_mean = converted unless suggestion.empty? || suggestion.relaxed?
   end
 end

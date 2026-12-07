@@ -62,6 +62,16 @@ RSpec.describe "Search results page", type: :request do
       expect(link["href"]).to include(CGI.escape("الصلاة"))
     end
 
+    it "offers nothing when the converted query only comes close" do
+      relaxed = build_mixed_search_result(hits: [ fatwa_hit("أخص") ])
+      relaxed.relaxed = true
+      stub_mixed("اخص فخ حقشغ" => relaxed)
+
+      get root_path, params: { q: "how to pray" }
+
+      expect(page_html.at_css("[data-search-did-you-mean]")).to be_nil
+    end
+
     it "offers nothing when the converted query finds nothing either" do
       stub_mixed({})
 
@@ -79,10 +89,37 @@ RSpec.describe "Search results page", type: :request do
 
       get root_path, params: { q: "prayer" }
 
+      create(:fatwa, category: " الزكاه ", scholar: scholar, audio: nil, video: nil).update!(domains: [ domain ])
+      create(:fatwa, category: "الزكاة", scholar: scholar, audio: nil, video: nil).update!(domains: [ domain ])
+
+      get root_path, params: { q: "prayer" }
+
       links = page_html.css("[data-search-popular-topics] a")
-      expect(links.map(&:text)).to eq(%w[الصلاة الزكاة])
-      expect(links.first["href"]).to include(CGI.escape("الصلاة"))
+      expect(links.map(&:text)).to eq(%w[الزكاة الصلاة])
+      expect(links.first["href"]).to include(CGI.escape("الزكاة"))
     end
+  end
+
+  it "escapes the query everywhere it is shown" do
+    query = %(<script>alert(1)</script>)
+    result = build_mixed_search_result(hits: [ fatwa_hit("x") ])
+    result.relaxed = true
+    stub_mixed(query => result)
+
+    get root_path, params: { q: query }
+
+    expect(response.body).not_to include("<script>alert(1)</script>")
+    expect(page_html.at_css("h1").text).to include(query)
+    expect(page_html.at_css("title").text).not_to include("<script")
+  end
+
+  it "names the query and the section on a listing page" do
+    stub_search = instance_double(TypesenseSearch::CollectionSearchService, call: build_search_result(hits_by_type: { fatwas: [ fatwa_hit("حكم الصلاة") ] }, total: 1))
+    allow(TypesenseSearch::CollectionSearchService).to receive(:new).and_return(stub_search)
+
+    get fatwas_path, params: { q: "الصلاة" }
+
+    expect(page_html.at_css("h1").text.squish).to eq("نتائج البحث عن «الصلاة» في #{I18n.t('navigation.fatwas')} (1)")
   end
 
   it "links to a scholar's own site when the query is the scholar's name" do

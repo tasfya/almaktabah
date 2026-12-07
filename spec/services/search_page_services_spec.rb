@@ -25,6 +25,8 @@ RSpec.describe TypesenseSearch::ScholarMatch do
 
   it "ignores queries made only of name particles or other words" do
     expect(described_class.call("ابن")).to be_empty
+    expect(described_class.call("الله")).to be_empty
+    expect(described_class.call("العزيز")).to be_empty
     expect(described_class.call("ابن باز الصلاة")).to be_empty
   end
 end
