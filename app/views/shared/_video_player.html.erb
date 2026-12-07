@@ -1,7 +1,11 @@
-<div class="w-full bg-black" data-controller="media-fallback">
-  <video controls class="w-full max-h-[500px] mx-auto" data-media-fallback-target="media">
+<%# With `alternative: true` the record has audio, so a video that fails to load is removed along with its download link instead of being replaced by a notice. %>
+<% alternative = local_assigns.fetch(:alternative, false) %>
+<div class="w-full bg-black" data-controller="media-fallback" <%= tag.attributes(data: { media_fallback_hide_value: ("[data-video-download]" if alternative) }) %>>
+  <video controls preload="metadata" class="w-full max-h-[500px] mx-auto" data-media-fallback-target="media">
     <source src="<%= url_for(video) %>" type="<%= video.content_type %>">
     <%= t('common.browser_no_support_video') %>
   </video>
-  <p class="p-6 text-center text-white" data-media-fallback-target="notice" hidden><%= t('common.media_unavailable') %></p>
+  <% unless alternative %>
+    <p class="p-6 text-center text-white" data-media-fallback-target="notice" hidden><%= t('common.media_unavailable') %></p>
+  <% end %>
 </div>

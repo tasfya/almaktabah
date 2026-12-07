@@ -2,7 +2,7 @@
   <div class="container mx-auto px-4 max-w-4xl">
     <article class="bg-base-100 rounded-2xl shadow-xl overflow-hidden">
       <% if @lesson.video? %>
-        <%= render "shared/video_player", video: @lesson.video %>
+        <%= render "shared/video_player", video: @lesson.video, alternative: @lesson.has_any_audio? %>
       <% elsif @lesson.respond_to?(:youtube_url) && @lesson.youtube_url.present? %>
         <div class="w-full bg-black">
           <div class="aspect-video max-h-[500px] mx-auto">
@@ -32,13 +32,15 @@
           <div class="flex flex-wrap items-center gap-4">
             <% if @lesson.has_any_audio? %>
               <%= play_button(resource: @lesson, klass: "btn btn-secondary btn-sm") %>
-              <%= link_to direct_download_url(@lesson.best_audio), download: true, target: "_blank", class: "btn btn-secondary btn-sm" do %>
+              <%= link_to direct_download_url(@lesson.best_audio), download: true, target: "_blank", class: "btn btn-secondary btn-sm", aria: { label: t("buttons.download_audio") } do %>
                 <%= icon "arrow-down-tray", class: "size-4" %>
+                <%= t("buttons.download_audio") %>
               <% end %>
             <% end %>
             <% if @lesson.video? %>
-              <%= link_to direct_download_url(@lesson.video), download: true, target: "_blank", class: "btn btn-secondary btn-sm" do %>
+              <%= link_to direct_download_url(@lesson.video), download: true, target: "_blank", class: "btn btn-secondary btn-sm", aria: { label: t("buttons.download_video") }, data: { video_download: true } do %>
                 <%= icon "arrow-down-tray", class: "size-4" %>
+                <%= t("buttons.download_video") %>
               <% end %>
             <% end %>
             <button class="btn btn-secondary btn-sm"
