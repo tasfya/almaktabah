@@ -522,6 +522,20 @@ RSpec.describe "Learner area", type: :request do
                                          learner_cohort_completions_path(cohort, program_item_id: first_lesson.id))
       end
 
+      it "sends the tick prompt hidden for the player to reveal near the end, and nothing to reveal once ticked" do
+        get learner_cohort_play_path(cohort, first_lesson), headers: turbo_stream
+        prompt = Nokogiri::HTML(response.body).at_css("#player_tick_#{ActionView::RecordIdentifier.dom_id(first_lesson)}")
+        expect(prompt).to have_attribute("hidden")
+        expect(prompt["data-lesson-player-target"]).to eq("tickPrompt")
+        expect(prompt["style"]).to be_nil
+
+        create(:lesson_completion, enrollment: enrollment, program_item: first_lesson)
+        get learner_cohort_play_path(cohort, first_lesson), headers: turbo_stream
+        prompt = Nokogiri::HTML(response.body).at_css("#player_tick_#{ActionView::RecordIdentifier.dom_id(first_lesson)}")
+        expect(prompt).to have_attribute("hidden")
+        expect(prompt["data-lesson-player-target"]).to be_nil
+      end
+
       it "sends no-store" do
         get learner_cohort_play_path(cohort, first_lesson), headers: turbo_stream
         expect(response.headers["Cache-Control"]).to include("no-store")

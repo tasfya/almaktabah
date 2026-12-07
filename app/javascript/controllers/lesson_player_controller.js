@@ -4,11 +4,12 @@ const SPEEDS = [1, 1.25, 1.5, 1.75, 2]
 const SAVE_EVERY_MS = 15000
 const BACK_SECONDS = 15
 const FORWARD_SECONDS = 30
+const TICK_PROMPT_REMAINING_SECONDS = 60
 
 // Learner lesson player: skip, speed and resume around the site's <audio>.
 // connects to data-controller="lesson-player"
 export default class extends Controller {
-  static targets = ["back", "forward", "speed"]
+  static targets = ["back", "forward", "speed", "tickPrompt"]
   static values = { positionUrl: String, startAt: Number, savedAt: Number, storageKey: String }
 
   connect() {
@@ -17,13 +18,19 @@ export default class extends Controller {
 
     this.resumed = false
     this.lastSaved = null
+    this.nearEnd = false
     this.listeners = {
       loadedmetadata: () => this.resume(),
       play: () => this.onPlay(),
       pause: () => this.onPause(),
-      ended: () => this.save(0)
+      ended: () => { this.save(0); this.revealTickPrompt() },
+      timeupdate: () => this.checkNearEnd(),
+      seeked: () => this.checkNearEnd(),
+      durationchange: () => this.checkNearEnd()
     }
     Object.entries(this.listeners).forEach(([name, fn]) => this.audio.addEventListener(name, fn))
+    this.onVisible = () => { if (document.visibilityState === "visible") this.checkNearEnd() }
+    document.addEventListener("visibilitychange", this.onVisible)
 
     this.applySpeed(this.storedSpeed())
     if (this.audio.readyState >= 1) this.resume()
@@ -34,6 +41,7 @@ export default class extends Controller {
 
     this.stopTimer()
     Object.entries(this.listeners).forEach(([name, fn]) => this.audio.removeEventListener(name, fn))
+    document.removeEventListener("visibilitychange", this.onVisible)
     if (!this.audio.ended) this.save()
   }
 
@@ -77,6 +85,25 @@ export default class extends Controller {
     try { local = JSON.parse(this.read(this.storageKeyValue)) } catch { local = null }
     if (Number.isInteger(local?.seconds) && local.seconds > 0 && !(local.at < this.savedAtValue)) return local.seconds
     return this.startAtValue
+  }
+
+  // The "did you finish?" prompt waits for the last minute (or the end) and
+  // then stays, so a learner who listened with the screen locked finds it.
+  checkNearEnd() {
+    const { duration, currentTime } = this.audio
+    if (this.audio.ended || (Number.isFinite(duration) && duration - currentTime <= TICK_PROMPT_REMAINING_SECONDS)) {
+      this.revealTickPrompt()
+    }
+  }
+
+  revealTickPrompt() {
+    this.nearEnd = true
+    if (this.hasTickPromptTarget) this.tickPromptTarget.hidden = false
+  }
+
+  // A tick or untick replaces the prompt; an unticked one comes back hidden.
+  tickPromptTargetConnected(element) {
+    if (this.nearEnd) element.hidden = false
   }
 
   onPlay() {

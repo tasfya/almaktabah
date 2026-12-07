@@ -120,6 +120,14 @@ module Programs
       @lesson_numbers[item.id]
     end
 
+    # 1-based within the lesson's matn (through matn_item_id), counting the
+    # visible lessons linked to it; nil for a lesson without a visible matn.
+    def matn_lesson_number(item)
+      return unless item.matn_book
+
+      lesson_items.select { |lesson| lesson.matn_item_id == item.matn_item_id }.index { |lesson| lesson.id == item.id }&.succ
+    end
+
     def submitted_exams_count
       exam_items.count { |exam| submitted_exam_ids.include?(exam.exam_id) }
     end
