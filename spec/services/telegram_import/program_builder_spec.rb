@@ -69,6 +69,24 @@ RSpec.describe TelegramImport::ProgramBuilder do
     expect(program.program_items.lesson.map(&:matn_item)).to all(have_attributes(kind: "book", hidden: false))
   end
 
+  context "when the library import linked an existing matn and transcript" do
+    let(:existing_matn) { create(:book, title: "متن موجود", published: true) }
+    let(:existing_transcript) { create(:book, title: "تفريغ موجود", published: false) }
+
+    before do
+      TelegramImportRecord.find_by(external_id: "message:106").update!(record: existing_matn, outcome: "linked")
+      TelegramImportRecord.find_by(external_id: "message:116").update!(record: existing_transcript, outcome: "linked")
+    end
+
+    it "makes the linked matn its text's matn item and keeps the linked transcript hidden" do
+      build
+
+      expect(lookup("item:message:106")).to have_attributes(book: existing_matn, hidden: false)
+      expect(lookup("item:message:107").matn_item).to eq(lookup("item:message:106"))
+      expect(lookup("item:message:116")).to have_attributes(book: existing_transcript, hidden: true)
+    end
+  end
+
   context "when a text has no matn" do
     let(:manifest) { telegram_fixture_manifest(scholar: scholar).tap { _1["texts"][0]["matn"] = nil } }
 

@@ -172,6 +172,20 @@ RSpec.describe TelegramImport::ManifestBuilder do
       expect(texts["wajibuna"]["matn"]).to be_nil
     end
 
+    it "gives the PDFs named in existing_books their library Book id" do
+      config["existing_books"] = { 106 => 92, 116 => 93 }
+
+      expect(texts["qawaid"]["matn"]).to include("message_id" => 106, "book_id" => 92)
+      expect(texts["qawaid"]["transcripts"].first).to include("message_id" => 116, "book_id" => 93)
+      expect(texts["usul_sitta"]["matn"]).not_to have_key("book_id")
+    end
+
+    it "raises when an existing_books key is not a matn or transcript of the manifest" do
+      config["existing_books"] = { 101 => 92 }
+
+      expect { manifest }.to raise_error(described_class::Error, "existing_books 101: not a matn or transcript of the manifest")
+    end
+
     it "ignores the PDFs in skip_messages" do
       config["skip_messages"] = [ 116 ]
 
