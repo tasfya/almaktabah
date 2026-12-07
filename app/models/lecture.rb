@@ -82,6 +82,9 @@ class Lecture < ApplicationRecord
     attribute :transcript_stem do
       TypesenseSearch::ArabicText.stem(transcription_segments.map { |s| s[:text] }.join(" "))
     end
+    attribute :category do
+      category.presence
+    end
     attribute :rank_boost do
       TypesenseSearch::Schema::RANK_BOOST.fetch("Lecture")
     end

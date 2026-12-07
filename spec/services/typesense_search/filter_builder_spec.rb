@@ -3,6 +3,15 @@
 require "rails_helper"
 
 RSpec.describe TypesenseSearch::FilterBuilder do
+  describe "topics" do
+    it "filters on any of the categories, escaped, together with domain and scholars" do
+      builder = described_class.new(domain_id: 3, scholars: [ "Ibn Baz" ], topics: [ "الصلاة", "ال`زكاة", "" ])
+
+      expect(builder.build).to eq("domain_ids:=[3] && scholar_name:=[`Ibn Baz`] && category:=[`الصلاة`,`الزكاة`]")
+      expect(builder.without_scholars).to eq("domain_ids:=[3] && category:=[`الصلاة`,`الزكاة`]")
+    end
+  end
+
   describe "#build" do
     context "with no filters" do
       it "returns empty string" do

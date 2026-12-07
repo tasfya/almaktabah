@@ -3,7 +3,8 @@
 module TypesenseSearch
   # Search within a single collection (for collection listing pages)
   class CollectionSearchService
-    def initialize(collection:, query: nil, domain_id: nil, scholars: [], page: 1, per_page: Collections::DEFAULT_PER_PAGE)
+    # topics: category values (the topic chip); a record matches any of them.
+    def initialize(collection:, query: nil, domain_id: nil, scholars: [], topics: [], page: 1, per_page: Collections::DEFAULT_PER_PAGE)
       @collection = normalize_collection(collection)
       @query = query.to_s.strip.presence
       @domain_id = domain_id
@@ -12,7 +13,8 @@ module TypesenseSearch
       @per_page = per_page.to_i.clamp(1, Collections::MAX_PER_PAGE)
       @filter_builder = FilterBuilder.new(
         domain_id: @domain_id,
-        scholars: @scholars
+        scholars: @scholars,
+        topics: topics
       )
     end
 
