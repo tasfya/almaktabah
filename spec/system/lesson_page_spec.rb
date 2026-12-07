@@ -61,6 +61,15 @@ RSpec.describe "Lesson page", type: :system, js: true do
     expect(page.evaluate_script("document.documentElement.scrollWidth")).to be <= 360
   end
 
+  it "shows a short transcript whole, without a show-more button" do
+    second.update!(transcription_json: { text: " جملة قصيرة", segments: [ { start: 0, end: 2, text: " جملة قصيرة" } ] }.to_json)
+
+    visit series_lesson_path(scholar, series, second)
+
+    expect(page).to have_css("#lesson_transcript p", text: "جملة قصيرة")
+    expect(page).to have_no_css("button[aria-controls='lesson_transcript']")
+  end
+
   describe "when a lesson ends in the bottom player" do
     def play(lesson)
       visit series_path(scholar, series)
