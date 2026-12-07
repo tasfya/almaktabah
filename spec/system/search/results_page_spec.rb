@@ -32,8 +32,9 @@ RSpec.describe "Search results page", :typesense, type: :system, js: true do
   end
 
   it "lists the site's popular topics when nothing matches" do
-    fatwa = create(:fatwa, title: "فضل الصيام", category: "الصيام", scholar: scholar, audio: nil, video: nil)
-    fatwa.update!(domains: [ domain ])
+    %w[فضل\ الصيام زكاة\ الفطر].each do |title|
+      create(:fatwa, title: title, category: "الصيام", scholar: scholar, audio: nil, video: nil).update!(domains: [ domain ])
+    end
 
     visit root_path(q: "prayer")
 
