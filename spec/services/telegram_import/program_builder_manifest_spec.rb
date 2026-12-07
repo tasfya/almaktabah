@@ -355,7 +355,7 @@ RSpec.describe TelegramImport::ProgramBuilder, "with the committed أعمال ا
     expect(program.program_items.where(hidden: true).count).to eq(51)
   end
 
-  it "places each exam right after the last lesson it covers, the first one covering two texts" do
+  it "places each exam right after the last lesson it covers, the first ones covering two texts each" do
     build
 
     items = program.program_items.to_a
@@ -363,6 +363,6 @@ RSpec.describe TelegramImport::ProgramBuilder, "with the committed أعمال ا
       items[0...index].reverse.find(&:lesson?).then { lesson_keys[_1.lesson_id] }
     end
     expect(after).to eq([ "adab 4", "risala 13", "ahadith 18", "ahadith 38", "daa 16", "daa 34", "daa 52", "daa 67", "daa 83" ])
-    expect(program.exams.order(:id).first.title).to include("منظومة السير", "أدب النفوس")
+    expect(program.exams.order(:id).first(2).map(&:title)).to match([ include("منظومة السير", "أدب النفوس"), include("الهائية", "إخوانه") ])
   end
 end

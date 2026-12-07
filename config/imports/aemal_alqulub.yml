@@ -1,5 +1,5 @@
 # Text definitions for the أعمال القلوب program in t.me/aemal_alqulub.
-# The channel has run the program three times: 1444 (messages 2–560), 1445–1446
+# The channel has run the program three times: 1444–1445 (messages 2–560), 1445–1446
 # (562–1120: «هنا بداية» post to the certificate announcement) and 1447–1448
 # (from 1124, still running). The 1445–1446 cycle is the newest complete one.
 # `caption` is a regex matched against channel captions and PDF names;
@@ -58,7 +58,8 @@ texts:
     schedule: الهائية
     expected_lessons: 3
     matn_message_id: 620
-    matn_author_name: حافظ بن أحمد الحكمي
+    # Created unpublished by the aqeedaa5 import.
+    matn_author_id: 258
     series_title: شرح القصيدة الهائية في الزهد — برنامج أعمال القلوب
   - key: risala
     title: رسالة ابن القيم إلى أحد إخوانه
