@@ -120,6 +120,39 @@ RSpec.describe TelegramImport::LibraryImporter do
     end
   end
 
+  context "when manifest entries name existing books by book_id" do
+    let!(:existing_matn) { create(:book, title: "متن القواعد الأربع", published: true) }
+    let!(:existing_transcript) { create(:book, title: "تفريغ شرح القواعد الأربع", published: false) }
+    let(:files_dir) { telegram_fixture_files(manifest, skip: [ 106, 116 ]) }
+
+    before do
+      qawaid = manifest["texts"][1]
+      qawaid["matn"]["book_id"] = existing_matn.id
+      qawaid["transcripts"].first["book_id"] = existing_transcript.id
+    end
+
+    it "links them without a file, leaves them unchanged and creates nothing on a second run" do
+      attributes = [ existing_matn, existing_transcript ].map { _1.reload.attributes }
+
+      report = import
+
+      expect(report.linked).to eq("Book" => 2)
+      expect(report.created).to include("Book" => 4)
+      expect(TelegramImportRecord.find_by(external_id: "message:106")).to have_attributes(record: existing_matn, outcome: "linked")
+      expect(TelegramImportRecord.find_by(external_id: "message:116")).to have_attributes(record: existing_transcript, outcome: "linked")
+      expect([ existing_matn, existing_transcript ].map { _1.reload.attributes }).to eq(attributes)
+      expect(import.created.values.sum).to eq(0)
+    end
+
+    it "refuses a book_id that does not exist before writing" do
+      manifest["texts"][1]["matn"]["book_id"] = Book.maximum(:id) + 1
+      before = counts
+
+      expect { import }.to raise_error(TelegramImport::PreflightError, /existing book \d+ for message:106 not found/)
+      expect(counts).to eq(before)
+    end
+  end
+
   context "when the existing lesson's video id contains an underscore" do
     let!(:existing) { create(:lesson, youtube_url: "https://www.youtube.com/live/AA_AAAAAAA1") }
 

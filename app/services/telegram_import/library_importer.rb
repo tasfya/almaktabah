@@ -4,8 +4,9 @@ module TelegramImport
   # and transcript PDF. Every created or linked record gets a
   # TelegramImportRecord, so a re-run creates nothing.
   #
-  # Create-only: an existing Lesson with the same YouTube video is linked
-  # (a mapping row points at it) and never changed. Problems that would make a
+  # Create-only: an existing Lesson with the same YouTube video, and an
+  # existing Book a manifest entry names by `book_id`, are linked (a mapping
+  # row points at them) and never changed. Problems that would make a
   # run fail half-way are checked before the first write. A dry run performs
   # the same reads and writes nothing.
   class LibraryImporter
@@ -64,11 +65,15 @@ module TelegramImport
         books(text).each do |book|
           next if mapping("message:#{book['message_id']}")
 
-          problems << "book title already exists: #{book['title']}" if Book.exists?(title: book["title"])
+          if book["book_id"]
+            problems << "existing book #{book['book_id']} for message:#{book['message_id']} not found" unless Book.exists?(book["book_id"])
+          elsif Book.exists?(title: book["title"])
+            problems << "book title already exists: #{book['title']}"
+          end
         end
       end
 
-      titles = texts.flat_map { books(_1) }.map { _1["title"] }
+      titles = texts.flat_map { books(_1) }.reject { _1["book_id"] }.map { _1["title"] }
       titles.tally.each { |title, count| problems << "book title repeated in the manifest: #{title}" if count > 1 }
       problems.concat(missing_files)
       raise PreflightError, "preflight failed:\n  #{problems.join("\n  ")}" if problems.any?
@@ -110,7 +115,11 @@ module TelegramImport
     end
 
     def needs_file?(book)
-      %i[absent incomplete].include?(state("message:#{book['message_id']}"))
+      case state("message:#{book['message_id']}")
+      when :absent then !book["book_id"]
+      when :incomplete then true
+      else false
+      end
     end
 
     # What a mapping row says about its source item, checked once per run:
@@ -144,8 +153,8 @@ module TelegramImport
 
     def import_text(text)
       text["lessons"].each { import_lesson(text, _1) }
-      import_book(text["matn"], matn_author(text)) if text["matn"]
-      text["transcripts"].each { import_book(_1, scholar) }
+      import_book(text["matn"]) { matn_author(text) } if text["matn"]
+      text["transcripts"].each { import_book(_1) { scholar } }
     end
 
     def import_lesson(text, lesson)
@@ -184,7 +193,8 @@ module TelegramImport
       attach(lesson_record.audio, lesson["audio_message_id"], lesson["audio_file"], "audio/mpeg") unless @dry_run
     end
 
-    def import_book(book, author)
+    # Yields for the author only when it creates the Book.
+    def import_book(book)
       external_id = "message:#{book['message_id']}"
       case state(external_id)
       when :deleted then return report_deleted(external_id, "Book")
@@ -197,6 +207,15 @@ module TelegramImport
         return
       end
 
+      if book["book_id"]
+        existing = Book.find(book["book_id"])
+        act("link Book #{existing.id} (published: #{existing.published}) ← #{external_id}")
+        @report.linked["Book"] += 1
+        map!(external_id, existing, "linked") unless @dry_run
+        return
+      end
+
+      author = yield
       act("create Book: #{book['title']}")
       @report.created["Book"] += 1
       return if @dry_run

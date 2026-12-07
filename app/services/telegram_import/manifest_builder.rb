@@ -27,6 +27,8 @@ module TelegramImport
       lessons = select_lessons
       warnings = []
       schedule = build_schedule(lessons, warnings)
+      texts = @texts.map { |text| text_entry(text, lessons.fetch(text["key"])) }
+      check_existing_books!(texts)
 
       {
         "source" => @config.fetch("source"),
@@ -34,7 +36,7 @@ module TelegramImport
         "matn_author_name" => @config["matn_author_name"],
         "program" => @config["program"],
         "export_last_message_id" => @messages.last&.fetch("id"),
-        "texts" => @texts.map { |text| text_entry(text, lessons.fetch(text["key"])) },
+        "texts" => texts,
         "schedule" => schedule,
         "warnings" => warnings
       }
@@ -61,10 +63,27 @@ module TelegramImport
         "title" => text["title"],
         "series_title" => text["series_title"],
         **text.slice("matn_author_id", "matn_author_name"),
-        "matn" => select_matn(text),
+        "matn" => select_matn(text)&.then { with_book_id(_1) },
         "lessons" => lessons,
-        "transcripts" => select_transcripts(text)
+        "transcripts" => select_transcripts(text).map { with_book_id(_1) }
       }
+    end
+
+    # `existing_books: {<PDF message id>: <Book id>}` names a PDF that is
+    # already in the library (the same file imported from another channel):
+    # its manifest entry carries that `book_id`, and the library import links
+    # the Book instead of creating a duplicate.
+    def existing_books = @config.fetch("existing_books", {})
+
+    def with_book_id(book)
+      id = existing_books[book["message_id"]]
+      id ? book.merge("book_id" => id) : book
+    end
+
+    def check_existing_books!(texts)
+      used = texts.flat_map { [ _1["matn"], *_1["transcripts"] ] }.compact.map { _1["message_id"] }
+      unused = existing_books.keys - used
+      raise Error, "existing_books #{unused.join(', ')}: not a matn or transcript of the manifest" if unused.any?
     end
 
     # -- lessons --------------------------------------------------------------
