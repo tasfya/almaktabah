@@ -19,7 +19,7 @@
           <span class="text-sm text-base-content/80"><%= t("programs.today.missed_lesson", number: number, date: program_relative_date(slot.available_on, progress.today)) %></span>
         <% end %>
       </div>
-      <h2 class="text-lg font-bold leading-snug"><%= t("programs.today.heading", matn: heading_title, number: number) %></h2>
+      <h2 class="text-lg font-bold leading-snug"><%= t("programs.today.heading", matn: heading_title, number: progress.matn_lesson_number(item) || number) %></h2>
       <% if matn && !lesson_title_repeats_matn?(item.display_title, heading_title) %>
         <p class="text-base-content/90"><%= item.display_title %></p>
       <% end %>

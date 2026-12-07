@@ -86,6 +86,47 @@ RSpec.describe "Learner player", type: :system, js: true do
     expect(audio_property("currentTime")).to be < 30
   end
 
+  describe "the tick prompt" do
+    let(:prompt) { "#player_tick_#{ActionView::RecordIdentifier.dom_id(lesson_item)}" }
+
+    before do
+      lesson_item.lesson.audio.attach(io: File.open(Rails.root.join("spec/files/long_audio.mp3")), filename: "long.mp3", content_type: "audio/mpeg")
+    end
+
+    it "waits for the last minute, then stays and ticks the lesson" do
+      open_player
+      page.execute_script("document.querySelector('#audio-player audio').pause()")
+      expect(page).to have_no_css(prompt, visible: :visible)
+
+      page.execute_script("document.querySelector('#audio-player audio').currentTime = 125")
+      expect(page).to have_css(prompt, visible: :visible, text: "هل أتممت سماع")
+
+      page.execute_script("document.querySelector('#audio-player audio').currentTime = 10")
+      wait_until("did not seek back") { audio_property("currentTime") < 20 }
+      expect(page).to have_css(prompt, visible: :visible)
+
+      within(prompt) { click_button I18n.t("programs.cohort.tick") }
+      expect(page).to have_css(prompt, visible: :visible, text: I18n.t("programs.cohort.ticked_thanks"))
+      expect(LessonCompletion.where(enrollment: enrollment, program_item: lesson_item)).to exist
+    end
+
+    it "shows at once when resuming inside the last minute" do
+      LessonPosition.create!(enrollment: enrollment, program_item: lesson_item, seconds: 150)
+      open_player
+
+      expect(page).to have_css(prompt, visible: :visible)
+    end
+
+    it "never shows for a lesson already ticked" do
+      create(:lesson_completion, enrollment: enrollment, program_item: lesson_item)
+      open_player
+      page.execute_script("const a = document.querySelector('#audio-player audio'); a.pause(); a.currentTime = 170")
+      wait_until("did not seek") { audio_property("currentTime") >= 169 }
+
+      expect(page).to have_no_css(prompt, visible: :visible)
+    end
+  end
+
   it "leaves the public lecture player without the learner controls" do
     scholar = create(:scholar)
     lecture = create(:lecture, scholar: scholar, video: nil).tap { |l| l.update!(domains: [ domain ]) }

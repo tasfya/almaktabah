@@ -27,6 +27,31 @@ RSpec.describe Programs::Progress do
 
   let(:first_day) { riyadh.local(2025, 11, 8, 9) }
 
+  describe "#matn_lesson_number" do
+    let(:day) { Date.new(2025, 11, 8) }
+
+    it "counts the visible lessons of the same matn in position order, never by position" do
+      usul = slot(item(:book, position: 1), on: day)
+      first = slot(item(:lesson, position: 2, matn_item: usul), on: day)
+      transcript = slot(item(:book, position: 3), on: day)
+      transcript.update_column(:hidden, true)
+      hidden_lesson = slot(item(:lesson, position: 4, matn_item: usul), on: day)
+      hidden_lesson.update_column(:hidden, true)
+      second = slot(item(:lesson, position: 5, matn_item: usul), on: day)
+      qawaid = slot(item(:book, position: 6), on: day)
+      other_first = slot(item(:lesson, position: 7, matn_item: qawaid), on: day)
+      no_matn = slot(item(:lesson, position: 8), on: day)
+
+      result = progress(first_day)
+
+      expect(result.matn_lesson_number(first)).to eq(1)
+      expect(result.matn_lesson_number(second)).to eq(2)
+      expect(result.matn_lesson_number(other_first)).to eq(1)
+      expect(result.lesson_number(other_first)).to eq(3)
+      expect(result.matn_lesson_number(no_matn)).to be_nil
+    end
+  end
+
   describe "#week_start_on" do
     it "starts weeks on the first visible lesson weekday, ignoring hidden lessons" do
       [ 8, 9, 15, 16 ].each { |day| slot(item(:lesson), on: Date.new(2025, 11, day)) }

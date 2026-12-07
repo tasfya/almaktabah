@@ -295,6 +295,18 @@ RSpec.describe "Learner Today screen", type: :request do
       expect(html.at_css("#today_lesson").text).to include("متن الأصول الثلاثة · الدرس 1", "باب فضل التوحيد")
     end
 
+    it "numbers the heading within the lesson's matn and keeps the program-wide number under it" do
+      transcript = scheduled(:book, position: 8, on: Date.new(2025, 11, 8), book: create(:book, title: "تفريغ"), hidden: true)
+      second_matn = scheduled(:book, position: 9, on: Date.new(2025, 11, 8), book: create(:book, title: "القواعد الأربع"))
+      next_sat.update!(matn_item: second_matn)
+
+      at(15) { get learner_cohort_lesson_path(cohort, next_sat) }
+
+      card = html.at_css("#today_lesson").text
+      expect(card).to include("القواعد الأربع · الدرس 1", "الدرس 5 من 5")
+      expect(card).not_to include("القواعد الأربع · الدرس 5", transcript.book.title)
+    end
+
     it "is not found for a released lesson of another learner's cohort, an unreleased or hidden item, or a book" do
       other_cohort = create(:cohort, program: program)
       create(:enrollment, cohort: other_cohort, domain: domain)
