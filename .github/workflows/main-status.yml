@@ -44,7 +44,7 @@ jobs:
             deployed=$(gh run view "$RUN_ID" --json jobs --jq \
               '.jobs[] | select(.name == "deploy-production") | .steps[] | select(.name == "Kamal Deploy") | .conclusion')
             if [ "$deployed" != success ]; then
-              echo "This Deployment did not deploy production (main had moved on); leaving the issue as it is."
+              echo "This Deployment did not deploy production; leaving the issue as it is."
               exit 0
             fi
             if [ -n "$issue" ]; then

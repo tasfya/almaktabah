@@ -98,8 +98,11 @@ jobs:
                 --tag "mohamedrez/almaktabah-staging:$VERSION" -
 
   deploy-production:
-    # Production deploys only once the same commit is up on staging.
+    # Production deploys only once the same commit is up on staging. Not even
+    # queued when staging skipped: a queued job would replace one already
+    # pending in the group (a newer deploy or a Rollback).
     needs: deploy-staging
+    if: needs.deploy-staging.outputs.current == 'true'
     runs-on: blacksmith-4vcpu-ubuntu-2404
     concurrency:
       group: deploy-production
@@ -178,6 +181,8 @@ jobs:
     needs: build
     if: needs.build.outputs.current == 'true'
     runs-on: blacksmith-4vcpu-ubuntu-2404
+    outputs:
+      current: ${{ steps.tip.outputs.current }}
     concurrency:
       group: deploy-staging
       cancel-in-progress: false
