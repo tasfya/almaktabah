@@ -71,7 +71,7 @@ texts:
     schedule: الميمية
     expected_lessons: 11
     matn_message_id: 2135
-    matn_author_name: حافظ بن أحمد الحكمي
+    matn_author_id: 258
     series_title: شرح المنظومة الميمية في الوصايا والآداب العلمية — برنامج الآداب والأخلاق
   - key: hamalat
     title: أخلاق حملة القرآن
