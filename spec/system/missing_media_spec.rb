@@ -91,8 +91,26 @@ RSpec.describe "Missing media", type: :system, js: true do
       visit series_lesson_path(scholar, series, lesson)
 
       expect(page).to have_css("article video", visible: :visible)
+      expect(page.evaluate_async_script(<<~JS)).to be(true)
+        const done = arguments[0], v = document.querySelector("article video")
+        if (v.readyState >= 1) return done(true)
+        v.addEventListener("loadedmetadata", () => done(true))
+        v.addEventListener("error", () => done(false), true)
+      JS
+      expect(page).to have_css("article video", visible: :visible)
       expect(page).to have_link(I18n.t("buttons.download_video"))
       expect(page).to have_link(I18n.t("buttons.download_audio"))
+    end
+
+    it "is replaced by a notice when its audio object is gone too" do
+      lesson = create(:lesson, :with_video, series: series).tap { |l| l.update!(domains: [ domain ]) }
+      delete_object(lesson.video)
+      delete_object(lesson.audio)
+
+      visit series_lesson_path(scholar, series, lesson)
+
+      expect(page).to have_no_css("article video", visible: :visible)
+      expect(page).to have_text(I18n.t("common.media_unavailable"))
     end
 
     it "is replaced by a notice when its object is gone and the lesson has no audio" do

@@ -38,7 +38,12 @@ export default class extends Controller {
 
   reset() {
     this.mediaTarget.hidden = false
-    if (this.hasNoticeTarget) this.noticeTarget.hidden = true
+    if (this.hasNoticeTarget) {
+      this.noticeTarget.hidden = true
+    } else {
+      this.element.hidden = false
+    }
+    this.extraElements().forEach(el => { el.hidden = false })
   }
 
   extraElements() {

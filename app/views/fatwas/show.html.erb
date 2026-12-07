@@ -7,7 +7,7 @@
   <div class="container mx-auto px-4 max-w-4xl">
     <article class="bg-base-100 rounded-2xl shadow-xl overflow-hidden">
       <% if @fatwa.video? %>
-        <%= render "shared/video_player", video: @fatwa.video, alternative: @fatwa.has_any_audio? %>
+        <%= render "shared/video_player", video: @fatwa.video, alternative: @fatwa.has_any_audio? && stored_file_available?(@fatwa.best_audio) %>
       <% end %>
 
       <div class="p-8 lg:p-12">

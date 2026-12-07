@@ -2,7 +2,7 @@
   <div class="container mx-auto px-4 max-w-4xl">
     <article class="bg-base-100 rounded-2xl shadow-xl overflow-hidden">
       <% if @lesson.video? %>
-        <%= render "shared/video_player", video: @lesson.video, alternative: @lesson.has_any_audio? %>
+        <%= render "shared/video_player", video: @lesson.video, alternative: @lesson.has_any_audio? && stored_file_available?(@lesson.best_audio) %>
       <% elsif @lesson.respond_to?(:youtube_url) && @lesson.youtube_url.present? %>
         <div class="w-full bg-black">
           <div class="aspect-video max-h-[500px] mx-auto">
