@@ -151,7 +151,7 @@ texts:
     caption: الواسطية
     schedule: الواسطية
     expected_lessons: 50
-    matn_author_name: أحمد بن عبد الحليم ابن تيمية
+    matn_author_id: 269
     series_title: شرح العقيدة الواسطية — برنامج العقيدة المستوى الثاني
   - key: shinqiti
     title: منهج ودراسات لآيات الأسماء والصفات
@@ -166,7 +166,7 @@ texts:
     caption: فائدة جليلة
     schedule: فائدة جليلة
     expected_lessons: 6
-    matn_author_name: محمد بن أبي بكر ابن قيم الجوزية
+    matn_author_id: 264
     series_title: شرح فائدة جليلة في قواعد الأسماء الحسنى — برنامج العقيدة المستوى الثاني
   - key: sarih
     title: صريح السنة
@@ -187,7 +187,7 @@ texts:
     caption: التائية
     schedule: التائية
     expected_lessons: 5
-    matn_author_name: أحمد بن عبد الحليم ابن تيمية
+    matn_author_id: 269
     series_title: شرح القصيدة التائية في القدر — برنامج العقيدة المستوى الثاني
   - key: adilla
     title: الأدلة القواطع والبراهين في إبطال أصول الملحدين
