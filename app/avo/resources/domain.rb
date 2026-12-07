@@ -15,6 +15,8 @@ class Avo::Resources::Domain < Avo::BaseResource
           help: "Choose a template for this domain. Templates define the visual appearance and layout."
     field :active, as: :boolean, help: "Enable/disable this domain"
     field :logo, as: :file, accept: "image/*", max_size: 5.megabytes, hide_on: :index
+    field :light_logo, as: :boolean, hide_on: :index,
+          help: "Show the logo in white, for a dark logo that would vanish on the dark header and footer"
     field :description, as: :textarea, hide_on: :index
     field :youtube_url, as: :text, help: "YouTube channel link shown in the footer (leave blank to hide)", hide_on: :index
     field :x_url, as: :text, help: "X (Twitter) account link shown in the footer (leave blank to hide)", hide_on: :index

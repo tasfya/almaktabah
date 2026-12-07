@@ -64,6 +64,34 @@ RSpec.describe "Site branding", type: :request do
     end
   end
 
+  context "with a dark logo on a dark header" do
+    let(:domain) { create(:domain, host: "fawzan.example.test", light_logo: true) }
+
+    before do
+      attach_logo(domain)
+      visit_news_on(domain)
+    end
+
+    it "shows the logo in white in the header and footer" do
+      %w[header footer].each do |region|
+        expect(html.at_css("#{region} img[data-site-logo-target='image']")["class"].split).to include("brightness-0", "invert")
+      end
+    end
+  end
+
+  context "with an ordinary logo" do
+    let(:domain) { create(:domain, host: "plain.example.test") }
+
+    before do
+      attach_logo(domain)
+      visit_news_on(domain)
+    end
+
+    it "keeps its colours" do
+      expect(html.at_css("header img[data-site-logo-target='image']")["class"].split).not_to include("invert")
+    end
+  end
+
   context "with a site that has social links" do
     let(:domain) do
       create(:domain, host: "binramzan.example.test", youtube_url: binramzan_youtube, x_url: binramzan_x)
