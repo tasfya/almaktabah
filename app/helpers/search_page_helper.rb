@@ -9,13 +9,4 @@ module SearchPageHelper
 
     t("search.index.results_heading_in", query: @query, section: section)
   end
-
-  # The scholar's own site when they have one; their page on the hub comes
-  # with the scholar landing pages.
-  def scholar_match_url(scholar)
-    domain = scholar.site_domain
-    return if domain.nil? || domain.host.blank?
-
-    domain == @domain ? root_path : "https://#{domain.host}/"
-  end
 end

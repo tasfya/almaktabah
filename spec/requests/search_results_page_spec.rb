@@ -129,6 +129,15 @@ RSpec.describe "Search results page", type: :request do
     get root_path, params: { q: "ابن باز" }
 
     link = page_html.at_css("[data-search-scholar-match] a")
-    expect(link["href"]).to eq("https://binbaz.example.com/")
+    expect(link["href"]).to eq("http://binbaz.example.com/")
+  end
+
+  it "links to the scholar's page here when the scholar has no site of their own" do
+    scholar = create(:scholar, full_name: "محمد ناصر الدين الألباني", full_name_alias: "الألباني", published: true)
+    stub_mixed({})
+
+    get root_path, params: { q: "الألباني" }
+
+    expect(page_html.at_css("[data-search-scholar-match] a")["href"]).to eq(scholar_path(scholar))
   end
 end

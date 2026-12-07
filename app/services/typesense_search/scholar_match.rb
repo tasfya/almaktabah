@@ -19,7 +19,7 @@ module TypesenseSearch
       ids = names.filter_map do |id, aliases, all_words|
         id if (words - all_words).empty? && (words.size >= 2 || aliases.include?(words))
       end
-      Scholar.where(id: ids.first(LIMIT)).includes(:site_domain).to_a
+      Scholar.where(id: ids.first(LIMIT)).includes(:site_domain, :default_domain).to_a
     end
 
     # [id, [alias stems...], stems of every name] per published scholar.

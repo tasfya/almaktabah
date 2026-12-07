@@ -32,11 +32,10 @@
     <% end %>
   </h1>
 </div>
-<% matched = (@matched_scholars || []).filter_map { |scholar| [ scholar, scholar_match_url(scholar) ] if scholar_match_url(scholar) } %>
-<% if matched.any? %>
+<% if @matched_scholars.present? %>
   <div class="mb-4 flex flex-wrap gap-2" data-search-scholar-match>
-    <% matched.each do |scholar, url| %>
-      <%= link_to t("search.index.scholar_match", name: scholar.name), url, class: "btn btn-sm btn-outline btn-primary", data: { turbo_frame: "_top" } %>
+    <% @matched_scholars.each do |scholar| %>
+      <%= link_to t("search.index.scholar_match", name: scholar.name), scholar_home_url(scholar), class: "btn btn-sm btn-outline btn-primary", data: { turbo_frame: "_top" } %>
     <% end %>
   </div>
 <% end %>
