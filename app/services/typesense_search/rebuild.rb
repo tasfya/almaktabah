@@ -61,7 +61,9 @@ module TypesenseSearch
         @client.aliases.upsert(model.name, { "collection_name" => name })
         log "#{model.name} -> #{name}"
       end
-      # Writes made while verifying still went to the old collections.
+      # Writes made while verifying still went to the old collections. The
+      # aliases have moved by now: a failure here leaves the swap in place.
+      log "aliases moved; catching up writes made during the swap"
       MODELS.zip(names).each { |model, name| catch_up(model, name, since: swapping) }
       reset_model_caches
     end

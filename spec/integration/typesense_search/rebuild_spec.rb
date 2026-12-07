@@ -75,7 +75,7 @@ RSpec.describe TypesenseSearch::Rebuild, :typesense do
     settings = Lecture.typesense_settings
     allow(settings).to receive(:get_attributes).and_wrap_original do |original, record|
       attributes = original.call(record)
-      record.id == rejected.id ? attributes.merge("slug" => 42) : attributes
+      record.id == rejected.id ? attributes.merge("slug" => nil) : attributes
     end
 
     expect { rebuild.build }.to raise_error(described_class::Error, /Lecture_.*1 documents rejected \(ids #{rejected.id}\)/)

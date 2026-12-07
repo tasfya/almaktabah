@@ -65,7 +65,8 @@ class ScholarSite
       next unless model.respond_to?(:typesense_index_objects)
 
       model.published.where(id: change[:add] + change[:remove]).find_in_batches(batch_size: 500) do |batch|
-        model.typesense_index_objects(batch)
+        indexable = batch.select { |record| model.send(:typesense_indexable?, record, model.typesense_options) }
+        model.typesense_index_objects(indexable) if indexable.any?
       end
     end
   end

@@ -52,6 +52,17 @@ RSpec.describe "scholar_sites:sync", type: :task do
     expect(assignments).to eq([ [ "Fatwa", own_fatwa.id ] ])
   end
 
+  it "reindexes only the records search can hold" do
+    placeholder = create(:fatwa, title: "-", scholar: scholar, published: true)
+    expect(placeholder.slug).to be_blank
+    expect(Fatwa).to receive(:typesense_index_objects).with([ own_fatwa ])
+    allow(Lecture).to receive(:typesense_index_objects)
+
+    run("LINKS" => "#{site_domain.host}=#{scholar.id}", "DRY_RUN" => "0")
+
+    expect(assignments).to include([ "Fatwa", placeholder.id ])
+  end
+
   it "logs the changes and reindexes them again from the log" do
     allow(Fatwa).to receive(:typesense_index_objects)
     allow(Lecture).to receive(:typesense_index_objects)
