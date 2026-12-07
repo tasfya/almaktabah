@@ -21,10 +21,12 @@ lesson_overrides:
   455: { audio_message_id: 454 }
 # 27 is the uncoloured copy of the لمعة transcript 26 (same 60 pages).
 skip_messages: [27]
-# 89, the matn of كتاب الإيمان, has no «متن» caption.
+# 89, the matn of كتاب الإيمان, has no «متن» caption; 26 is captioned «… - ملونة»
+# and 276's caption ends in «.pdf».
 title_overrides:
   89: متن كتاب الإيمان لأبي عبيد القاسم بن سلام
   26: تفريغ شرح لمعة الاعتقاد
+  276: تفريغ شرح كتاب الشريعة للآجري 46 - 49
 program:
   title: برنامج العقيدة - المستوى الرابع
   description: |-
