@@ -95,7 +95,7 @@ RSpec.describe "Search results page", type: :request do
 
       links = page_html.css("[data-search-popular-topics] a")
       expect(links.map(&:text)).to eq(%w[الزكاة الصلاة])
-      expect(links.first["href"]).to include(CGI.escape("الزكاة"))
+      expect(links.first["href"]).to eq("#{fatwas_path}?#{{ topics: [ "الزكاة" ] }.to_query}")
     end
   end
 

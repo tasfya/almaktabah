@@ -50,8 +50,8 @@
       <div class="mb-6 max-w-lg" data-search-popular-topics>
         <h4 class="font-semibold mb-3"><%= t('search.index.popular_topics') %></h4>
         <div class="flex flex-wrap justify-center gap-2">
-          <% @popular_topics.each do |topic| %>
-            <%= link_to topic, root_path(q: topic), class: "badge badge-outline badge-lg hover:badge-primary", data: { turbo_frame: "_top" } %>
+          <% @popular_topics.each do |topic, type| %>
+            <%= link_to topic, topic_listing_path(type, topic), class: "badge badge-outline badge-lg hover:badge-primary", data: { turbo_frame: "_top" } %>
           <% end %>
         </div>
       </div>
