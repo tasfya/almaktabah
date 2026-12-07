@@ -42,8 +42,8 @@ namespace :fatwas do
     puts "done, #{failed.size} failed#{": #{failed.join(',')}" if failed.any?}"
   end
 
-  desc "Set fatwa titles from a reviewed CSV (fatwa_id,current_title,new_title); a new slug follows each title. " \
-       "Publication is not changed. Dry run (rolled back) unless DRY_RUN=0."
+  desc "Set fatwa titles from a reviewed CSV (fatwa_id,current_title,new_title[,publish]); a new slug follows each " \
+       "title. A row with publish=1 is also published; others keep their state. Dry run (rolled back) unless DRY_RUN=0."
   task :apply_titles, [ :csv_path ] => :environment do |_, args|
     require "csv"
     path = args[:csv_path].presence || abort("usage: bin/rails 'fatwas:apply_titles[data/fixes/<file>.csv]'")
@@ -58,10 +58,12 @@ namespace :fatwas do
         new_title = row["new_title"].to_s.strip
         raise ActiveRecord::RecordInvalid.new(fatwa), "fatwa #{fatwa.id}: new_title is blank" if new_title.empty?
 
-        fatwa.update!(title: new_title)
+        was_published = fatwa.published?
+        fatwa.update!(title: new_title, published: was_published || row["publish"].to_s.strip == "1")
         raise ActiveRecord::RecordInvalid.new(fatwa), "fatwa #{fatwa.id}: «#{new_title}» gives no slug" if fatwa.slug.blank?
 
-        puts "fatwa #{fatwa.id}#{' (published)' if fatwa.published?}: «#{row['current_title']}» → «#{fatwa.title}», slug #{fatwa.slug}"
+        state = if was_published then " (published)" elsif fatwa.published? then " (now published)" end
+        puts "fatwa #{fatwa.id}#{state}: «#{row['current_title']}» → «#{fatwa.title}», slug #{fatwa.slug}"
       end
       raise ActiveRecord::Rollback if dry_run
     end

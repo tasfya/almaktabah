@@ -63,6 +63,22 @@ RSpec.describe "fatwas tasks", type: :task do
       expect(untitled.reload.title).to be_nil
     end
 
+    it "publishes the rows marked publish=1" do
+      CSV.open(csv_path, "w") do |csv|
+        csv << %w[fatwa_id current_title new_title publish]
+        csv << [ untitled.id, nil, "حكم صلاة الجماعة", "1" ]
+        csv << [ dash.id, "-", "حكم الصيام في السفر", nil ]
+      end
+
+      with_env("DRY_RUN" => "0") do
+        expect { task.invoke(csv_path.to_s) }.to output(/fatwa #{untitled.id} \(now published\)/).to_stdout
+      end
+
+      expect(untitled.reload).to have_attributes(published: true, title: "حكم صلاة الجماعة")
+      expect(untitled.published_at).to be_present
+      expect(dash.reload).to be_published
+    end
+
     it "refuses a title that gives no slug" do
       CSV.open(csv_path, "w") do |csv|
         csv << %w[fatwa_id current_title new_title]
