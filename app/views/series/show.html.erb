@@ -49,7 +49,7 @@
         <section>
           <div class="bg-base-200 rounded-xl overflow-hidden divide-y divide-base-300">
             <% @lessons.each_with_index do |lesson, idx| %>
-              <%= render "shared/playlist_card", resource: lesson, with_icon: true, index: @lessons_pagy.offset + idx, linkable: true %>
+              <%= render "shared/playlist_card", resource: lesson, index: @lessons_pagy.offset + idx, linkable: true %>
             <% end %>
           </div>
           <%= render "shared/pagination", pagy: @lessons_pagy, page_url: ->(page) { series_page_path(@scholar, @series, page) } %>

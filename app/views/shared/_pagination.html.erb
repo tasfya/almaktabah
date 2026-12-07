@@ -1,6 +1,6 @@
 <% if pagy.pages > 1 %>
   <div class="flex items-center justify-between border-t border-base-300 px-4 py-3 sm:px-6 mt-8">
-    <div class="flex flex-1 justify-between sm:hidden">
+    <div class="flex flex-1 items-center justify-between sm:hidden">
       <% ['prev', 'next'].each do |dir| %>
         <% page = pagy.public_send(dir) %>
         <% label = t("buttons.#{dir}") %>
@@ -9,10 +9,15 @@
         <% else %>
           <span class="btn btn-sm join-item btn-disabled"><%= label %></span>
         <% end %>
+        <% if dir == 'prev' %>
+          <span class="text-sm"><%= t('common.pagination_page_of', page: pagy.page, pages: pagy.pages) %></span>
+        <% end %>
       <% end %>
     </div>
     <div class="hidden sm:flex sm:flex-1 sm:items-center sm:justify-between">
       <p class="text-sm">
+        <%= t('common.pagination_page_of', page: pagy.page, pages: pagy.pages) %>
+        ·
         <%= t('common.pagination_showing', from: pagy.from, to: pagy.to, count: pagy.count) %>
       </p>
       <nav class="join" aria-label="Pagination">
