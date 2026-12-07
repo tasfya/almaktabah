@@ -1,0 +1,73 @@
+# Text definitions for the العقيدة - المستوى الرابع program in t.me/mton_aqeda4.
+# The channel has run the program once (the 1444 cycle, messages 6–591: «آلية»
+# post to the certificate announcement), and that cycle is complete; later
+# messages announce other programs.
+# `caption` is a regex matched against channel captions and PDF names;
+# `schedule` is matched against schedule PDF rows after TelegramImport::ArabicFold.
+source: t.me/mton_aqeda4
+scholar_id: 4
+cycle_start_message_id: 6
+cycle_end_message_id: 591
+previous_cycle_start_message_id: 6
+schedule_start_year: 2022
+# The last exam post (588) came a day after its schedule row (7/25).
+exam_date_tolerance_days: 1
+# Three lessons break the caption → MP3 → YouTube order: the link of كتاب
+# الإيمان 1 came after lesson 2 (93), and the MP3s of الشريعة 23 and 102 were
+# posted just before their captions.
+lesson_overrides:
+  87: { video_id: JhllwiZn94E }
+  187: { audio_message_id: 186 }
+  455: { audio_message_id: 454 }
+# 27 is the uncoloured copy of the لمعة transcript 26 (same 60 pages).
+skip_messages: [27]
+# 89, the matn of كتاب الإيمان, has no «متن» caption.
+title_overrides:
+  89: متن كتاب الإيمان لأبي عبيد القاسم بن سلام
+  26: تفريغ شرح لمعة الاعتقاد
+program:
+  title: برنامج العقيدة - المستوى الرابع
+  description: |-
+    برنامج علمي في العقيدة، يدرس فيه الطالب: لمعة الاعتقاد لابن قدامة، وتطهير الاعتقاد من أدران الإلحاد للصنعاني، وأصول السنة للإمام أحمد، وكتاب الإيمان لأبي عبيد القاسم بن سلام، وكتاب الشريعة للآجري، من خلال شروح الشيخ عبد الرزاق بن عبد المحسن البدر.
+  cohort_key: "1448"
+  cohort_name: ١٤٤٨
+  time_zone: Asia/Riyadh
+texts:
+  - key: lumah
+    title: لمعة الاعتقاد الهادي إلى سبيل الرشاد
+    caption: لمعة الاعتقاد|لمعة_الاعتقاد
+    schedule: لمعة
+    expected_lessons: 4
+    matn_author_name: عبد الله بن أحمد بن قدامة المقدسي
+    series_title: شرح لمعة الاعتقاد — برنامج العقيدة المستوى الرابع
+  - key: tathir
+    title: تطهير الاعتقاد من أدران الإلحاد
+    caption: تطهير الاعتقاد|تطهير_الاعتقاد
+    schedule: تطهير
+    expected_lessons: 11
+    matn_author_name: محمد بن إسماعيل الأمير الصنعاني
+    series_title: شرح تطهير الاعتقاد من أدران الإلحاد — برنامج العقيدة المستوى الرابع
+  - key: usul
+    title: أصول السنة
+    caption: أصول السنة|أصول_السنة
+    schedule: أصول السنة
+    expected_lessons: 5
+    matn_author_name: أحمد بن محمد بن حنبل
+    series_title: شرح أصول السنة للإمام أحمد — برنامج العقيدة المستوى الرابع
+  - key: iman
+    title: كتاب الإيمان
+    caption: كتاب الإيمان|كتاب_الإيمان
+    schedule: عبيد
+    expected_lessons: 7
+    matn_message_id: 89
+    matn_author_name: أبو عبيد القاسم بن سلام
+    series_title: شرح كتاب الإيمان لأبي عبيد القاسم بن سلام — برنامج العقيدة المستوى الرابع
+  # The transcript of الشريعة 121 was never posted (520 says it will follow;
+  # 533 starts at 122).
+  - key: sharia
+    title: الشريعة
+    caption: الشريعة
+    schedule: الشريعة
+    expected_lessons: 140
+    matn_author_name: محمد بن الحسين الآجري
+    series_title: شرح كتاب الشريعة للآجري — برنامج العقيدة المستوى الرابع

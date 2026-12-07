@@ -150,3 +150,28 @@ RSpec.describe TelegramImport::ProgramBuilder, "with the committed العقيد�
     expect(after).to eq([ "fath 20", "fath 40", "fath 60", "fath 85", "fath 110" ] + (20..280).step(20).map { "maarij #{_1}" })
   end
 end
+
+RSpec.describe TelegramImport::ProgramBuilder, "with the committed العقيدة المستوى الرابع manifest" do
+  include_context "a committed manifest built into a program", "data/imports/mton_aqeda4/manifest.json"
+
+  it "creates 167 lessons, 5 matn, 42 hidden transcripts and 9 exams, one slot per item" do
+    report = build
+
+    expect(report.created).to eq("Program" => 1, "Cohort" => 1, "Exam" => 9, "ProgramItem" => 223, "CohortSlot" => 223)
+    expect(program.program_items.group(:kind).count).to eq("lesson" => 167, "book" => 47, "exam" => 9)
+    expect(program.program_items.where(hidden: true).count).to eq(42)
+  end
+
+  it "places each exam right after the last lesson it covers, the first two covering two texts each" do
+    build
+
+    items = program.program_items.to_a
+    after = items.each_with_index.select { |item, _| item.exam? }.map do |_, index|
+      items[0...index].reverse.find(&:lesson?).then { lesson_keys[_1.lesson_id] }
+    end
+    expect(after).to eq([ "tathir 11", "iman 7", "sharia 21", "sharia 41", "sharia 61", "sharia 81", "sharia 101", "sharia 121",
+                          "sharia 140" ])
+    expect(program.exams.order(:id).first(2).map(&:title)).to eq([ "اختبار لمعة الاعتقاد الهادي إلى سبيل الرشاد، تطهير الاعتقاد من أدران الإلحاد",
+                                                                  "اختبار أصول السنة، كتاب الإيمان" ])
+  end
+end
