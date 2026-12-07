@@ -21,8 +21,10 @@ class Lesson < ApplicationRecord
   validates :title, presence: true
   validate :title_is_not_placeholder, if: :will_save_change_to_title?
   before_validation :append_to_series, on: :create, if: -> { position.nil? && series }
-  validates :position, presence: true, numericality: { only_integer: true, greater_than: 0 }
-  validates :position, uniqueness: { scope: :series_id }, if: -> { will_save_change_to_position? || will_save_change_to_series_id? }
+  with_options if: -> { new_record? || will_save_change_to_position? || will_save_change_to_series_id? } do
+    validates :position, presence: true, numericality: { only_integer: true, greater_than: 0 }
+    validates :position, uniqueness: { scope: :series_id }
+  end
   validates :youtube_url, uniqueness: true, allow_blank: true
 
   has_one_attached :thumbnail, service: Rails.application.config.public_storage

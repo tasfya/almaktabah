@@ -35,8 +35,13 @@ module Lessons
       actual = { series_id: lesson.series_id, position: lesson.position, title: lesson.title }
       raise Invalid, "lesson #{lesson.id} changed since the CSV was written: #{actual} != #{expected}" if actual != expected
 
-      { lesson: lesson, position: Integer(row["new_position"], 10), title: row["new_title"].presence || lesson.title,
-        before: actual }
+      { lesson: lesson, position: new_position(row), title: row["new_title"].presence || lesson.title, before: actual }
+    end
+
+    def new_position(row)
+      Integer(row["new_position"], 10)
+    rescue ArgumentError, TypeError
+      raise Invalid, "lesson #{row['lesson_id']}: new_position #{row['new_position'].inspect} is not a number"
     end
 
     def apply(plan)
