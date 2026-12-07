@@ -1,5 +1,13 @@
 <%# Search Header Partial - Page title and results count (search form moved to navbar) %>
 <% show_sidebar = local_assigns.fetch(:show_sidebar, true) %>
+<% if @query.present? && controller_name == "home" %>
+  <nav class="breadcrumbs text-sm mb-2" aria-label="breadcrumb">
+    <ul>
+      <li><%= link_to t("navigation.home"), root_path, data: { turbo_frame: "_top" } %></li>
+      <li><span aria-current="page"><%= t("search.index.results_breadcrumb") %></span></li>
+    </ul>
+  </nav>
+<% end %>
 <div class="mb-6 flex items-center gap-3">
   <%# Mobile Filter Toggle Button - Hidden on desktop %>
   <% if show_sidebar %>
@@ -16,7 +24,7 @@
     </button>
   <% end %>
   <h1 class="text-2xl font-bold">
-    <%= t("navigation.#{controller_name}") %>
+    <%= search_page_heading %>
     <% if @total_results.present? && @total_results > 0 %>
       <span class="text-base font-normal text-base-content/60">
         (<%= number_with_delimiter(@total_results) %>)
@@ -24,3 +32,15 @@
     <% end %>
   </h1>
 </div>
+<% if @matched_scholars.present? %>
+  <div class="mb-4 flex flex-wrap gap-2" data-search-scholar-match>
+    <% @matched_scholars.each do |scholar| %>
+      <%= link_to t("search.index.scholar_match", name: scholar.name), scholar_home_url(scholar), class: "btn btn-sm btn-outline btn-primary", data: { turbo_frame: "_top" } %>
+    <% end %>
+  </div>
+<% end %>
+<% if @relaxed_results && @total_results.to_i > 0 %>
+  <div role="status" class="alert alert-info alert-soft mb-4 text-sm" data-search-relaxed>
+    <%= t("search.index.relaxed_notice", query: @query) %>
+  </div>
+<% end %>

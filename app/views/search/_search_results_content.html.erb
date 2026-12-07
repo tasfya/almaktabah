@@ -40,6 +40,22 @@
     <p class="text-gray-600 mb-6 max-w-md">
       <%= t('search.index.no_results_description') %>
     </p>
+    <% if @did_you_mean.present? %>
+      <p class="mb-6 text-lg" data-search-did-you-mean>
+        <%= t('search.index.did_you_mean') %>
+        «<%= link_to @did_you_mean, url_for(q: @did_you_mean), class: "link link-primary font-semibold", data: { turbo_frame: "_top" } %>»؟
+      </p>
+    <% end %>
+    <% if @popular_topics.present? %>
+      <div class="mb-6 max-w-lg" data-search-popular-topics>
+        <h4 class="font-semibold mb-3"><%= t('search.index.popular_topics') %></h4>
+        <div class="flex flex-wrap justify-center gap-2">
+          <% @popular_topics.each do |topic, type| %>
+            <%= link_to topic, topic_listing_path(type, topic), class: "badge badge-outline badge-lg hover:badge-primary", data: { turbo_frame: "_top" } %>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
     <%# Clear Filters Button (if filters are active) %>
     <% if @search_filters[:scholars].present? || @search_filters[:content_types].present? || @search_filters[:topics].present? || @query.present? %>
       <div class="flex flex-col sm:flex-row gap-3 justify-center">

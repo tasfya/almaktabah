@@ -18,6 +18,13 @@ ar:
     index:
       results_found: "تم العثور على %{count} نتيجة للبحث عن"
       no_results_title: "لم يتم العثور على نتائج"
+      results_heading: "نتائج البحث عن «%{query}»"
+      results_heading_in: "نتائج البحث عن «%{query}» في %{section}"
+      results_breadcrumb: "نتائج البحث"
+      did_you_mean: "هل تقصد"
+      relaxed_notice: "لا توجد نتائج مطابقة تمامًا لـ«%{query}»، وهذه أقرب النتائج."
+      scholar_match: "مواد %{name}"
+      popular_topics: "موضوعات شائعة"
       no_results_description: "جرب البحث بكلمات مختلفة أو تحقق من الكتابة الصحيحة"
       prompt_title: "ابحث في مكتبة الشيخ"
       prompt_description: "يمكنك البحث في الكتب، المحاضرات، الدروس، الفتاوى، والمزيد"

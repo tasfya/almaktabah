@@ -2,6 +2,7 @@
 
 module TypesenseListable
   extend ActiveSupport::Concern
+  include SearchPage
 
   private
 
@@ -14,15 +15,18 @@ module TypesenseListable
     @hide_content_type_filter = true
     @hide_section_header = true
 
-    result = TypesenseSearch::CollectionSearchService.new(
-      collection: content_type,
-      query: @query,
-      domain_id: @domain&.id,
-      scholars: params[:scholars],
-      topics: topics,
-      page: params[:page],
-      per_page: params[:per_page]&.to_i.presence || 15
-    ).call
+    search = lambda do |query, page: params[:page]|
+      TypesenseSearch::CollectionSearchService.new(
+        collection: content_type,
+        query: query,
+        domain_id: @domain&.id,
+        scholars: params[:scholars],
+        topics: topics,
+        page: page,
+        per_page: params[:per_page]&.to_i.presence || 15
+      ).call
+    end
+    result = search.call(@query)
 
     @results = result.grouped_hits
     @facets = result.facets
@@ -30,6 +34,7 @@ module TypesenseListable
     @page = result.page
     @per_page = result.per_page
     @total_pages = result.total_pages
+    load_search_page_extras(result) { |query| search.call(query, page: 1) }
 
     set_noindex_meta_tags(empty: @total_results == 0)
     # Never keep an empty topic page in the cache: the search may have failed.

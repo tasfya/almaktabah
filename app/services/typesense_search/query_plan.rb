@@ -37,6 +37,8 @@ module TypesenseSearch
 
     def text? = @query.present?
 
+    def relaxed? = @relaxed
+
     # True when a strict pass found nothing and a relaxed one is worth a try.
     def relaxable?
       @current && text? && !@relaxed
