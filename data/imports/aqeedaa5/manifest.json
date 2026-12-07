@@ -1,0 +1,6874 @@
+{
+  "source": "t.me/aqeedaa5",
+  "scholar_id": 4,
+  "matn_author_name": null,
+  "program": {
+    "title": "برنامج العقيدة - المستوى الخامس",
+    "description": "برنامج علمي في العقيدة، يدرس فيه الطالب: فتح المجيد شرح كتاب التوحيد، ومعارج القبول بشرح سلم الوصول إلى علم الأصول، من خلال تعليقات الشيخ عبد الرزاق بن عبد المحسن البدر.",
+    "cohort_key": "1448",
+    "cohort_name": "١٤٤٨",
+    "time_zone": "Asia/Riyadh"
+  },
+  "export_last_message_id": 1299,
+  "texts": [
+    {
+      "key": "fath",
+      "title": "فتح المجيد شرح كتاب التوحيد",
+      "series_title": "التعليق على فتح المجيد شرح كتاب التوحيد — برنامج العقيدة المستوى الخامس",
+      "matn_author_id": 150,
+      "matn": {
+        "message_id": 7,
+        "file": "فتح المجيد شرح كتاب التوحيد.pdf",
+        "title": "فتح المجيد شرح كتاب التوحيد"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 8,
+          "audio_message_id": 9,
+          "audio_file": "001.mp3",
+          "video_id": "xKDwAmHk0OA",
+          "title": "تعليق على فتح المجيد شرح كتاب التوحيد (1) من قوله: بسم الله الرحمن الر حيم",
+          "posted_on": "2024-08-31"
+        },
+        {
+          "n": 2,
+          "message_id": 11,
+          "audio_message_id": 12,
+          "audio_file": "002.mp3",
+          "video_id": "0DcaXbiGBtQ",
+          "title": "تعليق على فتح المجيد شرح كتاب التوحيد (2) من قوله: قوله الله قال الكسائي والفراء أصله الإله",
+          "posted_on": "2024-09-01"
+        },
+        {
+          "n": 3,
+          "message_id": 14,
+          "audio_message_id": 15,
+          "audio_file": "003.mp3",
+          "video_id": "Bb5OWOE-lJo",
+          "title": "تعليق على فتح المجيد شرح كتاب التوحيد (3) من قوله: قوله {الْحَمْدُ لِلَّهِ} معناه الثناء بالكلام...",
+          "posted_on": "2024-09-02"
+        },
+        {
+          "n": 4,
+          "message_id": 17,
+          "audio_message_id": 18,
+          "audio_file": "004.mp3",
+          "video_id": "xsLwfadgFIg",
+          "title": "تعليق على فتح المجيد شرح كتاب التوحيد (4) من قوله: وقول الله تعالى: {وَمَا خَلَقْتُ الْجِنَّ وَالأِنْسَ إِلاَّ لِيَعْبُدُونِ}",
+          "posted_on": "2024-09-03"
+        },
+        {
+          "n": 5,
+          "message_id": 22,
+          "audio_message_id": 23,
+          "audio_file": "005 (1).mp3",
+          "video_id": "27vaPWP4X5E",
+          "title": "تعليق على فتح المجيد شرح كتاب التوحيد (5) من قوله: قوله تعالى: {وَقَضَى رَبُّكَ أَلَّا تَعْبُدُوا إِلا إِيَّاهُ وَبِالْوَالِدَيْنِ إِحْسَاناً}",
+          "posted_on": "2024-09-05"
+        },
+        {
+          "n": 6,
+          "message_id": 27,
+          "audio_message_id": 28,
+          "audio_file": "006.mp3",
+          "video_id": "HTAaLBB_Feo",
+          "title": "تعليق على فتح المجيد شرح كتاب التوحيد (6) من قوله: قال ابن مسعود من أراد أن ينظر إلى وصية محمد",
+          "posted_on": "2024-09-07"
+        },
+        {
+          "n": 7,
+          "message_id": 30,
+          "audio_message_id": 31,
+          "audio_file": "007.mp3",
+          "video_id": "9B592m0Hsjo",
+          "title": "تعليق على فتح المجيد شرح كتاب التوحيد (7) من قوله: باب فضل التوحيد وما يكفر من الذنوب",
+          "posted_on": "2024-09-08"
+        },
+        {
+          "n": 8,
+          "message_id": 33,
+          "audio_message_id": 34,
+          "audio_file": "008.mp3",
+          "video_id": "jSKhyxg1Yis",
+          "title": "تعليق على فتح المجيد شرح كتاب التوحيد (8) من قوله: عن عبادة بن الصامت رضي الله عنه قال...",
+          "posted_on": "2024-09-09"
+        },
+        {
+          "n": 9,
+          "message_id": 36,
+          "audio_message_id": 37,
+          "audio_file": "009.mp3",
+          "video_id": "wIJWrKoZ8Uk",
+          "title": "تعليق على فتح المجيد شرح كتاب التوحيد (9) من قوله: وأن محمدا عبده ورسوله",
+          "posted_on": "2024-09-10"
+        },
+        {
+          "n": 10,
+          "message_id": 39,
+          "audio_message_id": 40,
+          "audio_file": "010 (2).mp3",
+          "video_id": "hqFdoMTeSxo",
+          "title": "تعليق على فتح المجيد (10) من قوله: قال: ولهما في حديث عتبان",
+          "posted_on": "2024-09-11"
+        },
+        {
+          "n": 11,
+          "message_id": 43,
+          "audio_message_id": 44,
+          "audio_file": "011.mp3",
+          "video_id": "C5XvB8NUzbk",
+          "title": "تعليق على فتح المجيد (11) من قوله: قال المصنف رحمه الله وعن أبي سعيد الخدري",
+          "posted_on": "2024-09-14"
+        },
+        {
+          "n": 12,
+          "message_id": 46,
+          "audio_message_id": 47,
+          "audio_file": "012.mp3",
+          "video_id": "d07yRu2Tp2E",
+          "title": "تعليق على فتح المجيد (12) من قوله: باب من حقق التوحيد دخل الجنة بغير حساب",
+          "posted_on": "2024-09-15"
+        },
+        {
+          "n": 13,
+          "message_id": 49,
+          "audio_message_id": 50,
+          "audio_file": "013.mp3",
+          "video_id": "3howmZCStFs",
+          "title": "تعليق على فتح المجيد (13) من قوله: عن حصين بن عبد الرحمن قال كنت عند سعيد بن جبير",
+          "posted_on": "2024-09-16"
+        },
+        {
+          "n": 14,
+          "message_id": 52,
+          "audio_message_id": 53,
+          "audio_file": "014.mp3",
+          "video_id": "W2T4yquhRWM",
+          "title": "تعليق على فتح المجيد (14) باب الخوف من الشرك",
+          "posted_on": "2024-09-17"
+        },
+        {
+          "n": 15,
+          "message_id": 55,
+          "audio_message_id": 56,
+          "audio_file": "015.mp3",
+          "video_id": "dlLmXIajuWY",
+          "title": "تعليق على فتح المجيد (15) باب الدعاء إلى شهادة لا إله إلا الله",
+          "posted_on": "2024-09-18"
+        },
+        {
+          "n": 16,
+          "message_id": 59,
+          "audio_message_id": 60,
+          "audio_file": "016.mp3",
+          "video_id": "AaucATznp7A",
+          "title": "تعليق على فتح المجيد (16) من قوله: قال: وعن ابن عباس - رضي الله عنهما",
+          "posted_on": "2024-09-21"
+        },
+        {
+          "n": 17,
+          "message_id": 62,
+          "audio_message_id": 63,
+          "audio_file": "017.mp3",
+          "video_id": "Eym5smrkPsA",
+          "title": "تعليق على فتح المجيد (17) من قوله:ولهما عن سهل بن سعد رضي الله عنه..",
+          "posted_on": "2024-09-22"
+        },
+        {
+          "n": 18,
+          "message_id": 65,
+          "audio_message_id": 66,
+          "audio_file": "018.mp3",
+          "video_id": "0PK6UuhDXSE",
+          "title": "تعليق على فتح المجيد (18) باب تفسير التوحيد وشهادة أن لا إله إلا الله",
+          "posted_on": "2024-09-23"
+        },
+        {
+          "n": 19,
+          "message_id": 68,
+          "audio_message_id": 69,
+          "audio_file": "019.mp3",
+          "video_id": "qkwQc6jDhsM",
+          "title": "تعليق على فتح المجيد (19) من قوله: وقوله تعالى اتَّخَذُوا أَحْبَارَهُم وَرُهْبَانَهُمْ أَرْبَاباً مِنْ دُونِ اللَّهِ",
+          "posted_on": "2024-09-24"
+        },
+        {
+          "n": 20,
+          "message_id": 72,
+          "audio_message_id": 73,
+          "audio_file": "020.mp3",
+          "video_id": "YLCJEgtr6bE",
+          "title": "تعليق على فتح المجيد (20) من قوله: وفي الصحيح عن النبي صلى الله عليه وسلم..",
+          "posted_on": "2024-09-25"
+        },
+        {
+          "n": 21,
+          "message_id": 79,
+          "audio_message_id": 80,
+          "audio_file": "021.mp3",
+          "video_id": "ni-NIOTto9U",
+          "title": "تعليق على فتح المجيد (21) من الشرك لبس الحلقة والخيط ونحوهما لرفع البلاء أو دفعه",
+          "posted_on": "2024-09-28"
+        },
+        {
+          "n": 22,
+          "message_id": 82,
+          "audio_message_id": 83,
+          "audio_file": "022.mp3",
+          "video_id": "J6Cui278M64",
+          "title": "تعليق على فتح المجيد (22) باب ما جاء في الرقى والتمائم",
+          "posted_on": "2024-09-29"
+        },
+        {
+          "n": 23,
+          "message_id": 85,
+          "audio_message_id": 86,
+          "audio_file": "023.mp3",
+          "video_id": "9MQh8anDcys",
+          "title": "تعليق على فتح المجيد (23) باب من تبرك بشجرة أو حجر ونحوهما",
+          "posted_on": "2024-09-30"
+        },
+        {
+          "n": 24,
+          "message_id": 88,
+          "audio_message_id": 89,
+          "audio_file": "024.mp3",
+          "video_id": "vf56EG8Ul5w",
+          "title": "تعليق على فتح المجيد (24) من قوله: عن أبي واقد الليثي قال خرجنا..",
+          "posted_on": "2024-10-01"
+        },
+        {
+          "n": 25,
+          "message_id": 91,
+          "audio_message_id": 92,
+          "audio_file": "025.mp3",
+          "video_id": "AcviMe0GS5M",
+          "title": "تعليق على فتح المجيد (25) باب ما جاء في الذبح لغير الله",
+          "posted_on": "2024-10-02"
+        },
+        {
+          "n": 26,
+          "message_id": 94,
+          "audio_message_id": 95,
+          "audio_file": "026.mp3",
+          "video_id": "MSa0kTMbG2U",
+          "title": "تعليق على فتح المجيد (26) من قوله: قوله: وعن طارق بن شهاب..",
+          "posted_on": "2024-10-05"
+        },
+        {
+          "n": 27,
+          "message_id": 97,
+          "audio_message_id": 98,
+          "audio_file": "027.mp3",
+          "video_id": "QO6ft4-rxNY",
+          "title": "تعليق على فتح المجيد (27) باب لا يذبح لله بمكان يذبح فيه لغير الله",
+          "posted_on": "2024-10-06"
+        },
+        {
+          "n": 28,
+          "message_id": 100,
+          "audio_message_id": 101,
+          "audio_file": "028.mp3",
+          "video_id": "Cdc6R18g22A",
+          "title": "تعليق على فتح المجيد (28) باب من الشرك النذر لغير الله",
+          "posted_on": "2024-10-07"
+        },
+        {
+          "n": 29,
+          "message_id": 103,
+          "audio_message_id": 104,
+          "audio_file": "029.mp3",
+          "video_id": "K6-ndNzfX5s",
+          "title": "تعليق على فتح المجيد (29) باب من الشرك الاستعاذة بغير الله",
+          "posted_on": "2024-10-08"
+        },
+        {
+          "n": 30,
+          "message_id": 106,
+          "audio_message_id": 107,
+          "audio_file": "030.mp3",
+          "video_id": "2F6pVuF_JcY",
+          "title": "تعليق على فتح المجيد (30) باب من الشرك أن يستغيث بغير الله أو يدعو غيره",
+          "posted_on": "2024-10-09"
+        },
+        {
+          "n": 31,
+          "message_id": 111,
+          "audio_message_id": 112,
+          "audio_file": "031.mp3",
+          "video_id": "UBUD0eDfnoU",
+          "title": "تعليق على فتح المجيد (31) باب من الشرك أن يستغيث بغير الله أو يدعو غيره 2",
+          "posted_on": "2024-10-12"
+        },
+        {
+          "n": 32,
+          "message_id": 114,
+          "audio_message_id": 115,
+          "audio_file": "032.mp3",
+          "video_id": "USXqoDHIdBk",
+          "title": "تعليق على فتح المجيد (32) باب من الشرك أن يستغيث بغير الله أو يدعو غيره 3",
+          "posted_on": "2024-10-13"
+        },
+        {
+          "n": 33,
+          "message_id": 117,
+          "audio_message_id": 118,
+          "audio_file": "033.mp3",
+          "video_id": "k-dJqRfBeqM",
+          "title": "تعليق على فتح المجيد (33) باب قول الله تعالى {أَيُشْرِكُونَ مَا لا يَخْلُقُ شَيْئاً وَهُمْ يُخْلَقُونَ} 1",
+          "posted_on": "2024-10-14"
+        },
+        {
+          "n": 34,
+          "message_id": 120,
+          "audio_message_id": 121,
+          "audio_file": "034.mp3",
+          "video_id": "gmlFvJxTQ54",
+          "title": "تعليق على فتح المجيد (34) باب قول الله تعالى {أَيُشْرِكُونَ مَا لا يَخْلُقُ شَيْئاً وَهُمْ يُخْلَقُونَ} 2",
+          "posted_on": "2024-10-15"
+        },
+        {
+          "n": 35,
+          "message_id": 123,
+          "audio_message_id": 124,
+          "audio_file": "035.mp3",
+          "video_id": "9glujRjtGHo",
+          "title": "تعليق على فتح المجيد (35) باب قول الله تعالى {حَتَّى إِذَا فُزِّعَ عَنْ قُلُوبِهِمْ..} 1",
+          "posted_on": "2024-10-16"
+        },
+        {
+          "n": 36,
+          "message_id": 127,
+          "audio_message_id": 128,
+          "audio_file": "036.mp3",
+          "video_id": "194sBXz901E",
+          "title": "تعليق على فتح المجيد (36) باب قول الله تعالى {حَتَّى إِذَا فُزِّعَ عَنْ قُلُوبِهِمْ..} 2",
+          "posted_on": "2024-10-19"
+        },
+        {
+          "n": 37,
+          "message_id": 130,
+          "audio_message_id": 131,
+          "audio_file": "037.mp3",
+          "video_id": "Ogv7fjFaPOY",
+          "title": "تعليق على فتح المجيد (37) باب الشفاعة 1",
+          "posted_on": "2024-10-20"
+        },
+        {
+          "n": 38,
+          "message_id": 133,
+          "audio_message_id": 134,
+          "audio_file": "038.mp3",
+          "video_id": "jtYHLirzXqM",
+          "title": "تعليق على فتح المجيد (38) باب الشفاعة 2",
+          "posted_on": "2024-10-21"
+        },
+        {
+          "n": 39,
+          "message_id": 136,
+          "audio_message_id": 137,
+          "audio_file": "039.mp3",
+          "video_id": "ju5wYQoL8ZI",
+          "title": "تعليق على فتح المجيد (39) بباب قول الله تعالى إِنَّكَ لا تَهْدِي مَنْ أَحْبَبْتَ",
+          "posted_on": "2024-10-22"
+        },
+        {
+          "n": 40,
+          "message_id": 139,
+          "audio_message_id": 140,
+          "audio_file": "040.mp3",
+          "video_id": "pjfffjEF_vQ",
+          "title": "تعليق على فتح المجيد (40) باب ما جاء أن سبب كفر بني آدم وتركهم دينهم.. 1",
+          "posted_on": "2024-10-23"
+        },
+        {
+          "n": 41,
+          "message_id": 144,
+          "audio_message_id": 145,
+          "audio_file": "041.mp3",
+          "video_id": "GwkgKBs3TFo",
+          "title": "تعليق على فتح المجيد (41) باب ما جاء أن سبب كفر بني آدم وتركهم دينهم.. 2",
+          "posted_on": "2024-10-26"
+        },
+        {
+          "n": 42,
+          "message_id": 147,
+          "audio_message_id": 148,
+          "audio_file": "042.mp3",
+          "video_id": "LwgA_eJHMY0",
+          "title": "تعليق على فتح المجيد (42) باب ما جاء من التغليظ فيمن عبد الله عند قبر رجل صالح … 1",
+          "posted_on": "2024-10-27"
+        },
+        {
+          "n": 43,
+          "message_id": 150,
+          "audio_message_id": 151,
+          "audio_file": "043.mp3",
+          "video_id": "93BDo_9L4rc",
+          "title": "تعليق على فتح المجيد (43) باب ما جاء من التغليظ فيمن عبد الله عند قبر رجل صالح … 2",
+          "posted_on": "2024-10-28"
+        },
+        {
+          "n": 44,
+          "message_id": 153,
+          "audio_message_id": 154,
+          "audio_file": "044.mp3",
+          "video_id": "4h8_kd015go",
+          "title": "تعليق على فتح المجيد (44) باب ما جاء أن الغلو في قبور الصالحين يصيرها أوثانا… 1",
+          "posted_on": "2024-10-29"
+        },
+        {
+          "n": 45,
+          "message_id": 156,
+          "audio_message_id": 157,
+          "audio_file": "045.mp3",
+          "video_id": "VIEHLGMtAbY",
+          "title": "تعليق على فتح المجيد (45) باب ما جاء أن الغلو في قبور الصالحين يصيرها أوثانا… 2",
+          "posted_on": "2024-10-30"
+        },
+        {
+          "n": 46,
+          "message_id": 160,
+          "audio_message_id": 161,
+          "audio_file": "046.mp3",
+          "video_id": "17Ai6HFk7tY",
+          "title": "تعليق على فتح المجيد (46) باب ما جاء في حماية المصطفى ﷺ جناب التوحيد 1",
+          "posted_on": "2024-11-02"
+        },
+        {
+          "n": 47,
+          "message_id": 163,
+          "audio_message_id": 164,
+          "audio_file": "047.mp3",
+          "video_id": "njWomXq414A",
+          "title": "تعليق على فتح المجيد (47) باب ما جاء في حماية المصطفى ﷺ جناب التوحيد 2",
+          "posted_on": "2024-11-03"
+        },
+        {
+          "n": 48,
+          "message_id": 166,
+          "audio_message_id": 167,
+          "audio_file": "048.mp3",
+          "video_id": "Syq0hy0sBro",
+          "title": "تعليق على فتح المجيد (48) باب ما جاء أن بعض هذه الأمة يعبد الأوثان 1",
+          "posted_on": "2024-11-04"
+        },
+        {
+          "n": 49,
+          "message_id": 169,
+          "audio_message_id": 170,
+          "audio_file": "049.mp3",
+          "video_id": "1xoPjZarEJs",
+          "title": "تعليق على فتح المجيد (49) باب ما جاء أن بعض هذه الأمة يعبد الأوثان 2",
+          "posted_on": "2024-11-05"
+        },
+        {
+          "n": 50,
+          "message_id": 173,
+          "audio_message_id": 174,
+          "audio_file": "050.mp3",
+          "video_id": "If7IEeEpl64",
+          "title": "تعليق على فتح المجيد (50) باب ما جاء أن بعض هذه الأمة يعبد الأوثان 3",
+          "posted_on": "2024-11-06"
+        },
+        {
+          "n": 51,
+          "message_id": 177,
+          "audio_message_id": 178,
+          "audio_file": "051.mp3",
+          "video_id": "H4BnbVDUYJ4",
+          "title": "تعليق على فتح المجيد (51) باب ما جاء في السحر 1",
+          "posted_on": "2024-11-09"
+        },
+        {
+          "n": 52,
+          "message_id": 180,
+          "audio_message_id": 181,
+          "audio_file": "052.mp3",
+          "video_id": "UYfIlJ190OI",
+          "title": "تعليق على فتح المجيد (52) باب بيان شيء من أنواع السحر",
+          "posted_on": "2024-11-10"
+        },
+        {
+          "n": 53,
+          "message_id": 183,
+          "audio_message_id": 184,
+          "audio_file": "053.mp3",
+          "video_id": "R6n7NCjE3Xg",
+          "title": "تعليق على فتح المجيد (53) ما جاء في الكهان ونحوهم",
+          "posted_on": "2024-11-11"
+        },
+        {
+          "n": 54,
+          "message_id": 187,
+          "audio_message_id": 186,
+          "audio_file": "054.mp3",
+          "video_id": "Xwh-fLLAx1o",
+          "title": "تعليق على فتح المجيد (54) باب ما جاء في النشرة",
+          "posted_on": "2024-11-12"
+        },
+        {
+          "n": 55,
+          "message_id": 189,
+          "audio_message_id": 190,
+          "audio_file": "055.mp3",
+          "video_id": "quhJWyd94YA",
+          "title": "تعليق على فتح المجيد (55) باب ما جاء في التطير 1",
+          "posted_on": "2024-11-13"
+        },
+        {
+          "n": 56,
+          "message_id": 194,
+          "audio_message_id": 195,
+          "audio_file": "056.mp3",
+          "video_id": "r32N5kpg04U",
+          "title": "تعليق على فتح المجيد (56) باب ما جاء في التطير 2",
+          "posted_on": "2024-11-16"
+        },
+        {
+          "n": 57,
+          "message_id": 197,
+          "audio_message_id": 198,
+          "audio_file": "057.mp3",
+          "video_id": "Outjxj4QoiU",
+          "title": "تعليق على فتح المجيد (57) باب ما جاء في التطير 3",
+          "posted_on": "2024-11-17"
+        },
+        {
+          "n": 58,
+          "message_id": 200,
+          "audio_message_id": 201,
+          "audio_file": "058.mp3",
+          "video_id": "qeQ5-3MGbQI",
+          "title": "تعليق على فتح المجيد (58) باب ما جاء في التنجيم",
+          "posted_on": "2024-11-18"
+        },
+        {
+          "n": 59,
+          "message_id": 203,
+          "audio_message_id": 204,
+          "audio_file": "059.mp3",
+          "video_id": "4hpUb647UcU",
+          "title": "تعليق على فتح المجيد (59) باب ما جاء في الاستسقاء بالأنواء 1",
+          "posted_on": "2024-11-19"
+        },
+        {
+          "n": 60,
+          "message_id": 206,
+          "audio_message_id": 207,
+          "audio_file": "060.mp3",
+          "video_id": "pJkuxf3BDTI",
+          "title": "تعليق على فتح المجيد (60) باب ما جاء في الاستسقاء بالأنواء 2",
+          "posted_on": "2024-11-20"
+        },
+        {
+          "n": 61,
+          "message_id": 211,
+          "audio_message_id": 212,
+          "audio_file": "061.mp3",
+          "video_id": "hnq5ENUfu8E",
+          "title": "تعليق على فتح المجيد (61) باب قول الله تعلى {ومن الناس من يتخذ من دون الله أندادا..} 1",
+          "posted_on": "2024-11-23"
+        },
+        {
+          "n": 62,
+          "message_id": 214,
+          "audio_message_id": 215,
+          "audio_file": "062.mp3",
+          "video_id": "pyD5n6nHHoQ",
+          "title": "تعليق على فتح المجيد (62) باب قول الله تعلى {ومن الناس من يتخذ من دون الله أندادا..} 2",
+          "posted_on": "2024-11-24"
+        },
+        {
+          "n": 63,
+          "message_id": 217,
+          "audio_message_id": 218,
+          "audio_file": "063.mp3",
+          "video_id": "TwKC7Vi7Ck8",
+          "title": "تعليق على فتح المجيد (63) باب قول الله تعلى {ومن الناس من يتخذ من دون الله أندادا..} 3",
+          "posted_on": "2024-11-25"
+        },
+        {
+          "n": 64,
+          "message_id": 220,
+          "audio_message_id": 221,
+          "audio_file": "064.mp3",
+          "video_id": "wr004lTjJoM",
+          "title": "تعليق على فتح المجيد (64) باب قول الله تعلى {{إنما ذلكم الشيطان يخوف أولياء..} 1",
+          "posted_on": "2024-11-26"
+        },
+        {
+          "n": 65,
+          "message_id": 223,
+          "audio_message_id": 224,
+          "audio_file": "065.mp3",
+          "video_id": "hR5ooiGA_-k",
+          "title": "تعليق على فتح المجيد (65) باب قول الله تعلى {{إنما ذلكم الشيطان يخوف أولياء..} 2",
+          "posted_on": "2024-11-27"
+        },
+        {
+          "n": 66,
+          "message_id": 227,
+          "audio_message_id": 228,
+          "audio_file": "066.mp3",
+          "video_id": "LkPXXqqY0hA",
+          "title": "تعليق على فتح المجيد (66) باب قول الله تعلى {وعلى الله فتوكلوا إن كنتم مؤمنين} 1",
+          "posted_on": "2024-11-30"
+        },
+        {
+          "n": 67,
+          "message_id": 230,
+          "audio_message_id": 231,
+          "audio_file": "067.mp3",
+          "video_id": "61V6W4GsXFs",
+          "title": "تعليق على فتح المجيد (67) باب قول الله تعلى {وعلى الله فتوكلوا إن كنتم مؤمنين} 2",
+          "posted_on": "2024-12-01"
+        },
+        {
+          "n": 68,
+          "message_id": 233,
+          "audio_message_id": 234,
+          "audio_file": "068.mp3",
+          "video_id": "p0vDBMxdzjs",
+          "title": "تعليق على فتح المجيد (68) باب قول الله تعلى {أَفَأَمِنُوا مَكْرَ اللَّهِ..}",
+          "posted_on": "2024-12-02"
+        },
+        {
+          "n": 69,
+          "message_id": 236,
+          "audio_message_id": 237,
+          "audio_file": "069.mp3",
+          "video_id": "nCHUsuZxjhI",
+          "title": "تعليق على فتح المجيد (69) باب من الإيمان بالله: الصبر على أقدار الله 1",
+          "posted_on": "2024-12-03"
+        },
+        {
+          "n": 70,
+          "message_id": 239,
+          "audio_message_id": 240,
+          "audio_file": "070.mp3",
+          "video_id": "Jy_ki_8qcfo",
+          "title": "تعليق على فتح المجيد (70) باب من الإيمان بالله: الصبر على أقدار الله 2",
+          "posted_on": "2024-12-04"
+        },
+        {
+          "n": 71,
+          "message_id": 243,
+          "audio_message_id": 244,
+          "audio_file": "071.mp3",
+          "video_id": "_pvZThyljx8",
+          "title": "تعليق على فتح المجيد (71) باب ما جاء في الرياء",
+          "posted_on": "2024-12-07"
+        },
+        {
+          "n": 72,
+          "message_id": 246,
+          "audio_message_id": 247,
+          "audio_file": "072.mp3",
+          "video_id": "hMT_afdTk18",
+          "title": "تعليق على فتح المجيد (72) باب من الشرك إرادة الإنسان بعمله الدنيا 1",
+          "posted_on": "2024-12-08"
+        },
+        {
+          "n": 73,
+          "message_id": 249,
+          "audio_message_id": 250,
+          "audio_file": "073.mp3",
+          "video_id": "wKYFjZtd-5w",
+          "title": "تعليق على فتح المجيد (73) باب من الشرك إرادة الإنسان بعمله الدنيا 2",
+          "posted_on": "2024-12-09"
+        },
+        {
+          "n": 74,
+          "message_id": 252,
+          "audio_message_id": 253,
+          "audio_file": "074.mp3",
+          "video_id": "jtA6vyWXFos",
+          "title": "تعليق على فتح المجيد (74) باب من أطاع العلماء والأمراء في تحريم ما أحل الله..1",
+          "posted_on": "2024-12-10"
+        },
+        {
+          "n": 75,
+          "message_id": 255,
+          "audio_message_id": 256,
+          "audio_file": "075.mp3",
+          "video_id": "UducxG_zv_s",
+          "title": "تعليق على فتح المجيد (75) باب من أطاع العلماء والأمراء في تحريم ما أحل الله..2",
+          "posted_on": "2024-12-11"
+        },
+        {
+          "n": 76,
+          "message_id": 259,
+          "audio_message_id": 260,
+          "audio_file": "076.mp3",
+          "video_id": "lRG3kWVhF5g",
+          "title": "تعليق على فتح المجيد (76) باب قول الله تعالى {أَلَمْ تَرَ إِلَى الَّذِينَ يَزْعُمُونَ أَنَّهُمْ آمَنُوا..} 1",
+          "posted_on": "2024-12-14"
+        },
+        {
+          "n": 77,
+          "message_id": 262,
+          "audio_message_id": 263,
+          "audio_file": "077.mp3",
+          "video_id": "BntywiJXViE",
+          "title": "تعليق على فتح المجيد (77) باب قول الله تعالى {أَلَمْ تَرَ إِلَى الَّذِينَ يَزْعُمُونَ أَنَّهُمْ آمَنُوا..} 2",
+          "posted_on": "2024-12-15"
+        },
+        {
+          "n": 78,
+          "message_id": 265,
+          "audio_message_id": 266,
+          "audio_file": "078.mp3",
+          "video_id": "-_e7lqPzIg0",
+          "title": "تعليق على فتح المجيد (78) باب من جحد شيئا من الأسماء والصفات 1",
+          "posted_on": "2024-12-16"
+        },
+        {
+          "n": 79,
+          "message_id": 268,
+          "audio_message_id": 269,
+          "audio_file": "079.mp3",
+          "video_id": "8ke9fjIAOFM",
+          "title": "تعليق على فتح المجيد (79) باب من جحد شيئا من الأسماء والصفات 2",
+          "posted_on": "2024-12-17"
+        },
+        {
+          "n": 80,
+          "message_id": 271,
+          "audio_message_id": 272,
+          "audio_file": "080.mp3",
+          "video_id": "D8XS2XNAMSg",
+          "title": "تعليق على فتح المجيد (80) باب قول الله تعالى {يعرفون نعمة الله ثم ينكرونها..}",
+          "posted_on": "2024-12-18"
+        },
+        {
+          "n": 81,
+          "message_id": 275,
+          "audio_message_id": 276,
+          "audio_file": "081.mp3",
+          "video_id": "oU_BWOPdI0g",
+          "title": "تعليق على فتح المجيد (81) باب قول الله تعالى {فلا تجعلوا لله أندادا وأنتم تعلمون} 1",
+          "posted_on": "2024-12-21"
+        },
+        {
+          "n": 82,
+          "message_id": 278,
+          "audio_message_id": 279,
+          "audio_file": "082.mp3",
+          "video_id": "UygcWbX81B4",
+          "title": "تعليق على فتح المجيد (82) باب قول الله تعالى {فلا تجعلوا لله أندادا وأنتم تعلمون} 2",
+          "posted_on": "2024-12-22"
+        },
+        {
+          "n": 83,
+          "message_id": 281,
+          "audio_message_id": 282,
+          "audio_file": "083.mp3",
+          "video_id": "SQ318aLOdsE",
+          "title": "تعليق على فتح المجيد (83) باب ما جاء فيمن لم يقنع بالحلف بالله",
+          "posted_on": "2024-12-23"
+        },
+        {
+          "n": 84,
+          "message_id": 284,
+          "audio_message_id": 285,
+          "audio_file": "084.mp3",
+          "video_id": "P0_DIrMz3o8",
+          "title": "تعليق على فتح المجيد (84) باب ما شاء الله وشئت",
+          "posted_on": "2024-12-24"
+        },
+        {
+          "n": 85,
+          "message_id": 287,
+          "audio_message_id": 288,
+          "audio_file": "085.mp3",
+          "video_id": "bVPFcLX5anc",
+          "title": "تعليق على فتح المجيد (85) باب من سب الدهر فقد آذى الله",
+          "posted_on": "2024-12-25"
+        },
+        {
+          "n": 86,
+          "message_id": 292,
+          "audio_message_id": 293,
+          "audio_file": "086.mp3",
+          "video_id": "hzJUy6j20YM",
+          "title": "تعليق على فتح المجيد (86) باب التسمي بقاضي القضاة ونحوه",
+          "posted_on": "2024-12-28"
+        },
+        {
+          "n": 87,
+          "message_id": 295,
+          "audio_message_id": 296,
+          "audio_file": "087.mp3",
+          "video_id": "viw8ESWiThs",
+          "title": "تعليق على فتح المجيد (87) باب احترام أسماء الله تعالى وتغيير الاسم لأجل ذلك",
+          "posted_on": "2024-12-29"
+        },
+        {
+          "n": 88,
+          "message_id": 298,
+          "audio_message_id": 299,
+          "audio_file": "088.mp3",
+          "video_id": "VHoKVLUuU18",
+          "title": "تعليق على فتح المجيد (88) باب من هزل بشيء فيه ذكر الله أو القرآن أو الرسول",
+          "posted_on": "2024-12-30"
+        },
+        {
+          "n": 89,
+          "message_id": 301,
+          "audio_message_id": 302,
+          "audio_file": "089.mp3",
+          "video_id": "DNpncO9WnTA",
+          "title": "تعليق على فتح المجيد (89) باب قول الله تعالى {ولئن أذقناه رحمة منا من بعد ضراء مسته ليقولن هذا لي}",
+          "posted_on": "2024-12-31"
+        },
+        {
+          "n": 90,
+          "message_id": 304,
+          "audio_message_id": 305,
+          "audio_file": "090.mp3",
+          "video_id": "R1iuNjJuiZE",
+          "title": "تعليق على فتح المجيد (90) باب قول الله تعالى {فَلَمَّا آتَاهُمَا صَالِحاً جَعَلا لَهُ شُرَكَاءَ فِيمَا آتَاهُمَا..}",
+          "posted_on": "2025-01-01"
+        },
+        {
+          "n": 91,
+          "message_id": 308,
+          "audio_message_id": 309,
+          "audio_file": "091.mp3",
+          "video_id": "j0QqG-OCOOk",
+          "title": "تعليق على فتح المجيد (91) باب قول الله تعالى {وَلِلَّهِ الْأَسْمَاءُ الْحُسْنَى فَادْعُوهُ بِهَا..}",
+          "posted_on": "2025-01-04"
+        },
+        {
+          "n": 92,
+          "message_id": 311,
+          "audio_message_id": 312,
+          "audio_file": "092.mp3",
+          "video_id": "1R7BacAbihA",
+          "title": "تعليق على فتح المجيد (92) باب لا يقال السلام على الله",
+          "posted_on": "2025-01-05"
+        },
+        {
+          "n": 93,
+          "message_id": 314,
+          "audio_message_id": 315,
+          "audio_file": "093.mp3",
+          "video_id": "FpbhX64yxZs",
+          "title": "تعليق على فتح المجيد (93) من باب قول: اللهم اغفر لي إن شئت",
+          "posted_on": "2025-01-06"
+        },
+        {
+          "n": 94,
+          "message_id": 317,
+          "audio_message_id": 318,
+          "audio_file": "094.mp3",
+          "video_id": "P7s5GVRhJHc",
+          "title": "تعليق على فتح المجيد (94) من باب لا يرد من سأل بالله",
+          "posted_on": "2025-01-07"
+        },
+        {
+          "n": 95,
+          "message_id": 320,
+          "audio_message_id": 321,
+          "audio_file": "095.mp3",
+          "video_id": "tIU6OxpYS4Q",
+          "title": "تعليق على فتح المجيد (95) باب ما جاء في اللّوِّ 1",
+          "posted_on": "2025-01-08"
+        },
+        {
+          "n": 96,
+          "message_id": 324,
+          "audio_message_id": 325,
+          "audio_file": "096.mp3",
+          "video_id": "Jue0TVHiz1k",
+          "title": "تعليق على فتح المجيد (96) باب ما جاء في اللّوِّ 2",
+          "posted_on": "2025-01-11"
+        },
+        {
+          "n": 97,
+          "message_id": 327,
+          "audio_message_id": 328,
+          "audio_file": "097.mp3",
+          "video_id": "4wgcSzOfTLM",
+          "title": "تعليق على فتح المجيد (97) باب النهي عن سب الريح",
+          "posted_on": "2025-01-12"
+        },
+        {
+          "n": 98,
+          "message_id": 330,
+          "audio_message_id": 331,
+          "audio_file": "098.mp3",
+          "video_id": "iVCvn_yDxhE",
+          "title": "تعليق على فتح المجيد (98) باب قول الله تعالى { يظنون بالله غير الحق ظن الجاهلية..}",
+          "posted_on": "2025-01-13"
+        },
+        {
+          "n": 99,
+          "message_id": 333,
+          "audio_message_id": 334,
+          "audio_file": "099.mp3",
+          "video_id": "61lb6VtPYJA",
+          "title": "تعليق على فتح المجيد (99) باب ما جاء في منكري القدر",
+          "posted_on": "2025-01-14"
+        },
+        {
+          "n": 100,
+          "message_id": 336,
+          "audio_message_id": 337,
+          "audio_file": "100.mp3",
+          "video_id": "gzgSAAs8ysI",
+          "title": "تعليق على فتح المجيد (100) باب ما جاء في المصورين",
+          "posted_on": "2025-01-15"
+        },
+        {
+          "n": 101,
+          "message_id": 340,
+          "audio_message_id": 341,
+          "audio_file": "101.mp3",
+          "video_id": "T_utpsrbMq0",
+          "title": "تعليق على فتح المجيد (101) باب ما جاء في المصورين 2",
+          "posted_on": "2025-01-18"
+        },
+        {
+          "n": 102,
+          "message_id": 343,
+          "audio_message_id": 344,
+          "audio_file": "102.mp3",
+          "video_id": "uEy6nQM8xYY",
+          "title": "تعليق على فتح المجيد (102) باب ما جاء في كثرة الحلف",
+          "posted_on": "2025-01-19"
+        },
+        {
+          "n": 103,
+          "message_id": 346,
+          "audio_message_id": 347,
+          "audio_file": "103.mp3",
+          "video_id": "kdKiSatx1Ko",
+          "title": "تعليق على فتح المجيد (103) باب ما جاء في ذمة الله وذمة نبيه",
+          "posted_on": "2025-01-20"
+        },
+        {
+          "n": 104,
+          "message_id": 349,
+          "audio_message_id": 350,
+          "audio_file": "104.mp3",
+          "video_id": "5RmztjegXpA",
+          "title": "تعليق على فتح المجيد (104) باب ما جاء في الإقسام على الله",
+          "posted_on": "2025-01-21"
+        },
+        {
+          "n": 105,
+          "message_id": 352,
+          "audio_message_id": 353,
+          "audio_file": "105.mp3",
+          "video_id": "lFfgN5zPHqs",
+          "title": "تعليق على فتح المجيد (105) باب لا يستشفع بالله على خلقه",
+          "posted_on": "2025-01-22"
+        },
+        {
+          "n": 106,
+          "message_id": 356,
+          "audio_message_id": 357,
+          "audio_file": "106.mp3",
+          "video_id": "gSCvgv60Tl0",
+          "title": "تعليق على فتح المجيد (106) باب ما جاء في حماية النبي صلى الله عليه وسلم حِمى التوحيد…",
+          "posted_on": "2025-01-25"
+        },
+        {
+          "n": 107,
+          "message_id": 359,
+          "audio_message_id": 360,
+          "audio_file": "107.mp3",
+          "video_id": "Iz94dZgaQmI",
+          "title": "تعليق على فتح المجيد (107) ما جاء في قول الله تعالى {وَمَا قَدَرُوا اللَّهَ حَقَّ قَدْرِهِ…}",
+          "posted_on": "2025-01-26"
+        },
+        {
+          "n": 108,
+          "message_id": 362,
+          "audio_message_id": 363,
+          "audio_file": "108.mp3",
+          "video_id": "I431-fIFPA0",
+          "title": "تعليق على فتح المجيد (108) ما جاء في قول الله تعالى {وَمَا قَدَرُوا اللَّهَ حَقَّ قَدْرِهِ…} 2",
+          "posted_on": "2025-01-27"
+        },
+        {
+          "n": 109,
+          "message_id": 365,
+          "audio_message_id": 366,
+          "audio_file": "109.mp3",
+          "video_id": "kKwTqnPJiSo",
+          "title": "تعليق على فتح المجيد (109) ما جاء في قول الله تعالى {وَمَا قَدَرُوا اللَّهَ حَقَّ قَدْرِهِ…} 3",
+          "posted_on": "2025-01-28"
+        },
+        {
+          "n": 110,
+          "message_id": 368,
+          "audio_message_id": 369,
+          "audio_file": "110.mp3",
+          "video_id": "KrgSRt5i6Uo",
+          "title": "تعليق على فتح المجيد (110) ما جاء في قول الله تعالى {وَمَا قَدَرُوا اللَّهَ حَقَّ قَدْرِهِ…} 4",
+          "posted_on": "2025-01-29"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 26,
+          "file": "تعليق_على_فتح_المجيد_شرح_كتاب_التوحيد_1_5.pdf",
+          "title": "تفريغ تعليق على فتح المجيد شرح كتاب التوحيد 1-5",
+          "from": 1,
+          "to": 5
+        },
+        {
+          "message_id": 42,
+          "file": "تعليق_على_فتح_المجيد_شرح_كتاب_التوحيد_6_10.pdf",
+          "title": "تفريغ تعليق على فتح المجيد شرح كتاب التوحيد 6-10",
+          "from": 6,
+          "to": 10
+        },
+        {
+          "message_id": 58,
+          "file": "تعليق_على_فتح_المجيد_شرح_كتاب_التوحيد_11_15.pdf",
+          "title": "تفريغ تعليق على فتح المجيد شرح كتاب التوحيد 11-15",
+          "from": 11,
+          "to": 15
+        },
+        {
+          "message_id": 77,
+          "file": "تعليق_على_فتح_المجيد_شرح_كتاب_التوحيد_16_20.pdf",
+          "title": "تفريغ تعليق على فتح المجيد شرح كتاب التوحيد 16-20",
+          "from": 16,
+          "to": 20
+        },
+        {
+          "message_id": 109,
+          "file": "تعليق_على_فتح_المجيد_شرح_كتاب_التوحيد_21_26.pdf",
+          "title": "تفريغ تعليق على فتح المجيد شرح كتاب التوحيد 21-26",
+          "from": 21,
+          "to": 26
+        },
+        {
+          "message_id": 110,
+          "file": "تعليق_على_فتح_المجيد_شرح_كتاب_التوحيد_26_30.pdf",
+          "title": "تفريغ تعليق على فتح المجيد شرح كتاب التوحيد 26-30",
+          "from": 26,
+          "to": 30
+        },
+        {
+          "message_id": 126,
+          "file": "تعليق_على_فتح_المجيد_شرح_كتاب_التوحيد_31_35.pdf",
+          "title": "تفريغ تعليق على فتح المجيد شرح كتاب التوحيد 31-35",
+          "from": 31,
+          "to": 35
+        },
+        {
+          "message_id": 143,
+          "file": "تعليق_على_فتح_المجيد_شرح_كتاب_التوحيد_36_40.pdf",
+          "title": "تفريغ التعليق على فتح المجيد شرح كتاب التوحيد 36-40",
+          "from": 36,
+          "to": 40
+        },
+        {
+          "message_id": 159,
+          "file": "تعليق_على_فتح_المجيد_شرح_كتاب_التوحيد_41_45.pdf",
+          "title": "تفريغ التعليق على فتح المجيد شرح كتاب التوحيد 41-45",
+          "from": 41,
+          "to": 45
+        },
+        {
+          "message_id": 176,
+          "file": "تعليق_على_فتح_المجيد_شرح_كتاب_التوحيد_46_50.pdf",
+          "title": "تفريغ التعليق على فتح المجيد شرح كتاب التوحيد 46-50",
+          "from": 46,
+          "to": 50
+        },
+        {
+          "message_id": 192,
+          "file": "تعليق_على_فتح_المجيد_شرح_كتاب_التوحيد_51_55.pdf",
+          "title": "تفريغ التعليق على فتح المجيد شرح كتاب التوحيد 51-55",
+          "from": 51,
+          "to": 55
+        },
+        {
+          "message_id": 209,
+          "file": "تعليق_على_فتح_المجيد_شرح_كتاب_التوحيد_56_60.pdf",
+          "title": "تفريغ التعليق على فتح المجيد شرح كتاب التوحيد 56-60",
+          "from": 56,
+          "to": 60
+        },
+        {
+          "message_id": 226,
+          "file": "تعليق_على_فتح_المجيد_شرح_كتاب_التوحيد_61_65.pdf",
+          "title": "تفريغ تعليق على فتح المجيد شرح كتاب التوحيد 61-65",
+          "from": 61,
+          "to": 65
+        },
+        {
+          "message_id": 242,
+          "file": "تعليق_على_فتح_المجيد_شرح_كتاب_التوحيد_66_70.pdf",
+          "title": "تفريغ تعليق على فتح المجيد شرح كتاب التوحيد 66-70",
+          "from": 66,
+          "to": 70
+        },
+        {
+          "message_id": 258,
+          "file": "تعليق_على_فتح_المجيد_شرح_كتاب_التوحيد_71_75.pdf",
+          "title": "تفريغ تعليق على فتح المجيد شرح كتاب التوحيد 71-75",
+          "from": 71,
+          "to": 75
+        },
+        {
+          "message_id": 274,
+          "file": "تعليق_على_فتح_المجيد_شرح_كتاب_التوحيد_76_80.pdf",
+          "title": "تفريغ تعليق على فتح المجيد شرح كتاب التوحيد 76-80",
+          "from": 76,
+          "to": 80
+        },
+        {
+          "message_id": 290,
+          "file": "تعليق_على_فتح_المجيد_شرح_كتاب_التوحيد_81_85.pdf",
+          "title": "تفريغ تعليق على فتح المجيد شرح كتاب التوحيد 81-85",
+          "from": 81,
+          "to": 85
+        },
+        {
+          "message_id": 307,
+          "file": "تعليق_على_فتح_المجيد_شرح_كتاب_التوحيد_86_90.pdf",
+          "title": "تفريغ تعليق على فتح المجيد شرح كتاب التوحيد 86-90",
+          "from": 86,
+          "to": 90
+        },
+        {
+          "message_id": 323,
+          "file": "تعليق_على_فتح_المجيد_شرح_كتاب_التوحيد_91_95.pdf",
+          "title": "تفريغ تعليق على فتح المجيد شرح كتاب التوحيد 91-95",
+          "from": 91,
+          "to": 95
+        },
+        {
+          "message_id": 339,
+          "file": "تعليق_على_فتح_المجيد_شرح_كتاب_التوحيد_96_100.pdf",
+          "title": "تفريغ تعليق على فتح المجيد شرح كتاب التوحيد 96-100",
+          "from": 96,
+          "to": 100
+        },
+        {
+          "message_id": 355,
+          "file": "تعليق_على_فتح_المجيد_شرح_كتاب_التوحيد_101_105.pdf",
+          "title": "تفريغ تعليق على فتح المجيد شرح كتاب التوحيد 101-105",
+          "from": 101,
+          "to": 105
+        },
+        {
+          "message_id": 371,
+          "file": "تعليق_على_فتح_المجيد_شرح_كتاب_التوحيد_106_110.pdf",
+          "title": "تفريغ تعليق على فتح المجيد شرح كتاب التوحيد 106-110",
+          "from": 106,
+          "to": 110
+        }
+      ]
+    },
+    {
+      "key": "maarij",
+      "title": "معارج القبول بشرح سلم الوصول إلى علم الأصول",
+      "series_title": "التعليق على معارج القبول — برنامج العقيدة المستوى الخامس",
+      "matn_author_name": "حافظ بن أحمد الحكمي",
+      "matn": {
+        "message_id": 373,
+        "file": "معارج_القبول_بشرح_سلم_الوصول_إلى_علم_الأصول_للشيخ_حافظ_بن_أحمد_الحكمي.pdf",
+        "title": "معارج القبول بشرح سلم الوصول إلى علم الأصول"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 374,
+          "audio_message_id": 375,
+          "audio_file": "001.mp3",
+          "video_id": "G0AUpP5hFoU",
+          "title": "تعليق على معارج القبول (1) فاتحة الكتاب",
+          "posted_on": "2025-02-01"
+        },
+        {
+          "n": 2,
+          "message_id": 377,
+          "audio_message_id": 378,
+          "audio_file": "002.mp3",
+          "video_id": "n5VbriugKvY",
+          "title": "تعليق على معارج القبول (2) من قوله: الحميد الذي ثبت له جميع أنواع المحامد",
+          "posted_on": "2025-02-02"
+        },
+        {
+          "n": 3,
+          "message_id": 380,
+          "audio_message_id": 381,
+          "audio_file": "003.mp3",
+          "video_id": "rgbkSYuyqII",
+          "title": "تعليق على معارج القبول (3) من قوله: وهدى الله به الذين آمنوا لما اختلفوا فيه..",
+          "posted_on": "2025-02-03"
+        },
+        {
+          "n": 4,
+          "message_id": 383,
+          "audio_message_id": 384,
+          "audio_file": "004.mp3",
+          "video_id": "vGasO7sXVXw",
+          "title": "تعليق على معارج القبول (4) من قوله: أبدأ باسم الله مستعينا..",
+          "posted_on": "2025-02-04"
+        },
+        {
+          "n": 5,
+          "message_id": 386,
+          "audio_message_id": 387,
+          "audio_file": "005.mp3",
+          "video_id": "8IDFVKpFQTI",
+          "title": "تعليق على معارج القبول (5) من قوله: وبعد إني باليقين أشهد..",
+          "posted_on": "2025-02-05"
+        },
+        {
+          "n": 6,
+          "message_id": 391,
+          "audio_message_id": 390,
+          "audio_file": "006.mp3",
+          "video_id": "5xEiECHhvQ0",
+          "title": "تعليق على معارج القبول (6) من قوله: بل خلق الله تعالى الخلق ليعبدوه..",
+          "posted_on": "2025-02-08"
+        },
+        {
+          "n": 7,
+          "message_id": 393,
+          "audio_message_id": 394,
+          "audio_file": "007.mp3",
+          "video_id": "540t2-TiyS4",
+          "title": "تعليق على معارج القبول (7) من قوله: أخرج فيما قد مضى من ظهر ... آدم ذريته كالذر",
+          "posted_on": "2025-02-09"
+        },
+        {
+          "n": 8,
+          "message_id": 396,
+          "audio_message_id": 397,
+          "audio_file": "008.mp3",
+          "video_id": "crPVUtDvR2I",
+          "title": "تعليق على معارج القبول (8) من قوله: وبعد هذا رسله قد أرسلا..",
+          "posted_on": "2025-02-10"
+        },
+        {
+          "n": 9,
+          "message_id": 399,
+          "audio_message_id": 400,
+          "audio_file": "009.mp3",
+          "video_id": "-5PehvkyHic",
+          "title": "تعليق على معارج القبول (9) والكلام في هذا الفصل على النوع الأول وهو التوحيد العلمي..",
+          "posted_on": "2025-02-11"
+        },
+        {
+          "n": 10,
+          "message_id": 403,
+          "audio_message_id": 404,
+          "audio_file": "010.mp3",
+          "video_id": "Fu-A8ZQeepo",
+          "title": "تعليق على معارج القبول (10) {ومن آياته أن خلقكم من تراب ثم إذا أنتم بشر تنتشرون}",
+          "posted_on": "2025-02-12"
+        },
+        {
+          "n": 11,
+          "message_id": 406,
+          "audio_message_id": 407,
+          "audio_file": "011.mp3",
+          "video_id": "v4FHoeItL8c",
+          "title": "تعليق على معارج القبول (11) من قوله: ذكر مناظرة أخرى بين رسل الله وأعدائه",
+          "posted_on": "2025-02-15"
+        },
+        {
+          "n": 12,
+          "message_id": 410,
+          "audio_message_id": 411,
+          "audio_file": "012.mp3",
+          "video_id": "L71yVbeRB38",
+          "title": "تعليق على معارج القبول (12) من قوله: أسماء الله الحسنى",
+          "posted_on": "2025-02-16"
+        },
+        {
+          "n": 13,
+          "message_id": 413,
+          "audio_message_id": 414,
+          "audio_file": "013.mp3",
+          "video_id": "KQD6KzvKtns",
+          "title": "تعليق على معارج القبول (13) واعلم أن أسماء الله ليست بمنحصرة في التسعة والتسعين",
+          "posted_on": "2025-02-17"
+        },
+        {
+          "n": 14,
+          "message_id": 416,
+          "audio_message_id": 417,
+          "audio_file": "014.mp3",
+          "video_id": "bU-meqliFvE",
+          "title": "تعليق على معارج القبول (14) واعلم أن دلالة أسماء الله تعالى حق على حقيقتها مطابقة وتضمنا والتزاما",
+          "posted_on": "2025-02-18"
+        },
+        {
+          "n": 15,
+          "message_id": 419,
+          "audio_message_id": 420,
+          "audio_file": "015.mp3",
+          "video_id": "G2uINkq5BwU",
+          "title": "تعليق على معارج القبول (15) واختلف العلماء في معنى قوله صلى الله عليه وسلم: من أحصاها",
+          "posted_on": "2025-02-19"
+        },
+        {
+          "n": 16,
+          "message_id": 422,
+          "audio_message_id": 423,
+          "audio_file": "016.mp3",
+          "video_id": "OhfbKBE_y9k",
+          "title": "تعليق على معارج القبول (16) وقوله تعالى: {وذروا الذين يلحدون في أسمائه}",
+          "posted_on": "2025-02-22"
+        },
+        {
+          "n": 17,
+          "message_id": 425,
+          "audio_message_id": 426,
+          "audio_file": "017.mp3",
+          "video_id": "dimDMb8YUWY",
+          "title": "تعليق على معارج القبول (17) من قوله: وأنه الرب الجليل الأكبر..",
+          "posted_on": "2025-02-23"
+        },
+        {
+          "n": 18,
+          "message_id": 428,
+          "audio_message_id": 429,
+          "audio_file": "018.mp3",
+          "video_id": "BV8XV3x63sI",
+          "title": "تعليق على معارج القبول (18) ن قوله: الأحد الفرد القدير الأزلي..",
+          "posted_on": "2025-02-24"
+        },
+        {
+          "n": 19,
+          "message_id": 432,
+          "audio_message_id": 433,
+          "audio_file": "019.mp3",
+          "video_id": "xe325uTa9v8",
+          "title": "تعليق على معارج القبول (19) الصمد قال عكرمة عن ابن عباس يعني الذي يصمد إليه الخلائق..",
+          "posted_on": "2025-02-25"
+        },
+        {
+          "n": 20,
+          "message_id": 435,
+          "audio_message_id": 436,
+          "audio_file": "020.mp3",
+          "video_id": "iVFFIH5qBZw",
+          "title": "تعليق على معارج القبول (20) من قوله: كذا ثابت له العلو والفوقيه..",
+          "posted_on": "2025-02-26"
+        },
+        {
+          "n": 21,
+          "message_id": 440,
+          "audio_message_id": 441,
+          "audio_file": "021.mp3",
+          "video_id": "LMb5SmseHD8",
+          "title": "تعليق على معارج القبول (21) ومن ذلك التصريح باختصاص بعض الأشياء بأنها عنده",
+          "posted_on": "2025-04-05"
+        },
+        {
+          "n": 22,
+          "message_id": 443,
+          "audio_message_id": 444,
+          "audio_file": "022.mp3",
+          "video_id": "UcVeIDwYeMA",
+          "title": "تعليق على معارج القبول (22) من قوله ومن ذلك معراج نبينا محمد صلى الله عليه وسلم..",
+          "posted_on": "2025-04-06"
+        },
+        {
+          "n": 23,
+          "message_id": 446,
+          "audio_message_id": 447,
+          "audio_file": "023.mp3",
+          "video_id": "UZ_eR_cMYUQ",
+          "title": "تعليق على معارج القبول (23) من قوله ومن ذلك النصوص الواردة في ذكر العرش..",
+          "posted_on": "2025-04-07"
+        },
+        {
+          "n": 24,
+          "message_id": 449,
+          "audio_message_id": 450,
+          "audio_file": "024.mp3",
+          "video_id": "NETZ2bR1Cpk",
+          "title": "تعليق على معارج القبول (24) من قوله ومن ذلك ما قصه الله تعالى عن فرعون..",
+          "posted_on": "2025-04-08"
+        },
+        {
+          "n": 25,
+          "message_id": 452,
+          "audio_message_id": 453,
+          "audio_file": "025.mp3",
+          "video_id": "8bLtVnThFv4",
+          "title": "تعليق على معارج القبول (25) ذكر أقوال أصحاب رسول الله صلى الله عليه وسلم في صفة العلو",
+          "posted_on": "2025-04-09"
+        },
+        {
+          "n": 26,
+          "message_id": 456,
+          "audio_message_id": 457,
+          "audio_file": "026.mp3",
+          "video_id": "2lxp9L5b-Io",
+          "title": "تعليق على معارج القبول (26) ذكر أقوال التابعين رحمهم الله تعالى ومن بعدهم..",
+          "posted_on": "2025-04-12"
+        },
+        {
+          "n": 27,
+          "message_id": 459,
+          "audio_message_id": 460,
+          "audio_file": "027.mp3",
+          "video_id": "E6CkWGjDPTw",
+          "title": "تعليق على معارج القبول (27) طبقة الشافعي وأحمد",
+          "posted_on": "2025-04-13"
+        },
+        {
+          "n": 28,
+          "message_id": 462,
+          "audio_message_id": 463,
+          "audio_file": "028 (3).mp3",
+          "video_id": "3YJP9OrnygY",
+          "title": "تعليق على معارج القبول (28) طبقة أخرى قال زكريا بن يحيى الساجي رحمه الله..",
+          "posted_on": "2025-04-14"
+        },
+        {
+          "n": 29,
+          "message_id": 465,
+          "audio_message_id": 466,
+          "audio_file": "029.mp3",
+          "video_id": "HlIFOcj1cMA",
+          "title": "تعليق على معارج القبول (29) من قوله: ومع ذا مطلع إليهمو ... بعلمه مهيمن عليهمو",
+          "posted_on": "2025-04-15"
+        },
+        {
+          "n": 30,
+          "message_id": 468,
+          "audio_message_id": 469,
+          "audio_file": "030.mp3",
+          "video_id": "J-fviW1r_GA",
+          "title": "تعليق على معارج القبول (30) من قوله: حي وقيوم لا ينام ... وجل أن يشبهه الأنام",
+          "posted_on": "2025-04-16"
+        },
+        {
+          "n": 31,
+          "message_id": 472,
+          "audio_message_id": 473,
+          "audio_file": "031.mp3",
+          "video_id": "js2cDHgZhG0",
+          "title": "تعليق على معارج القبول (31) باق فلا يفنى ولا يبيد ... ولا يكون غير ما يريد",
+          "posted_on": "2025-04-19"
+        },
+        {
+          "n": 32,
+          "message_id": 475,
+          "audio_message_id": 476,
+          "audio_file": "032.mp3",
+          "video_id": "lSlofXDF6UI",
+          "title": "تعليق على معارج القبول (32) منفرد بالخلق والإرادة ... وحاكم -جل- بما أراده",
+          "posted_on": "2025-04-20"
+        },
+        {
+          "n": 33,
+          "message_id": 478,
+          "audio_message_id": 479,
+          "audio_file": "033.mp3",
+          "video_id": "-ompxFPAVJc",
+          "title": "تعليق على معارج القبول (33) من قوله يستوجب يستحق الحمد على اقتضاها",
+          "posted_on": "2025-04-21"
+        },
+        {
+          "n": 34,
+          "message_id": 481,
+          "audio_message_id": 482,
+          "audio_file": "034.mp3",
+          "video_id": "ZjOJ-uJWWe8",
+          "title": "تعليق على معارج القبول (34) وهو الذي يرى دبيب الذر ... في الظلمات فوق صم الصخر",
+          "posted_on": "2025-04-22"
+        },
+        {
+          "n": 35,
+          "message_id": 484,
+          "audio_message_id": 485,
+          "audio_file": "035.mp3",
+          "video_id": "R3I4S7fgUcU",
+          "title": "تعليق على معارج القبول (35) وعلمه بما بدا وما خفي ... أحاط علما بالجلي والخفي",
+          "posted_on": "2025-04-23"
+        },
+        {
+          "n": 36,
+          "message_id": 489,
+          "audio_message_id": 490,
+          "audio_file": "036.mp3",
+          "video_id": "rFsBmW_eELE",
+          "title": "تعليق على معارج القبول (36) وهو الغني بذاته سبحانه ... جل ثناؤه تعالى شانه",
+          "posted_on": "2025-04-26"
+        },
+        {
+          "n": 37,
+          "message_id": 492,
+          "audio_message_id": 493,
+          "audio_file": "037.mp3",
+          "video_id": "yeZtJ0MaYBE",
+          "title": "تعليق على معارج القبول (37) كلم موسى عبده تكليما ... ولم يزل بخلقه عليما",
+          "posted_on": "2025-04-27"
+        },
+        {
+          "n": 38,
+          "message_id": 495,
+          "audio_message_id": 496,
+          "audio_file": "038.mp3",
+          "video_id": "fXfgN3OjphM",
+          "title": "تعليق على معارج القبول (38) كلامه جل عن الإحصاء ... والحصر والنفاد والفناء",
+          "posted_on": "2025-04-28"
+        },
+        {
+          "n": 39,
+          "message_id": 498,
+          "audio_message_id": 499,
+          "audio_file": "039.mp3",
+          "video_id": "dVdzxTHB8Ho",
+          "title": "تعليق على معارج القبول (39) من قوله المنزل من عند الله عز وجل على الرسول..",
+          "posted_on": "2025-04-29"
+        },
+        {
+          "n": 40,
+          "message_id": 501,
+          "audio_message_id": 502,
+          "audio_file": "040.mp3",
+          "video_id": "k4s6-KeM7Hw",
+          "title": "تعليق على معارج القبول (40) من قوله والقول في كتابه المفصّل بأنّه كلامه المنزّل",
+          "posted_on": "2025-04-30"
+        },
+        {
+          "n": 41,
+          "message_id": 506,
+          "audio_message_id": 507,
+          "audio_file": "041.mp3",
+          "video_id": "VcZqy5Tjd1U",
+          "title": "تعليق على معارج القبول (41) ذكر ما قاله أئمة السنة في مسألة القرآن وحكم الجهمية",
+          "posted_on": "2025-05-03"
+        },
+        {
+          "n": 42,
+          "message_id": 509,
+          "audio_message_id": 510,
+          "audio_file": "042.mp3",
+          "video_id": "MinYa1Wq1as",
+          "title": "تعليق على معارج القبول (42) ولا بمفترى أي وليس القرآن بمفترى كما قاله كفار قريش",
+          "posted_on": "2025-05-04"
+        },
+        {
+          "n": 43,
+          "message_id": 512,
+          "audio_message_id": 513,
+          "audio_file": "043.mp3",
+          "video_id": "toq0Z2YC51o",
+          "title": "تعليق على معارج القبول (43) جلت صفات ربنا الرحمن ... عن وصفها بالخلق والحدثان",
+          "posted_on": "2025-05-05"
+        },
+        {
+          "n": 44,
+          "message_id": 515,
+          "audio_message_id": 516,
+          "audio_file": "044.mp3",
+          "video_id": "mxQuBkL7Ayo",
+          "title": "تعليق على معارج القبول (44) قد روى الثقات عن خير الملا ... بأنه عز وجل وعلا",
+          "posted_on": "2025-05-06"
+        },
+        {
+          "n": 45,
+          "message_id": 518,
+          "audio_message_id": 519,
+          "audio_file": "045.mp3",
+          "video_id": "rMbHpWS9DeM",
+          "title": "تعليق على معارج القبول (45) وأنه يجيء يوم الفصل ... كما يشاء للقضاء العدل",
+          "posted_on": "2025-05-07"
+        },
+        {
+          "n": 46,
+          "message_id": 522,
+          "audio_message_id": 523,
+          "audio_file": "046.mp3",
+          "video_id": "bRYD7byG67s",
+          "title": "تعليق على معارج القبول (46) وأنه يرى بلا إنكار ... في جنة الفردوس بالأبصار",
+          "posted_on": "2025-05-10"
+        },
+        {
+          "n": 47,
+          "message_id": 526,
+          "audio_message_id": 527,
+          "audio_file": "047.mp3",
+          "video_id": "oy9xtOeoUSs",
+          "title": "تعليق على معارج القبول (47) وأنه يرى بلا إنكار ... في جنة الفردوس بالأبصار",
+          "posted_on": "2025-05-11"
+        },
+        {
+          "n": 48,
+          "message_id": 529,
+          "audio_message_id": 530,
+          "audio_file": "048.mp3",
+          "video_id": "ony5prMwNBI",
+          "title": "تعليق على معارج القبول (48) وأنه يرى بلا إنكار ... في جنة الفردوس بالأبصار",
+          "posted_on": "2025-05-12"
+        },
+        {
+          "n": 49,
+          "message_id": 532,
+          "audio_message_id": 533,
+          "audio_file": "049.mp3",
+          "video_id": "OGOYFHrbEv8",
+          "title": "تعليق على معارج القبول (49) وأنه يرى بلا إنكار ... في جنة الفردوس بالأبصار",
+          "posted_on": "2025-05-13"
+        },
+        {
+          "n": 50,
+          "message_id": 535,
+          "audio_message_id": 536,
+          "audio_file": "050.mp3",
+          "video_id": "ulkQjzbNIAI",
+          "title": "تعليق على معارج القبول (50) وأنه يرى بلا إنكار ... في جنة الفردوس بالأبصار",
+          "posted_on": "2025-05-14"
+        },
+        {
+          "n": 51,
+          "message_id": 539,
+          "audio_message_id": 540,
+          "audio_file": "051.mp3",
+          "video_id": "mE2PP01CoQc",
+          "title": "تعليق على معارج القبول (51) وأنه يرى بلا إنكار ... في جنة الفردوس بالأبصار",
+          "posted_on": "2025-05-17"
+        },
+        {
+          "n": 52,
+          "message_id": 542,
+          "audio_message_id": 543,
+          "audio_file": "052.mp3",
+          "video_id": "R-fb9TJg6Zs",
+          "title": "تعليق على معارج القبول (52) وأنه يرى بلا إنكار ... في جنة الفردوس بالأبصار",
+          "posted_on": "2025-05-18"
+        },
+        {
+          "n": 53,
+          "message_id": 545,
+          "audio_message_id": 546,
+          "audio_file": "053.mp3",
+          "video_id": "DCgVNbq_iHo",
+          "title": "تعليق على معارج القبول (53) ذكر المنقول عن أصحاب رسول الله صلى الله عليه وسلم في هذا الباب",
+          "posted_on": "2025-05-19"
+        },
+        {
+          "n": 54,
+          "message_id": 548,
+          "audio_message_id": 549,
+          "audio_file": "054.mp3",
+          "video_id": "UmzRif5W7qA",
+          "title": "تعليق على معارج القبول (54) ذكر أقول الأئمة الأربعة وطبقاتهم ومشايخهم رحمهم الله تعالى",
+          "posted_on": "2025-05-20"
+        },
+        {
+          "n": 55,
+          "message_id": 551,
+          "audio_message_id": 552,
+          "audio_file": "055.mp3",
+          "video_id": "amH4h3ppfBc",
+          "title": "تعليق على معارج القبول (55) كل ما له من الصفات ... أثبتها في محكم الآيات",
+          "posted_on": "2025-05-21"
+        },
+        {
+          "n": 56,
+          "message_id": 555,
+          "audio_message_id": 556,
+          "audio_file": "056.mp3",
+          "video_id": "8NKjFPpkBaA",
+          "title": "تعليق على معارج القبول (56) كل ما له من الصفات ... أثبتها في محكم الآيات",
+          "posted_on": "2025-05-24"
+        },
+        {
+          "n": 57,
+          "message_id": 558,
+          "audio_message_id": 559,
+          "audio_file": "057.mp3",
+          "video_id": "Z1t03rUSSDY",
+          "title": "تعليق على معارج القبول (57) نمرها صريحة كما أتت ... مع اعتقادنا لما له اقتضت",
+          "posted_on": "2025-05-25"
+        },
+        {
+          "n": 58,
+          "message_id": 561,
+          "audio_message_id": 562,
+          "audio_file": "058.mp3",
+          "video_id": "BhDGrXFaY28",
+          "title": "تعليق على معارج القبول (58) نمرها صريحة كما أتت ... مع اعتقادنا لما له اقتضت",
+          "posted_on": "2025-05-26"
+        },
+        {
+          "n": 59,
+          "message_id": 564,
+          "audio_message_id": 565,
+          "audio_file": "059.mp3",
+          "video_id": "mG1MRaMgpM0",
+          "title": "تعليق على معارج القبول (59) بل قولنا قول أئمة الهدى ... طوبى لمن بهديهم قد اهتدى",
+          "posted_on": "2025-05-27"
+        },
+        {
+          "n": 60,
+          "message_id": 567,
+          "audio_message_id": 568,
+          "audio_file": "060.mp3",
+          "video_id": "3c8yt4K5RvU",
+          "title": "تعليق على معارج القبول (60) فائدة: قال الحافظ الذهبي: المتأخرون من أهل النظر..",
+          "posted_on": "2025-05-28"
+        },
+        {
+          "n": 61,
+          "message_id": 572,
+          "audio_message_id": 573,
+          "audio_file": "061.mp3",
+          "video_id": "jrLqH8c7H6Y",
+          "title": "تعليق على معارج القبول (61) لا تتبع أقوال كل مارد ... غاو مضل ما رق معاند",
+          "posted_on": "2025-05-31"
+        },
+        {
+          "n": 62,
+          "message_id": 575,
+          "audio_message_id": 576,
+          "audio_file": "062.mp3",
+          "video_id": "5INJIcy-x5c",
+          "title": "تعليق على معارج القبول (62) فصل: والمخالفون لأهل السنة في القرآن سبع طوائف",
+          "posted_on": "2025-06-01"
+        },
+        {
+          "n": 63,
+          "message_id": 578,
+          "audio_message_id": 579,
+          "audio_file": "063.mp3",
+          "video_id": "dW3Ef9PbeDA",
+          "title": "تعليق على معارج القبول (63) فصل في بيان النوع الثاني من نوعي التوحيد وهو توحيد الطلب والقصد",
+          "posted_on": "2025-06-02"
+        },
+        {
+          "n": 64,
+          "message_id": 581,
+          "audio_message_id": 582,
+          "audio_file": "064.mp3",
+          "video_id": "F7hDFEElgOk",
+          "title": "تعليق على معارج القبول (64) هذا وثاني نوعي التوحيد ... إفراد رب العرش عن نديد",
+          "posted_on": "2025-06-03"
+        },
+        {
+          "n": 65,
+          "message_id": 584,
+          "audio_message_id": 585,
+          "audio_file": "065.mp3",
+          "video_id": "YOMNjYaT5jM",
+          "title": "تعليق على معارج القبول (65) وهو الذي به الإله أرسلا ... رسله يدعون إليه أولا",
+          "posted_on": "2025-06-04"
+        },
+        {
+          "n": 66,
+          "message_id": 588,
+          "audio_message_id": 589,
+          "audio_file": "066.mp3",
+          "video_id": "5W5c2cazWrs",
+          "title": "تعليق على معارج القبول (66) وكلف الله الرسول المجتبى ... قتال من عنه تولى وأبى",
+          "posted_on": "2025-06-14"
+        },
+        {
+          "n": 67,
+          "message_id": 591,
+          "audio_message_id": 592,
+          "audio_file": "067.mp3",
+          "video_id": "0C_h-9GUc4g",
+          "title": "تعليق على معارج القبول (67) فإن معناها الذي عليه ... دلت يقينا وهدت إليه",
+          "posted_on": "2025-06-15"
+        },
+        {
+          "n": 68,
+          "message_id": 594,
+          "audio_message_id": 595,
+          "audio_file": "068.mp3",
+          "video_id": "w_4lWIiMN_w",
+          "title": "تعليق على معارج القبول (68) وبشروط سبعة قد قيدت... وفي نصوص الوحي حقا وردت",
+          "posted_on": "2025-06-16"
+        },
+        {
+          "n": 69,
+          "message_id": 597,
+          "audio_message_id": 598,
+          "audio_file": "069.mp3",
+          "video_id": "XPqTi1gp0eY",
+          "title": "تعليق على معارج القبول (69) والصدق والإخلاص والمحبه ... وفقك الله لما أحبه",
+          "posted_on": "2025-06-17"
+        },
+        {
+          "n": 70,
+          "message_id": 600,
+          "audio_message_id": 601,
+          "audio_file": "070.mp3",
+          "video_id": "s4uqkZQo6H0",
+          "title": "تعليق على معارج القبول (70) الأحاديث الدالة على أن الشهادتين سبب لدخول الجنة والنجاة من النار لا تناقض بينها",
+          "posted_on": "2025-06-18"
+        },
+        {
+          "n": 71,
+          "message_id": 604,
+          "audio_message_id": 605,
+          "audio_file": "071.mp3",
+          "video_id": "UG9GVNlAYok",
+          "title": "تعليق على معارج القبول (71) فصل في تعريف العبادة وذكر بعض أنواعها",
+          "posted_on": "2025-06-21"
+        },
+        {
+          "n": 72,
+          "message_id": 608,
+          "audio_message_id": 609,
+          "audio_file": "072.mp3",
+          "video_id": "rWneJ6ofTJk",
+          "title": "تعليق على معارج القبول (72) ثم العبادة هي اسم جامع ... لكل ما يرضى الإله السامع",
+          "posted_on": "2025-06-22"
+        },
+        {
+          "n": 73,
+          "message_id": 611,
+          "audio_message_id": 612,
+          "audio_file": "073.mp3",
+          "video_id": "3cjBqvK0rsA",
+          "title": "تعليق على معارج القبول (73) ثم العبادة هي اسم جامع ... لكل ما يرضى الإله السامع",
+          "posted_on": "2025-06-23"
+        },
+        {
+          "n": 74,
+          "message_id": 614,
+          "audio_message_id": 615,
+          "audio_file": "074.mp3",
+          "video_id": "iJxrINkq8p0",
+          "title": "تعليق على معارج القبول (74) ثم العبادة هي اسم جامع ... لكل ما يرضى الإله السامع",
+          "posted_on": "2025-06-24"
+        },
+        {
+          "n": 75,
+          "message_id": 617,
+          "audio_message_id": 618,
+          "audio_file": "075.mp3",
+          "video_id": "ixvBcup0JCo",
+          "title": "تعليق على معارج القبول (75) ثم العبادة هي اسم جامع ... لكل ما يرضى الإله السامع",
+          "posted_on": "2025-06-25"
+        },
+        {
+          "n": 76,
+          "message_id": 621,
+          "audio_message_id": 622,
+          "audio_file": "076.mp3",
+          "video_id": "GXPQsMgA-ik",
+          "title": "تعليق على معارج القبول (76) وفي الحديث مخها الدعاء ... خوف توكل كذا الرجاء",
+          "posted_on": "2025-06-28"
+        },
+        {
+          "n": 77,
+          "message_id": 624,
+          "audio_message_id": 625,
+          "audio_file": "077.mp3",
+          "video_id": "TC3SXBbnwE0",
+          "title": "تعليق على معارج القبول (77) وفي الحديث مخها الدعاء ... خوف توكل كذا الرجاء",
+          "posted_on": "2025-06-29"
+        },
+        {
+          "n": 78,
+          "message_id": 627,
+          "audio_message_id": 628,
+          "audio_file": "078.mp3",
+          "video_id": "pVH6UQ4r2W8",
+          "title": "تعليق على معارج القبول (78) من قوله ورغبة ورهبة خشوع",
+          "posted_on": "2025-06-30"
+        },
+        {
+          "n": 79,
+          "message_id": 630,
+          "audio_message_id": 631,
+          "audio_file": "079.mp3",
+          "video_id": "ZetMu74qd0g",
+          "title": "تعليق على معارج القبول (79) من قوله ( وخشية ) أي ومن أنواع العبادة الخشية",
+          "posted_on": "2025-07-01"
+        },
+        {
+          "n": 80,
+          "message_id": 633,
+          "audio_message_id": 634,
+          "audio_file": "080.mp3",
+          "video_id": "5obakBIqtH0",
+          "title": "تعليق على معارج القبول (80) من قوله من أنواع العبادة الذبح نسكاً لله",
+          "posted_on": "2025-07-02"
+        },
+        {
+          "n": 81,
+          "message_id": 638,
+          "audio_message_id": 639,
+          "audio_file": "081.mp3",
+          "video_id": "YftTOJPJSxg",
+          "title": "تعليق على معارج القبول (81) فصل في بيان ضدّ التوحيد وهو الشرك",
+          "posted_on": "2025-07-05"
+        },
+        {
+          "n": 82,
+          "message_id": 641,
+          "audio_message_id": 642,
+          "audio_file": "082.mp3",
+          "video_id": "BvqNtS0_gpk",
+          "title": "تعليق على معارج القبول (82) من قوله واتخذّوا حول الكعبة حول ثلاثمائة وستين صنماً",
+          "posted_on": "2025-07-06"
+        },
+        {
+          "n": 83,
+          "message_id": 644,
+          "audio_message_id": 645,
+          "audio_file": "083.mp3",
+          "video_id": "h6KlIE6BY5c",
+          "title": "تعليق على معارج القبول (83) فصل ومن أسباب عبادة الأصنام الغلو في المخلوق",
+          "posted_on": "2025-07-07"
+        },
+        {
+          "n": 84,
+          "message_id": 647,
+          "audio_message_id": 648,
+          "audio_file": "084.mp3",
+          "video_id": "ngUE7pS_Vuo",
+          "title": "تعليق على معارج القبول (84) والشرك نوعان فشرك أكبر … به خلود النار إذ لا يغفر",
+          "posted_on": "2025-07-08"
+        },
+        {
+          "n": 85,
+          "message_id": 650,
+          "audio_message_id": 651,
+          "audio_file": "085.mp3",
+          "video_id": "S6CPVQ7Q3Xg",
+          "title": "تعليق على معارج القبول (85) والشرك نوعان فشرك أكبر … به خلود النار إذ لا يغفر",
+          "posted_on": "2025-07-09"
+        },
+        {
+          "n": 86,
+          "message_id": 654,
+          "audio_message_id": 655,
+          "audio_file": "086.mp3",
+          "video_id": "tvhTcOlfQlM",
+          "title": "تعليق على معارج القبول (86) والشرك نوعان فشرك أكبر … به خلود النار إذ لا يغفر",
+          "posted_on": "2025-07-12"
+        },
+        {
+          "n": 87,
+          "message_id": 657,
+          "audio_message_id": 658,
+          "audio_file": "087.mp3",
+          "video_id": "W7U52bkuF7I",
+          "title": "تعليق على معارج القبول (87) والشرك نوعان فشرك أكبر … به خلود النار إذ لا يغفر",
+          "posted_on": "2025-07-13"
+        },
+        {
+          "n": 88,
+          "message_id": 660,
+          "audio_message_id": 661,
+          "audio_file": "088.mp3",
+          "video_id": "oH3MDmLyHzM",
+          "title": "تعليق على معارج القبول (88) والشرك نوعان فشرك أكبر … به خلود النار إذ لا يغفر",
+          "posted_on": "2025-07-14"
+        },
+        {
+          "n": 89,
+          "message_id": 663,
+          "audio_message_id": 664,
+          "audio_file": "089.mp3",
+          "video_id": "B1H8N3VNtVY",
+          "title": "تعليق على معارج القبول (89) والشرك نوعان فشرك أكبر … به خلود النار إذ لا يغفر",
+          "posted_on": "2025-07-15"
+        },
+        {
+          "n": 90,
+          "message_id": 666,
+          "audio_message_id": 667,
+          "audio_file": "090.mp3",
+          "video_id": "tMLEHGEu_dA",
+          "title": "تعليق على معارج القبول (90) ثم اعلم أن ما عبد من دون الله إما عاقل أو غير عاقل",
+          "posted_on": "2025-07-16"
+        },
+        {
+          "n": 91,
+          "message_id": 669,
+          "audio_message_id": 670,
+          "audio_file": "091.mp3",
+          "video_id": "NGf2x1Gpa-0",
+          "title": "تعليق على معارج القبول (91) والثان شرك أصغر وهو الريا ... فسره به ختام الأنبيا",
+          "posted_on": "2025-07-19"
+        },
+        {
+          "n": 92,
+          "message_id": 672,
+          "audio_message_id": 673,
+          "audio_file": "092.mp3",
+          "video_id": "hwsuCuKAPlA",
+          "title": "تعليق على معارج القبول (92) والثان شرك أصغر وهو الريا ... فسره به ختام الأنبيا",
+          "posted_on": "2025-07-20"
+        },
+        {
+          "n": 93,
+          "message_id": 676,
+          "audio_message_id": 677,
+          "audio_file": "093.mp3",
+          "video_id": "CpezYhuukoU",
+          "title": "تعليق على معارج القبول (93) والثان شرك أصغر وهو الريا ... فسره به ختام الأنبيا",
+          "posted_on": "2025-07-21"
+        },
+        {
+          "n": 94,
+          "message_id": 679,
+          "audio_message_id": 680,
+          "audio_file": "094.mp3",
+          "video_id": "MY1Qahm2rAo",
+          "title": "تعليق على معارج القبول (94) ومنه إقسام بغير الباري ... كما أتى في محكم الأخبار",
+          "posted_on": "2025-07-22"
+        },
+        {
+          "n": 95,
+          "message_id": 682,
+          "audio_message_id": 683,
+          "audio_file": "095.mp3",
+          "video_id": "KhYK_y1fbiQ",
+          "title": "تعليق على معارج القبول (95) الفصل الخامس في بيان أمور يفعلها العامة منها ما هو شرك",
+          "posted_on": "2025-07-23"
+        },
+        {
+          "n": 96,
+          "message_id": 687,
+          "audio_message_id": 688,
+          "audio_file": "096.mp3",
+          "video_id": "l9jRJwmACjM",
+          "title": "تعليق على معارج القبول (96) ثم الرقى من حمة أو عين ... فإن تكن من خالص الوحيين",
+          "posted_on": "2025-07-26"
+        },
+        {
+          "n": 97,
+          "message_id": 690,
+          "audio_message_id": 691,
+          "audio_file": "097.mp3",
+          "video_id": "916thHv4bv0",
+          "title": "تعليق على معارج القبول (97) من حديث: اعرضوا علي رقاكم",
+          "posted_on": "2025-07-27"
+        },
+        {
+          "n": 98,
+          "message_id": 693,
+          "audio_message_id": 694,
+          "audio_file": "098.mp3",
+          "video_id": "uxAuUsOeEyc",
+          "title": "تعليق على معارج القبول (98) وفي التمائم المعلقات ... إن تك آيات مبينات",
+          "posted_on": "2025-07-28"
+        },
+        {
+          "n": 99,
+          "message_id": 696,
+          "audio_message_id": 697,
+          "audio_file": "099.mp3",
+          "video_id": "Wsr5eSPrLXI",
+          "title": "تعليق على معارج القبول (99) فَصْلٌ مِنَ الشِّرْكِ فِعْلُ مَنْ يَتَبَرَّكُ بِشَجَرَةٍ أَوْ حَجَرٍ..",
+          "posted_on": "2025-07-29"
+        },
+        {
+          "n": 100,
+          "message_id": 699,
+          "audio_message_id": 700,
+          "audio_file": "100.mp3",
+          "video_id": "k1y9B9DwD6M",
+          "title": "تعليق على معارج القبول (100) حديث أبي واقد الليثي",
+          "posted_on": "2025-07-30"
+        },
+        {
+          "n": 101,
+          "message_id": 704,
+          "audio_message_id": 705,
+          "audio_file": "101.mp3",
+          "video_id": "vO_6SfPl59Q",
+          "title": "تعليق على معارج القبول (101) ثم الزيارة على أقسام ... ثلاثة يا أمة الإسلام",
+          "posted_on": "2025-08-02"
+        },
+        {
+          "n": 102,
+          "message_id": 707,
+          "audio_message_id": 708,
+          "audio_file": "102.mp3",
+          "video_id": "MT7DHVcgiJI",
+          "title": "تعليق على معارج القبول (102) أو قصد الدعاء والتوسلا ... بهم إلى الرحمن جل وعلا",
+          "posted_on": "2025-08-03"
+        },
+        {
+          "n": 103,
+          "message_id": 710,
+          "audio_message_id": 711,
+          "audio_file": "103.mp3",
+          "video_id": "a6Id5-Orizg",
+          "title": "تعليق على معارج القبول (103) وإن دعا المقبور نفسه فقد ... أشرك بالله العظيم وجحد",
+          "posted_on": "2025-08-04"
+        },
+        {
+          "n": 104,
+          "message_id": 713,
+          "audio_message_id": 714,
+          "audio_file": "104.mp3",
+          "video_id": "p_SVHQpuwq8",
+          "title": "تعليق على معارج القبول (104) كم حذر المختار عن ذا ولعن ... فاعله كما روى أهل السنن",
+          "posted_on": "2025-08-05"
+        },
+        {
+          "n": 105,
+          "message_id": 716,
+          "audio_message_id": 717,
+          "audio_file": "105.mp3",
+          "video_id": "lkbltWgXU-I",
+          "title": "تعليق على معارج القبول (105) وحذَّرَ الأمةَ عن إطرائِهِْ ... فغرَّهم إبليسُ باسْتِجْرائِهِْ",
+          "posted_on": "2025-08-06"
+        },
+        {
+          "n": 106,
+          "message_id": 720,
+          "audio_message_id": 721,
+          "audio_file": "106.mp3",
+          "video_id": "Cu2oSOilwfU",
+          "title": "تعليق على معارج القبول (106) فخالفوه جهرة وارتكبوا ... ما قد نهى عنه ولم يجتنبوا",
+          "posted_on": "2025-08-09"
+        },
+        {
+          "n": 107,
+          "message_id": 723,
+          "audio_message_id": 724,
+          "audio_file": "107.mp3",
+          "video_id": "uKro62zXWLk",
+          "title": "تعليق على معارج القبول (107) فصل أذكر فيه بيان حقيقة السحر وحكم الساحر..",
+          "posted_on": "2025-08-10"
+        },
+        {
+          "n": 108,
+          "message_id": 726,
+          "audio_message_id": 727,
+          "audio_file": "108.mp3",
+          "video_id": "NDGNrxJgk8E",
+          "title": "تعليق على معارج القبول (108) فصل أذكر فيه بيان حقيقة السحر وحكم الساحر..",
+          "posted_on": "2025-08-11"
+        },
+        {
+          "n": 109,
+          "message_id": 729,
+          "audio_message_id": 730,
+          "audio_file": "109.mp3",
+          "video_id": "dvuTZO04eWs",
+          "title": "تعليق على معارج القبول (109) فصل أذكر فيه بيان حقيقة السحر وحكم الساحر..",
+          "posted_on": "2025-08-12"
+        },
+        {
+          "n": 110,
+          "message_id": 732,
+          "audio_message_id": 733,
+          "audio_file": "110.mp3",
+          "video_id": "KuYGLUpPAcE",
+          "title": "تعليق على معارج القبول (110) فصل أذكر فيه بيان حقيقة السحر وحكم الساحر..",
+          "posted_on": "2025-08-13"
+        },
+        {
+          "n": 111,
+          "message_id": 736,
+          "audio_message_id": 737,
+          "audio_file": "111.mp3",
+          "video_id": "NksjhCMnc5g",
+          "title": "تعليق على معارج القبول (111) هذا هو البحث الرابع وهو بيان أنواعه",
+          "posted_on": "2025-08-16"
+        },
+        {
+          "n": 112,
+          "message_id": 739,
+          "audio_message_id": 740,
+          "audio_file": "112.mp3",
+          "video_id": "7-JigjNj_Lw",
+          "title": "تعليق على معارج القبول (112) ومن يصدق كاهنا فقد كفر ... بما أتى به الرسول المعتبر",
+          "posted_on": "2025-08-17"
+        },
+        {
+          "n": 113,
+          "message_id": 742,
+          "audio_message_id": 743,
+          "audio_file": "113.mp3",
+          "video_id": "PLQRRzO-dQ8",
+          "title": "تعليق على معارج القبول (113) من قوله: وأما كفر الكاهن فمن وجوه..",
+          "posted_on": "2025-08-18"
+        },
+        {
+          "n": 114,
+          "message_id": 745,
+          "audio_message_id": 746,
+          "audio_file": "114.mp3",
+          "video_id": "9Dhwa9TgAxk",
+          "title": "تعليق على معارج القبول (114) فصل يجمع معنى حديث جبريل في تعليمنا الدين",
+          "posted_on": "2025-08-19"
+        },
+        {
+          "n": 115,
+          "message_id": 748,
+          "audio_message_id": 749,
+          "audio_file": "115.mp3",
+          "video_id": "qWQM-yA6SJA",
+          "title": "تعليق على معارج القبول (115) فصل يجمع معنى حديث جبريل في تعليمنا الدين..",
+          "posted_on": "2025-08-20"
+        },
+        {
+          "n": 116,
+          "message_id": 752,
+          "audio_message_id": 753,
+          "audio_file": "116.mp3",
+          "video_id": "l46O3I7_oiA",
+          "title": "تعليق على معارج القبول (116) الإيمان قول وعمل",
+          "posted_on": "2025-08-23"
+        },
+        {
+          "n": 117,
+          "message_id": 755,
+          "audio_message_id": 756,
+          "audio_file": "117.mp3",
+          "video_id": "4byg7SruhyA",
+          "title": "تعليق على معارج القبول (117) الإيمان قول وعمل",
+          "posted_on": "2025-08-24"
+        },
+        {
+          "n": 118,
+          "message_id": 758,
+          "audio_message_id": 759,
+          "audio_file": "118.mp3",
+          "video_id": "8s1QBy5VrOk",
+          "title": "تعليق على معارج القبول (118) كفاك ما قد قاله الرسول … إذ جاءه يسأله جبريل",
+          "posted_on": "2025-08-25"
+        },
+        {
+          "n": 119,
+          "message_id": 761,
+          "audio_message_id": 762,
+          "audio_file": "119.mp3",
+          "video_id": "6xRQus0ltDk",
+          "title": "تعليق على معارج القبول (119) والإيمان هذه المرتبة الثانية..",
+          "posted_on": "2025-08-26"
+        },
+        {
+          "n": 120,
+          "message_id": 764,
+          "audio_message_id": 765,
+          "audio_file": "120.mp3",
+          "video_id": "FvCkZ4l2lBU",
+          "title": "تعليق على معارج القبول (120) من قوله: وهذا المعنى هو الذي قصده السلف الصالح..",
+          "posted_on": "2025-08-27"
+        },
+        {
+          "n": 121,
+          "message_id": 769,
+          "audio_message_id": 770,
+          "audio_file": "121.mp3",
+          "video_id": "Rh1m3VRox0A",
+          "title": "تعليق على معارج القبول (121) من قوله: قلت كلام الخطابي الذي أشار إليه ابن رجب..",
+          "posted_on": "2025-08-30"
+        },
+        {
+          "n": 122,
+          "message_id": 772,
+          "audio_message_id": 773,
+          "audio_file": "122.mp3",
+          "video_id": "2kfNdDOoFWs",
+          "title": "تعليق على معارج القبول (122) من قوله: ثم اعلم يا أخي أرشدنا الله وإياك، أن التزام الدين..",
+          "posted_on": "2025-08-31"
+        },
+        {
+          "n": 123,
+          "message_id": 775,
+          "audio_message_id": 776,
+          "audio_file": "123.mp3",
+          "video_id": "3cWZJfEae3E",
+          "title": "تعليق على معارج القبول (123) من قوله: أولها أو أول هذه الأركان..",
+          "posted_on": "2025-09-01"
+        },
+        {
+          "n": 124,
+          "message_id": 778,
+          "audio_message_id": 779,
+          "audio_file": "124.mp3",
+          "video_id": "TtgJo9CJN-E",
+          "title": "تعليق على معارج القبول (124) من قوله: وثانيا من الأركان الخمسة إقامة الصلاة..",
+          "posted_on": "2025-09-02"
+        },
+        {
+          "n": 125,
+          "message_id": 781,
+          "audio_message_id": 782,
+          "audio_file": "125.mp3",
+          "video_id": "R4V95lXGFR8",
+          "title": "تعليق على معارج القبول (125) من قوله: ومنها ما فيه تكفير تاركها ونفي الإيمان عنه..",
+          "posted_on": "2025-09-03"
+        },
+        {
+          "n": 126,
+          "message_id": 785,
+          "audio_message_id": 786,
+          "audio_file": "126.mp3",
+          "video_id": "-r_tAPOVUX0",
+          "title": "تعليق على معارج القبول (126) من قوله: وأما الزكاة فقد تقدم ذكرها..",
+          "posted_on": "2025-09-06"
+        },
+        {
+          "n": 127,
+          "message_id": 788,
+          "audio_message_id": 789,
+          "audio_file": "127.mp3",
+          "video_id": "Sf_9pdaslmk",
+          "title": "تعليق على معارج القبول (127) من قوله: الركن الرابع من أركان الإسلام الصيام..",
+          "posted_on": "2025-09-07"
+        },
+        {
+          "n": 128,
+          "message_id": 791,
+          "audio_message_id": 792,
+          "audio_file": "128.mp3",
+          "video_id": "v8eYMyRdFIQ",
+          "title": "تعليق على معارج القبول (128) أما الأحاديث فمنها قوله ﷺ الإيمان بضع وسبعون شعبة..",
+          "posted_on": "2025-09-08"
+        },
+        {
+          "n": 129,
+          "message_id": 794,
+          "audio_message_id": 795,
+          "audio_file": "129.mp3",
+          "video_id": "0w3Z-TqOV_g",
+          "title": "تعليق على معارج القبول (129) وفي حديث عمرو بن عبسة قلت: يا رسول الله ما الإسلام؟..",
+          "posted_on": "2025-09-09"
+        },
+        {
+          "n": 130,
+          "message_id": 797,
+          "audio_message_id": 798,
+          "audio_file": "130.mp3",
+          "video_id": "Vg1Gpr-ZFb4",
+          "title": "تعليق على معارج القبول (130) فتلـك خمـسـة وللايـمـان ... ستـة أركـان بـلا نـكـران",
+          "posted_on": "2025-09-10"
+        },
+        {
+          "n": 131,
+          "message_id": 801,
+          "audio_message_id": 802,
+          "audio_file": "131.mp3",
+          "video_id": "j2e5QG5Rhm4",
+          "title": "تعليق على معارج القبول (131) ثم هم بالنسبة إلى ما هيأهم الله له ووكلهم به على أقسام",
+          "posted_on": "2025-09-13"
+        },
+        {
+          "n": 132,
+          "message_id": 805,
+          "audio_message_id": 807,
+          "audio_file": "132.mp3",
+          "video_id": "yKT8rUWbBzQ",
+          "title": "تعليق على معارج القبول (132) من قوله: ومنهم الموكل بحفظ العبد في حله وارتحاله..",
+          "posted_on": "2025-09-14"
+        },
+        {
+          "n": 133,
+          "message_id": 809,
+          "audio_message_id": 810,
+          "audio_file": "133.mp3",
+          "video_id": "sTbSGka5l5Q",
+          "title": "تعليق على معارج القبول (133) من قوله: ومنهم خزنة الجنة..",
+          "posted_on": "2025-09-15"
+        },
+        {
+          "n": 134,
+          "message_id": 812,
+          "audio_message_id": 813,
+          "audio_file": "134.mp3",
+          "video_id": "Z1zkhKraakg",
+          "title": "تعليق على معارج القبول (134) من قوله: ومنهم ملائكة سياحون يتبعون مجالس الذكر..",
+          "posted_on": "2025-09-16"
+        },
+        {
+          "n": 135,
+          "message_id": 815,
+          "audio_message_id": 816,
+          "audio_file": "135.mp3",
+          "video_id": "tiklPrYF2M4",
+          "title": "تعليق على معارج القبول (135) من قوله: والثالث: الإيمان بكتبه المنزلة..",
+          "posted_on": "2025-09-17"
+        },
+        {
+          "n": 136,
+          "message_id": 819,
+          "audio_message_id": 820,
+          "audio_file": "136.mp3",
+          "video_id": "1atOrVzDedg",
+          "title": "تعليق على معارج القبول (136) من قوله: والرابع الإيمان برسله..",
+          "posted_on": "2025-09-20"
+        },
+        {
+          "n": 137,
+          "message_id": 822,
+          "audio_message_id": 823,
+          "audio_file": "137.mp3",
+          "video_id": "pxb3_3HKn8Q",
+          "title": "تعليق على معارج القبول (137) ولهم نوح بلا شك كما ... أن محمدا لهم قد ختما",
+          "posted_on": "2025-09-21"
+        },
+        {
+          "n": 138,
+          "message_id": 825,
+          "audio_message_id": 826,
+          "audio_file": "138.mp3",
+          "video_id": "1cSxinRueIA",
+          "title": "تعليق على معارج القبول (138) وبالمعاد أيقن بلا تردد ... ولا ادعا علم بوقت الموعد",
+          "posted_on": "2025-09-22"
+        },
+        {
+          "n": 139,
+          "message_id": 828,
+          "audio_message_id": 829,
+          "audio_file": "139.mp3",
+          "video_id": "J5yT3d3fcrk",
+          "title": "تعليق على معارج القبول (139) وبالمعاد أيقن بلا تردد ... ولا ادعا علم بوقت الموعد",
+          "posted_on": "2025-09-23"
+        },
+        {
+          "n": 140,
+          "message_id": 831,
+          "audio_message_id": 832,
+          "audio_file": "140.mp3",
+          "video_id": "2OymYi8DppQ",
+          "title": "تعليق على معارج القبول (140) وبالمعاد أيقن بلا تردد ... ولا ادعا علم بوقت الموعد",
+          "posted_on": "2025-09-24"
+        },
+        {
+          "n": 141,
+          "message_id": 836,
+          "audio_message_id": 837,
+          "audio_file": "141.mp3",
+          "video_id": "EkgPfLLwKiY",
+          "title": "تعليق على معارج القبول (141) لكننا نؤمن من غير امترا ... بكل ما قد صح عن خير الورى",
+          "posted_on": "2025-09-27"
+        },
+        {
+          "n": 142,
+          "message_id": 839,
+          "audio_message_id": 840,
+          "audio_file": "142.mp3",
+          "video_id": "imjHbINUGAE",
+          "title": "تعليق على معارج القبول (142) من قوله: وأما الأحاديث في أشراط الساعة فكثيرة متواترة",
+          "posted_on": "2025-09-28"
+        },
+        {
+          "n": 143,
+          "message_id": 842,
+          "audio_message_id": 843,
+          "audio_file": "143.mp3",
+          "video_id": "mDZ-nQmAt8k",
+          "title": "تعليق على معارج القبول (143) من حديث: إنها لن تقوم حتى تروا قبلها عشر آيات..",
+          "posted_on": "2025-09-29"
+        },
+        {
+          "n": 144,
+          "message_id": 845,
+          "audio_message_id": 846,
+          "audio_file": "144.mp3",
+          "video_id": "SkpW2bnl6TU",
+          "title": "تعليق على معارج القبول (144) من قوله:وفي الصحيحين عن إبراهيم التيمي..",
+          "posted_on": "2025-09-30"
+        },
+        {
+          "n": 145,
+          "message_id": 848,
+          "audio_message_id": 849,
+          "audio_file": "145.mp3",
+          "video_id": "Lv9WRKYB0Zk",
+          "title": "تعليق على معارج القبول (145) من حديث: لا إله إلا الله ويل للعرب من شر قد اقترب..",
+          "posted_on": "2025-10-01"
+        },
+        {
+          "n": 146,
+          "message_id": 852,
+          "audio_message_id": 853,
+          "audio_file": "146.mp3",
+          "video_id": "2HXta-SQYzg",
+          "title": "تعليق على معارج القبول (146) وفيه عن النواس بن سمعان قال ذكر رسول الله ﷺ الدجال..",
+          "posted_on": "2025-10-04"
+        },
+        {
+          "n": 147,
+          "message_id": 855,
+          "audio_message_id": 856,
+          "audio_file": "147.mp3",
+          "video_id": "6zK0kX1lN4U",
+          "title": "تعليق على معارج القبول (147) وفيه عن ابن عمر أن رسول الله ﷺ ذكر الدجال بين ظهراني الناس..",
+          "posted_on": "2025-10-05"
+        },
+        {
+          "n": 148,
+          "message_id": 858,
+          "audio_message_id": 859,
+          "audio_file": "148.mp3",
+          "video_id": "13DfO_i_zyA",
+          "title": "تعليق على معارج القبول (148) من حديث: ليس من بلد إلا سيطؤه الدجال إلا مكة والمدينة..",
+          "posted_on": "2025-10-06"
+        },
+        {
+          "n": 149,
+          "message_id": 861,
+          "audio_message_id": 862,
+          "audio_file": "149.mp3",
+          "video_id": "hJUUHnCi7XI",
+          "title": "تعليق على معارج القبول (149) ويدخل الإيمان بالموت وما ... من بعده على العباد حتما",
+          "posted_on": "2025-10-07"
+        },
+        {
+          "n": 150,
+          "message_id": 864,
+          "audio_message_id": 865,
+          "audio_file": "150.mp3",
+          "video_id": "0ws-2uvKsUs",
+          "title": "تعليق على معارج القبول (150) من قوله: ومنها ذكر العبد الموت وجعله على باله..",
+          "posted_on": "2025-10-08"
+        },
+        {
+          "n": 151,
+          "message_id": 868,
+          "audio_message_id": 869,
+          "audio_file": "151.mp3",
+          "video_id": "Ddfaw97lQrQ",
+          "title": "تعليق على معارج القبول (151) من قوله: ومنها وهو المقصود الأعظم التأهب له قبل نزوله..",
+          "posted_on": "2025-10-11"
+        },
+        {
+          "n": 152,
+          "message_id": 871,
+          "audio_message_id": 872,
+          "audio_file": "152.mp3",
+          "video_id": "N51oPQhfV44",
+          "title": "تعليق على معارج القبول (152) من قوله: منها الإيمان بـما الذي من بعده..",
+          "posted_on": "2025-10-12"
+        },
+        {
+          "n": 153,
+          "message_id": 874,
+          "audio_message_id": 875,
+          "audio_file": "153.mp3",
+          "video_id": "5N1Adxm10o8",
+          "title": "تعليق على معارج القبول (153) من قوله: فيا أيها الطالب الحق المتحري الإنصاف..",
+          "posted_on": "2025-10-13"
+        },
+        {
+          "n": 154,
+          "message_id": 877,
+          "audio_message_id": 878,
+          "audio_file": "154.mp3",
+          "video_id": "o-dzP26c33c",
+          "title": "تعليق على معارج القبول (154) فصل وأما نصوص السنة في إثبات عذاب القبر..",
+          "posted_on": "2025-10-14"
+        },
+        {
+          "n": 155,
+          "message_id": 880,
+          "audio_message_id": 881,
+          "audio_file": "155.mp3",
+          "video_id": "AeT3LMZ4XC0",
+          "title": "تعليق على معارج القبول (155) من قوله: وأما حديث البراء بن عازب فقال البخاري..",
+          "posted_on": "2025-10-15"
+        },
+        {
+          "n": 156,
+          "message_id": 884,
+          "audio_message_id": 885,
+          "audio_file": "156.mp3",
+          "video_id": "9k8aOXNW-ks",
+          "title": "تعليق على معارج القبول (156) من قوله: وأما حديث البراء بن عازب فقال البخاري..",
+          "posted_on": "2025-10-18"
+        },
+        {
+          "n": 157,
+          "message_id": 887,
+          "audio_message_id": 888,
+          "audio_file": "157.mp3",
+          "video_id": "ctrq5z3NIJ0",
+          "title": "تعليق على معارج القبول (157) من قوله: وأما حديث عمر بن الخطاب فرواه مسلم..",
+          "posted_on": "2025-10-19"
+        },
+        {
+          "n": 158,
+          "message_id": 890,
+          "audio_message_id": 891,
+          "audio_file": "158.mp3",
+          "video_id": "G-143UsKuIk",
+          "title": "تعليق على معارج القبول (158) من قوله: وأما حديث أبي هريرة فقال مسلم..",
+          "posted_on": "2025-10-20"
+        },
+        {
+          "n": 159,
+          "message_id": 893,
+          "audio_message_id": 894,
+          "audio_file": "159.mp3",
+          "video_id": "tdBFYXY2la8",
+          "title": "تعليق على معارج القبول (159) من قوله: وقال الإمام أحمد رحمه الله تعالى..",
+          "posted_on": "2025-10-21"
+        },
+        {
+          "n": 160,
+          "message_id": 896,
+          "audio_message_id": 897,
+          "audio_file": "160.mp3",
+          "video_id": "ji0mMX0_UMs",
+          "title": "تعليق على معارج القبول (160) من قوله: وأما حديث أبي سعيد وسلمان فقال البخاري..",
+          "posted_on": "2025-10-22"
+        },
+        {
+          "n": 161,
+          "message_id": 901,
+          "audio_message_id": 902,
+          "audio_file": "161.mp3",
+          "video_id": "rm9CA5jdwlo",
+          "title": "تعليق على معارج القبول (161) من قوله: وأما حديث علي بن أبي طالب..",
+          "posted_on": "2025-10-25"
+        },
+        {
+          "n": 162,
+          "message_id": 904,
+          "audio_message_id": 905,
+          "audio_file": "162.mp3",
+          "video_id": "2LKQANHLPeA",
+          "title": "تعليق على معارج القبول (162) من قوله: وأما حديث زيد بن أرقم فقال مسلم..",
+          "posted_on": "2025-10-26"
+        },
+        {
+          "n": 163,
+          "message_id": 907,
+          "audio_message_id": 908,
+          "audio_file": "163.mp3",
+          "video_id": "iVRjs6gR_cU",
+          "title": "تعليق على معارج القبول (163) من قوله: وأما حديث أبي قتادة رضي الله عنه..",
+          "posted_on": "2025-10-27"
+        },
+        {
+          "n": 164,
+          "message_id": 910,
+          "audio_message_id": 911,
+          "audio_file": "164.mp3",
+          "video_id": "37qoeEho0fs",
+          "title": "تعليق على معارج القبول (164) من قوله: وأما حديث عبد الرحمن بن حسنة..",
+          "posted_on": "2025-10-28"
+        },
+        {
+          "n": 165,
+          "message_id": 913,
+          "audio_message_id": 914,
+          "audio_file": "165.mp3",
+          "video_id": "y9CURLEFONU",
+          "title": "تعليق على معارج القبول (165) وباللقا والبعث والنشور ... وبقيامنا من القبور",
+          "posted_on": "2025-10-29"
+        },
+        {
+          "n": 166,
+          "message_id": 917,
+          "audio_message_id": 918,
+          "audio_file": "166.mp3",
+          "video_id": "ZtYNIaf0GJw",
+          "title": "تعليق على معارج القبول (166) وباللقا والبعث والنشور ... وبقيامنا من القبور",
+          "posted_on": "2025-11-01"
+        },
+        {
+          "n": 167,
+          "message_id": 920,
+          "audio_message_id": 921,
+          "audio_file": "167.mp3",
+          "video_id": "YZOV_vytzE8",
+          "title": "تعليق على معارج القبول (167) وباللقا والبعث والنشور ... وبقيامنا من القبور",
+          "posted_on": "2025-11-02"
+        },
+        {
+          "n": 168,
+          "message_id": 924,
+          "audio_message_id": 925,
+          "audio_file": "168.mp3",
+          "video_id": "XjAZ336kEk0",
+          "title": "تعليق على معارج القبول (168) وباللقا والبعث والنشور ... وبقيامنا من القبور",
+          "posted_on": "2025-11-03"
+        },
+        {
+          "n": 169,
+          "message_id": 927,
+          "audio_message_id": 928,
+          "audio_file": "169.mp3",
+          "video_id": "44F4CVl-TH8",
+          "title": "تعليق على معارج القبول (169) وباللقا والبعث والنشور ... وبقيامنا من القبور",
+          "posted_on": "2025-11-04"
+        },
+        {
+          "n": 170,
+          "message_id": 930,
+          "audio_message_id": 931,
+          "audio_file": "170.mp3",
+          "video_id": "jpUqCsZJ8uk",
+          "title": "تعليق على معارج القبول (170) من قوله: وأما الأحاديث في هذا الباب فكثيرة جدا",
+          "posted_on": "2025-11-05"
+        },
+        {
+          "n": 171,
+          "message_id": 934,
+          "audio_message_id": 935,
+          "audio_file": "171.mp3",
+          "video_id": "GC4H8naeeUA",
+          "title": "تعليق على معارج القبول (171) من قوله: وروى الإمام عبد الله ابن الإمام أحمد في مسند أبيه",
+          "posted_on": "2025-11-08"
+        },
+        {
+          "n": 172,
+          "message_id": 937,
+          "audio_message_id": 938,
+          "audio_file": "172.mp3",
+          "video_id": "UcPy2A4ktQ0",
+          "title": "تعليق على معارج القبول (172) من قوله: وقوله كيف يجمعنا بعدما تمزقنا الرياح والبلاء والسباع",
+          "posted_on": "2025-11-09"
+        },
+        {
+          "n": 173,
+          "message_id": 940,
+          "audio_message_id": 941,
+          "audio_file": "173.mp3",
+          "video_id": "RnRb98aUJZg",
+          "title": "تعليق على معارج القبول (173) فصل: ثم منكرو البعث على أربعة أصناف",
+          "posted_on": "2025-11-10"
+        },
+        {
+          "n": 174,
+          "message_id": 943,
+          "audio_message_id": 944,
+          "audio_file": "174.mp3",
+          "video_id": "Ugik9MqQ-Ks",
+          "title": "تعليق على معارج القبول (174) من قوله: وقوله رحمه الله تعالى وتحدث الأرض..",
+          "posted_on": "2025-11-11"
+        },
+        {
+          "n": 175,
+          "message_id": 946,
+          "audio_message_id": 947,
+          "audio_file": "175.mp3",
+          "video_id": "HSJzB_IgO64",
+          "title": "تعليق على معارج القبول (175) من قوله: وقوله رحمه الله تعالى وكذا السماء تشق شقا..",
+          "posted_on": "2025-11-12"
+        },
+        {
+          "n": 176,
+          "message_id": 950,
+          "audio_message_id": 951,
+          "audio_file": "176.mp3",
+          "video_id": "FLQpEFvWRW0",
+          "title": "تعليق على معارج القبول (176) من قوله: وقوله وإذا أراد الله إخراج الورى..",
+          "posted_on": "2025-11-15"
+        },
+        {
+          "n": 177,
+          "message_id": 953,
+          "audio_message_id": 954,
+          "audio_file": "177.mp3",
+          "video_id": "M7wLQMP6d2k",
+          "title": "تعليق على معارج القبول (177) من قوله: غرلا حفاة الأغرل الأقلف, حفاة غير منتعلين..",
+          "posted_on": "2025-11-16"
+        },
+        {
+          "n": 178,
+          "message_id": 956,
+          "audio_message_id": 957,
+          "audio_file": "178.mp3",
+          "video_id": "4ndh8fAY5VM",
+          "title": "تعليق على معارج القبول (178) ويجمع الخلق ليوم الفصل: ... جميعهم علويهم والسفلى",
+          "posted_on": "2025-11-17"
+        },
+        {
+          "n": 179,
+          "message_id": 959,
+          "audio_message_id": 960,
+          "audio_file": "179.mp3",
+          "video_id": "Cf81NqoXjr8",
+          "title": "تعليق على معارج القبول (179) ن قوله: وقوله تعالى: {مهطعين} قال قتادة مسرعين..",
+          "posted_on": "2025-11-18"
+        },
+        {
+          "n": 180,
+          "message_id": 962,
+          "audio_message_id": 963,
+          "audio_file": "180.mp3",
+          "video_id": "08Kcz7F3zj4",
+          "title": "تعليق على معارج القبول (180) أحضروا للعرض والحساب ... وانقطعت علائق الأنساب",
+          "posted_on": "2025-11-19"
+        },
+        {
+          "n": 181,
+          "message_id": 967,
+          "audio_message_id": 968,
+          "audio_file": "181.mp3",
+          "video_id": "DMCSEXPmdEk",
+          "title": "تعليق على معارج القبول (181) من قوله: وعن أبي العالية في قوله: {فوربك لنسألنهم أجمعين..}",
+          "posted_on": "2025-11-22"
+        },
+        {
+          "n": 182,
+          "message_id": 971,
+          "audio_message_id": 972,
+          "audio_file": "182.mp3",
+          "video_id": "0YrAqkOWuPE",
+          "title": "تعليق على معارج القبول (182) من قوله: وفي الترمذي عن أبي بزرة الأسلمي ..",
+          "posted_on": "2025-11-23"
+        },
+        {
+          "n": 183,
+          "message_id": 974,
+          "audio_message_id": 975,
+          "audio_file": "183.mp3",
+          "video_id": "vZicrlI_EjA",
+          "title": "تعليق على معارج القبول (183) وعنت الوجوه للقيوم واقـ ... ـتص من ذي الظلم للمظلوم",
+          "posted_on": "2025-11-24"
+        },
+        {
+          "n": 184,
+          "message_id": 977,
+          "audio_message_id": 978,
+          "audio_file": "184.mp3",
+          "video_id": "pdRn3GIQkgw",
+          "title": "تعليق على معارج القبول (184) وعنت الوجوه للقيوم واقـ ... ـتص من ذي الظلم للمظلوم",
+          "posted_on": "2025-11-25"
+        },
+        {
+          "n": 185,
+          "message_id": 980,
+          "audio_message_id": 981,
+          "audio_file": "185.mp3",
+          "video_id": "NHZyYo0N_ak",
+          "title": "تعليق على معارج القبول (185) وساوت الملوك للأجناد ... وجيء بالكتاب والأشهاد",
+          "posted_on": "2025-11-26"
+        },
+        {
+          "n": 186,
+          "message_id": 985,
+          "audio_message_id": 986,
+          "audio_file": "186.mp3",
+          "video_id": "suDl-HszdVg",
+          "title": "تعليق على معارج القبول (186) وشهدت الأعضاء والجوارح ... وبدت السوءات والفضائح",
+          "posted_on": "2025-11-29"
+        },
+        {
+          "n": 187,
+          "message_id": 988,
+          "audio_message_id": 989,
+          "audio_file": "187.mp3",
+          "video_id": "xQMg4aJajjM",
+          "title": "تعليق على معارج القبول (187) وابتلت هنالك السرائر ... وانكشف المخفي في الضمائر",
+          "posted_on": "2025-11-30"
+        },
+        {
+          "n": 188,
+          "message_id": 991,
+          "audio_message_id": 992,
+          "audio_file": "188.mp3",
+          "video_id": "OO2GnGMFKV8",
+          "title": "تعليق على معارج القبول (188) والوزن بالقسط فلا ظلم ولا ... يؤخذ عبدٌ بسوى ما عملا",
+          "posted_on": "2025-12-01"
+        },
+        {
+          "n": 189,
+          "message_id": 994,
+          "audio_message_id": 995,
+          "audio_file": "189.mp3",
+          "video_id": "dtMLtjdPo_k",
+          "title": "تعليق على معارج القبول (189) والوزن بالقسط فلا ظلم ولا ... يؤخذ عبدٌ بسوى ما عملا",
+          "posted_on": "2025-12-02"
+        },
+        {
+          "n": 190,
+          "message_id": 997,
+          "audio_message_id": 998,
+          "audio_file": "190.mp3",
+          "video_id": "jDX559S-Tis",
+          "title": "تعليق على معارج القبول (190) فصل فيما جاء في الصراط",
+          "posted_on": "2025-12-03"
+        },
+        {
+          "n": 191,
+          "message_id": 1001,
+          "audio_message_id": 1002,
+          "audio_file": "191.mp3",
+          "video_id": "JmK-ms6798U",
+          "title": "تعليق على معارج القبول (191) فصل فيما جاء في الصراط",
+          "posted_on": "2025-12-06"
+        },
+        {
+          "n": 192,
+          "message_id": 1004,
+          "audio_message_id": 1005,
+          "audio_file": "192.mp3",
+          "video_id": "plLOqn_K2-0",
+          "title": "تعليق على معارج القبول (192) فصل فيما ورد في الجنة والنار",
+          "posted_on": "2025-12-07"
+        },
+        {
+          "n": 193,
+          "message_id": 1007,
+          "audio_message_id": 1008,
+          "audio_file": "193.mp3",
+          "video_id": "6uUmFt6Ze78",
+          "title": "تعليق على معارج القبول (193) فصل فيما ورد في الجنة والنار",
+          "posted_on": "2025-12-08"
+        },
+        {
+          "n": 194,
+          "message_id": 1010,
+          "audio_message_id": 1011,
+          "audio_file": "194.mp3",
+          "video_id": "qoDCFOFqF28",
+          "title": "تعليق على معارج القبول (194) فصل فيما ورد في الجنة والنار",
+          "posted_on": "2025-12-09"
+        },
+        {
+          "n": 195,
+          "message_id": 1013,
+          "audio_message_id": 1014,
+          "audio_file": "195.mp3",
+          "video_id": "ySIxkSg-xXk",
+          "title": "تعليق على معارج القبول (195) فصل قالت اليهود قبحهم اللَّه إن النار يدخلها قوم من الكفار ويخرجون منها",
+          "posted_on": "2025-12-10"
+        },
+        {
+          "n": 196,
+          "message_id": 1017,
+          "audio_message_id": 1018,
+          "audio_file": "196.mp3",
+          "video_id": "-QfA1W4Mt5c",
+          "title": "تعليق على معارج القبول (196) فصل فيما جاء في الحوض والكوثر",
+          "posted_on": "2025-12-13"
+        },
+        {
+          "n": 197,
+          "message_id": 1020,
+          "audio_message_id": 1021,
+          "audio_file": "197.mp3",
+          "video_id": "euuaLtNQtto",
+          "title": "تعليق على معارج القبول (197) فصل فيما جاء في الحوض والكوثر",
+          "posted_on": "2025-12-14"
+        },
+        {
+          "n": 198,
+          "message_id": 1023,
+          "audio_message_id": 1024,
+          "audio_file": "198.mp3",
+          "video_id": "3l6JbShRehA",
+          "title": "تعليق على معارج القبول (198) فصل فيما جاء في الحوض والكوثر",
+          "posted_on": "2025-12-15"
+        },
+        {
+          "n": 199,
+          "message_id": 1026,
+          "audio_message_id": 1027,
+          "audio_file": "199.mp3",
+          "video_id": "7DwNFETp8YM",
+          "title": "تعليق على معارج القبول (199) فصل في الأحاديث الواردة عن لواء الحمد",
+          "posted_on": "2025-12-16"
+        },
+        {
+          "n": 200,
+          "message_id": 1029,
+          "audio_message_id": 1030,
+          "audio_file": "200.mp3",
+          "video_id": "mmg-bTfEW6Y",
+          "title": "تعليق على معارج القبول (200) فصل في آيات الشفاعة وأحاديثها والمقام المحمود",
+          "posted_on": "2025-12-17"
+        },
+        {
+          "n": 201,
+          "message_id": 1034,
+          "audio_message_id": 1035,
+          "audio_file": "201.mp3",
+          "video_id": "24RDgHwBK1k",
+          "title": "تعليق على معارج القبول (201) فصل في آيات الشفاعة وأحاديثها والمقام المحمود",
+          "posted_on": "2025-12-20"
+        },
+        {
+          "n": 202,
+          "message_id": 1037,
+          "audio_message_id": 1038,
+          "audio_file": "202.mp3",
+          "video_id": "jXpQbhCVVQw",
+          "title": "تعليق على معارج القبول (202) فصل اختصاصه ﷺ باستفتاح باب الجنة",
+          "posted_on": "2025-12-21"
+        },
+        {
+          "n": 203,
+          "message_id": 1040,
+          "audio_message_id": 1041,
+          "audio_file": "203.mp3",
+          "video_id": "Igkp4lQIq3I",
+          "title": "تعليق على معارج القبول (203) وثالثا يشفع في أقوام ... ماتوا على دين الهدى الإسلام",
+          "posted_on": "2025-12-22"
+        },
+        {
+          "n": 204,
+          "message_id": 1043,
+          "audio_message_id": 1044,
+          "audio_file": "204.mp3",
+          "video_id": "Tah9azfZwC4",
+          "title": "تعليق على معارج القبول (204) وثالثا يشفع في أقوام ... ماتوا على دين الهدى الإسلام",
+          "posted_on": "2025-12-23"
+        },
+        {
+          "n": 205,
+          "message_id": 1046,
+          "audio_message_id": 1047,
+          "audio_file": "205.mp3",
+          "video_id": "db4IcgnrdzQ",
+          "title": "تعليق على معارج القبول (205) وبعده يشفع كل مرسل ... وكل عبد ذي صلاح وولي",
+          "posted_on": "2025-12-24"
+        },
+        {
+          "n": 206,
+          "message_id": 1050,
+          "audio_message_id": 1051,
+          "audio_file": "206.mp3",
+          "video_id": "XJ3MmAaRy7M",
+          "title": "تعليق على معارج القبول (206) باب الإيمان بالقضاء والقدر",
+          "posted_on": "2025-12-27"
+        },
+        {
+          "n": 207,
+          "message_id": 1053,
+          "audio_message_id": 1054,
+          "audio_file": "207.mp3",
+          "video_id": "Lizcjk5HaBQ",
+          "title": "تعليق على معارج القبول (207) فصل الإيمان بالقدر على أربعة مراتب",
+          "posted_on": "2025-12-28"
+        },
+        {
+          "n": 208,
+          "message_id": 1056,
+          "audio_message_id": 1057,
+          "audio_file": "208.mp3",
+          "video_id": "mHJtrzceF4I",
+          "title": "تعليق على معارج القبول (208) فصل الإيمان بالقدر على أربعة مراتب",
+          "posted_on": "2025-12-29"
+        },
+        {
+          "n": 209,
+          "message_id": 1059,
+          "audio_message_id": 1060,
+          "audio_file": "209.mp3",
+          "video_id": "RoDCE0KXGaQ",
+          "title": "تعليق على معارج القبول (209) فصل الإيمان بالقدر على أربعة مراتب",
+          "posted_on": "2025-12-30"
+        },
+        {
+          "n": 210,
+          "message_id": 1062,
+          "audio_message_id": 1063,
+          "audio_file": "210.mp3",
+          "video_id": "puC-CRfDOng",
+          "title": "تعليق على معارج القبول (210) فصل والإيمان بكتابة المقادير يدخل فيه خمسة تقادير",
+          "posted_on": "2025-12-31"
+        },
+        {
+          "n": 211,
+          "message_id": 1066,
+          "audio_message_id": 1067,
+          "audio_file": "211.mp3",
+          "video_id": "DnOhM5FxVcQ",
+          "title": "تعليق على معارج القبول (211) فصل: التقدير الثاني من تقادير الكتابة: كتابة الميثاق..",
+          "posted_on": "2026-01-03"
+        },
+        {
+          "n": 212,
+          "message_id": 1069,
+          "audio_message_id": 1070,
+          "audio_file": "212.mp3",
+          "video_id": "hjHoB9WCOcg",
+          "title": "تعليق على معارج القبول (212) فصل: والرابع التقدير الحولي في ليلة القدر..",
+          "posted_on": "2026-01-04"
+        },
+        {
+          "n": 213,
+          "message_id": 1072,
+          "audio_message_id": 1073,
+          "audio_file": "213.mp3",
+          "video_id": "8-eqX8C0xAE",
+          "title": "تعليق على معارج القبول (213) فصل والمرتبة الثالثة من مراتب الإيمان بالقدر الإيمان بمشيئة الله..",
+          "posted_on": "2026-01-05"
+        },
+        {
+          "n": 214,
+          "message_id": 1075,
+          "audio_message_id": 1076,
+          "audio_file": "214.mp3",
+          "video_id": "0884d4NF5IY",
+          "title": "تعليق على معارج القبول (214) فصل: وللعباد قدرة على أعمالهم ولهم مشيئة",
+          "posted_on": "2026-01-06"
+        },
+        {
+          "n": 215,
+          "message_id": 1078,
+          "audio_message_id": 1079,
+          "audio_file": "215.mp3",
+          "video_id": "cQ4ydRSmOV0",
+          "title": "تعليق على معارج القبول (215) فصل: والقول الثاني وهو إضافة الفعل والانفعال..",
+          "posted_on": "2026-01-07"
+        },
+        {
+          "n": 216,
+          "message_id": 1082,
+          "audio_message_id": 1083,
+          "audio_file": "216 (1).mp3",
+          "video_id": "BjlrtySMfZM",
+          "title": "تعليق على معارج القبول (216) والمقصود أن الإيمان بالقدر مرتبط بامتثال الشرع..",
+          "posted_on": "2026-01-10"
+        },
+        {
+          "n": 217,
+          "message_id": 1085,
+          "audio_message_id": 1086,
+          "audio_file": "217.mp3",
+          "video_id": "pPxoK-ImeDs",
+          "title": "تعليق على معارج القبول (217) ذكر ما جاء من الأحاديث في ذم القدرية",
+          "posted_on": "2026-01-11"
+        },
+        {
+          "n": 218,
+          "message_id": 1088,
+          "audio_message_id": 1089,
+          "audio_file": "218.mp3",
+          "video_id": "FxiLrRyeSQg",
+          "title": "تعليق على معارج القبول (218) ذكر أَقوال الصحابة في هذا الباب",
+          "posted_on": "2026-01-12"
+        },
+        {
+          "n": 219,
+          "message_id": 1092,
+          "audio_message_id": 1093,
+          "audio_file": "219.mp3",
+          "video_id": "TyNpo_YuuMI",
+          "title": "تعليق على معارج القبول (219) ذكر أَقوال الصحابة في هذا الباب",
+          "posted_on": "2026-01-13"
+        },
+        {
+          "n": 220,
+          "message_id": 1095,
+          "audio_message_id": 1096,
+          "audio_file": "220 (1).mp3",
+          "video_id": "qg-Dwg3dqOI",
+          "title": "تعليق على معارج القبول (220) ذكر أَقوال التابعين",
+          "posted_on": "2026-01-14"
+        },
+        {
+          "n": 221,
+          "message_id": 1100,
+          "audio_message_id": 1101,
+          "audio_file": "221.mp3",
+          "video_id": "dTgXxF783uk",
+          "title": "تعليق على معارج القبول (221) ذكر أَقوال التابعين",
+          "posted_on": "2026-01-17"
+        },
+        {
+          "n": 222,
+          "message_id": 1103,
+          "audio_message_id": 1104,
+          "audio_file": "222.mp3",
+          "video_id": "cPUJFiz5-SI",
+          "title": "تعليق على معارج القبول (222) الكلام على النوء",
+          "posted_on": "2026-01-18"
+        },
+        {
+          "n": 223,
+          "message_id": 1106,
+          "audio_message_id": 1107,
+          "audio_file": "223.mp3",
+          "video_id": "_5k3jl5ikrM",
+          "title": "تعليق على معارج القبول (223) ما ورد في العدوى",
+          "posted_on": "2026-01-19"
+        },
+        {
+          "n": 224,
+          "message_id": 1109,
+          "audio_message_id": 1110,
+          "audio_file": "224.mp3",
+          "video_id": "h8W6MNqihdQ",
+          "title": "تعليق على معارج القبول (224) ما ورد في العدوى",
+          "posted_on": "2026-01-20"
+        },
+        {
+          "n": 225,
+          "message_id": 1112,
+          "audio_message_id": 1113,
+          "audio_file": "225.mp3",
+          "video_id": "JILY4HcN5vk",
+          "title": "تعليق على معارج القبول (225) الكلام على الطيرة والتطير والغول",
+          "posted_on": "2026-01-21"
+        },
+        {
+          "n": 226,
+          "message_id": 1116,
+          "audio_message_id": 1117,
+          "audio_file": "226.mp3",
+          "video_id": "0sRpbccdjuw",
+          "title": "تعليق على معارج القبول (226) الكلام على الطيرة والتطير والغول",
+          "posted_on": "2026-01-24"
+        },
+        {
+          "n": 227,
+          "message_id": 1119,
+          "audio_message_id": 1120,
+          "audio_file": "227.mp3",
+          "video_id": "U2ND647IwVE",
+          "title": "تعليق على معارج القبول (227) مرتبة الإحسان",
+          "posted_on": "2026-01-25"
+        },
+        {
+          "n": 228,
+          "message_id": 1122,
+          "audio_message_id": 1123,
+          "audio_file": "228.mp3",
+          "video_id": "ZeVp3slfDAA",
+          "title": "تعليق على معارج القبول (228) فصل: ست مسائل تتعلق بمباحث الدين",
+          "posted_on": "2026-01-26"
+        },
+        {
+          "n": 229,
+          "message_id": 1125,
+          "audio_message_id": 1126,
+          "audio_file": "229.mp3",
+          "video_id": "x8iy9OMA-SA",
+          "title": "تعليق على معارج القبول (229) تفاضل أهل الإيمان",
+          "posted_on": "2026-01-27"
+        },
+        {
+          "n": 230,
+          "message_id": 1128,
+          "audio_message_id": 1129,
+          "audio_file": "230.mp3",
+          "video_id": "MNOPj3fCrSE",
+          "title": "تعليق على معارج القبول (230) فاسق أهل القبلة مؤمن ناقص الإيمان",
+          "posted_on": "2026-01-28"
+        },
+        {
+          "n": 231,
+          "message_id": 1132,
+          "audio_message_id": 1133,
+          "audio_file": "231.mp3",
+          "video_id": "B1uVP1P8MLQ",
+          "title": "تعليق على معارج القبول (231) العاصي لا يخلد في النار وأمره إلى الله",
+          "posted_on": "2026-01-31"
+        },
+        {
+          "n": 232,
+          "message_id": 1135,
+          "audio_message_id": 1136,
+          "audio_file": "232.mp3",
+          "video_id": "CRJ7EA70dx4",
+          "title": "تعليق على معارج القبول (232) العاصي لا يخلد في النار وأمره إلى الله",
+          "posted_on": "2026-02-01"
+        },
+        {
+          "n": 233,
+          "message_id": 1138,
+          "audio_message_id": 1139,
+          "audio_file": "233.mp3",
+          "video_id": "xuX8Wi1pmZs",
+          "title": "تعليق على معارج القبول (233) العاصي لا يخلد في النار وأمره إلى الله",
+          "posted_on": "2026-02-02"
+        },
+        {
+          "n": 234,
+          "message_id": 1141,
+          "audio_message_id": 1142,
+          "audio_file": "234.mp3",
+          "video_id": "cgNaXmXimuM",
+          "title": "تعليق على معارج القبول (234) وتقبل التوبة قبل الغرغره ... كما أتى في الشرعة المطهره",
+          "posted_on": "2026-02-03"
+        },
+        {
+          "n": 235,
+          "message_id": 1144,
+          "audio_message_id": 1145,
+          "audio_file": "235.mp3",
+          "video_id": "Xz1ng_TuHO4",
+          "title": "تعليق على معارج القبول (235) وتقبل التوبة قبل الغرغره ... كما أتى في الشرعة المطهره",
+          "posted_on": "2026-02-04"
+        },
+        {
+          "n": 236,
+          "message_id": 1148,
+          "audio_message_id": 1149,
+          "audio_file": "236.mp3",
+          "video_id": "KKnMGZXBtFs",
+          "title": "تعليق على معارج القبول (236) فصل في معرفة نبينا محمد ﷺ وتبليغه الرسالة",
+          "posted_on": "2026-02-07"
+        },
+        {
+          "n": 237,
+          "message_id": 1151,
+          "audio_message_id": 1152,
+          "audio_file": "237.mp3",
+          "video_id": "dY0MpgpXdgE",
+          "title": "تعليق على معارج القبول (237) مولده بمكة المطهرة … هجرته لطيبة المنورة",
+          "posted_on": "2026-02-08"
+        },
+        {
+          "n": 238,
+          "message_id": 1154,
+          "audio_message_id": 1155,
+          "audio_file": "238.mp3",
+          "video_id": "We6cNWB92To",
+          "title": "تعليق على معارج القبول (238) حديث الإسراء والمعراج",
+          "posted_on": "2026-02-09"
+        },
+        {
+          "n": 239,
+          "message_id": 1157,
+          "audio_message_id": 1158,
+          "audio_file": "239.mp3",
+          "video_id": "_OrcgaeyuCQ",
+          "title": "تعليق على معارج القبول (239) من قوله: واختلف السلف الصالح هل رأى نبينا محمد ﷺ ربه..",
+          "posted_on": "2026-02-10"
+        },
+        {
+          "n": 240,
+          "message_id": 1160,
+          "audio_message_id": 1161,
+          "audio_file": "240.mp3",
+          "video_id": "zRPMxJMh5UI",
+          "title": "تعليق على معارج القبول (240) حديث الهجرة",
+          "posted_on": "2026-02-11"
+        },
+        {
+          "n": 241,
+          "message_id": 1165,
+          "audio_message_id": 1166,
+          "audio_file": "241.mp3",
+          "video_id": "T3OYFrZQdLI",
+          "title": "تعليق على معارج القبول (241) من قوله: وبسط حديث الهجرة ما ساقه البخاري..",
+          "posted_on": "2026-02-14"
+        },
+        {
+          "n": 242,
+          "message_id": 1168,
+          "audio_message_id": 1169,
+          "audio_file": "242.mp3",
+          "video_id": "1MoughREaAk",
+          "title": "تعليق على معارج القبول (242) حديث البراء بن عازب..",
+          "posted_on": "2026-02-15"
+        },
+        {
+          "n": 243,
+          "message_id": 1171,
+          "audio_message_id": 1172,
+          "audio_file": "243.mp3",
+          "video_id": "noW8-n7Ata0",
+          "title": "تعليق على معارج القبول (243) وبعد أن قد بلغ الرسالة ... واستنقذ الخلق من الجهالة",
+          "posted_on": "2026-02-16"
+        },
+        {
+          "n": 244,
+          "message_id": 1174,
+          "audio_message_id": 1175,
+          "audio_file": "244.mp3",
+          "video_id": "vUEmq3bTot8",
+          "title": "تعليق على معارج القبول (244) نشهد بالحـق بـلا ارتيـاب ... بأنـه المرسـل بالكـتـاب",
+          "posted_on": "2026-02-17"
+        },
+        {
+          "n": 245,
+          "message_id": 1177,
+          "audio_message_id": 1178,
+          "audio_file": "245.mp3",
+          "video_id": "63REJfP20F0",
+          "title": "تعليق على معارج القبول (245) والمقصود أن الله تبارك وتعالى اختصه بعموم الرسالة..",
+          "posted_on": "2026-02-18"
+        },
+        {
+          "n": 246,
+          "message_id": 1181,
+          "audio_message_id": 1182,
+          "audio_file": "246.mp3",
+          "video_id": "dlGNWsJ_zyc",
+          "title": "تعليق على معارج القبول (246) من قوله: (وَ) نَشْهَدُ (أَنَّهُ بَلَّغَ) إِلَى النَّاسِ كَافَّةً (مَا) أَيِ: الَّذِي (قَدْ أُرْسِلَا)..",
+          "posted_on": "2026-03-28"
+        },
+        {
+          "n": 247,
+          "message_id": 1184,
+          "audio_message_id": 1185,
+          "audio_file": "247.mp3",
+          "video_id": "ibIMKTIW1wg",
+          "title": "تعليق على معارج القبول (247) من قوله: والذي بعثه بالحق بشيرا ونذيرا..",
+          "posted_on": "2026-03-30"
+        },
+        {
+          "n": 248,
+          "message_id": 1187,
+          "audio_message_id": 1188,
+          "audio_file": "248.mp3",
+          "video_id": "BZkCEg5jgLA",
+          "title": "تعليق على معارج القبول (248) المسألة الخامسة أن محمدا ﷺ خاتم الرسل فلا نبي بعده",
+          "posted_on": "2026-03-30"
+        },
+        {
+          "n": 249,
+          "message_id": 1190,
+          "audio_message_id": 1191,
+          "audio_file": "249.mp3",
+          "video_id": "eL-YyY-o7Ek",
+          "title": "تعليق على معارج القبول (249) المسألة الخامسة أن محمدا ﷺ خاتم الرسل فلا نبي بعده",
+          "posted_on": "2026-04-01"
+        },
+        {
+          "n": 250,
+          "message_id": 1193,
+          "audio_message_id": 1194,
+          "audio_file": "250.mp3",
+          "video_id": "mkDQu4Alawg",
+          "title": "تعليق على معارج القبول (250) المسألة الخامسة أن محمدا ﷺ خاتم الرسل فلا نبي بعده",
+          "posted_on": "2026-04-01"
+        },
+        {
+          "n": 251,
+          "message_id": 1197,
+          "audio_message_id": 1198,
+          "audio_file": "251.mp3",
+          "video_id": "WUL2sH29n8E",
+          "title": "تعليق على معارج القبول (251) فصل فيمن هو أفضل الأمة بعد الرسول ﷺ",
+          "posted_on": "2026-04-04"
+        },
+        {
+          "n": 252,
+          "message_id": 1200,
+          "audio_message_id": 1201,
+          "audio_file": "252.mp3",
+          "video_id": "J46K_GJMfoI",
+          "title": "تعليق على معارج القبول (252) من قوله: وصفة بيعته رضي الله عنه بخلافة النبوة..",
+          "posted_on": "2026-04-05"
+        },
+        {
+          "n": 253,
+          "message_id": 1203,
+          "audio_message_id": 1204,
+          "audio_file": "253.mp3",
+          "video_id": "tAZ8T9tCLmg",
+          "title": "تعليق على معارج القبول (253) من قوله: وأما فضله فقال تبارك وتعالى {ثَانِيَ اثْنَيْنِ إِذْ هُمَا فِي الْغَارِ}..",
+          "posted_on": "2026-04-06"
+        },
+        {
+          "n": 254,
+          "message_id": 1206,
+          "audio_message_id": 1207,
+          "audio_file": "254.mp3",
+          "video_id": "afm3nTxtxyA",
+          "title": "تعليق على معارج القبول (254) من قوله: وأما ما منحه الله تعالى من المواقف العظيمة مع النبي ﷺ..",
+          "posted_on": "2026-04-07"
+        },
+        {
+          "n": 255,
+          "message_id": 1209,
+          "audio_message_id": 1210,
+          "audio_file": "255.mp3",
+          "video_id": "ABmGhIVKUxo",
+          "title": "تعليق على معارج القبول (255) خلافة الفاروق رضي الله عنه..",
+          "posted_on": "2026-04-08"
+        },
+        {
+          "n": 256,
+          "message_id": 1213,
+          "audio_message_id": 1214,
+          "audio_file": "256.mp3",
+          "video_id": "wrcRC9-kuDI",
+          "title": "تعليق على معارج القبول (256) خلافة الفاروق رضي الله عنه..",
+          "posted_on": "2026-04-11"
+        },
+        {
+          "n": 257,
+          "message_id": 1216,
+          "audio_message_id": 1217,
+          "audio_file": "257.mp3",
+          "video_id": "IyRrtaf1zWM",
+          "title": "تعليق على معارج القبول (257) خلافة عثمان رضي الله عنه...",
+          "posted_on": "2026-04-12"
+        },
+        {
+          "n": 258,
+          "message_id": 1219,
+          "audio_message_id": 1220,
+          "audio_file": "258.mp3",
+          "video_id": "JLR3ykoRPpA",
+          "title": "تعليق على معارج القبول (258) خلافة عثمان رضي الله عنه...",
+          "posted_on": "2026-04-13"
+        },
+        {
+          "n": 259,
+          "message_id": 1222,
+          "audio_message_id": 1223,
+          "audio_file": "259.mp3",
+          "video_id": "GfKHJEcAn-4",
+          "title": "تعليق على معارج القبول (259) خلافة عثمان رضي الله عنه...",
+          "posted_on": "2026-04-14"
+        },
+        {
+          "n": 260,
+          "message_id": 1225,
+          "audio_message_id": 1226,
+          "audio_file": "260 (1).mp3",
+          "video_id": "YmrPA7YB6Og",
+          "title": "تعليق على معارج القبول (260) خلافة علي بن أبي طالب رضي الله عنه..",
+          "posted_on": "2026-04-15"
+        },
+        {
+          "n": 261,
+          "message_id": 1230,
+          "audio_message_id": 1231,
+          "audio_file": "261.mp3",
+          "video_id": "A8y-qZMA_BE",
+          "title": "تعليق على معارج القبول (261) خلافة علي بن أبي طالب رضي الله عنه..",
+          "posted_on": "2026-04-18"
+        },
+        {
+          "n": 262,
+          "message_id": 1233,
+          "audio_message_id": 1234,
+          "audio_file": "262.mp3",
+          "video_id": "cZtWDxoJQ_c",
+          "title": "تعليق على معارج القبول (262) خلافة علي بن أبي طالب رضي الله عنه..",
+          "posted_on": "2026-04-19"
+        },
+        {
+          "n": 263,
+          "message_id": 1236,
+          "audio_message_id": 1237,
+          "audio_file": "263.mp3",
+          "video_id": "qN5pGUFblxY",
+          "title": "تعليق على معارج القبول (263) خلافة علي بن أبي طالب رضي الله عنه..",
+          "posted_on": "2026-04-20"
+        },
+        {
+          "n": 264,
+          "message_id": 1239,
+          "audio_message_id": 1240,
+          "audio_file": "264.mp3",
+          "video_id": "R1s-aDjEgxY",
+          "title": "تعليق على معارج القبول (264) خلافة علي بن أبي طالب رضي الله عنه..",
+          "posted_on": "2026-04-21"
+        },
+        {
+          "n": 265,
+          "message_id": 1242,
+          "audio_message_id": 1243,
+          "audio_file": "265.mp3",
+          "video_id": "V7IJyChCyww",
+          "title": "تعليق على معارج القبول (265) خلافة علي بن أبي طالب رضي الله عنه..",
+          "posted_on": "2026-04-22"
+        },
+        {
+          "n": 266,
+          "message_id": 1246,
+          "audio_message_id": 1247,
+          "audio_file": "266.mp3",
+          "video_id": "ySoAi4qQeAM",
+          "title": "تعليق على معارج القبول (266) خلافة علي بن أبي طالب رضي الله عنه..",
+          "posted_on": "2026-04-25"
+        },
+        {
+          "n": 267,
+          "message_id": 1249,
+          "audio_message_id": 1250,
+          "audio_file": "267.mp3",
+          "video_id": "Oj_OaQD0S68",
+          "title": "تعليق على معارج القبول (267) مناقب الستة بقية العشرة المبشرين بالجنة رضي الله عنهم",
+          "posted_on": "2026-04-26"
+        },
+        {
+          "n": 268,
+          "message_id": 1252,
+          "audio_message_id": 1253,
+          "audio_file": "268.mp3",
+          "video_id": "enWIc-cXudY",
+          "title": "تعليق على معارج القبول (268) أمهات المؤمنين وبقية أهل بيته ﷺ",
+          "posted_on": "2026-04-27"
+        },
+        {
+          "n": 269,
+          "message_id": 1255,
+          "audio_message_id": 1256,
+          "audio_file": "269.mp3",
+          "video_id": "S4MLmoth0V4",
+          "title": "تعليق على معارج القبول (269) فكلهم في محكم القرآن ... أثنى عليهم خالق الأكوان",
+          "posted_on": "2026-04-28"
+        },
+        {
+          "n": 270,
+          "message_id": 1258,
+          "audio_message_id": 1259,
+          "audio_file": "270.mp3",
+          "video_id": "trPcFarCd4s",
+          "title": "تعليق على معارج القبول (270) ثم السكوت واجب عما جرى ... بينهم من فعل ما قد قدرا",
+          "posted_on": "2026-04-29"
+        },
+        {
+          "n": 271,
+          "message_id": 1262,
+          "audio_message_id": 1263,
+          "audio_file": "271.mp3",
+          "video_id": "sD08uK-lWg0",
+          "title": "تعليق على معارج القبول (271) الفصل الأول في ذكر وجوب طاعة الله ورسوله",
+          "posted_on": "2026-05-02"
+        },
+        {
+          "n": 272,
+          "message_id": 1265,
+          "audio_message_id": 1266,
+          "audio_file": "272.mp3",
+          "video_id": "Xle5MtNmzLI",
+          "title": "تعليق على معارج القبول (272) الفصل الثاني في تحريم القول على الله بلا علم..",
+          "posted_on": "2026-05-03"
+        },
+        {
+          "n": 273,
+          "message_id": 1268,
+          "audio_message_id": 1269,
+          "audio_file": "273.mp3",
+          "video_id": "vKq31JJPQI8",
+          "title": "تعليق على معارج القبول (273) الفصل الثاني في تحريم القول على الله بلا علم..",
+          "posted_on": "2026-05-04"
+        },
+        {
+          "n": 274,
+          "message_id": 1271,
+          "audio_message_id": 1272,
+          "audio_file": "274.mp3",
+          "video_id": "x_p4FK_vDmw",
+          "title": "تعليق على معارج القبول (274) الفصل الثالث في عظم إثم من أحدث في الدين..",
+          "posted_on": "2026-05-05"
+        },
+        {
+          "n": 275,
+          "message_id": 1274,
+          "audio_message_id": 1275,
+          "audio_file": "275.mp3",
+          "video_id": "NtqDV_uBzjk",
+          "title": "تعليق على معارج القبول (275) وكل ما خالف الوحيين ... فإنه رد بغير مين",
+          "posted_on": "2026-05-06"
+        },
+        {
+          "n": 276,
+          "message_id": 1279,
+          "audio_message_id": 1280,
+          "audio_file": "276.mp3",
+          "video_id": "QaZmy-LqtGs",
+          "title": "تعليق على معارج القبول (276) من قوله: ثم البدع بحسب إخلالها بالدين قسمان..",
+          "posted_on": "2026-05-09"
+        },
+        {
+          "n": 277,
+          "message_id": 1282,
+          "audio_message_id": 1283,
+          "audio_file": "277.mp3",
+          "video_id": "a98DP4Kkde4",
+          "title": "تعليق على معارج القبول (277) ثم تنقسم البدع بحسب ما تقع فيه إلى بدعة في العبادات..",
+          "posted_on": "2026-05-10"
+        },
+        {
+          "n": 278,
+          "message_id": 1285,
+          "audio_message_id": 1286,
+          "audio_file": "278.mp3",
+          "video_id": "ZezZiAtCq8I",
+          "title": "تعليق على معارج القبول (278) كل ما وقع فيه الخلاف يحتكم فيه إلى الكتاب والسنة..",
+          "posted_on": "2026-05-11"
+        },
+        {
+          "n": 279,
+          "message_id": 1288,
+          "audio_message_id": 1289,
+          "audio_file": "279.mp3",
+          "video_id": "dmRolMyVNQQ",
+          "title": "تعليق على معارج القبول (279) كل ما وقع فيه الخلاف يحتكم فيه إلى الكتاب والسنة..",
+          "posted_on": "2026-05-12"
+        },
+        {
+          "n": 280,
+          "message_id": 1291,
+          "audio_message_id": 1292,
+          "audio_file": "280.mp3",
+          "video_id": "wg996sgdoLg",
+          "title": "تعليق على معارج القبول (280) الخاتمة",
+          "posted_on": "2026-05-13"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 389,
+          "file": "تعليق على معارج القبول 1-5.pdf",
+          "title": "تفريغ تعليق على معارج القبول 1-5",
+          "from": 1,
+          "to": 5
+        },
+        {
+          "message_id": 409,
+          "file": "تعليق على معارج القبول 6-10.pdf",
+          "title": "تفريغ تعليق على معارج القبول 6-10",
+          "from": 6,
+          "to": 10
+        },
+        {
+          "message_id": 431,
+          "file": "تعليق على معارج القبول 11-15.pdf",
+          "title": "تفريغ تعليق على معارج القبول 11-15",
+          "from": 11,
+          "to": 15
+        },
+        {
+          "message_id": 439,
+          "file": "تعليق على معارج القبول 16-20.pdf",
+          "title": "تفريغ تعليق على معارج القبول 16-20",
+          "from": 16,
+          "to": 20
+        },
+        {
+          "message_id": 455,
+          "file": "تعليق على معارج القبول 21-25.pdf",
+          "title": "تفريغ تعليق على معارج القبول 21-25",
+          "from": 21,
+          "to": 25
+        },
+        {
+          "message_id": 471,
+          "file": "تعليق على معارج القبول 26-30.pdf",
+          "title": "تفريغ تعليق على معارج القبول 26-30",
+          "from": 26,
+          "to": 30
+        },
+        {
+          "message_id": 487,
+          "file": "تعليق على معارج القبول 31-35.pdf",
+          "title": "تفريغ تعليق على معارج القبول 31-35",
+          "from": 31,
+          "to": 35
+        },
+        {
+          "message_id": 504,
+          "file": "تعليق على معارج القبول 36-40.pdf",
+          "title": "تفريغ تعليق على معارج القبول 36-40",
+          "from": 36,
+          "to": 40
+        },
+        {
+          "message_id": 521,
+          "file": "تعليق على معارج القبول 41-45.pdf",
+          "title": "تفريغ تعليق على معارج القبول 41-45",
+          "from": 41,
+          "to": 45
+        },
+        {
+          "message_id": 538,
+          "file": "تعليق على معارج القبول 46-50.pdf",
+          "title": "تفريغ تعليق على معارج القبول 46-50",
+          "from": 46,
+          "to": 50
+        },
+        {
+          "message_id": 554,
+          "file": "تعليق على معارج القبول 51-55.pdf",
+          "title": "تفريغ تعليق على معارج القبول 51-55",
+          "from": 51,
+          "to": 55
+        },
+        {
+          "message_id": 570,
+          "file": "تعليق على معارج القبول 56-60.pdf",
+          "title": "تفريغ تعليق على معارج القبول 56-60",
+          "from": 56,
+          "to": 60
+        },
+        {
+          "message_id": 587,
+          "file": "تعليق على معارج القبول 61-65.pdf",
+          "title": "تفريغ تعليق على معارج القبول 61-65",
+          "from": 61,
+          "to": 65
+        },
+        {
+          "message_id": 603,
+          "file": "تعليق على معارج القبول 66-70.pdf",
+          "title": "تفريغ تعليق على معارج القبول 66-70",
+          "from": 66,
+          "to": 70
+        },
+        {
+          "message_id": 620,
+          "file": "تعليق على معارج القبول 71-75.pdf",
+          "title": "تفريغ تعليق على معارج القبول 71-75",
+          "from": 71,
+          "to": 75
+        },
+        {
+          "message_id": 636,
+          "file": "تعليق على معارج القبول 76-80.pdf",
+          "title": "تفريغ تعليق على معارج القبول 76-80",
+          "from": 76,
+          "to": 80
+        },
+        {
+          "message_id": 653,
+          "file": "تعليق على معارج القبول 81-85.pdf",
+          "title": "تفريغ تعليق على معارج القبول 81-85",
+          "from": 81,
+          "to": 85
+        },
+        {
+          "message_id": 675,
+          "file": "تعليق على معارج القبول 86-90.pdf",
+          "title": "تفريغ تعليق على معارج القبول 86-90",
+          "from": 86,
+          "to": 90
+        },
+        {
+          "message_id": 685,
+          "file": "تعليق على معارج القبول 91-95.pdf",
+          "title": "تفريغ تعليق على معارج القبول 91-95",
+          "from": 91,
+          "to": 95
+        },
+        {
+          "message_id": 702,
+          "file": "تعليق على معارج القبول 96-100.pdf",
+          "title": "تفريغ تعليق على معارج القبول 96-100",
+          "from": 96,
+          "to": 100
+        },
+        {
+          "message_id": 719,
+          "file": "تعليق على معارج القبول 101-105.pdf",
+          "title": "تفريغ تعليق على معارج القبول 101-105",
+          "from": 101,
+          "to": 105
+        },
+        {
+          "message_id": 735,
+          "file": "تعليق على معارج القبول 106-110.pdf",
+          "title": "تفريغ تعليق على معارج القبول 106-110",
+          "from": 106,
+          "to": 110
+        },
+        {
+          "message_id": 751,
+          "file": "تعليق على معارج القبول 111-115.pdf",
+          "title": "تفريغ تعليق على معارج القبول 111-115",
+          "from": 111,
+          "to": 115
+        },
+        {
+          "message_id": 767,
+          "file": "تعليق على معارج القبول 116-120.pdf",
+          "title": "تفريغ تعليق على معارج القبول 116-120",
+          "from": 116,
+          "to": 120
+        },
+        {
+          "message_id": 784,
+          "file": "تعليق على معارج القبول 121-125.pdf",
+          "title": "تفريغ تعليق على معارج القبول 121-125",
+          "from": 121,
+          "to": 125
+        },
+        {
+          "message_id": 800,
+          "file": "تعليق على معارج القبول 126-130.pdf",
+          "title": "تفريغ تعليق على معارج القبول 126-130",
+          "from": 126,
+          "to": 130
+        },
+        {
+          "message_id": 818,
+          "file": "تعليق على معارج القبول 131-135.pdf",
+          "title": "تفريغ تعليق على معارج القبول 131-135",
+          "from": 131,
+          "to": 135
+        },
+        {
+          "message_id": 834,
+          "file": "تعليق على معارج القبول 136-140.pdf",
+          "title": "تفريغ تعليق على معارج القبول 136-140",
+          "from": 136,
+          "to": 140
+        },
+        {
+          "message_id": 851,
+          "file": "تعليق على معارج القبول 141-145.pdf",
+          "title": "تفريغ تعليق على معارج القبول 141-145",
+          "from": 141,
+          "to": 145
+        },
+        {
+          "message_id": 867,
+          "file": "تعليق على معارج القبول 146-150.pdf",
+          "title": "تفريغ تعليق على معارج القبول 146-150",
+          "from": 146,
+          "to": 150
+        },
+        {
+          "message_id": 883,
+          "file": "تعليق على معارج القبول 151-155.pdf",
+          "title": "تفريغ تعليق على معارج القبول 151-155",
+          "from": 151,
+          "to": 155
+        },
+        {
+          "message_id": 899,
+          "file": "تعليق على معارج القبول 156-160.pdf",
+          "title": "تفريغ تعليق على معارج القبول 156-160",
+          "from": 156,
+          "to": 160
+        },
+        {
+          "message_id": 916,
+          "file": "تعليق على معارج القبول 161-165.pdf",
+          "title": "تفريغ تعليق على معارج القبول 161-165",
+          "from": 161,
+          "to": 165
+        },
+        {
+          "message_id": 933,
+          "file": "تعليق على معارج القبول 166-170.pdf",
+          "title": "تفريغ تعليق على معارج القبول 166-170",
+          "from": 166,
+          "to": 170
+        },
+        {
+          "message_id": 949,
+          "file": "تعليق على معارج القبول 171-175.pdf",
+          "title": "تفريغ تعليق على معارج القبول 171-175",
+          "from": 171,
+          "to": 175
+        },
+        {
+          "message_id": 965,
+          "file": "تعليق على معارج القبول 176-180.pdf",
+          "title": "تفريغ تعليق على معارج القبول 176-180",
+          "from": 176,
+          "to": 180
+        },
+        {
+          "message_id": 984,
+          "file": "تعليق على معارج القبول 181-185.pdf",
+          "title": "تفريغ تعليق على معارج القبول 181-185",
+          "from": 181,
+          "to": 185
+        },
+        {
+          "message_id": 1000,
+          "file": "تعليق على معارج القبول 186-190.pdf",
+          "title": "تفريغ تعليق على معارج القبول 186-190",
+          "from": 186,
+          "to": 190
+        },
+        {
+          "message_id": 1016,
+          "file": "تعليق على معارج القبول 191-195.pdf",
+          "title": "تفريغ تعليق على معارج القبول 191-195",
+          "from": 191,
+          "to": 195
+        },
+        {
+          "message_id": 1032,
+          "file": "تعليق على معارج القبول 196-200.pdf",
+          "title": "تفريغ تعليق على معارج القبول 196-200",
+          "from": 196,
+          "to": 200
+        },
+        {
+          "message_id": 1049,
+          "file": "تعليق على معارج القبول 201-205.pdf",
+          "title": "تفريغ تعليق على معارج القبول 201-205",
+          "from": 201,
+          "to": 205
+        },
+        {
+          "message_id": 1065,
+          "file": "تعليق على معارج القبول 206-210.pdf",
+          "title": "تفريغ تعليق على معارج القبول 206-210",
+          "from": 206,
+          "to": 210
+        },
+        {
+          "message_id": 1081,
+          "file": "تعليق على معارج القبول 211-215.pdf",
+          "title": "تفريغ تعليق على معارج القبول 211-215",
+          "from": 211,
+          "to": 215
+        },
+        {
+          "message_id": 1098,
+          "file": "تعليق على معارج القبول 216-220.pdf",
+          "title": "تفريغ تعليق على معارج القبول 216-220",
+          "from": 216,
+          "to": 220
+        },
+        {
+          "message_id": 1115,
+          "file": "تعليق على معارج القبول 221-225.pdf",
+          "title": "تفريغ تعليق على معارج القبول 221-225",
+          "from": 221,
+          "to": 225
+        },
+        {
+          "message_id": 1131,
+          "file": "تعليق على معارج القبول 226-230.pdf",
+          "title": "تفريغ تعليق على معارج القبول 226-230",
+          "from": 226,
+          "to": 230
+        },
+        {
+          "message_id": 1147,
+          "file": "تعليق على معارج القبول 231-235.pdf",
+          "title": "تفريغ تعليق على معارج القبول 231-235",
+          "from": 231,
+          "to": 235
+        },
+        {
+          "message_id": 1164,
+          "file": "تعليق على معارج القبول 236-240.pdf",
+          "title": "تفريغ تعليق على معارج القبول 236-240",
+          "from": 236,
+          "to": 240
+        },
+        {
+          "message_id": 1180,
+          "file": "تعليق على معارج القبول 241-245.pdf",
+          "title": "تفريغ تعليق على معارج القبول 241-245",
+          "from": 241,
+          "to": 245
+        },
+        {
+          "message_id": 1196,
+          "file": "تعليق على معارج القبول 246-250.pdf",
+          "title": "تفريغ تعليق على معارج القبول 246-250",
+          "from": 246,
+          "to": 250
+        },
+        {
+          "message_id": 1212,
+          "file": "تعليق على معارج القبول 251-255.pdf",
+          "title": "تفريغ تعليق على معارج القبول 251-255",
+          "from": 251,
+          "to": 255
+        },
+        {
+          "message_id": 1229,
+          "file": "تعليق على معارج القبول 256-260.pdf",
+          "title": "تفريغ تعليق على معارج القبول 256-260",
+          "from": 256,
+          "to": 260
+        },
+        {
+          "message_id": 1245,
+          "file": "تعليق على معارج القبول 261-265.pdf",
+          "title": "تفريغ تعليق على معارج القبول 261-265",
+          "from": 261,
+          "to": 265
+        },
+        {
+          "message_id": 1261,
+          "file": "تعليق على معارج القبول 266-270.pdf",
+          "title": "تفريغ تعليق على معارج القبول 266-270",
+          "from": 266,
+          "to": 270
+        },
+        {
+          "message_id": 1277,
+          "file": "تعليق على معارج القبول 271-275.pdf",
+          "title": "تفريغ تعليق على معارج القبول 271-275",
+          "from": 271,
+          "to": 275
+        },
+        {
+          "message_id": 1294,
+          "file": "تعليق على معارج القبول 276-280.pdf",
+          "title": "تفريغ تعليق على معارج القبول 276-280",
+          "from": 276,
+          "to": 280
+        }
+      ]
+    }
+  ],
+  "schedule": [
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 1,
+      "date": "2024-08-31"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 2,
+      "date": "2024-09-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 3,
+      "date": "2024-09-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 4,
+      "date": "2024-09-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 5,
+      "date": "2024-09-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 6,
+      "date": "2024-09-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 7,
+      "date": "2024-09-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 8,
+      "date": "2024-09-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 9,
+      "date": "2024-09-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 10,
+      "date": "2024-09-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 11,
+      "date": "2024-09-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 12,
+      "date": "2024-09-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 13,
+      "date": "2024-09-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 14,
+      "date": "2024-09-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 15,
+      "date": "2024-09-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 16,
+      "date": "2024-09-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 17,
+      "date": "2024-09-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 18,
+      "date": "2024-09-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 19,
+      "date": "2024-09-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 20,
+      "date": "2024-09-25"
+    },
+    {
+      "kind": "exam",
+      "index": 1,
+      "title": "اختبار فتح المجيد شرح كتاب التوحيد: من الدرس 1 إلى 20",
+      "text_keys": [
+        "fath"
+      ],
+      "range": [
+        1,
+        20
+      ],
+      "after": {
+        "text_key": "fath",
+        "n": 20
+      },
+      "pdf_opens_on": "2024-09-26",
+      "pdf_closes_on": "2024-09-27",
+      "opens_at": "2024-09-26T12:01:18+03:00",
+      "closes_at": "2024-10-02T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 78
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 21,
+      "date": "2024-09-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 22,
+      "date": "2024-09-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 23,
+      "date": "2024-09-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 24,
+      "date": "2024-10-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 25,
+      "date": "2024-10-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 26,
+      "date": "2024-10-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 27,
+      "date": "2024-10-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 28,
+      "date": "2024-10-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 29,
+      "date": "2024-10-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 30,
+      "date": "2024-10-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 31,
+      "date": "2024-10-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 32,
+      "date": "2024-10-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 33,
+      "date": "2024-10-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 34,
+      "date": "2024-10-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 35,
+      "date": "2024-10-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 36,
+      "date": "2024-10-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 37,
+      "date": "2024-10-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 38,
+      "date": "2024-10-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 39,
+      "date": "2024-10-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 40,
+      "date": "2024-10-23"
+    },
+    {
+      "kind": "exam",
+      "index": 2,
+      "title": "اختبار فتح المجيد شرح كتاب التوحيد: من الدرس 21 إلى 40",
+      "text_keys": [
+        "fath"
+      ],
+      "range": [
+        21,
+        40
+      ],
+      "after": {
+        "text_key": "fath",
+        "n": 40
+      },
+      "pdf_opens_on": "2024-10-24",
+      "pdf_closes_on": "2024-10-25",
+      "opens_at": "2024-10-24T10:01:52+03:00",
+      "closes_at": "2024-10-29T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 142
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 41,
+      "date": "2024-10-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 42,
+      "date": "2024-10-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 43,
+      "date": "2024-10-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 44,
+      "date": "2024-10-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 45,
+      "date": "2024-10-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 46,
+      "date": "2024-11-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 47,
+      "date": "2024-11-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 48,
+      "date": "2024-11-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 49,
+      "date": "2024-11-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 50,
+      "date": "2024-11-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 51,
+      "date": "2024-11-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 52,
+      "date": "2024-11-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 53,
+      "date": "2024-11-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 54,
+      "date": "2024-11-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 55,
+      "date": "2024-11-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 56,
+      "date": "2024-11-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 57,
+      "date": "2024-11-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 58,
+      "date": "2024-11-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 59,
+      "date": "2024-11-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 60,
+      "date": "2024-11-20"
+    },
+    {
+      "kind": "exam",
+      "index": 3,
+      "title": "اختبار فتح المجيد شرح كتاب التوحيد: من الدرس 41 إلى 60",
+      "text_keys": [
+        "fath"
+      ],
+      "range": [
+        41,
+        60
+      ],
+      "after": {
+        "text_key": "fath",
+        "n": 60
+      },
+      "pdf_opens_on": "2024-11-21",
+      "pdf_closes_on": "2024-11-22",
+      "opens_at": "2024-11-21T16:04:27+03:00",
+      "closes_at": "2024-11-26T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 210
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 61,
+      "date": "2024-11-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 62,
+      "date": "2024-11-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 63,
+      "date": "2024-11-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 64,
+      "date": "2024-11-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 65,
+      "date": "2024-11-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 66,
+      "date": "2024-11-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 67,
+      "date": "2024-12-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 68,
+      "date": "2024-12-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 69,
+      "date": "2024-12-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 70,
+      "date": "2024-12-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 71,
+      "date": "2024-12-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 72,
+      "date": "2024-12-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 73,
+      "date": "2024-12-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 74,
+      "date": "2024-12-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 75,
+      "date": "2024-12-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 76,
+      "date": "2024-12-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 77,
+      "date": "2024-12-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 78,
+      "date": "2024-12-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 79,
+      "date": "2024-12-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 80,
+      "date": "2024-12-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 81,
+      "date": "2024-12-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 82,
+      "date": "2024-12-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 83,
+      "date": "2024-12-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 84,
+      "date": "2024-12-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 85,
+      "date": "2024-12-25"
+    },
+    {
+      "kind": "exam",
+      "index": 4,
+      "title": "اختبار فتح المجيد شرح كتاب التوحيد: من الدرس 61 إلى 85",
+      "text_keys": [
+        "fath"
+      ],
+      "range": [
+        61,
+        85
+      ],
+      "after": {
+        "text_key": "fath",
+        "n": 85
+      },
+      "pdf_opens_on": "2024-12-26",
+      "pdf_closes_on": "2024-12-27",
+      "opens_at": "2024-12-26T15:02:12+03:00",
+      "closes_at": "2025-01-01T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 291
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 86,
+      "date": "2024-12-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 87,
+      "date": "2024-12-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 88,
+      "date": "2024-12-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 89,
+      "date": "2024-12-31"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 90,
+      "date": "2025-01-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 91,
+      "date": "2025-01-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 92,
+      "date": "2025-01-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 93,
+      "date": "2025-01-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 94,
+      "date": "2025-01-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 95,
+      "date": "2025-01-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 96,
+      "date": "2025-01-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 97,
+      "date": "2025-01-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 98,
+      "date": "2025-01-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 99,
+      "date": "2025-01-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 100,
+      "date": "2025-01-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 101,
+      "date": "2025-01-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 102,
+      "date": "2025-01-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 103,
+      "date": "2025-01-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 104,
+      "date": "2025-01-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 105,
+      "date": "2025-01-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 106,
+      "date": "2025-01-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 107,
+      "date": "2025-01-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 108,
+      "date": "2025-01-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 109,
+      "date": "2025-01-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fath",
+      "n": 110,
+      "date": "2025-01-29"
+    },
+    {
+      "kind": "exam",
+      "index": 5,
+      "title": "اختبار فتح المجيد شرح كتاب التوحيد: من الدرس 86 إلى 110",
+      "text_keys": [
+        "fath"
+      ],
+      "range": [
+        86,
+        110
+      ],
+      "after": {
+        "text_key": "fath",
+        "n": 110
+      },
+      "pdf_opens_on": "2025-01-30",
+      "pdf_closes_on": "2025-01-31",
+      "opens_at": "2025-01-30T12:02:06+03:00",
+      "closes_at": "2025-02-05T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 372
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 1,
+      "date": "2025-02-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 2,
+      "date": "2025-02-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 3,
+      "date": "2025-02-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 4,
+      "date": "2025-02-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 5,
+      "date": "2025-02-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 6,
+      "date": "2025-02-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 7,
+      "date": "2025-02-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 8,
+      "date": "2025-02-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 9,
+      "date": "2025-02-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 10,
+      "date": "2025-02-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 11,
+      "date": "2025-02-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 12,
+      "date": "2025-02-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 13,
+      "date": "2025-02-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 14,
+      "date": "2025-02-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 15,
+      "date": "2025-02-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 16,
+      "date": "2025-02-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 17,
+      "date": "2025-02-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 18,
+      "date": "2025-02-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 19,
+      "date": "2025-02-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 20,
+      "date": "2025-02-26"
+    },
+    {
+      "kind": "exam",
+      "index": 6,
+      "title": "اختبار معارج القبول بشرح سلم الوصول إلى علم الأصول: من الدرس 1 إلى 20",
+      "text_keys": [
+        "maarij"
+      ],
+      "range": [
+        1,
+        20
+      ],
+      "after": {
+        "text_key": "maarij",
+        "n": 20
+      },
+      "pdf_opens_on": "2025-02-27",
+      "pdf_closes_on": "2025-02-28",
+      "opens_at": "2025-02-27T15:33:36+03:00",
+      "closes_at": "2025-03-05T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 438
+    },
+    {
+      "kind": "break",
+      "title": "إجازة رمضان وعيد الفطر"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 21,
+      "date": "2025-04-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 22,
+      "date": "2025-04-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 23,
+      "date": "2025-04-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 24,
+      "date": "2025-04-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 25,
+      "date": "2025-04-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 26,
+      "date": "2025-04-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 27,
+      "date": "2025-04-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 28,
+      "date": "2025-04-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 29,
+      "date": "2025-04-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 30,
+      "date": "2025-04-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 31,
+      "date": "2025-04-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 32,
+      "date": "2025-04-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 33,
+      "date": "2025-04-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 34,
+      "date": "2025-04-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 35,
+      "date": "2025-04-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 36,
+      "date": "2025-04-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 37,
+      "date": "2025-04-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 38,
+      "date": "2025-04-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 39,
+      "date": "2025-04-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 40,
+      "date": "2025-04-30"
+    },
+    {
+      "kind": "exam",
+      "index": 7,
+      "title": "اختبار معارج القبول بشرح سلم الوصول إلى علم الأصول: من الدرس 21 إلى 40",
+      "text_keys": [
+        "maarij"
+      ],
+      "range": [
+        21,
+        40
+      ],
+      "after": {
+        "text_key": "maarij",
+        "n": 40
+      },
+      "pdf_opens_on": "2025-05-01",
+      "pdf_closes_on": "2025-05-02",
+      "opens_at": "2025-05-01T00:00:00+03:00",
+      "closes_at": "2025-05-02T22:00:00+03:00",
+      "window_source": "pdf",
+      "announcement_message_id": null
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 41,
+      "date": "2025-05-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 42,
+      "date": "2025-05-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 43,
+      "date": "2025-05-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 44,
+      "date": "2025-05-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 45,
+      "date": "2025-05-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 46,
+      "date": "2025-05-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 47,
+      "date": "2025-05-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 48,
+      "date": "2025-05-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 49,
+      "date": "2025-05-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 50,
+      "date": "2025-05-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 51,
+      "date": "2025-05-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 52,
+      "date": "2025-05-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 53,
+      "date": "2025-05-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 54,
+      "date": "2025-05-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 55,
+      "date": "2025-05-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 56,
+      "date": "2025-05-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 57,
+      "date": "2025-05-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 58,
+      "date": "2025-05-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 59,
+      "date": "2025-05-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 60,
+      "date": "2025-05-28"
+    },
+    {
+      "kind": "exam",
+      "index": 8,
+      "title": "اختبار معارج القبول بشرح سلم الوصول إلى علم الأصول: من الدرس 41 إلى 60",
+      "text_keys": [
+        "maarij"
+      ],
+      "range": [
+        41,
+        60
+      ],
+      "after": {
+        "text_key": "maarij",
+        "n": 60
+      },
+      "pdf_opens_on": "2025-05-29",
+      "pdf_closes_on": "2025-05-30",
+      "opens_at": "2025-05-29T12:02:04+03:00",
+      "closes_at": "2025-06-04T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 571
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 61,
+      "date": "2025-05-31"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 62,
+      "date": "2025-06-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 63,
+      "date": "2025-06-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 64,
+      "date": "2025-06-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 65,
+      "date": "2025-06-04"
+    },
+    {
+      "kind": "break",
+      "title": "إجازة الحج وعيد األضحى"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 66,
+      "date": "2025-06-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 67,
+      "date": "2025-06-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 68,
+      "date": "2025-06-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 69,
+      "date": "2025-06-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 70,
+      "date": "2025-06-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 71,
+      "date": "2025-06-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 72,
+      "date": "2025-06-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 73,
+      "date": "2025-06-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 74,
+      "date": "2025-06-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 75,
+      "date": "2025-06-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 76,
+      "date": "2025-06-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 77,
+      "date": "2025-06-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 78,
+      "date": "2025-06-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 79,
+      "date": "2025-07-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 80,
+      "date": "2025-07-02"
+    },
+    {
+      "kind": "exam",
+      "index": 9,
+      "title": "اختبار معارج القبول بشرح سلم الوصول إلى علم الأصول: من الدرس 61 إلى 80",
+      "text_keys": [
+        "maarij"
+      ],
+      "range": [
+        61,
+        80
+      ],
+      "after": {
+        "text_key": "maarij",
+        "n": 80
+      },
+      "pdf_opens_on": "2025-07-03",
+      "pdf_closes_on": "2025-07-04",
+      "opens_at": "2025-07-03T12:03:49+03:00",
+      "closes_at": "2025-07-09T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 637
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 81,
+      "date": "2025-07-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 82,
+      "date": "2025-07-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 83,
+      "date": "2025-07-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 84,
+      "date": "2025-07-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 85,
+      "date": "2025-07-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 86,
+      "date": "2025-07-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 87,
+      "date": "2025-07-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 88,
+      "date": "2025-07-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 89,
+      "date": "2025-07-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 90,
+      "date": "2025-07-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 91,
+      "date": "2025-07-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 92,
+      "date": "2025-07-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 93,
+      "date": "2025-07-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 94,
+      "date": "2025-07-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 95,
+      "date": "2025-07-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 96,
+      "date": "2025-07-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 97,
+      "date": "2025-07-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 98,
+      "date": "2025-07-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 99,
+      "date": "2025-07-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 100,
+      "date": "2025-07-30"
+    },
+    {
+      "kind": "exam",
+      "index": 10,
+      "title": "اختبار معارج القبول بشرح سلم الوصول إلى علم الأصول: من الدرس 81 إلى 100",
+      "text_keys": [
+        "maarij"
+      ],
+      "range": [
+        81,
+        100
+      ],
+      "after": {
+        "text_key": "maarij",
+        "n": 100
+      },
+      "pdf_opens_on": "2025-07-31",
+      "pdf_closes_on": "2025-08-01",
+      "opens_at": "2025-07-31T12:01:30+03:00",
+      "closes_at": "2025-08-06T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 703
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 101,
+      "date": "2025-08-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 102,
+      "date": "2025-08-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 103,
+      "date": "2025-08-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 104,
+      "date": "2025-08-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 105,
+      "date": "2025-08-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 106,
+      "date": "2025-08-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 107,
+      "date": "2025-08-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 108,
+      "date": "2025-08-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 109,
+      "date": "2025-08-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 110,
+      "date": "2025-08-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 111,
+      "date": "2025-08-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 112,
+      "date": "2025-08-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 113,
+      "date": "2025-08-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 114,
+      "date": "2025-08-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 115,
+      "date": "2025-08-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 116,
+      "date": "2025-08-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 117,
+      "date": "2025-08-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 118,
+      "date": "2025-08-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 119,
+      "date": "2025-08-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 120,
+      "date": "2025-08-27"
+    },
+    {
+      "kind": "exam",
+      "index": 11,
+      "title": "اختبار معارج القبول بشرح سلم الوصول إلى علم الأصول: من الدرس 101 إلى 120",
+      "text_keys": [
+        "maarij"
+      ],
+      "range": [
+        101,
+        120
+      ],
+      "after": {
+        "text_key": "maarij",
+        "n": 120
+      },
+      "pdf_opens_on": "2025-08-28",
+      "pdf_closes_on": "2025-08-29",
+      "opens_at": "2025-08-28T15:11:12+03:00",
+      "closes_at": "2025-09-03T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 768
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 121,
+      "date": "2025-08-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 122,
+      "date": "2025-08-31"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 123,
+      "date": "2025-09-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 124,
+      "date": "2025-09-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 125,
+      "date": "2025-09-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 126,
+      "date": "2025-09-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 127,
+      "date": "2025-09-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 128,
+      "date": "2025-09-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 129,
+      "date": "2025-09-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 130,
+      "date": "2025-09-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 131,
+      "date": "2025-09-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 132,
+      "date": "2025-09-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 133,
+      "date": "2025-09-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 134,
+      "date": "2025-09-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 135,
+      "date": "2025-09-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 136,
+      "date": "2025-09-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 137,
+      "date": "2025-09-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 138,
+      "date": "2025-09-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 139,
+      "date": "2025-09-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 140,
+      "date": "2025-09-24"
+    },
+    {
+      "kind": "exam",
+      "index": 12,
+      "title": "اختبار معارج القبول بشرح سلم الوصول إلى علم الأصول: من الدرس 121 إلى 140",
+      "text_keys": [
+        "maarij"
+      ],
+      "range": [
+        121,
+        140
+      ],
+      "after": {
+        "text_key": "maarij",
+        "n": 140
+      },
+      "pdf_opens_on": "2025-09-25",
+      "pdf_closes_on": "2025-09-26",
+      "opens_at": "2025-09-25T15:50:48+03:00",
+      "closes_at": "2025-10-01T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 835
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 141,
+      "date": "2025-09-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 142,
+      "date": "2025-09-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 143,
+      "date": "2025-09-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 144,
+      "date": "2025-09-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 145,
+      "date": "2025-10-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 146,
+      "date": "2025-10-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 147,
+      "date": "2025-10-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 148,
+      "date": "2025-10-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 149,
+      "date": "2025-10-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 150,
+      "date": "2025-10-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 151,
+      "date": "2025-10-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 152,
+      "date": "2025-10-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 153,
+      "date": "2025-10-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 154,
+      "date": "2025-10-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 155,
+      "date": "2025-10-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 156,
+      "date": "2025-10-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 157,
+      "date": "2025-10-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 158,
+      "date": "2025-10-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 159,
+      "date": "2025-10-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 160,
+      "date": "2025-10-22"
+    },
+    {
+      "kind": "exam",
+      "index": 13,
+      "title": "اختبار معارج القبول بشرح سلم الوصول إلى علم الأصول: من الدرس 141 إلى 160",
+      "text_keys": [
+        "maarij"
+      ],
+      "range": [
+        141,
+        160
+      ],
+      "after": {
+        "text_key": "maarij",
+        "n": 160
+      },
+      "pdf_opens_on": "2025-10-23",
+      "pdf_closes_on": "2025-10-24",
+      "opens_at": "2025-10-23T14:38:15+03:00",
+      "closes_at": "2025-10-29T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 900
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 161,
+      "date": "2025-10-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 162,
+      "date": "2025-10-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 163,
+      "date": "2025-10-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 164,
+      "date": "2025-10-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 165,
+      "date": "2025-10-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 166,
+      "date": "2025-11-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 167,
+      "date": "2025-11-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 168,
+      "date": "2025-11-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 169,
+      "date": "2025-11-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 170,
+      "date": "2025-11-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 171,
+      "date": "2025-11-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 172,
+      "date": "2025-11-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 173,
+      "date": "2025-11-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 174,
+      "date": "2025-11-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 175,
+      "date": "2025-11-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 176,
+      "date": "2025-11-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 177,
+      "date": "2025-11-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 178,
+      "date": "2025-11-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 179,
+      "date": "2025-11-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 180,
+      "date": "2025-11-19"
+    },
+    {
+      "kind": "exam",
+      "index": 14,
+      "title": "اختبار معارج القبول بشرح سلم الوصول إلى علم الأصول: من الدرس 161 إلى 180",
+      "text_keys": [
+        "maarij"
+      ],
+      "range": [
+        161,
+        180
+      ],
+      "after": {
+        "text_key": "maarij",
+        "n": 180
+      },
+      "pdf_opens_on": "2025-11-20",
+      "pdf_closes_on": "2025-11-21",
+      "opens_at": "2025-11-20T12:04:31+03:00",
+      "closes_at": "2025-11-26T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 966
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 181,
+      "date": "2025-11-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 182,
+      "date": "2025-11-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 183,
+      "date": "2025-11-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 184,
+      "date": "2025-11-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 185,
+      "date": "2025-11-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 186,
+      "date": "2025-11-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 187,
+      "date": "2025-11-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 188,
+      "date": "2025-12-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 189,
+      "date": "2025-12-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 190,
+      "date": "2025-12-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 191,
+      "date": "2025-12-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 192,
+      "date": "2025-12-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 193,
+      "date": "2025-12-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 194,
+      "date": "2025-12-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 195,
+      "date": "2025-12-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 196,
+      "date": "2025-12-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 197,
+      "date": "2025-12-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 198,
+      "date": "2025-12-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 199,
+      "date": "2025-12-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 200,
+      "date": "2025-12-17"
+    },
+    {
+      "kind": "exam",
+      "index": 15,
+      "title": "اختبار معارج القبول بشرح سلم الوصول إلى علم الأصول: من الدرس 181 إلى 200",
+      "text_keys": [
+        "maarij"
+      ],
+      "range": [
+        181,
+        200
+      ],
+      "after": {
+        "text_key": "maarij",
+        "n": 200
+      },
+      "pdf_opens_on": "2025-12-18",
+      "pdf_closes_on": "2025-12-19",
+      "opens_at": "2025-12-18T12:01:01+03:00",
+      "closes_at": "2025-12-24T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 1033
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 201,
+      "date": "2025-12-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 202,
+      "date": "2025-12-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 203,
+      "date": "2025-12-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 204,
+      "date": "2025-12-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 205,
+      "date": "2025-12-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 206,
+      "date": "2025-12-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 207,
+      "date": "2025-12-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 208,
+      "date": "2025-12-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 209,
+      "date": "2025-12-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 210,
+      "date": "2025-12-31"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 211,
+      "date": "2026-01-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 212,
+      "date": "2026-01-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 213,
+      "date": "2026-01-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 214,
+      "date": "2026-01-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 215,
+      "date": "2026-01-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 216,
+      "date": "2026-01-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 217,
+      "date": "2026-01-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 218,
+      "date": "2026-01-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 219,
+      "date": "2026-01-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 220,
+      "date": "2026-01-14"
+    },
+    {
+      "kind": "exam",
+      "index": 16,
+      "title": "اختبار معارج القبول بشرح سلم الوصول إلى علم الأصول: من الدرس 201 إلى 220",
+      "text_keys": [
+        "maarij"
+      ],
+      "range": [
+        201,
+        220
+      ],
+      "after": {
+        "text_key": "maarij",
+        "n": 220
+      },
+      "pdf_opens_on": "2026-01-15",
+      "pdf_closes_on": "2026-01-16",
+      "opens_at": "2026-01-15T20:49:29+03:00",
+      "closes_at": "2026-01-21T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 1099
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 221,
+      "date": "2026-01-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 222,
+      "date": "2026-01-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 223,
+      "date": "2026-01-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 224,
+      "date": "2026-01-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 225,
+      "date": "2026-01-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 226,
+      "date": "2026-01-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 227,
+      "date": "2026-01-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 228,
+      "date": "2026-01-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 229,
+      "date": "2026-01-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 230,
+      "date": "2026-01-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 231,
+      "date": "2026-01-31"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 232,
+      "date": "2026-02-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 233,
+      "date": "2026-02-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 234,
+      "date": "2026-02-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 235,
+      "date": "2026-02-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 236,
+      "date": "2026-02-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 237,
+      "date": "2026-02-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 238,
+      "date": "2026-02-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 239,
+      "date": "2026-02-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 240,
+      "date": "2026-02-11"
+    },
+    {
+      "kind": "exam",
+      "index": 17,
+      "title": "اختبار معارج القبول بشرح سلم الوصول إلى علم الأصول: من الدرس 221 إلى 240",
+      "text_keys": [
+        "maarij"
+      ],
+      "range": [
+        221,
+        240
+      ],
+      "after": {
+        "text_key": "maarij",
+        "n": 240
+      },
+      "pdf_opens_on": "2026-02-12",
+      "pdf_closes_on": "2026-02-13",
+      "opens_at": "2026-02-12T19:45:34+03:00",
+      "closes_at": "2026-02-18T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 1163
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 241,
+      "date": "2026-02-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 242,
+      "date": "2026-02-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 243,
+      "date": "2026-02-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 244,
+      "date": "2026-02-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 245,
+      "date": "2026-02-18"
+    },
+    {
+      "kind": "break",
+      "title": "إجازة رمضان وعيد الفطر"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 246,
+      "date": "2026-03-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 247,
+      "date": "2026-03-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 248,
+      "date": "2026-03-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 249,
+      "date": "2026-03-31"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 250,
+      "date": "2026-04-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 251,
+      "date": "2026-04-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 252,
+      "date": "2026-04-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 253,
+      "date": "2026-04-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 254,
+      "date": "2026-04-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 255,
+      "date": "2026-04-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 256,
+      "date": "2026-04-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 257,
+      "date": "2026-04-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 258,
+      "date": "2026-04-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 259,
+      "date": "2026-04-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 260,
+      "date": "2026-04-15"
+    },
+    {
+      "kind": "exam",
+      "index": 18,
+      "title": "اختبار معارج القبول بشرح سلم الوصول إلى علم الأصول: من الدرس 241 إلى 260",
+      "text_keys": [
+        "maarij"
+      ],
+      "range": [
+        241,
+        260
+      ],
+      "after": {
+        "text_key": "maarij",
+        "n": 260
+      },
+      "pdf_opens_on": "2026-04-16",
+      "pdf_closes_on": "2026-04-17",
+      "opens_at": "2026-04-16T12:18:01+03:00",
+      "closes_at": "2026-04-22T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 1228
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 261,
+      "date": "2026-04-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 262,
+      "date": "2026-04-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 263,
+      "date": "2026-04-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 264,
+      "date": "2026-04-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 265,
+      "date": "2026-04-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 266,
+      "date": "2026-04-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 267,
+      "date": "2026-04-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 268,
+      "date": "2026-04-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 269,
+      "date": "2026-04-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 270,
+      "date": "2026-04-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 271,
+      "date": "2026-05-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 272,
+      "date": "2026-05-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 273,
+      "date": "2026-05-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 274,
+      "date": "2026-05-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 275,
+      "date": "2026-05-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 276,
+      "date": "2026-05-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 277,
+      "date": "2026-05-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 278,
+      "date": "2026-05-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 279,
+      "date": "2026-05-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maarij",
+      "n": 280,
+      "date": "2026-05-13"
+    },
+    {
+      "kind": "exam",
+      "index": 19,
+      "title": "اختبار معارج القبول بشرح سلم الوصول إلى علم الأصول: من الدرس 261 إلى 280",
+      "text_keys": [
+        "maarij"
+      ],
+      "range": [
+        261,
+        280
+      ],
+      "after": {
+        "text_key": "maarij",
+        "n": 280
+      },
+      "pdf_opens_on": "2026-05-14",
+      "pdf_closes_on": "2026-05-15",
+      "opens_at": "2026-05-14T12:00:27+03:00",
+      "closes_at": "2026-05-20T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 1295
+    }
+  ],
+  "warnings": []
+}
