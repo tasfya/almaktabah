@@ -316,3 +316,30 @@ RSpec.describe TelegramImport::ProgramBuilder, "with the committed أحاديث 
                           "umda 15", "umda 30", "umda 45", "umda 60", "umda 74" ])
   end
 end
+
+RSpec.describe TelegramImport::ProgramBuilder, "with the committed أحاديث الأحكام المستوى الثاني manifest" do
+  include_context "a committed manifest built into a program", "data/imports/ahadeethahkam2/manifest.json"
+
+  it "creates 101 lessons, 5 matn, 34 hidden transcripts and 8 exams, one slot per item" do
+    report = build
+
+    expect(report.created).to eq("Program" => 1, "Cohort" => 1, "Exam" => 8, "ProgramItem" => 148, "CohortSlot" => 148)
+    expect(program.program_items.group(:kind).count).to eq("lesson" => 101, "book" => 39, "exam" => 8)
+    expect(program.program_items.where(hidden: true).count).to eq(34)
+  end
+
+  it "places each exam right after the last lesson it covers, and leaves the two hadith texts without a matn" do
+    build
+
+    items = program.program_items.to_a
+    after = items.each_with_index.select { |item, _| item.exam? }.map do |_, index|
+      items[0...index].reverse.find(&:lesson?).then { lesson_keys[_1.lesson_id] }
+    end
+    expect(after).to eq([ "darda 3", "jawami 12", "jawami 23", "kabair 13", "kabair 24", "qatl 10", "arbaun 18", "arbaun 38" ])
+    expect(program.exams.order(:id).first.title).to include("احرص", "يرد الله", "أبي الدرداء")
+    hadith = items.select { |item| item.lesson? && lesson_keys[item.lesson_id].start_with?("ihris", "yurid") }
+    expect(hadith.size).to eq(3)
+    expect(hadith.map(&:matn_item)).to all(be_nil)
+    expect(items.select(&:lesson?).reject { hadith.include?(_1) }.map(&:matn_item)).to all(be_present)
+  end
+end
