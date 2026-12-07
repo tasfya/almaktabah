@@ -1,0 +1,66 @@
+# Text definitions for the الأشبال العلمي program in t.me/Alashbal1.
+# The channel re-broadcasts the program once a year. The 1447 cycle (messages
+# 1476–1756) is the newest complete one; the 1448 cycle that follows it is
+# still running, so cycle_end_message_id keeps it out.
+# `caption` is a regex matched against channel captions and PDF names;
+# `schedule` is matched against schedule PDF rows after TelegramImport::ArabicFold.
+source: t.me/Alashbal1
+scholar_id: 4
+cycle_start_message_id: 1476
+cycle_end_message_id: 1756
+previous_cycle_start_message_id: 1176
+schedule_start_year: 2025
+# Fatiha lessons are captioned «سورة الفاتحة وقصار السور (1)», without «شرح».
+lesson_caption: \A(شرح|سورة الفاتحة)
+# The 1447 exam on ثلاثة الأصول 1–12 was posted a day after the schedule's date.
+exam_date_tolerance_days: 1
+# 1499 is the same file as 1509 (the whole printed شرح منظومة منهج الحق);
+# 1718 is a pocket edition of the الأرجوزة matn (1717).
+skip_messages: [1499, 1718]
+program:
+  title: برنامج الأشبال العلمي
+  description: |-
+    برنامج علمي ميسر للأشبال، بشرح مبسط وخطة دراسية محكمة، يدرسون فيه: تفسير سورة الفاتحة وقصار السور، ومنظومة منهج الحق، والأصول الثلاثة، وكفاية المتعبد وتحفة المتزهد، والأرجوزة الميئية، من خلال شروح الشيخ عبد الرزاق بن عبد المحسن البدر.
+  cohort_key: "1448"
+  cohort_name: ١٤٤٨
+  time_zone: Asia/Riyadh
+texts:
+  - key: fatiha
+    title: تفسير سورة الفاتحة وقصار السور
+    caption: الفاتحة
+    schedule: الفاتحة
+    expected_lessons: 3
+    matn: false
+    series_title: تفسير سورة الفاتحة وقصار السور — برنامج الأشبال
+  - key: manhaj
+    title: منظومة منهج الحق
+    caption: منهج الحق
+    schedule: منهج الحق
+    expected_lessons: 6
+    matn_message_id: 1489
+    matn_author_id: 117
+    series_title: شرح منظومة منهج الحق — برنامج الأشبال
+  - key: usul
+    title: الأصول الثلاثة
+    caption: ثلاثة الأصول|الأصول الثلاثة
+    schedule: الأصول الثلاثة
+    expected_lessons: 34
+    matn_message_id: 1512
+    matn_author_id: 255
+    series_title: شرح ثلاثة الأصول وأدلتها — برنامج الأشبال
+  - key: kifaya
+    title: كفاية المتعبد وتحفة المتزهد
+    caption: كفاية المتعبد
+    schedule: كفاية المتعبد
+    expected_lessons: 24
+    matn_message_id: 1632
+    matn_author_name: عبد العظيم بن عبد القوي المنذري
+    series_title: شرح كفاية المتعبد وتحفة المتزهد — برنامج الأشبال
+  - key: urjuza
+    title: الأرجوزة الميئية
+    caption: الأرجوزة الميئية
+    schedule: الأرجوزة الميئية
+    expected_lessons: 10
+    matn_message_id: 1717
+    matn_author_name: علي بن علي بن أبي العز الحنفي
+    series_title: شرح الأرجوزة الميئية — برنامج الأشبال

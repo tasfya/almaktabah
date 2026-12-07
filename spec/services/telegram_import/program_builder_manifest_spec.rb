@@ -2,8 +2,8 @@ require "rails_helper"
 
 # Builds the program from the committed manifest, with plain library records
 # standing in for the imported ones, to pin the real program's shape.
-RSpec.describe TelegramImport::ProgramBuilder, "with the committed manifest" do
-  let(:manifest) { JSON.parse(Rails.root.join("data/imports/mtoon_altawheed/manifest.json").read) }
+RSpec.shared_context "a committed manifest built into a program" do |path|
+  let(:manifest) { JSON.parse(Rails.root.join(path).read) }
   let(:source) { manifest["source"] }
   let(:lesson_keys) { {} }
 
@@ -16,15 +16,19 @@ RSpec.describe TelegramImport::ProgramBuilder, "with the committed manifest" do
         lesson_keys[record.id] = "#{text['key']} #{lesson['n']}"
         TelegramImportRecord.create!(source: source, external_id: "message:#{lesson['message_id']}", record: record, outcome: "created")
       end
-      [ text["matn"], *text["transcripts"] ].each do |book|
+      [ text["matn"], *text["transcripts"] ].compact.each do |book|
         record = Book.create!(title: book["title"], scholar: scholar)
         TelegramImportRecord.create!(source: source, external_id: "message:#{book['message_id']}", record: record, outcome: "created")
       end
     end
   end
 
-  def build = described_class.new(manifest: manifest, dry_run: false, io: StringIO.new).call
+  def build = TelegramImport::ProgramBuilder.new(manifest: manifest, dry_run: false, io: StringIO.new).call
   def program = TelegramImportRecord.lookup(source, "program")
+end
+
+RSpec.describe TelegramImport::ProgramBuilder, "with the committed manifest" do
+  include_context "a committed manifest built into a program", "data/imports/mtoon_altawheed/manifest.json"
 
   it "creates 281 items, 55 of them hidden transcripts, 14 exams and one slot per item" do
     report = build
@@ -71,5 +75,33 @@ RSpec.describe TelegramImport::ProgramBuilder, "with the committed manifest" do
     TelegramImportRecord.find_by(source: source, external_id: "item:exam:1").destroy!
 
     expect { build }.to raise_error(TelegramImport::PreflightError, /not a prefix of the program order/)
+  end
+end
+
+RSpec.describe TelegramImport::ProgramBuilder, "with the committed الأشبال manifest" do
+  include_context "a committed manifest built into a program", "data/imports/alashbal/manifest.json"
+
+  it "creates 77 lessons, 4 matn, 24 hidden transcripts and 7 exams, one slot per item" do
+    report = build
+
+    expect(report.created).to eq("Program" => 1, "Cohort" => 1, "Exam" => 7, "ProgramItem" => 112, "CohortSlot" => 112)
+    expect(program.program_items.group(:kind).count).to eq("lesson" => 77, "book" => 28, "exam" => 7)
+    expect(program.program_items.where(hidden: true).count).to eq(24)
+    expect(program.program_items.book.where(hidden: false).order(:position).map(&:display_title))
+      .to eq([ "منظومة منهج الحق", "الأصول الثلاثة", "كفاية المتعبد وتحفة المتزهد", "الأرجوزة الميئية" ])
+  end
+
+  it "places each exam right after the last lesson it covers, and leaves the Fatiha lessons without a matn" do
+    build
+
+    items = program.program_items.to_a
+    after = items.each_with_index.select { |item, _| item.exam? }.map do |_, index|
+      items[0...index].reverse.find(&:lesson?).then { lesson_keys[_1.lesson_id] }
+    end
+    expect(after).to eq([ "manhaj 6", "usul 12", "usul 24", "usul 34", "kifaya 12", "kifaya 24", "urjuza 10" ])
+    fatiha = items.select { |item| item.lesson? && lesson_keys[item.lesson_id].start_with?("fatiha") }
+    expect(fatiha.size).to eq(3)
+    expect(fatiha.map(&:matn_item)).to all(be_nil)
+    expect(items.select(&:lesson?).reject { fatiha.include?(_1) }.map(&:matn_item)).to all(be_present)
   end
 end

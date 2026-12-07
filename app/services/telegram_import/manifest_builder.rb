@@ -4,7 +4,9 @@ module TelegramImport
   # `pdftotext -layout` text, and the channel's YAML config.
   #
   # Lessons and PDFs come from the current cycle (message id >=
-  # cycle_start_message_id). A lesson or transcript range the current cycle has
+  # cycle_start_message_id, and up to cycle_end_message_id when the config sets
+  # one, for a channel whose newest cycle is still running). A lesson or
+  # transcript range the current cycle has
   # not posted yet is taken from the previous cycle, which re-broadcasts the
   # same recordings. Exam posts are read only for their announced window;
   # their links and contents never enter the manifest.
@@ -29,7 +31,7 @@ module TelegramImport
       {
         "source" => @config.fetch("source"),
         "scholar_id" => @config.fetch("scholar_id"),
-        "matn_author_name" => @config.fetch("matn_author_name"),
+        "matn_author_name" => @config["matn_author_name"],
         "program" => @config["program"],
         "export_last_message_id" => @messages.last&.fetch("id"),
         "texts" => @texts.map { |text| text_entry(text, lessons.fetch(text["key"])) },
@@ -43,7 +45,13 @@ module TelegramImport
     def cycle_start = @config.fetch("cycle_start_message_id")
     def previous_cycle_start = @config.fetch("previous_cycle_start_message_id")
 
-    def current?(message_id) = message_id >= cycle_start
+    def cycle_end = @config["cycle_end_message_id"] || Float::INFINITY
+    def lesson_caption = Regexp.new(@config.fetch("lesson_caption", '\Aشرح'))
+    def skipped_messages = @config.fetch("skip_messages", [])
+
+    def matn_message_ids = @texts.filter_map { _1["matn_message_id"] }
+
+    def current?(message_id) = message_id >= cycle_start && message_id <= cycle_end
     def previous?(message_id) = message_id >= previous_cycle_start && message_id < cycle_start
 
     def text_entry(text, lessons)
@@ -51,6 +59,7 @@ module TelegramImport
         "key" => text["key"],
         "title" => text["title"],
         "series_title" => text["series_title"],
+        **text.slice("matn_author_id", "matn_author_name"),
         "matn" => select_matn(text),
         "lessons" => lessons,
         "transcripts" => select_transcripts(text)
@@ -83,11 +92,11 @@ module TelegramImport
     def lesson_triplets
       @messages.each_with_index.filter_map do |message, index|
         caption = TextCleaner.clean(message["text"])
-        next unless message["file"].to_s.empty? && caption.start_with?("شرح") && caption.length < 150
+        next unless message["file"].to_s.empty? && caption.match?(lesson_caption) && caption.length < 150
 
         key = text_key_for(caption) or next
         following = @messages[index + 1, 3].select { _1["id"] - message["id"] <= 4 }
-                                            .take_while { !TextCleaner.clean(_1["text"]).start_with?("شرح") }
+                                            .take_while { !TextCleaner.clean(_1["text"]).match?(lesson_caption) }
         audio = following.find { _1["file"].to_s.downcase.end_with?(".mp3") && _1["id"] - message["id"] <= 3 }
         video_id = following.lazy.map { VideoId.extract(_1["text"]) }.find(&:itself)
         next unless audio && video_id
@@ -99,7 +108,7 @@ module TelegramImport
           "audio_message_id" => audio["id"],
           "audio_file" => audio["file"],
           "video_id" => video_id,
-          "title" => TextCleaner.title(caption),
+          "title" => TextCleaner.title(caption).gsub(/\(\s*(\d+)\s*\)/, '(\1)'),
           "posted_on" => local_time(message["date"]).to_date.iso8601
         }
       end
@@ -110,11 +119,11 @@ module TelegramImport
     def pdfs
       @pdfs ||= @messages.filter_map do |message|
         file = message["file"].to_s
-        next unless file.downcase.end_with?(".pdf")
+        next unless file.downcase.end_with?(".pdf") && !skipped_messages.include?(message["id"])
 
         caption = TextCleaner.clean(message["text"])
         name = TextCleaner.clean(File.basename(file, ".*").tr("_", " "))
-        kind = if caption.start_with?("متن") then "matn"
+        kind = if caption.start_with?("متن") || matn_message_ids.include?(message["id"]) then "matn"
         elsif "#{caption} #{name}".include?("تفريغ") || name.start_with?("شرح") then "transcript"
         end
         key = text_key_for("#{caption} #{name}")
@@ -131,7 +140,16 @@ module TelegramImport
       kind == "transcript" && !title.start_with?("تفريغ") ? "تفريغ #{title}" : title
     end
 
+    # A text's `matn_message_id` names its matn PDF in any cycle; `matn: false`
+    # gives it none.
     def select_matn(text)
+      return if text["matn"] == false
+      if (id = text["matn_message_id"])
+        matn = pdfs.find { _1["message_id"] == id && _1["key"] == text["key"] } or
+          raise Error, "matn_message_id #{id} is not a PDF of #{text['key']}"
+        return matn.slice("message_id", "file", "title")
+      end
+
       matn = pdfs.select { _1["key"] == text["key"] && _1["kind"] == "matn" && current?(_1["message_id"]) }
                  .max_by { _1["message_id"] }
       raise Error, "no matn PDF for #{text['key']}" unless matn
@@ -185,7 +203,7 @@ module TelegramImport
     def exam_entry(row, index, last_lesson, announcement)
       raise Error, "exam #{index} comes before any lesson" unless last_lesson
       if announcement && (announcement["text_keys"] != row["text_keys"] ||
-                          announcement["opens_at"].to_date != row["opens_on"])
+                          (announcement["opens_at"].to_date - row["opens_on"]).abs > @config.fetch("exam_date_tolerance_days", 0))
         raise Error, "exam #{index}: PDF #{row['text_keys']} from #{row['opens_on']} but post " \
                      "#{announcement['message_id']} announces #{announcement['text_keys']} on #{announcement['opens_at'].to_date}"
       end

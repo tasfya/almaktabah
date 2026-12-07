@@ -54,7 +54,7 @@ module TelegramImport
         selected = texts.map { _1["key"] }
         exams = schedule_exams.select { |exam| selected.include?(last_covered(exam)["text_key"]) }
         texts.flat_map do |text|
-          [ book_entry(text["matn"], text["key"], hidden: false) ] +
+          [ (book_entry(text["matn"], text["key"], hidden: false) if text["matn"]) ].compact +
             text["lessons"].flat_map do |lesson|
               [ Entry.new(key: "message:#{lesson['message_id']}", kind: :lesson, text_key: text["key"], source: lesson) ] +
                 text["transcripts"].select { _1["to"] == lesson["n"] }.map { book_entry(_1, text["key"], hidden: true) } +
@@ -161,7 +161,8 @@ module TelegramImport
     # The lesson's own text names its matn; never the nearest book by position,
     # which is often a hidden transcript.
     def matn_item_of(entry)
-      mapping("item:message:#{text_of(entry).dig('matn', 'message_id')}")&.record
+      matn = text_of(entry)["matn"] or return
+      mapping("item:message:#{matn['message_id']}")&.record
     end
 
     def text_of(entry)

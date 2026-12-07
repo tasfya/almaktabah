@@ -19,7 +19,7 @@ module TelegramImportHelpers
 
         FileUtils.cp(Rails.root.join("spec/files/audio.mp3"), dir.join("#{lesson['audio_message_id']}_#{lesson['audio_file']}"))
       end
-      [ text["matn"], *text["transcripts"] ].each do |book|
+      [ text["matn"], *text["transcripts"] ].compact.each do |book|
         next if skip.include?(book["message_id"])
 
         FileUtils.cp(Rails.root.join("spec/files/sample.pdf"), dir.join("#{book['message_id']}_#{book['file']}"))

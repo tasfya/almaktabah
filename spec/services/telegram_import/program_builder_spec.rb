@@ -69,6 +69,18 @@ RSpec.describe TelegramImport::ProgramBuilder do
     expect(program.program_items.lesson.map(&:matn_item)).to all(have_attributes(kind: "book", hidden: false))
   end
 
+  context "when a text has no matn" do
+    let(:manifest) { telegram_fixture_manifest(scholar: scholar).tap { _1["texts"][0]["matn"] = nil } }
+
+    it "builds its lessons without a matn item or link" do
+      build
+
+      expect(item_keys.first(2)).to eq([ "message:103", "message:106" ])
+      expect(lookup("item:message:103").matn_item).to be_nil
+      expect(lookup("item:message:107").matn_item).to eq(lookup("item:message:106"))
+    end
+  end
+
   it "creates placeholder exams without questions" do
     build
 

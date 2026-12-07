@@ -30,6 +30,13 @@ RSpec.describe TelegramImport::ScheduleParser do
                                   "opens_on" => Date.new(2026, 1, 5), "closes_on" => Date.new(2026, 1, 8))
   end
 
+  it "reads «الاختبار …», which the PDF extracts as «االختبار», as an exam row" do
+    text = file_fixture("telegram_import/schedule_sample.txt").read.sub("\u202bاختبار األصول", "\u202bاالختبار األول يف األصول")
+    rows = described_class.new(text, texts: config["texts"], start_year: 2025).rows
+
+    expect(rows.last).to include("kind" => "exam", "text_keys" => %w[usul_sitta], "range" => [ 1, 3 ])
+  end
+
   it "keeps breaks in order" do
     expect(rows.map { _1["kind"] }).to eq(%w[lesson] * 7 + %w[exam break lesson exam])
   end
