@@ -67,7 +67,8 @@ texts:
     caption: إخوانه
     schedule: إخوانه
     expected_lessons: 13
-    matn_author_name: محمد بن أبي بكر ابن قيم الجوزية
+    # Created unpublished by the mton_aqeda3 import.
+    matn_author_id: 264
     series_title: شرح رسالة ابن القيم إلى أحد إخوانه — برنامج أعمال القلوب
   - key: ahadith
     title: أحاديث إصلاح القلوب
@@ -83,5 +84,6 @@ texts:
     schedule: الداء والدواء
     expected_lessons: 83
     matn_message_id: 821
-    matn_author_name: محمد بن أبي بكر ابن قيم الجوزية
+    # Created unpublished by the mton_aqeda3 import.
+    matn_author_id: 264
     series_title: شرح الداء والدواء لابن القيم — برنامج أعمال القلوب
