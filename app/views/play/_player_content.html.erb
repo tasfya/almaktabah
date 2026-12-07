@@ -95,6 +95,7 @@
             data: {
               controller: "player",
               media_fallback_target: "media",
+              media_key: dom_id(resource),
               action: "loadeddata->player#play",
               player_title_value: resource.title,
               player_artist_value: resource.respond_to?(:series) && resource.series.present? ? resource.series.title : site_info[:name],

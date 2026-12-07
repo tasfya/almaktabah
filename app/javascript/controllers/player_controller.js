@@ -12,7 +12,12 @@ export default class extends ApplicationController {
     console.log("Connected player controller")
     this.setupMediaSession()
     this.setupMediaSessionHandlers()
-    this.play()
+    // The player sits in a turbo-permanent container and reconnects on every
+    // visit; after its first connect it resumes only if it was playing.
+    const firstConnect = !this.element.dataset.started
+    this.element.dataset.started = "true"
+    if (firstConnect || this.element.dataset.resume === "true") this.play()
+    delete this.element.dataset.resume
     this.setupUserInteractionListeners()
   }
 
@@ -21,22 +26,16 @@ export default class extends ApplicationController {
   }
 
   setupUserInteractionListeners() {
-    const playButton = document.querySelector(`[data-player-id='${this.element.id}_player_content']`)
-    if (!playButton) {
-      console.warn("Play button not found for player:", this.element.id)
-      return
-    }
-    this.element.addEventListener("play", () => {
-      const event = new Event("audio:playing")
-      playButton.dispatchEvent(event)
-      console.log("Dispatched audio:playing event")
-    })
+    if (this.listening) return
+    this.listening = true
+    this.element.addEventListener("play", () => this.notifyPlayButtons("audio:playing"))
+    this.element.addEventListener("pause", () => this.notifyPlayButtons("audio:paused"))
+  }
 
-    this.element.addEventListener("pause", () => {
-      const event = new Event("audio:paused")
-      playButton.dispatchEvent(event)
-      console.log("Dispatched audio:paused event")
-    })
+  // Looked up on each event: Turbo visits replace the page's play buttons.
+  notifyPlayButtons(name) {
+    document.querySelectorAll(`[data-player-id='${this.element.id}_player_content']`)
+      .forEach(button => button.dispatchEvent(new Event(name)))
   }
 
   play() {
@@ -47,9 +46,7 @@ export default class extends ApplicationController {
       playPromise.then(() => {
         console.log("Playback started")
         // launch new event to notify play button controllers
-        const event = new Event("audio:playing")
-        const playButton = document.querySelector(`[data-player-id='${this.element.id}_player_content']`)
-        playButton.dispatchEvent(event)
+        this.notifyPlayButtons("audio:playing")
       }).catch(error => {
         console.warn("Playback failed:", error)
       })
