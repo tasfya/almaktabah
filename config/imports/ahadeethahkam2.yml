@@ -20,6 +20,10 @@ lesson_caption: \A(شرح|تعليق)
 # The two short hadith texts have no matn PDF (imported without one): their
 # lessons are a commentary on the hadith itself. Message 776 (al-Sa'di's fatwa on «احرص على ما ينفعك»)
 # is supporting reading, not a matn, so it is not imported.
+# 900 is captioned «1 - 4» but is the program's full electronic edition of the
+# كتاب الكبائر شرح (271 pages): titled without numbers, it covers the whole text.
+title_overrides:
+  900: تفريغ شرح كتاب الكبائر للذهبي
 program:
   title: برنامج أحاديث الأحكام - المستوى الثاني
   description: |-
