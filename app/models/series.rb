@@ -110,9 +110,9 @@ class Series < ApplicationRecord
       "#{title} - #{scholar.full_name}"
     end
 
-    # The order the series page lists lessons in; the id breaks ties so every
-    # lesson lands on exactly one page.
+    # The lessons a site lists for this series, in the series order
+    # (Lesson.in_series_order). Previous/next lesson are the neighbours here.
     def listed_lessons(domain_id)
-      lessons.for_domain_id(domain_id).published.with_playlist_card_data.order(:id)
+      lessons.for_domain_id(domain_id).published.with_playlist_card_data.in_series_order
     end
 end

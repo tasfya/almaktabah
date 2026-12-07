@@ -65,7 +65,7 @@ RSpec.describe Lesson, type: :model do
       it 'orders lessons by position with nulls last' do
         create(:lesson, position: 3)
         create(:lesson, position: 1)
-        create(:lesson, position: nil)
+        create(:lesson).update_column(:position, nil)
 
         ordered_lessons = Lesson.ordered_by_lesson_number
         positions = ordered_lessons.map(&:position)
