@@ -70,7 +70,7 @@ texts:
     schedule: عمدة
     expected_lessons: 38
     matn_message_id: 712
-    matn_author_name: عبد الغني بن عبد الواحد المقدسي
+    matn_author_id: 265
     series_title: شرح كتاب الطهارة والصلاة من عمدة الأحكام — برنامج فقه الصلاة
   - key: taazim
     title: تعظيم الصلاة
