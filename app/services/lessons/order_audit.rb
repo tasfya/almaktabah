@@ -33,12 +33,15 @@ module Lessons
     private
 
     def series_findings(series)
-      lessons = series.lessons.reorder(:position, :id).pluck(:id, :position, :title)
+      lessons = series.lessons.reorder(:position, :id).pluck(:id, :position, :title, :description)
       return [] if lessons.empty?
 
       found = []
       placeholders = lessons.select { Lesson.placeholder_title?(_3) }
       found << finding(:placeholder_lesson_titles, series, placeholders.map { "##{_1} «#{_3}»" }.join(", ")) if placeholders.any?
+
+      descriptions = lessons.select { _4.present? && Lesson.placeholder_title?(_4) }
+      found << finding(:placeholder_lesson_descriptions, series, descriptions.map { "##{_1} «#{_4}»" }.join(", ")) if descriptions.any?
 
       copied = lessons.count { |id, position, _| position == id && position > lessons.size }
       found << finding(:position_copied_from_id, series, "#{copied}/#{lessons.size} lessons") if copied.positive?
