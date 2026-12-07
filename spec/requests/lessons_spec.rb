@@ -100,6 +100,25 @@ RSpec.describe "Lessons", type: :request do
         expect(response).to be_not_found_page(I18n.t("messages.lesson_not_found"), back_to: series_index_path)
       end
 
+      it "sends a lesson that moved to another scholar's series to its new URL with 301" do
+        other_scholar = create(:scholar)
+        new_series = create(:series, scholar: other_scholar, published: true, published_at: 1.day.ago)
+        create(:domain_assignment, domain: domain, assignable: new_series)
+        published_lesson.update!(series: new_series)
+
+        get series_lesson_path(scholar.to_param, series.to_param, published_lesson.id)
+        expect(response).to have_http_status(:moved_permanently)
+        expect(response).to redirect_to(series_lesson_path(other_scholar, new_series, published_lesson))
+      end
+
+      it "keeps the not-found page when the moved lesson's new series is not on this site" do
+        new_series = create(:series, :without_domain, published: true, published_at: 1.day.ago)
+        published_lesson.update!(series: new_series)
+
+        get series_lesson_path(scholar.to_param, series.to_param, published_lesson.id)
+        expect(response).to be_not_found_page(I18n.t("messages.lesson_not_found"), back_to: series_index_path)
+      end
+
       it "redirects for missing lesson" do
         get series_lesson_path(scholar.to_param, series.to_param, 999999)
         expect(response).to be_not_found_page(I18n.t("messages.lesson_not_found"), back_to: series_index_path)

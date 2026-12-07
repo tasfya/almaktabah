@@ -57,7 +57,20 @@ class LessonsController < ApplicationController
       redirect_to series_lesson_path(@scholar, @series, @lesson), status: :moved_permanently
     end
   rescue ActiveRecord::RecordNotFound => e
+    return redirect_to_moved_lesson if moved_lesson
+
     Rails.logger.info "Lesson lookup failed: #{e.message} (scholar_id=#{params[:scholar_id]}, series_id=#{params[:series_id]}, id=#{params[:id]})"
     render_record_not_found(t("messages.lesson_not_found"), series_index_path)
+  end
+
+  # A lesson moved to another series (and possibly another scholar) keeps its
+  # id, so its old URL points to its new home instead of a 404.
+  def moved_lesson
+    @moved_lesson ||= Lesson.published.find_by(id: params[:id])&.then { _1 if _1.served_on?(@domain) }
+  end
+
+  def redirect_to_moved_lesson
+    series = moved_lesson.series
+    redirect_to series_lesson_path(series.scholar, series, moved_lesson), status: :moved_permanently
   end
 end
