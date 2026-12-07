@@ -40,7 +40,7 @@ class SeriesController < ApplicationController
     series = Series.for_domain_id(@domain.id).published.find(params[:id])
     redirect_to series_path(series.scholar.slug, series), status: :moved_permanently
   rescue ActiveRecord::RecordNotFound, NoMethodError
-    render_record_not_found(t("messages.series_not_found"), series_index_path)
+    redirect_to_serving_site(Series) || render_record_not_found(t("messages.series_not_found"), series_index_path)
   end
 
   private
@@ -65,6 +65,6 @@ class SeriesController < ApplicationController
       redirect_to series_path(@scholar, @series), status: :moved_permanently
     end
   rescue ActiveRecord::RecordNotFound
-    render_record_not_found(t("messages.series_not_found"), series_index_path)
+    redirect_to_serving_site(@scholar&.series) || render_record_not_found(t("messages.series_not_found"), series_index_path)
   end
 end
