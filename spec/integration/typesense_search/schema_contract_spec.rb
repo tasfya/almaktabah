@@ -35,6 +35,18 @@ RSpec.describe "Typesense schema contract", :typesense do
         end
       end
 
+      it "has every stem query_by field as an indexed, unstored string, and the rank boost" do
+        TypesenseSearch::Schema.query_by(collection).split(",").each do |name|
+          expect(fields[name]).to include("type" => "string", "store" => false), "#{collection}.#{name} must be an indexed string (query_by)"
+        end
+        expect(fields["rank_boost"]).to include("type" => "int32")
+      end
+
+      it "carries the schema version the search services check" do
+        metadata = TypesenseSearch::Client.instance.collections[collection].retrieve["metadata"]
+        expect(metadata).to include("schema_version" => TypesenseSearch::Schema::VERSION)
+      end
+
       it "has every facet_by field declared as a facet" do
         facet_fields = TypesenseSearch::Collections::FACET_FIELDS.split(",") | [ scholar_field, content_type_field ]
 

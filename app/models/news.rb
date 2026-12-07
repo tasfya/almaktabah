@@ -1,5 +1,6 @@
 class News < ApplicationRecord
   include Typesense
+  include TypesenseAliasDeletes
   include Sluggable
   include Publishable
   include DomainAssignable
@@ -50,6 +51,19 @@ class News < ApplicationRecord
       Rails.application.routes.url_helpers.news_path(scholar, self)
     end
 
+    attribute :title_stem do
+      TypesenseSearch::ArabicText.stem(title)
+    end
+    attribute :scholar_stem do
+      TypesenseSearch::ArabicText.stem(scholar.name)
+    end
+    attribute :text_stem do
+      TypesenseSearch::ArabicText.stem([ description, (content.to_plain_text if content.present?) ].compact_blank.join(" "))
+    end
+    attribute :rank_boost do
+      TypesenseSearch::Schema::RANK_BOOST.fetch("News")
+    end
+
     predefined_fields [
       { "name" => "title", "type" => "string", "locale" => "ar" },
       { "name" => "description", "type" => "string", "locale" => "ar" },
@@ -64,7 +78,9 @@ class News < ApplicationRecord
       { "name" => "created_at_ts", "type" => "int64" },
       { "name" => "thumbnail_url", "type" => "string", "optional" => true },
       { "name" => "url", "type" => "string" }
-    ]
+    ] + TypesenseSearch::Schema.predefined_fields
+
+    metadata TypesenseSearch::Schema::METADATA
 
     symbols_to_index [ "-", "_" ]
     token_separators [ "-", "_" ]

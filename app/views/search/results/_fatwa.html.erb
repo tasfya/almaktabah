@@ -17,7 +17,9 @@
         <span class="text-sm text-base-content/70"><%= t('search.results.sheikh') %> <%= fatwa.scholar_name %></span>
       </div>
     <% end %>
-    <% if fatwa.description.present? %>
+    <% if fatwa.snippet %>
+      <p class="text-sm line-clamp-3" data-search-snippet><%= sanitize(fatwa.snippet, tags: %w[mark]) %></p>
+    <% elsif fatwa.description.present? %>
       <p class="text-sm line-clamp-3">
         <%= plain_excerpt(fatwa.description, length: 120) %>
       </p>

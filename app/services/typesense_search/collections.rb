@@ -32,8 +32,12 @@ module TypesenseSearch
       "Lecture" => { "exclude_fields" => "content_text", "highlight_fields" => "title,description,content_text" }
     }.freeze
 
+    # Also hides the *_stem fields, which a collection built before them may
+    # hold from writes made since.
     def self.hit_params(name)
-      HIT_PARAMS.fetch(name, {})
+      params = HIT_PARAMS.fetch(name, {})
+      excluded = [ params["exclude_fields"], Schema.legacy_exclude_fields ].compact.join(",")
+      params.merge("exclude_fields" => excluded)
     end
 
     def self.key_for(name)

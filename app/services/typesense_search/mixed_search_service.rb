@@ -19,71 +19,84 @@ module TypesenseSearch
     def call
       return empty_result if selected_collections.empty?
 
-      hits_response = fetch_union_hits
-      # Union search doesn't support facets, so we need a separate call
-      facets_response = fetch_facets
-      build_result(hits_response, facets_response)
-    rescue ::Typesense::Error => e
+      search(QueryPlan.new(@query))
+    rescue ::Typesense::Error, Schema::Stale => e
       Rails.logger.error("Typesense search error: #{e.message}")
       empty_result
     end
 
     private
 
-    def fetch_union_hits
+    def search(plan)
+      hits_response = fetch_union_hits(plan)
+      if plan.relaxable? && hits_response["found"].to_i.zero?
+        plan = plan.relaxed
+        hits_response = fetch_union_hits(plan)
+      end
+      # Union search doesn't support facets, so we need a separate call
+      facets_response = Schema.check!(fetch_facets(plan))
+      build_result(hits_response, facets_response, plan)
+    rescue Schema::Stale
+      raise unless plan.current?
+
+      Schema.reset!
+      search(QueryPlan.new(@query, current: false))
+    end
+
+    def fetch_union_hits(plan)
       Client.multi_search.perform(
-        { searches: union_searches, union: true },
+        { searches: union_searches(plan), union: true },
         {
-          "q" => @query,
-          "sort_by" => "_text_match:desc",
+          "q" => plan.q,
+          "sort_by" => plan.text_sort,
           "page" => @page,
           "per_page" => @per_page,
           "highlight_full_fields" => "title,description"
         }
       )
+    rescue ::Typesense::Error => e
+      Schema.check!(e)
+      raise
     end
 
-    def fetch_facets
+    def fetch_facets(plan)
       Client.multi_search.perform(
-        { searches: facet_searches },
-        { "q" => @query, "per_page" => 0 }
+        { searches: facet_searches(plan) },
+        { "q" => plan.q, "per_page" => 0 }
       )
     end
 
-    def union_searches
+    def union_searches(plan)
       selected_collections.map do |collection|
         {
           "collection" => collection,
-          "query_by" => Collections::SEARCHABLE_FIELDS[collection],
           "filter_by" => @filter_builder.build
-        }.merge(Collections.hit_params(collection))
+        }.merge(plan.search_params(collection))
       end
     end
 
-    def facet_searches
+    def facet_searches(plan)
       selected = selected_collections
       searches = Collections::NAMES.map do |collection|
-        search = {
+        search = plan.search_params(collection).merge(
           "collection" => collection,
-          "query_by" => Collections::SEARCHABLE_FIELDS[collection],
           "facet_by" => Collections::FACET_FIELDS,
           "filter_by" => @filter_builder.build,
           "max_facet_values" => 999
-        }
+        )
         search["per_page"] = 0 unless selected.include?(collection)
         search
       end
 
       if @scholars.present?
         selected.each do |collection|
-          searches << {
+          searches << plan.search_params(collection).merge(
             "collection" => collection,
-            "query_by" => Collections::SEARCHABLE_FIELDS[collection],
             "facet_by" => "scholar_name",
             "filter_by" => @filter_builder.without_scholars,
             "per_page" => 0,
             "max_facet_values" => 999
-          }
+          )
         end
       end
 
@@ -96,8 +109,8 @@ module TypesenseSearch
       Collections::NAMES.select { |c| @content_types.include?(c.downcase) }
     end
 
-    def build_result(hits_response, facets_response)
-      mixed_hits = extract_mixed_hits(hits_response)
+    def build_result(hits_response, facets_response, plan)
+      mixed_hits = extract_mixed_hits(hits_response, plan.highlighter)
       selected_indices = selected_collections.map { |c| Collections.index_for(c) }.to_set
 
       facets = FacetMerger.new(
@@ -117,13 +130,14 @@ module TypesenseSearch
       )
     end
 
-    def extract_mixed_hits(response)
-      (response["hits"] || []).filter_map do |hit|
+    def extract_mixed_hits(response, highlighter)
+      hits = (response["hits"] || []).filter_map do |hit|
         content_type = hit.dig("document", "content_type")
         next if content_type.blank?
 
-        SearchHit.new(hit, content_type)
+        SearchHit.new(hit, content_type, highlighter: highlighter)
       end
+      SnippetLoader.new(hits, highlighter).call
     end
 
     def normalize_content_types(content_types)

@@ -1,5 +1,6 @@
 class Lecture < ApplicationRecord
   include Typesense
+  include TypesenseAliasDeletes
   include Sluggable
   include MediaHandler
   include DomainAssignable
@@ -69,6 +70,22 @@ class Lecture < ApplicationRecord
       Rails.application.routes.url_helpers.lecture_path(scholar, self, kind: kind_for_url)
     end
 
+    attribute :title_stem do
+      TypesenseSearch::ArabicText.stem(title)
+    end
+    attribute :scholar_stem do
+      TypesenseSearch::ArabicText.stem(scholar.name)
+    end
+    attribute :text_stem do
+      TypesenseSearch::ArabicText.stem([ description, content.to_plain_text ].compact_blank.join(" "))
+    end
+    attribute :transcript_stem do
+      TypesenseSearch::ArabicText.stem(transcription_segments.map { |s| s[:text] }.join(" "))
+    end
+    attribute :rank_boost do
+      TypesenseSearch::Schema::RANK_BOOST.fetch("Lecture")
+    end
+
     predefined_fields [
       { "name" => "title", "type" => "string", "locale" => "ar" },
       { "name" => "description", "type" => "string", "locale" => "ar" },
@@ -87,7 +104,9 @@ class Lecture < ApplicationRecord
       { "name" => "domain_ids", "type" => "int32[]", "facet" => true },
       { "name" => "created_at_ts", "type" => "int64" },
       { "name" => "url", "type" => "string" }
-    ]
+    ] + TypesenseSearch::Schema.predefined_fields
+
+    metadata TypesenseSearch::Schema::METADATA
 
     symbols_to_index [ "-", "_" ]
     token_separators [ "-", "_" ]

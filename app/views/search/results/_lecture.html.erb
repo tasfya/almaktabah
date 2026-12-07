@@ -12,7 +12,9 @@
         <% end %>
       </h2>
     </div>
-    <% if lecture.description.present? %>
+    <% if lecture.snippet %>
+      <p class="text-sm line-clamp-3" data-search-snippet><%= sanitize(lecture.snippet, tags: %w[mark]) %></p>
+    <% elsif lecture.description.present? %>
       <p class="text-sm line-clamp-3"><%= plain_excerpt(lecture.description, length: 150) %></p>
     <% end %>
     <div class="flex items-center gap-2 mb-2">

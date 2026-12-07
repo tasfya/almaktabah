@@ -13,7 +13,9 @@
         <span class="text-sm text-base-content/70"><%= t('search.results.sheikh') %> <%= book.scholar_name %></span>
       </div>
     <% end %>
-    <% if book.description.present? %>
+    <% if book.snippet %>
+      <p class="text-sm line-clamp-3" data-search-snippet><%= sanitize(book.snippet, tags: %w[mark]) %></p>
+    <% elsif book.description.present? %>
       <p class="text-sm line-clamp-3"><%= plain_excerpt(book.description, length: 150) %></p>
     <% end %>
   </div>

@@ -78,7 +78,7 @@ RSpec.describe "Written khutbah in search", :typesense, type: :request do
 
       expect(stored_fields(hit)).not_to include("content_text")
       expect(highlight_values(hit).max.to_i).to be < 1000
-      expect(hit.highlighted_description).to include("<mark>Rayyan</mark>")
+      expect(hit.snippet).to include("<mark>Rayyan</mark>")
     end
 
     it "leaves a lecture's full text out of mixed search hits" do
