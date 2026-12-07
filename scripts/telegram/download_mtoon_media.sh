@@ -16,7 +16,7 @@ keys_json=$(printf '%s\n' "$@" | jq -R . | jq -s 'map(select(length > 0))')
 
 files=$(jq -r --argjson keys "$keys_json" '
   .texts[] | select(($keys | length) == 0 or (.key as $k | $keys | index($k)))
-  | (.lessons[] | "\(.audio_message_id)\t\(.audio_file)"), "\(.matn.message_id)\t\(.matn.file)",
+  | (.lessons[] | "\(.audio_message_id)\t\(.audio_file)"), (.matn // empty | "\(.message_id)\t\(.file)"),
     (.transcripts[] | "\(.message_id)\t\(.file)")
 ' "$manifest")
 if [[ -z "$files" ]]; then

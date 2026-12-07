@@ -88,6 +88,74 @@ RSpec.describe TelegramImport::ManifestBuilder do
     end
   end
 
+  context "with a channel's own config switches" do
+    let(:export) { JSON.parse(file_fixture("telegram_import/export_sample.json").read) }
+    let(:config) { YAML.load_file(file_fixture("telegram_import/config.yml")) }
+    let(:export_path) { Rails.root.join("tmp/telegram_import_export_#{Process.pid}.json").to_s }
+    let(:config_path) { Rails.root.join("tmp/telegram_import_config_#{Process.pid}.yml").to_s }
+    let(:manifest) do
+      File.write(export_path, JSON.dump(export))
+      File.write(config_path, config.to_yaml)
+      described_class.new(export_path: export_path, schedule_path: file_fixture("telegram_import/schedule_sample.txt").to_s,
+                          config_path: config_path).call
+    end
+
+    def message(id) = export["messages"].find { _1["id"] == id }
+
+    after { FileUtils.rm_f([ export_path, config_path ]) }
+
+    it "reads lesson captions matching lesson_caption" do
+      message(107)["text"] = "تفسير القواعد الأربع ( 1 )"
+      expect { manifest }.to raise_error(described_class::Error, /qawaid 1/)
+
+      config["lesson_caption"] = '\A(شرح|تفسير)'
+      expect(texts["qawaid"]["lessons"].first).to include("message_id" => 107, "title" => "تفسير القواعد الأربع ( 1 )")
+    end
+
+    it "tightens «( 1 )» to «(1)» only with tight_lesson_numbers" do
+      message(107)["text"] = "شرح القواعد الأربع ( 1 )"
+      config["tight_lesson_numbers"] = true
+
+      expect(texts["qawaid"]["lessons"].first["title"]).to eq("شرح القواعد الأربع (1)")
+    end
+
+    it "takes a captionless matn named by matn_message_id, and none for matn: false" do
+      message(106).merge!("text" => "", "file" => "القواعد الأربع.pdf")
+      config["texts"][1]["matn_message_id"] = 106
+      config["texts"][0]["matn"] = false
+
+      expect(texts["qawaid"]["matn"]).to eq("message_id" => 106, "file" => "القواعد الأربع.pdf", "title" => "القواعد الأربع")
+      expect(texts["wajibuna"]["matn"]).to be_nil
+    end
+
+    it "ignores the PDFs in skip_messages" do
+      config["skip_messages"] = [ 116 ]
+
+      expect(texts["qawaid"]["transcripts"]).to eq([])
+    end
+
+    it "keeps messages after cycle_end_message_id out of the current cycle" do
+      config["cycle_end_message_id"] = 116
+
+      expect { manifest }.to raise_error(described_class::Error, "no complete recording for: usul_sitta 1, usul_sitta 2")
+    end
+
+    it "accepts an exam post up to exam_date_tolerance_days from the PDF's date" do
+      message(124)["date"] += 1.day.to_i
+      config["exam_date_tolerance_days"] = 1
+
+      expect(exams.first).to include("opens_at" => "2025-11-20T12:03:00+03:00")
+    end
+
+    it "passes per-text matn authors through" do
+      config["texts"][1]["matn_author_id"] = 117
+      config["texts"][2]["matn_author_name"] = "مؤلف آخر"
+
+      expect(texts["qawaid"]).to include("matn_author_id" => 117)
+      expect(texts["usul_sitta"]).to include("matn_author_name" => "مؤلف آخر")
+    end
+  end
+
   context "when a text has fewer recordings than expected" do
     let(:config_path) do
       config = YAML.load_file(file_fixture("telegram_import/config.yml"))

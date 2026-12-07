@@ -47,8 +47,14 @@ module TelegramImport
       problems = []
       scholar or problems << "scholar #{@manifest['scholar_id']} not found"
 
-      problems << "scholar:matn_author maps to a deleted record" if state("scholar:matn_author") == :deleted
       texts.each do |text|
+        if (id = text["matn_author_id"]) && !Scholar.exists?(id)
+          problems << "matn author #{id} of #{text['key']} not found"
+        elsif text["matn"] && !text["matn_author_id"] && matn_author_name(text).blank?
+          problems << "#{text['key']} has a matn but no matn author"
+        elsif !text["matn_author_id"] && state(matn_author_key(text)) == :deleted
+          problems << "#{matn_author_key(text)} maps to a deleted record"
+        end
         if state("series:#{text['key']}") == :deleted
           problems << "series:#{text['key']} maps to a deleted record"
         end
@@ -138,7 +144,7 @@ module TelegramImport
 
     def import_text(text)
       text["lessons"].each { import_lesson(text, _1) }
-      import_book(text["matn"], matn_author)
+      import_book(text["matn"], matn_author(text)) if text["matn"]
       text["transcripts"].each { import_book(_1, scholar) }
     end
 
@@ -215,15 +221,29 @@ module TelegramImport
       end
     end
 
-    def matn_author
-      external_id = "scholar:matn_author"
+    # A text names an existing author by matn_author_id, or one to create by
+    # matn_author_name; without either it falls back to the manifest's author.
+    def matn_author(text)
+      return Scholar.find(text["matn_author_id"]) if text["matn_author_id"]
+
+      external_id = matn_author_key(text)
       return mapping(external_id).record if mapping(external_id)
 
+      name = matn_author_name(text)
       once(external_id) do
-        act("create Scholar: #{@manifest['matn_author_name']} (unpublished)")
+        act("create Scholar: #{name} (unpublished)")
         @report.created["Scholar"] += 1
-        create_mapped(external_id) { Scholar.create!(full_name: @manifest["matn_author_name"], published: false) } unless @dry_run
+        create_mapped(external_id) { Scholar.create!(full_name: name, published: false) } unless @dry_run
       end
+    end
+
+    def matn_author_name(text)
+      text["matn_author_name"] || @manifest["matn_author_name"]
+    end
+
+    def matn_author_key(text)
+      name = matn_author_name(text)
+      name == @manifest["matn_author_name"] ? "scholar:matn_author" : "scholar:matn_author:#{name}"
     end
 
     # Memoizes per key, including the nil a dry run returns, so a planned
@@ -242,7 +262,7 @@ module TelegramImport
     end
 
     def books(text)
-      [ text["matn"], *text["transcripts"] ]
+      [ text["matn"], *text["transcripts"] ].compact
     end
 
     def lessons_to_create(text)

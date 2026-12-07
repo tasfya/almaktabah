@@ -1,0 +1,1560 @@
+{
+  "source": "t.me/Alashbal1",
+  "scholar_id": 4,
+  "matn_author_name": null,
+  "program": {
+    "title": "برنامج الأشبال العلمي",
+    "description": "برنامج علمي ميسر للأشبال، بشرح مبسط وخطة دراسية محكمة، يدرسون فيه: تفسير سورة الفاتحة وقصار السور، ومنظومة منهج الحق، والأصول الثلاثة، وكفاية المتعبد وتحفة المتزهد، والأرجوزة الميئية، من خلال شروح الشيخ عبد الرزاق بن عبد المحسن البدر.",
+    "cohort_key": "1448",
+    "cohort_name": "١٤٤٨",
+    "time_zone": "Asia/Riyadh"
+  },
+  "export_last_message_id": 1990,
+  "texts": [
+    {
+      "key": "fatiha",
+      "title": "تفسير سورة الفاتحة وقصار السور",
+      "series_title": "تفسير سورة الفاتحة وقصار السور — برنامج الأشبال",
+      "matn": null,
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 1479,
+          "audio_message_id": 1480,
+          "audio_file": "01.mp3",
+          "video_id": "7McE-NkT4gA",
+          "title": "سورة الفاتحة وقصار السور (1)",
+          "posted_on": "2025-06-28"
+        },
+        {
+          "n": 2,
+          "message_id": 1482,
+          "audio_message_id": 1483,
+          "audio_file": "02.mp3",
+          "video_id": "1K5DICYVmFI",
+          "title": "سورة الفاتحة وقصار السور (2)",
+          "posted_on": "2025-06-29"
+        },
+        {
+          "n": 3,
+          "message_id": 1485,
+          "audio_message_id": 1486,
+          "audio_file": "03.mp3",
+          "video_id": "yZmAui-2dkE",
+          "title": "سورة الفاتحة وقصار السور (3)",
+          "posted_on": "2025-06-30"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 1488,
+          "file": "تفسير سورة الفاتحة وقصار السور.pdf",
+          "title": "تفريغ تفسير سورة الفاتحة وقصار السور",
+          "from": 1,
+          "to": 3
+        }
+      ]
+    },
+    {
+      "key": "manhaj",
+      "title": "منظومة منهج الحق",
+      "series_title": "شرح منظومة منهج الحق — برنامج الأشبال",
+      "matn_author_id": 117,
+      "matn": {
+        "message_id": 1489,
+        "file": "منظومة منهج الحق.pdf",
+        "title": "منظومة منهج الحق"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 1490,
+          "audio_message_id": 1491,
+          "audio_file": "01.mp3",
+          "video_id": "O1pj1nleL0s",
+          "title": "شرح منظومة منهج الحق (1)",
+          "posted_on": "2025-07-05"
+        },
+        {
+          "n": 2,
+          "message_id": 1493,
+          "audio_message_id": 1494,
+          "audio_file": "02.mp3",
+          "video_id": "CHeUMLMkCik",
+          "title": "شرح منظومة منهج الحق (2)",
+          "posted_on": "2025-07-06"
+        },
+        {
+          "n": 3,
+          "message_id": 1496,
+          "audio_message_id": 1497,
+          "audio_file": "03.mp3",
+          "video_id": "4xrfGneC3SY",
+          "title": "شرح منظومة منهج الحق (3)",
+          "posted_on": "2025-07-07"
+        },
+        {
+          "n": 4,
+          "message_id": 1500,
+          "audio_message_id": 1501,
+          "audio_file": "04.mp3",
+          "video_id": "JZtPNg__Q5c",
+          "title": "شرح منظومة منهج الحق (4)",
+          "posted_on": "2025-07-12"
+        },
+        {
+          "n": 5,
+          "message_id": 1503,
+          "audio_message_id": 1504,
+          "audio_file": "05.mp3",
+          "video_id": "DVScLGzYs-g",
+          "title": "شرح منظومة منهج الحق (5)",
+          "posted_on": "2025-07-13"
+        },
+        {
+          "n": 6,
+          "message_id": 1506,
+          "audio_message_id": 1507,
+          "audio_file": "06.mp3",
+          "video_id": "zZcjUeXmkCw",
+          "title": "شرح منظومة منهج الحق (6)",
+          "posted_on": "2025-07-14"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 1509,
+          "file": "شرح منظومة منهج الحق.pdf",
+          "title": "تفريغ شرح منظومة منهج الحق",
+          "from": 1,
+          "to": 6
+        }
+      ]
+    },
+    {
+      "key": "usul",
+      "title": "الأصول الثلاثة",
+      "series_title": "شرح ثلاثة الأصول وأدلتها — برنامج الأشبال",
+      "matn_author_id": 255,
+      "matn": {
+        "message_id": 1512,
+        "file": "متن ثلاثة الأصول.pdf",
+        "title": "متن ثلاثة الأصول"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 1513,
+          "audio_message_id": 1514,
+          "audio_file": "01.mp3",
+          "video_id": "20Zb3vczfeI",
+          "title": "شرح ثلاثة الأصول وأدلتها (1)",
+          "posted_on": "2025-07-19"
+        },
+        {
+          "n": 2,
+          "message_id": 1516,
+          "audio_message_id": 1517,
+          "audio_file": "02.mp3",
+          "video_id": "mC5A_OZf_CA",
+          "title": "شرح ثلاثة الأصول وأدلتها (2)",
+          "posted_on": "2025-07-20"
+        },
+        {
+          "n": 3,
+          "message_id": 1519,
+          "audio_message_id": 1520,
+          "audio_file": "03.mp3",
+          "video_id": "ot18BNybHW4",
+          "title": "شرح ثلاثة الأصول وأدلتها (3)",
+          "posted_on": "2025-07-21"
+        },
+        {
+          "n": 4,
+          "message_id": 1523,
+          "audio_message_id": 1524,
+          "audio_file": "04.mp3",
+          "video_id": "Ot09N3Pty4M",
+          "title": "شرح ثلاثة الأصول وأدلتها (4)",
+          "posted_on": "2025-07-26"
+        },
+        {
+          "n": 5,
+          "message_id": 1526,
+          "audio_message_id": 1527,
+          "audio_file": "05.mp3",
+          "video_id": "it3GyztATFw",
+          "title": "شرح ثلاثة الأصول وأدلتها (5)",
+          "posted_on": "2025-07-27"
+        },
+        {
+          "n": 6,
+          "message_id": 1529,
+          "audio_message_id": 1530,
+          "audio_file": "06.mp3",
+          "video_id": "QpILF6ib-6g",
+          "title": "شرح ثلاثة الأصول وأدلتها (6)",
+          "posted_on": "2025-07-29"
+        },
+        {
+          "n": 7,
+          "message_id": 1533,
+          "audio_message_id": 1534,
+          "audio_file": "07.mp3",
+          "video_id": "l5vEVJYwvLU",
+          "title": "شرح ثلاثة الأصول وأدلتها (7)",
+          "posted_on": "2025-08-02"
+        },
+        {
+          "n": 8,
+          "message_id": 1536,
+          "audio_message_id": 1537,
+          "audio_file": "08.mp3",
+          "video_id": "mKXHbjVF5dY",
+          "title": "شرح ثلاثة الأصول وأدلتها (8)",
+          "posted_on": "2025-08-03"
+        },
+        {
+          "n": 9,
+          "message_id": 1539,
+          "audio_message_id": 1540,
+          "audio_file": "09.mp3",
+          "video_id": "1tJW44f1Rrg",
+          "title": "شرح ثلاثة الأصول وأدلتها (9)",
+          "posted_on": "2025-08-04"
+        },
+        {
+          "n": 10,
+          "message_id": 1543,
+          "audio_message_id": 1544,
+          "audio_file": "10.mp3",
+          "video_id": "40Wqd6Fd_0k",
+          "title": "شرح ثلاثة الأصول وأدلتها (10)",
+          "posted_on": "2025-08-09"
+        },
+        {
+          "n": 11,
+          "message_id": 1546,
+          "audio_message_id": 1547,
+          "audio_file": "11.mp3",
+          "video_id": "bpYiJxFiu4c",
+          "title": "شرح ثلاثة الأصول وأدلتها (11)",
+          "posted_on": "2025-08-10"
+        },
+        {
+          "n": 12,
+          "message_id": 1549,
+          "audio_message_id": 1550,
+          "audio_file": "12.mp3",
+          "video_id": "8cY9VmYV-nE",
+          "title": "شرح ثلاثة الأصول وأدلتها (12)",
+          "posted_on": "2025-08-11"
+        },
+        {
+          "n": 13,
+          "message_id": 1554,
+          "audio_message_id": 1555,
+          "audio_file": "13.mp3",
+          "video_id": "7sA2I0yDNaw",
+          "title": "شرح ثلاثة الأصول وأدلتها (13)",
+          "posted_on": "2025-08-16"
+        },
+        {
+          "n": 14,
+          "message_id": 1557,
+          "audio_message_id": 1558,
+          "audio_file": "14.mp3",
+          "video_id": "H8QnMhj5yT4",
+          "title": "شرح ثلاثة الأصول وأدلتها (14)",
+          "posted_on": "2025-08-17"
+        },
+        {
+          "n": 15,
+          "message_id": 1563,
+          "audio_message_id": 1564,
+          "audio_file": "15.mp3",
+          "video_id": "_KJG7PeHdkw",
+          "title": "شرح ثلاثة الأصول وأدلتها (15)",
+          "posted_on": "2025-08-18"
+        },
+        {
+          "n": 16,
+          "message_id": 1567,
+          "audio_message_id": 1568,
+          "audio_file": "16.mp3",
+          "video_id": "MV_Ie8QxjpY",
+          "title": "شرح ثلاثة الأصول وأدلتها (16)",
+          "posted_on": "2025-08-23"
+        },
+        {
+          "n": 17,
+          "message_id": 1570,
+          "audio_message_id": 1571,
+          "audio_file": "17.mp3",
+          "video_id": "g0v-tdlY_Gg",
+          "title": "شرح ثلاثة الأصول وأدلتها (17)",
+          "posted_on": "2025-08-24"
+        },
+        {
+          "n": 18,
+          "message_id": 1573,
+          "audio_message_id": 1574,
+          "audio_file": "18.mp3",
+          "video_id": "dYauCSqWKNY",
+          "title": "شرح ثلاثة الأصول وأدلتها (18)",
+          "posted_on": "2025-08-25"
+        },
+        {
+          "n": 19,
+          "message_id": 1577,
+          "audio_message_id": 1578,
+          "audio_file": "19.mp3",
+          "video_id": "i2rVDln3teM",
+          "title": "شرح ثلاثة الأصول وأدلتها (19)",
+          "posted_on": "2025-08-30"
+        },
+        {
+          "n": 20,
+          "message_id": 1580,
+          "audio_message_id": 1581,
+          "audio_file": "20.mp3",
+          "video_id": "MECurk3NBeA",
+          "title": "شرح ثلاثة الأصول وأدلتها (20)",
+          "posted_on": "2025-08-31"
+        },
+        {
+          "n": 21,
+          "message_id": 1583,
+          "audio_message_id": 1584,
+          "audio_file": "21.mp3",
+          "video_id": "s6IhrWg8z3w",
+          "title": "شرح ثلاثة الأصول وأدلتها (21)",
+          "posted_on": "2025-09-01"
+        },
+        {
+          "n": 22,
+          "message_id": 1587,
+          "audio_message_id": 1588,
+          "audio_file": "22.mp3",
+          "video_id": "nqn9d5qRz_k",
+          "title": "شرح ثلاثة الأصول وأدلتها (22)",
+          "posted_on": "2025-09-06"
+        },
+        {
+          "n": 23,
+          "message_id": 1590,
+          "audio_message_id": 1591,
+          "audio_file": "23.mp3",
+          "video_id": "NC2ot52nvMY",
+          "title": "شرح ثلاثة الأصول وأدلتها (23)",
+          "posted_on": "2025-09-07"
+        },
+        {
+          "n": 24,
+          "message_id": 1593,
+          "audio_message_id": 1594,
+          "audio_file": "24.mp3",
+          "video_id": "8hVemfRYHK8",
+          "title": "شرح ثلاثة الأصول وأدلتها (24)",
+          "posted_on": "2025-09-08"
+        },
+        {
+          "n": 25,
+          "message_id": 1598,
+          "audio_message_id": 1599,
+          "audio_file": "25.mp3",
+          "video_id": "NUTtl01C8BI",
+          "title": "شرح ثلاثة الأصول وأدلتها (25)",
+          "posted_on": "2025-09-13"
+        },
+        {
+          "n": 26,
+          "message_id": 1601,
+          "audio_message_id": 1602,
+          "audio_file": "26.mp3",
+          "video_id": "X5fQgFCkTsQ",
+          "title": "شرح ثلاثة الأصول وأدلتها (26)",
+          "posted_on": "2025-09-14"
+        },
+        {
+          "n": 27,
+          "message_id": 1604,
+          "audio_message_id": 1605,
+          "audio_file": "27.mp3",
+          "video_id": "3KUOdgW8u84",
+          "title": "شرح ثلاثة الأصول وأدلتها (27)",
+          "posted_on": "2025-09-15"
+        },
+        {
+          "n": 28,
+          "message_id": 1608,
+          "audio_message_id": 1609,
+          "audio_file": "28.mp3",
+          "video_id": "-gnBGva_pBE",
+          "title": "شرح ثلاثة الأصول وأدلتها (28)",
+          "posted_on": "2025-09-20"
+        },
+        {
+          "n": 29,
+          "message_id": 1611,
+          "audio_message_id": 1612,
+          "audio_file": "29.mp3",
+          "video_id": "jOoqrrAVw-w",
+          "title": "شرح ثلاثة الأصول وأدلتها (29)",
+          "posted_on": "2025-09-21"
+        },
+        {
+          "n": 30,
+          "message_id": 1614,
+          "audio_message_id": 1615,
+          "audio_file": "30.mp3",
+          "video_id": "MRuEc8-gNUw",
+          "title": "شرح ثلاثة الأصول وأدلتها (30)",
+          "posted_on": "2025-09-22"
+        },
+        {
+          "n": 31,
+          "message_id": 1618,
+          "audio_message_id": 1619,
+          "audio_file": "31.mp3",
+          "video_id": "8OEx3i1Lrqc",
+          "title": "شرح ثلاثة الأصول وأدلتها (31)",
+          "posted_on": "2025-09-27"
+        },
+        {
+          "n": 32,
+          "message_id": 1621,
+          "audio_message_id": 1622,
+          "audio_file": "32.mp3",
+          "video_id": "ybIjwOnzmUg",
+          "title": "شرح ثلاثة الأصول وأدلتها (32)",
+          "posted_on": "2025-09-28"
+        },
+        {
+          "n": 33,
+          "message_id": 1624,
+          "audio_message_id": 1625,
+          "audio_file": "33.mp3",
+          "video_id": "MFwsT-tPkuo",
+          "title": "شرح ثلاثة الأصول وأدلتها (33)",
+          "posted_on": "2025-09-29"
+        },
+        {
+          "n": 34,
+          "message_id": 1628,
+          "audio_message_id": 1629,
+          "audio_file": "34.mp3",
+          "video_id": "Qx_OzpNvmZM",
+          "title": "شرح ثلاثة الأصول وأدلتها (34)",
+          "posted_on": "2025-10-04"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 1522,
+          "file": "تفريغ_شرح_ثلاثة_الأصول_وأدلتها_1_3.pdf",
+          "title": "تفريغ شرح ثلاثة الأصول وأدلتها 1 - 3",
+          "from": 1,
+          "to": 3
+        },
+        {
+          "message_id": 1532,
+          "file": "تفريغ_شرح_ثلاثة_الأصول_وأدلتها_4_6.pdf",
+          "title": "تفريغ شرح ثلاثة الأصول وأدلتها 4 - 6",
+          "from": 4,
+          "to": 6
+        },
+        {
+          "message_id": 1542,
+          "file": "تفريغ_شرح_ثلاثة_الأصول_وأدلتها_7_9.pdf",
+          "title": "تفريغ شرح ثلاثة الأصول وأدلتها 7 - 9",
+          "from": 7,
+          "to": 9
+        },
+        {
+          "message_id": 1552,
+          "file": "تفريغ_شرح_ثلاثة_الأصول_وأدلتها_10_12.pdf",
+          "title": "تفريغ شرح ثلاثة الأصول وأدلتها 10 - 12",
+          "from": 10,
+          "to": 12
+        },
+        {
+          "message_id": 1566,
+          "file": "تفريغ_شرح_ثلاثة_الأصول_وأدلتها_13_15.pdf",
+          "title": "تفريغ شرح ثلاثة الأصول وأدلتها 13 - 15",
+          "from": 13,
+          "to": 15
+        },
+        {
+          "message_id": 1576,
+          "file": "تفريغ_شرح_ثلاثة_الأصول_وأدلتها_16_18.pdf",
+          "title": "تفريغ شرح ثلاثة الأصول وأدلتها 16 - 18",
+          "from": 16,
+          "to": 18
+        },
+        {
+          "message_id": 1586,
+          "file": "تفريغ_شرح_ثلاثة_الأصول_وأدلتها_19_21.pdf",
+          "title": "تفريغ شرح ثلاثة الأصول وأدلتها 19 - 21",
+          "from": 19,
+          "to": 21
+        },
+        {
+          "message_id": 1596,
+          "file": "تفريغ_شرح_ثلاثة_الأصول_وأدلتها_22_24.pdf",
+          "title": "تفريغ شرح ثلاثة الأصول وأدلتها 22 - 24",
+          "from": 22,
+          "to": 24
+        },
+        {
+          "message_id": 1607,
+          "file": "تفريغ_شرح_ثلاثة_الأصول_وأدلتها_25_27.pdf",
+          "title": "تفريغ شرح ثلاثة الأصول وأدلتها 25 - 27",
+          "from": 25,
+          "to": 27
+        },
+        {
+          "message_id": 1617,
+          "file": "تفريغ_شرح_ثلاثة_الأصول_وأدلتها_28_30.pdf",
+          "title": "تفريغ شرح ثلاثة الأصول وأدلتها 28 - 30",
+          "from": 28,
+          "to": 30
+        },
+        {
+          "message_id": 1627,
+          "file": "تفريغ_شرح_ثلاثة_الأصول_وأدلتها_31_33.pdf",
+          "title": "تفريغ شرح ثلاثة الأصول وأدلتها 31 - 33",
+          "from": 31,
+          "to": 33
+        },
+        {
+          "message_id": 1631,
+          "file": "تفريغ شرح ثلاثة الأصول وأدلتها 34.pdf",
+          "title": "تفريغ شرح ثلاثة الأصول وأدلتها 34",
+          "from": 34,
+          "to": 34
+        }
+      ]
+    },
+    {
+      "key": "kifaya",
+      "title": "كفاية المتعبد وتحفة المتزهد",
+      "series_title": "شرح كفاية المتعبد وتحفة المتزهد — برنامج الأشبال",
+      "matn_author_name": "عبد العظيم بن عبد القوي المنذري",
+      "matn": {
+        "message_id": 1632,
+        "file": "متن كفاية المتعبد وتحفة المتزهد.pdf",
+        "title": "متن كفاية المتعبد وتحفة المتزهد"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 1633,
+          "audio_message_id": 1634,
+          "audio_file": "01.mp3",
+          "video_id": "iYP9tsGUojY",
+          "title": "شرح كفاية المتعبد وتحفة المتزهد (1)",
+          "posted_on": "2025-10-05"
+        },
+        {
+          "n": 2,
+          "message_id": 1636,
+          "audio_message_id": 1637,
+          "audio_file": "02.mp3",
+          "video_id": "oyQhk8GTnM8",
+          "title": "شرح كفاية المتعبد وتحفة المتزهد (2)",
+          "posted_on": "2025-10-06"
+        },
+        {
+          "n": 3,
+          "message_id": 1641,
+          "audio_message_id": 1642,
+          "audio_file": "03.mp3",
+          "video_id": "w8lyi7r4AXw",
+          "title": "شرح كفاية المتعبد وتحفة المتزهد (3)",
+          "posted_on": "2025-10-11"
+        },
+        {
+          "n": 4,
+          "message_id": 1644,
+          "audio_message_id": 1645,
+          "audio_file": "04.mp3",
+          "video_id": "FGIkX2bKsfA",
+          "title": "شرح كفاية المتعبد وتحفة المتزهد (4)",
+          "posted_on": "2025-10-12"
+        },
+        {
+          "n": 5,
+          "message_id": 1647,
+          "audio_message_id": 1648,
+          "audio_file": "05.mp3",
+          "video_id": "vn6MUwHKytQ",
+          "title": "شرح كفاية المتعبد وتحفة المتزهد (5)",
+          "posted_on": "2025-10-13"
+        },
+        {
+          "n": 6,
+          "message_id": 1651,
+          "audio_message_id": 1652,
+          "audio_file": "06.mp3",
+          "video_id": "GU99h7P7mBI",
+          "title": "شرح كفاية المتعبد وتحفة المتزهد (6)",
+          "posted_on": "2025-10-18"
+        },
+        {
+          "n": 7,
+          "message_id": 1654,
+          "audio_message_id": 1655,
+          "audio_file": "07.mp3",
+          "video_id": "a99TPmIp7sQ",
+          "title": "شرح كفاية المتعبد وتحفة المتزهد (7)",
+          "posted_on": "2025-10-19"
+        },
+        {
+          "n": 8,
+          "message_id": 1657,
+          "audio_message_id": 1658,
+          "audio_file": "08.mp3",
+          "video_id": "NkI1J4y99yk",
+          "title": "شرح كفاية المتعبد وتحفة المتزهد (8)",
+          "posted_on": "2025-10-20"
+        },
+        {
+          "n": 9,
+          "message_id": 1661,
+          "audio_message_id": 1662,
+          "audio_file": "09.mp3",
+          "video_id": "HgHHj2T704A",
+          "title": "شرح كفاية المتعبد وتحفة المتزهد (9)",
+          "posted_on": "2025-10-25"
+        },
+        {
+          "n": 10,
+          "message_id": 1664,
+          "audio_message_id": 1665,
+          "audio_file": "10.mp3",
+          "video_id": "qg86vd_kWL8",
+          "title": "شرح كفاية المتعبد وتحفة المتزهد (10)",
+          "posted_on": "2025-10-26"
+        },
+        {
+          "n": 11,
+          "message_id": 1667,
+          "audio_message_id": 1668,
+          "audio_file": "11.mp3",
+          "video_id": "8NAliIGa7rw",
+          "title": "شرح كفاية المتعبد وتحفة المتزهد (11)",
+          "posted_on": "2025-10-27"
+        },
+        {
+          "n": 12,
+          "message_id": 1671,
+          "audio_message_id": 1672,
+          "audio_file": "12.mp3",
+          "video_id": "tisOSgfB_sk",
+          "title": "شرح كفاية المتعبد وتحفة المتزهد (12)",
+          "posted_on": "2025-11-01"
+        },
+        {
+          "n": 13,
+          "message_id": 1674,
+          "audio_message_id": 1675,
+          "audio_file": "13.mp3",
+          "video_id": "MgXVvRvI_F8",
+          "title": "شرح كفاية المتعبد وتحفة المتزهد (13)",
+          "posted_on": "2025-11-02"
+        },
+        {
+          "n": 14,
+          "message_id": 1678,
+          "audio_message_id": 1679,
+          "audio_file": "14.mp3",
+          "video_id": "shUjVz65NEM",
+          "title": "شرح كفاية المتعبد وتحفة المتزهد (14)",
+          "posted_on": "2025-11-03"
+        },
+        {
+          "n": 15,
+          "message_id": 1683,
+          "audio_message_id": 1684,
+          "audio_file": "15.mp3",
+          "video_id": "-r2Q0eW-Rfs",
+          "title": "شرح كفاية المتعبد وتحفة المتزهد (15)",
+          "posted_on": "2025-11-08"
+        },
+        {
+          "n": 16,
+          "message_id": 1686,
+          "audio_message_id": 1687,
+          "audio_file": "16.mp3",
+          "video_id": "0d8P8nzhKaA",
+          "title": "شرح كفاية المتعبد وتحفة المتزهد (16)",
+          "posted_on": "2025-11-09"
+        },
+        {
+          "n": 17,
+          "message_id": 1689,
+          "audio_message_id": 1690,
+          "audio_file": "17.mp3",
+          "video_id": "o1GUfxTVhdE",
+          "title": "شرح كفاية المتعبد وتحفة المتزهد (17)",
+          "posted_on": "2025-11-10"
+        },
+        {
+          "n": 18,
+          "message_id": 1693,
+          "audio_message_id": 1694,
+          "audio_file": "18.mp3",
+          "video_id": "mPfNQGhRmFg",
+          "title": "شرح كفاية المتعبد وتحفة المتزهد (18)",
+          "posted_on": "2025-11-15"
+        },
+        {
+          "n": 19,
+          "message_id": 1696,
+          "audio_message_id": 1697,
+          "audio_file": "19.mp3",
+          "video_id": "0UTxhgRoBwk",
+          "title": "شرح كفاية المتعبد وتحفة المتزهد (19)",
+          "posted_on": "2025-11-16"
+        },
+        {
+          "n": 20,
+          "message_id": 1699,
+          "audio_message_id": 1700,
+          "audio_file": "20.mp3",
+          "video_id": "nOEwlZ84kD8",
+          "title": "شرح كفاية المتعبد وتحفة المتزهد (20)",
+          "posted_on": "2025-11-17"
+        },
+        {
+          "n": 21,
+          "message_id": 1703,
+          "audio_message_id": 1704,
+          "audio_file": "21.mp3",
+          "video_id": "-vu4Kw8gees",
+          "title": "شرح كفاية المتعبد وتحفة المتزهد (21)",
+          "posted_on": "2025-11-22"
+        },
+        {
+          "n": 22,
+          "message_id": 1706,
+          "audio_message_id": 1707,
+          "audio_file": "22.mp3",
+          "video_id": "lRv8me0IBbE",
+          "title": "شرح كفاية المتعبد وتحفة المتزهد (22)",
+          "posted_on": "2025-11-23"
+        },
+        {
+          "n": 23,
+          "message_id": 1709,
+          "audio_message_id": 1710,
+          "audio_file": "23.mp3",
+          "video_id": "WBDqst9sb00",
+          "title": "شرح كفاية المتعبد وتحفة المتزهد (23)",
+          "posted_on": "2025-11-24"
+        },
+        {
+          "n": 24,
+          "message_id": 1713,
+          "audio_message_id": 1714,
+          "audio_file": "24.mp3",
+          "video_id": "PinLC0PUGHY",
+          "title": "شرح كفاية المتعبد وتحفة المتزهد (24)",
+          "posted_on": "2025-11-29"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 1639,
+          "file": "شرح_كفاية_المتعبد_وتحفة_المتزهد_1_2.pdf",
+          "title": "تفريغ شرح كفاية المتعبد وتحفة المتزهد 1-2",
+          "from": 1,
+          "to": 2
+        },
+        {
+          "message_id": 1650,
+          "file": "تفريغ_شرح_كفاية_المتعبد_وتحفة_المتزهد_3_5.pdf",
+          "title": "تفريغ شرح كفاية المتعبد وتحفة المتزهد 3 - 5",
+          "from": 3,
+          "to": 5
+        },
+        {
+          "message_id": 1660,
+          "file": "تفريغ_شرح_كفاية_المتعبد_وتحفة_المتزهد_6_8.pdf",
+          "title": "تفريغ شرح كفاية المتعبد وتحفة المتزهد 6 - 8",
+          "from": 6,
+          "to": 8
+        },
+        {
+          "message_id": 1670,
+          "file": "تفريغ_شرح_كفاية_المتعبد_وتحفة_المتزهد_9_11.pdf",
+          "title": "تفريغ شرح كفاية المتعبد وتحفة المتزهد 9 - 11",
+          "from": 9,
+          "to": 11
+        },
+        {
+          "message_id": 1681,
+          "file": "تفريغ_شرح_كفاية_المتعبد_وتحفة_المتزهد_12_14.pdf",
+          "title": "تفريغ شرح كفاية المتعبد وتحفة المتزهد 12 - 14",
+          "from": 12,
+          "to": 14
+        },
+        {
+          "message_id": 1692,
+          "file": "تفريغ_شرح_كفاية_المتعبد_وتحفة_المتزهد_15_17.pdf",
+          "title": "تفريغ شرح كفاية المتعبد وتحفة المتزهد 15 - 17",
+          "from": 15,
+          "to": 17
+        },
+        {
+          "message_id": 1702,
+          "file": "تفريغ_شرح_كفاية_المتعبد_وتحفة_المتزهد_18_20.pdf",
+          "title": "تفريغ شرح كفاية المتعبد وتحفة المتزهد 18 - 20",
+          "from": 18,
+          "to": 20
+        },
+        {
+          "message_id": 1712,
+          "file": "تفريغ_شرح_كفاية_المتعبد_وتحفة_المتزهد_21_23.pdf",
+          "title": "تفريغ شرح كفاية المتعبد وتحفة المتزهد 21 - 23",
+          "from": 21,
+          "to": 23
+        },
+        {
+          "message_id": 1716,
+          "file": "تفريغ_شرح_كفاية_المتعبد_وتحفة_المتزهد_24.pdf",
+          "title": "تفريغ شرح كفاية المتعبد وتحفة المتزهد 24",
+          "from": 24,
+          "to": 24
+        }
+      ]
+    },
+    {
+      "key": "urjuza",
+      "title": "الأرجوزة الميئية",
+      "series_title": "شرح الأرجوزة الميئية — برنامج الأشبال",
+      "matn_author_name": "علي بن علي بن أبي العز الحنفي",
+      "matn": {
+        "message_id": 1717,
+        "file": "متن الأرجوزة الميئية.pdf",
+        "title": "متن الأرجوزة الميئية في ذكر حال أشرف البرية لابن أبي العز الحنفي رحمه الله"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 1719,
+          "audio_message_id": 1720,
+          "audio_file": "01.mp3",
+          "video_id": "f3xQbPwCJQE",
+          "title": "شرح الأرجوزة الميئية (1)",
+          "posted_on": "2025-11-30"
+        },
+        {
+          "n": 2,
+          "message_id": 1722,
+          "audio_message_id": 1723,
+          "audio_file": "02 (2).mp3",
+          "video_id": "9ggN1HqRV_o",
+          "title": "شرح الأرجوزة الميئية (2)",
+          "posted_on": "2025-12-01"
+        },
+        {
+          "n": 3,
+          "message_id": 1727,
+          "audio_message_id": 1728,
+          "audio_file": "03 (2).mp3",
+          "video_id": "RT2kK8kQwj8",
+          "title": "شرح الأرجوزة الميئية (3)",
+          "posted_on": "2025-12-06"
+        },
+        {
+          "n": 4,
+          "message_id": 1730,
+          "audio_message_id": 1731,
+          "audio_file": "04 (2).mp3",
+          "video_id": "qAA8gVJUKqw",
+          "title": "شرح الأرجوزة الميئية (4)",
+          "posted_on": "2025-12-07"
+        },
+        {
+          "n": 5,
+          "message_id": 1733,
+          "audio_message_id": 1734,
+          "audio_file": "05 (2).mp3",
+          "video_id": "jBL46SqI3xY",
+          "title": "شرح الأرجوزة الميئية (5)",
+          "posted_on": "2025-12-08"
+        },
+        {
+          "n": 6,
+          "message_id": 1737,
+          "audio_message_id": 1738,
+          "audio_file": "06.mp3",
+          "video_id": "MWUGoVjFUSQ",
+          "title": "شرح الأرجوزة الميئية (6)",
+          "posted_on": "2025-12-13"
+        },
+        {
+          "n": 7,
+          "message_id": 1740,
+          "audio_message_id": 1741,
+          "audio_file": "07 (2).mp3",
+          "video_id": "qdP5LUngpR0",
+          "title": "شرح الأرجوزة الميئية (7)",
+          "posted_on": "2025-12-14"
+        },
+        {
+          "n": 8,
+          "message_id": 1743,
+          "audio_message_id": 1744,
+          "audio_file": "08.mp3",
+          "video_id": "OuClb415I_k",
+          "title": "شرح الأرجوزة الميئية (8)",
+          "posted_on": "2025-12-15"
+        },
+        {
+          "n": 9,
+          "message_id": 1747,
+          "audio_message_id": 1748,
+          "audio_file": "09 (2).mp3",
+          "video_id": "DYBqbtJMxVw",
+          "title": "شرح الأرجوزة الميئية (9)",
+          "posted_on": "2025-12-20"
+        },
+        {
+          "n": 10,
+          "message_id": 1750,
+          "audio_message_id": 1751,
+          "audio_file": "10 (2).mp3",
+          "video_id": "qgDEMRZGJ8Q",
+          "title": "شرح الأرجوزة الميئية (10)",
+          "posted_on": "2025-12-21"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 1725,
+          "file": "شرح_الأرجوزة_الميئية_في_ذكر_حال_أشرف_البرية.pdf",
+          "title": "تفريغ شرح الأرجوزة الميئية في ذكر حال أشرف البرية",
+          "from": 1,
+          "to": 10
+        }
+      ]
+    }
+  ],
+  "schedule": [
+    {
+      "kind": "lesson",
+      "text_key": "fatiha",
+      "n": 1,
+      "date": "2025-06-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fatiha",
+      "n": 2,
+      "date": "2025-06-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fatiha",
+      "n": 3,
+      "date": "2025-06-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 1,
+      "date": "2025-07-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 2,
+      "date": "2025-07-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 3,
+      "date": "2025-07-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 4,
+      "date": "2025-07-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 5,
+      "date": "2025-07-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 6,
+      "date": "2025-07-14"
+    },
+    {
+      "kind": "exam",
+      "index": 1,
+      "title": "اختبار تفسير سورة الفاتحة وقصار السور، منظومة منهج الحق",
+      "text_keys": [
+        "fatiha",
+        "manhaj"
+      ],
+      "range": null,
+      "after": {
+        "text_key": "manhaj",
+        "n": 6
+      },
+      "pdf_opens_on": "2025-07-15",
+      "pdf_closes_on": "2025-07-18",
+      "opens_at": "2025-07-15T20:02:03+03:00",
+      "closes_at": "2025-07-21T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 1511
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 1,
+      "date": "2025-07-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 2,
+      "date": "2025-07-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 3,
+      "date": "2025-07-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 4,
+      "date": "2025-07-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 5,
+      "date": "2025-07-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 6,
+      "date": "2025-07-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 7,
+      "date": "2025-08-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 8,
+      "date": "2025-08-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 9,
+      "date": "2025-08-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 10,
+      "date": "2025-08-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 11,
+      "date": "2025-08-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 12,
+      "date": "2025-08-11"
+    },
+    {
+      "kind": "exam",
+      "index": 2,
+      "title": "اختبار الأصول الثلاثة: من الدرس 1 إلى 12",
+      "text_keys": [
+        "usul"
+      ],
+      "range": [
+        1,
+        12
+      ],
+      "after": {
+        "text_key": "usul",
+        "n": 12
+      },
+      "pdf_opens_on": "2025-08-12",
+      "pdf_closes_on": "2025-08-15",
+      "opens_at": "2025-08-13T22:04:43+03:00",
+      "closes_at": "2025-08-19T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 1553
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 13,
+      "date": "2025-08-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 14,
+      "date": "2025-08-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 15,
+      "date": "2025-08-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 16,
+      "date": "2025-08-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 17,
+      "date": "2025-08-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 18,
+      "date": "2025-08-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 19,
+      "date": "2025-08-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 20,
+      "date": "2025-08-31"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 21,
+      "date": "2025-09-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 22,
+      "date": "2025-09-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 23,
+      "date": "2025-09-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 24,
+      "date": "2025-09-08"
+    },
+    {
+      "kind": "exam",
+      "index": 3,
+      "title": "اختبار الأصول الثلاثة: من الدرس 13 إلى 24",
+      "text_keys": [
+        "usul"
+      ],
+      "range": [
+        13,
+        24
+      ],
+      "after": {
+        "text_key": "usul",
+        "n": 24
+      },
+      "pdf_opens_on": "2025-09-09",
+      "pdf_closes_on": "2025-09-12",
+      "opens_at": "2025-09-09T13:47:38+03:00",
+      "closes_at": "2025-09-15T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 1597
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 25,
+      "date": "2025-09-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 26,
+      "date": "2025-09-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 27,
+      "date": "2025-09-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 28,
+      "date": "2025-09-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 29,
+      "date": "2025-09-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 30,
+      "date": "2025-09-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 31,
+      "date": "2025-09-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 32,
+      "date": "2025-09-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 33,
+      "date": "2025-09-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 34,
+      "date": "2025-10-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kifaya",
+      "n": 1,
+      "date": "2025-10-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kifaya",
+      "n": 2,
+      "date": "2025-10-06"
+    },
+    {
+      "kind": "exam",
+      "index": 4,
+      "title": "اختبار الأصول الثلاثة: من الدرس 25 إلى 34",
+      "text_keys": [
+        "usul"
+      ],
+      "range": [
+        25,
+        34
+      ],
+      "after": {
+        "text_key": "kifaya",
+        "n": 2
+      },
+      "pdf_opens_on": "2025-10-07",
+      "pdf_closes_on": "2025-10-10",
+      "opens_at": "2025-10-07T12:02:49+03:00",
+      "closes_at": "2025-10-13T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 1640
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kifaya",
+      "n": 3,
+      "date": "2025-10-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kifaya",
+      "n": 4,
+      "date": "2025-10-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kifaya",
+      "n": 5,
+      "date": "2025-10-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kifaya",
+      "n": 6,
+      "date": "2025-10-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kifaya",
+      "n": 7,
+      "date": "2025-10-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kifaya",
+      "n": 8,
+      "date": "2025-10-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kifaya",
+      "n": 9,
+      "date": "2025-10-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kifaya",
+      "n": 10,
+      "date": "2025-10-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kifaya",
+      "n": 11,
+      "date": "2025-10-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kifaya",
+      "n": 12,
+      "date": "2025-11-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kifaya",
+      "n": 13,
+      "date": "2025-11-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kifaya",
+      "n": 14,
+      "date": "2025-11-03"
+    },
+    {
+      "kind": "exam",
+      "index": 5,
+      "title": "اختبار كفاية المتعبد وتحفة المتزهد: من الدرس 1 إلى 12",
+      "text_keys": [
+        "kifaya"
+      ],
+      "range": [
+        1,
+        12
+      ],
+      "after": {
+        "text_key": "kifaya",
+        "n": 14
+      },
+      "pdf_opens_on": "2025-11-04",
+      "pdf_closes_on": "2025-11-07",
+      "opens_at": "2025-11-04T12:00:53+03:00",
+      "closes_at": "2025-11-10T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 1682
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kifaya",
+      "n": 15,
+      "date": "2025-11-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kifaya",
+      "n": 16,
+      "date": "2025-11-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kifaya",
+      "n": 17,
+      "date": "2025-11-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kifaya",
+      "n": 18,
+      "date": "2025-11-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kifaya",
+      "n": 19,
+      "date": "2025-11-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kifaya",
+      "n": 20,
+      "date": "2025-11-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kifaya",
+      "n": 21,
+      "date": "2025-11-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kifaya",
+      "n": 22,
+      "date": "2025-11-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kifaya",
+      "n": 23,
+      "date": "2025-11-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kifaya",
+      "n": 24,
+      "date": "2025-11-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "urjuza",
+      "n": 1,
+      "date": "2025-11-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "urjuza",
+      "n": 2,
+      "date": "2025-12-01"
+    },
+    {
+      "kind": "exam",
+      "index": 6,
+      "title": "اختبار كفاية المتعبد وتحفة المتزهد: من الدرس 13 إلى 24",
+      "text_keys": [
+        "kifaya"
+      ],
+      "range": [
+        13,
+        24
+      ],
+      "after": {
+        "text_key": "urjuza",
+        "n": 2
+      },
+      "pdf_opens_on": "2025-12-02",
+      "pdf_closes_on": "2025-12-05",
+      "opens_at": "2025-12-02T12:02:49+03:00",
+      "closes_at": "2025-12-08T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 1726
+    },
+    {
+      "kind": "lesson",
+      "text_key": "urjuza",
+      "n": 3,
+      "date": "2025-12-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "urjuza",
+      "n": 4,
+      "date": "2025-12-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "urjuza",
+      "n": 5,
+      "date": "2025-12-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "urjuza",
+      "n": 6,
+      "date": "2025-12-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "urjuza",
+      "n": 7,
+      "date": "2025-12-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "urjuza",
+      "n": 8,
+      "date": "2025-12-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "urjuza",
+      "n": 9,
+      "date": "2025-12-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "urjuza",
+      "n": 10,
+      "date": "2025-12-21"
+    },
+    {
+      "kind": "exam",
+      "index": 7,
+      "title": "اختبار الأرجوزة الميئية",
+      "text_keys": [
+        "urjuza"
+      ],
+      "range": null,
+      "after": {
+        "text_key": "urjuza",
+        "n": 10
+      },
+      "pdf_opens_on": "2025-12-22",
+      "pdf_closes_on": "2025-12-25",
+      "opens_at": "2025-12-22T14:00:17+03:00",
+      "closes_at": "2025-12-28T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 1754
+    }
+  ],
+  "warnings": []
+}

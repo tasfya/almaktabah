@@ -26,6 +26,8 @@ module TelegramImport
     private
 
     def link_text(program, text)
+      return 0 unless text["matn"]
+
       matn = lookup("item:message:#{text.dig('matn', 'message_id')}")
       counts = Hash.new(0)
       text["lessons"].each do |lesson|

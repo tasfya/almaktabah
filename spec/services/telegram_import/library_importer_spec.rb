@@ -56,6 +56,43 @@ RSpec.describe TelegramImport::LibraryImporter do
     expect(Book.find_by(title: "تفريغ شرح القواعد الأربع").scholar).to eq(scholar)
   end
 
+  context "when texts name their own matn authors or have no matn" do
+    let!(:existing_author) { create(:scholar, full_name: "مؤلف موجود") }
+    let(:manifest) do
+      telegram_fixture_manifest(scholar: scholar).tap do |manifest|
+        manifest["texts"][0]["matn"] = nil
+        manifest["texts"][1]["matn_author_id"] = existing_author.id
+        manifest["texts"][2]["matn_author_name"] = "مؤلف جديد"
+      end
+    end
+
+    it "uses the existing author, creates the named one once, and imports no matn for the text without one" do
+      report = import
+
+      expect(report.created).to include("Book" => 5, "Scholar" => 1)
+      expect(Book.find_by(title: "متن القواعد الأربع").scholar).to eq(existing_author)
+      created_author = TelegramImportRecord.lookup("t.me/fixture_channel", "scholar:matn_author:مؤلف جديد")
+      expect(created_author).to have_attributes(full_name: "مؤلف جديد", published: false)
+      expect(Book.find_by(title: "متن الأصول الستة").scholar).to eq(created_author)
+      expect(import.created.values.sum).to eq(0)
+    end
+
+    it "refuses a text with a matn but no author before writing" do
+      manifest.delete("matn_author_name")
+      manifest["texts"][2].delete("matn_author_name")
+
+      expect { import }.to raise_error(TelegramImport::PreflightError, /usul_sitta has a matn but no matn author/)
+      expect(Lesson.count).to eq(0)
+    end
+
+    it "refuses an unknown matn author id before writing" do
+      manifest["texts"][1]["matn_author_id"] = 0
+
+      expect { import }.to raise_error(TelegramImport::PreflightError, /matn author 0 of qawaid not found/)
+      expect(Lesson.count).to eq(0)
+    end
+  end
+
   it "creates nothing on a second run" do
     import
     before = counts

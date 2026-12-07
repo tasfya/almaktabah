@@ -35,7 +35,12 @@ module TelegramImport
       match = ROW.match(line) or return
       title = TextCleaner.clean(match[:title])
       dates = match[:dates].delete(" ").split("-").map { |d| d.split("/").map(&:to_i) }
-      title.start_with?("اختبار") ? exam_row(title, dates) : lesson_row(title, dates.first)
+      exam?(title) ? exam_row(title, dates) : lesson_row(title, dates.first)
+    end
+
+    # «اختبار …» or «الاختبار الأول …», which the PDF extracts as «االختبار».
+    def exam?(title)
+      ArabicFold.call(title).start_with?(ArabicFold.call("اختبار"))
     end
 
     def lesson_row(title, (month, day))

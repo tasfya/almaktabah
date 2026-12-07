@@ -16,7 +16,7 @@ module TelegramImport
       @io.puts(@dry_run ? "DRY RUN — rolled back" : "NAME MATN")
       named = 0
       ActiveRecord::Base.transaction do
-        @manifest["texts"].each do |text|
+        @manifest["texts"].select { _1["matn"] }.each do |text|
           item = lookup("item:message:#{text.dig('matn', 'message_id')}")
           next @io.puts("#{text['key']}: not found") if item.nil? || item.program_id != program.id
           next @io.puts("#{text['key']}: kept «#{item.title_override}»") if item.title_override.present?
