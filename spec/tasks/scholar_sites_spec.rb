@@ -77,7 +77,7 @@ RSpec.describe "scholar_sites:check", type: :task do
 
   before do
     task.reenable
-    create(:fatwa, scholar: scholar, published: true)
+    create(:fatwa, scholar: scholar, published: true).update!(domains: [ site_domain ])
   end
 
   def stub_indexed_counts(counts)
@@ -99,7 +99,9 @@ RSpec.describe "scholar_sites:check", type: :task do
   it "passes a site that lists only its scholar" do
     stub_indexed_counts(scholars: { scholar.id => 1 }, content_types: { "fatwa" => 1 })
 
-    expect(run).to include("ok   luhaidan.example.test", "fatwa=1")
+    output = nil
+    expect { output = run }.not_to raise_error
+    expect(output).to include("ok   luhaidan.example.test", "fatwa=1")
   end
 
   it "fails and exits 1 when search lists another scholar" do
