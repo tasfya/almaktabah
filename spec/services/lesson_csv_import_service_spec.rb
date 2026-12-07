@@ -18,7 +18,7 @@ RSpec.describe LessonCsvImportService do
     expect(series.lessons.unscope(:order).order(:id).pluck(:title, :position, :youtube_url)).to eq([
       [ "الدرس الأول", 1, "https://www.youtube.com/watch?v=lesson00001" ],
       [ "الدرس الثاني", 2, nil ],
-      [ "Lesson Three", nil, nil ]
+      [ "Lesson Three", 3, nil ]
     ])
   end
 

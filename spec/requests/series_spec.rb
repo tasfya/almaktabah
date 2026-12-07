@@ -102,10 +102,11 @@ RSpec.describe "Series", type: :request do
     before { stub_const("Series::LESSONS_PER_PAGE", 3) }
 
     # Positions 1..5, a tie at 3, and two lessons without a position, which
-    # list last: eight lessons over three pages.
+    # list last: eight lessons over three pages. Ties and missing positions are
+    # legacy data the validations now refuse, so they are written directly.
     let!(:lessons) do
       [ 1, 2, 3, 3, 4, 5, nil, nil ].map do |position|
-        create(:lesson, series: published_series, position: position, published: true, published_at: 1.day.ago)
+        create(:lesson, series: published_series, published: true, published_at: 1.day.ago).tap { _1.update_column(:position, position) }
       end
     end
 

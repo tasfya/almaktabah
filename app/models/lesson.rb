@@ -19,6 +19,12 @@ class Lesson < ApplicationRecord
   delegate :scholar, to: :series
 
   validates :title, presence: true
+  validate :title_is_not_placeholder, if: :will_save_change_to_title?
+  before_validation :append_to_series, on: :create, if: -> { position.nil? && series }
+  with_options if: -> { new_record? || will_save_change_to_position? || will_save_change_to_series_id? } do
+    validates :position, presence: true, numericality: { only_integer: true, greater_than: 0 }
+    validates :position, uniqueness: { scope: :series_id }
+  end
   validates :youtube_url, uniqueness: true, allow_blank: true
 
   has_one_attached :thumbnail, service: Rails.application.config.public_storage
@@ -37,6 +43,13 @@ class Lesson < ApplicationRecord
   scope :with_youtube_url_missing_video, -> { where.not(youtube_url: [ nil, "" ]).where.missing(:video_attachment) }
 
   scope :ordered_by_lesson_number, -> { order(Arel.sql("COALESCE(position, 999999)")) }
+  # The one order of a series: position, then id for the duplicate positions
+  # older imports left behind (new ones are refused by the validation).
+  scope :in_series_order, -> { reorder(Arel.sql("COALESCE(lessons.position, 999999)"), :id) }
+  scope :listed_before, ->(lesson) {
+    where("COALESCE(lessons.position, 999999) < :position OR (COALESCE(lessons.position, 999999) = :position AND lessons.id < :id)",
+          position: lesson.position || 999999, id: lesson.id)
+  }
   scope :with_playlist_card_data, -> { includes(series: :scholar).with_attached_audio.with_attached_final_audio.with_attached_video }
 
   default_scope { ordered_by_lesson_number }
@@ -48,6 +61,14 @@ class Lesson < ApplicationRecord
 
   def self.ransackable_associations(auth_object = nil)
     [ "series" ]
+  end
+
+  # A title made only of digits, of punctuation, or of one character repeated
+  # ("2222…", "----"), once spaces and punctuation are ignored.
+  def self.placeholder_title?(title)
+    compact = title.to_s.gsub(/[[:space:]]/, "")
+    letters = compact.gsub(/[[:punct:]]/, "")
+    compact.present? && (letters.empty? || letters.match?(/\A[0-9٠-٩]+\z/) || letters.chars.uniq.size == 1)
   end
 
   def media_type
@@ -111,5 +132,15 @@ class Lesson < ApplicationRecord
   # LessonsController finds the series on the site before the lesson.
   def served_on?(domain)
     super && Series.published.for_domain_id(domain.id).exists?(series_id)
+  end
+
+  private
+
+  def title_is_not_placeholder
+    errors.add(:title, :placeholder) if self.class.placeholder_title?(title)
+  end
+
+  def append_to_series
+    self.position = (series.lessons.maximum(:position) || 0) + 1
   end
 end

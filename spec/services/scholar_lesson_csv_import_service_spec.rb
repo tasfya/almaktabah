@@ -23,7 +23,7 @@ RSpec.describe ScholarLessonCsvImportService do
     expect(result).to eq(created_count: 4, skipped_count: 3, series_created_count: 2, errors: [])
     expect(lessons_by_series).to eq(
       "شرح الأصول الثلاثة" => [ [ "الدرس الأول", 1 ], [ "الدرس الثاني", 2 ] ],
-      "شرح كتاب التوحيد" => [ [ "الدرس الأول", 1 ], [ "No URL Lesson", nil ] ]
+      "شرح كتاب التوحيد" => [ [ "الدرس الأول", 1 ], [ "No URL Lesson", 2 ] ]
     )
   end
 
@@ -66,7 +66,7 @@ RSpec.describe ScholarLessonCsvImportService do
 
   it "skips a row whose title the series already has, ignoring case" do
     series = create(:series, scholar: scholar, title: "شرح كتاب التوحيد")
-    create(:lesson, series: series, title: "no url lesson")
+    create(:lesson, series: series, title: "no url lesson", position: 9)
 
     result = import("scholar_lessons.csv")
 

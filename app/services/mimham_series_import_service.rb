@@ -103,7 +103,7 @@ class MimhamSeriesImportService
     end
 
     source_url = row["source_url"]&.strip.presence
-    lesson_number = row["lesson_number"]&.strip&.to_i
+    lesson_number = row["lesson_number"]&.strip.presence&.to_i
 
     record_info = {
       series_title: series_title,

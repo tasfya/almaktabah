@@ -8,7 +8,7 @@ FactoryBot.define do
 
 
     trait :with_lessons do
-      lessons { create_list(:lesson, 5) }
+      after(:create) { |series| create_list(:lesson, 5, series: series) }
     end
 
     transient do

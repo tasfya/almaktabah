@@ -66,6 +66,17 @@ RSpec.describe AudioImportFixerJob, type: :job do
       expect(lecture.reload.final_audio).not_to be_attached
     end
 
+    it "keeps another lesson's final audio stored under the key this lesson's position now gives" do
+      lesson = create(:lesson, source_url: "https://source.example.com/lesson/1", position: 1)
+      neighbour = create(:lesson, series: lesson.series, position: 2)
+      neighbour.final_audio.attach(io: StringIO.new(full_audio), filename: "2.mp3", content_type: "audio/mpeg",
+                                   key: lesson.generate_final_audio_bucket_key)
+
+      perform({ "source_url" => lesson.source_url, "audio_file_url" => audio_url }, "Lesson")
+
+      expect(neighbour.reload.final_audio).to be_attached
+    end
+
     it "finds lessons by source_url" do
       lesson = create(:lesson, source_url: "https://source.example.com/lesson/1")
 
