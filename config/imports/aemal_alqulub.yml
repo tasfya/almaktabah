@@ -50,7 +50,8 @@ texts:
     schedule: أدب النفوس
     expected_lessons: 4
     matn_message_id: 601
-    matn_author_name: محمد بن الحسين الآجري
+    # Created unpublished by the mton_aqeda4 import.
+    matn_author_id: 263
     series_title: شرح أدب النفوس للآجري — برنامج أعمال القلوب
   - key: haiya
     title: القصيدة الهائية في الزهد والترغيب والترهيب
