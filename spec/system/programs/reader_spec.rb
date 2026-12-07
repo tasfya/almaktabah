@@ -165,14 +165,21 @@ RSpec.describe "Learner matn reader", type: :system, js: true do
     drag = lambda do |(from_x, from_y), (to_x, to_y)|
       page.driver.with_playwright_page do |pw|
         cdp = pw.context.new_cdp_session(pw)
-        touch = ->(type, points) { cdp.send_message("Input.dispatchTouchEvent", params: { type: type, touchPoints: points }) }
-        touch.call("touchStart", [ { x: from_x, y: from_y } ])
-        (1..10).each { |step| touch.call("touchMove", [ { x: from_x + (to_x - from_x) * step / 10, y: from_y + (to_y - from_y) * step / 10 } ]) }
-        touch.call("touchEnd", [])
-        cdp.detach
+        begin
+          touch = ->(type, points) { cdp.send_message("Input.dispatchTouchEvent", params: { type: type, touchPoints: points }) }
+          touch.call("touchStart", [ { x: from_x, y: from_y } ])
+          (1..10).each { |step| touch.call("touchMove", [ { x: from_x + (to_x - from_x) * step / 10, y: from_y + (to_y - from_y) * step / 10 } ]) }
+          touch.call("touchEnd", [])
+        ensure
+          cdp.detach
+        end
       end
     end
-    y = page.evaluate_script("(() => { const r = document.querySelector('#matn_reader img').getBoundingClientRect(); return r.top + r.height / 2 })()")
+    wait_until("page image not loaded") { page.evaluate_script("(() => { const img = document.querySelector('#matn_reader img'); return img.complete && img.naturalHeight > 0 })()") }
+    top, height = page.evaluate_script("(() => { const r = document.querySelector('#matn_reader img').getBoundingClientRect(); return [ r.top, r.height ] })()")
+    y = top + height / 2
+    on_image = ->(x, at) { page.evaluate_script("document.elementFromPoint(#{x}, #{at}) === document.querySelector('#matn_reader img')") }
+    expect(on_image.call(80, y)).to be(true)
 
     drag.call([ 80, y ], [ 260, y ])
     expect(page).to have_css("#matn_reader", text: "ص 4 / 5")
@@ -180,7 +187,9 @@ RSpec.describe "Learner matn reader", type: :system, js: true do
     drag.call([ 260, y ], [ 80, y ])
     expect(page).to have_css("#matn_reader", text: "ص 2 / 5")
 
-    drag.call([ 180, y + 100 ], [ 200, y - 100 ])
+    # Mostly vertical but past the swipe distance sideways: left to the scroller.
+    expect(on_image.call(150, top + 2)).to be(true)
+    drag.call([ 150, top + 2 ], [ 210, top + height - 2 ])
     expect(page).to have_no_css("#matn_reader", text: "ص 3 / 5", wait: 0.5)
     expect(page).to have_css("#matn_reader", text: "ص 2 / 5")
   end
