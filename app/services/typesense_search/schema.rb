@@ -9,7 +9,7 @@ module TypesenseSearch
   # production rebuild (or an alias rolled back to an older collection) keeps
   # serving the legacy query instead of failing on a missing field.
   module Schema
-    VERSION = 2
+    VERSION = 3
     METADATA = { "schema_version" => VERSION }.freeze
     CHECK_TTL = 60.seconds
 
@@ -24,6 +24,8 @@ module TypesenseSearch
       { "name" => name, "type" => "string", "optional" => true, "store" => false }
     end.freeze
     RANK_BOOST_FIELD = { "name" => "rank_boost", "type" => "int32", "optional" => true }.freeze
+    # The topic shown as a chip on fatwas and lectures; filtered by topic pages.
+    CATEGORY_FIELD = { "name" => "category", "type" => "string", "facet" => true, "optional" => true }.freeze
 
     # Within a band of similar relevance, series and books come first and
     # news last.
@@ -36,7 +38,7 @@ module TypesenseSearch
     module_function
 
     def predefined_fields
-      STEM_FIELD_DEFINITIONS + [ RANK_BOOST_FIELD ]
+      STEM_FIELD_DEFINITIONS + [ RANK_BOOST_FIELD, CATEGORY_FIELD ]
     end
 
     def query_by(collection)
@@ -91,7 +93,7 @@ module TypesenseSearch
       else
         Array(response_or_error["results"]).map { |result| result["error"] }
       end
-      raise Stale if messages.any? { |message| message.to_s.include?("Could not find a field") }
+      raise Stale if messages.any? { |message| message.to_s.match?(/Could not find a (filter )?field/) }
 
       response_or_error
     end

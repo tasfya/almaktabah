@@ -63,6 +63,9 @@ class Fatwa < ApplicationRecord
     attribute :text_stem do
       TypesenseSearch::ArabicText.stem([ question, answer ].select(&:present?).map(&:to_plain_text).join(" "))
     end
+    attribute :category do
+      category.presence
+    end
     attribute :rank_boost do
       TypesenseSearch::Schema::RANK_BOOST.fetch("Fatwa")
     end
