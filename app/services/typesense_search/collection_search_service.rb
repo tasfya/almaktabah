@@ -17,25 +17,33 @@ module TypesenseSearch
     end
 
     def call
-      plan = QueryPlan.new(@query)
-      response = perform_search(plan)
-      if plan.relaxable? && main_found(response).zero?
-        plan = plan.relaxed
-        response = perform_search(plan)
-      end
-      build_result(response, plan)
-    rescue ::Typesense::Error => e
+      search(QueryPlan.new(@query))
+    rescue ::Typesense::Error, Schema::Stale => e
       Rails.logger.error("Typesense collection search error: #{e.message}")
       empty_result
     end
 
     private
 
+    def search(plan)
+      response = perform_search(plan)
+      if plan.relaxable? && main_found(response).zero?
+        plan = plan.relaxed
+        response = perform_search(plan)
+      end
+      build_result(response, plan)
+    rescue Schema::Stale
+      raise unless plan.current?
+
+      Schema.reset!
+      search(QueryPlan.new(@query, current: false))
+    end
+
     def perform_search(plan)
-      Client.multi_search.perform(
+      Schema.check!(Client.multi_search.perform(
         { searches: build_searches(plan) },
         common_params(plan)
-      )
+      ))
     end
 
     def main_found(response)

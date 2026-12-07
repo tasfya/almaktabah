@@ -41,6 +41,22 @@ RSpec.describe TypesenseSearch::Rebuild, :typesense do
     expect { rebuild.rollback }.to raise_error(described_class::Error, /no previous collection/)
   end
 
+  it "unpublishes from the live collection in a process that cached the old one" do
+    published = lecture("درس منشور")
+    index_records(published)
+    old = alias_target("Lecture")
+    stale_cache = Lecture.instance_variable_get(:@typesense_indexes).transform_values(&:dup)
+
+    rebuild.swap(rebuild.build)
+    Lecture.instance_variable_set(:@typesense_indexes, stale_cache)
+    expect(stale_cache.values.first[:collection_name]).to eq(old)
+
+    published.update!(published: false)
+    Lecture.index!(published)
+
+    expect(client.collections["Lecture"].retrieve["num_documents"]).to eq(0)
+  end
+
   it "refuses to swap when a build is missing" do
     expect { rebuild.swap([]) }.to raise_error(described_class::Error)
   end

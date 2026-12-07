@@ -27,7 +27,7 @@ module TypesenseSearch
     private
 
     def matched_in_summary?(hit)
-      @highlighter.match?(hit.title) || @highlighter.match?(hit.summary_text)
+      [ hit.title, hit.summary_text, hit.scholar_name ].any? { |text| @highlighter.match?(text) }
     end
 
     def lecture_texts(ids)

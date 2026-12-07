@@ -45,6 +45,24 @@ RSpec.describe TypesenseSearch::MixedSearchService, type: :service do
       expect(result.grouped_hits[:mixed].first.highlighted_title).to eq("<mark>الصلاة</mark>")
     end
 
+    it "falls back to the legacy query when a collection lacks the stem fields (alias rolled back)" do
+      allow(TypesenseSearch::Schema).to receive(:reset!)
+      calls = []
+      allow(mock_multi_search).to receive(:perform) do |*args|
+        calls << args
+        raise Typesense::Error::ObjectNotFound, "Could not find a field named `title_stem` in the schema." if calls.size == 1
+
+        calls.size == 2 ? { "found" => 1, "hits" => [ hit ] } : empty_facets_response
+      end
+
+      result = described_class.new(query: "الصلاة").call
+
+      expect(TypesenseSearch::Schema).to have_received(:reset!)
+      expect(calls[1].first[:searches]).to all(include("query_by" => a_string_starting_with("title,")))
+      expect(calls[1].last).to include("q" => "الصلاة", "sort_by" => "_text_match:desc")
+      expect(result.total_found).to eq(1)
+    end
+
     it "relaxes typos and words only when the strict pass finds nothing anywhere" do
       calls = []
       responses = [ empty_union_response, { "found" => 1, "hits" => [ hit ] }, empty_facets_response ]

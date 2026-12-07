@@ -1,5 +1,6 @@
 class Book < ApplicationRecord
   include Typesense
+  include TypesenseAliasDeletes
   include Sluggable
   include Publishable
   include DomainAssignable

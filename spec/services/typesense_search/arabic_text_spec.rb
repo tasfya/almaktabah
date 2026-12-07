@@ -28,6 +28,17 @@ RSpec.describe TypesenseSearch::ArabicText do
       expect(described_class.stem_word("الم")).to eq("الم")
     end
 
+    it "keeps words that only look like they carry the article" do
+      %w[اللهم الآن الذي الذين].each do |word|
+        expect(described_class.stem_word(word)).to eq(described_class.normalize(word)), word
+      end
+    end
+
+    it "needs three letters left after a fused particle" do
+      expect(described_class.stem_word("بالغه")).to eq("بالغه")
+      expect(described_class.stem_word("الحج")).to eq("حج")
+    end
+
     it "brings the forms of the divine name together" do
       expect(%w[الله لله والله بالله].map { |w| described_class.stem_word(w) }.uniq).to eq([ "الله" ])
     end

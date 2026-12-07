@@ -57,33 +57,52 @@ module TypesenseSearch
       (STEM_FIELDS + [ TRANSCRIPT_FIELD ]).join(",")
     end
 
+    # Raised when a search hits a collection without the stem fields: after an
+    # alias rollback, before this process re-checks.
+    class Stale < StandardError; end
+
     @mutex = Mutex.new
     @checked_at = nil
     @current = false
 
+    # Checked outside the lock so a slow Typesense never queues searches
+    # behind it; two threads may check at once, which is harmless.
     def current?
+      checked_at, current = @mutex.synchronize { [ @checked_at, @current ] }
+      return current if checked_at && Time.current - checked_at <= CHECK_TTL
+
+      current = all_collections_current?
       @mutex.synchronize do
-        if @checked_at.nil? || Time.current - @checked_at > CHECK_TTL
-          @current = all_collections_current?
-          @checked_at = Time.current
-        end
-        @current
+        @current = current
+        @checked_at = Time.current
       end
+      current
     end
 
     def reset!
       @mutex.synchronize { @checked_at = nil }
     end
 
+    # Raises Stale when Typesense reports a missing field, in a raised error
+    # (union search) or in a per-search result (multi_search).
+    def check!(response_or_error)
+      messages = if response_or_error.is_a?(Exception)
+        [ response_or_error.message ]
+      else
+        Array(response_or_error["results"]).map { |result| result["error"] }
+      end
+      raise Stale if messages.any? { |message| message.to_s.include?("Could not find a field") }
+
+      response_or_error
+    end
+
     def all_collections_current?
-      Collections::NAMES.all? { |name| collection_version(name) >= VERSION }
+      targets = Array(Client.instance.aliases.retrieve["aliases"]).to_h { |a| [ a["name"], a["collection_name"] ] }
+      versions = Array(Client.instance.collections.retrieve).to_h { |c| [ c["name"], c.dig("metadata", "schema_version").to_i ] }
+      Collections::NAMES.all? { |name| versions.fetch(targets.fetch(name, name), 0) >= VERSION }
     rescue ::Typesense::Error, Faraday::Error, SystemCallError => e
       Rails.logger.warn("Typesense schema check failed: #{e.class}: #{e.message}")
       false
-    end
-
-    def collection_version(name)
-      Client.instance.collections[name].retrieve.dig("metadata", "schema_version").to_i
     end
   end
 end

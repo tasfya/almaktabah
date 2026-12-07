@@ -1,5 +1,6 @@
 class Lecture < ApplicationRecord
   include Typesense
+  include TypesenseAliasDeletes
   include Sluggable
   include MediaHandler
   include DomainAssignable

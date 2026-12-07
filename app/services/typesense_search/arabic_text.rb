@@ -18,8 +18,12 @@ module TypesenseSearch
     # Only the article and the particles fused to it are stripped. A lone
     # و / ف / ب / ل is often a root letter (وسائل, بخاري, فتاوى), and stripping it
     # on one side but not the other would split a word from its own article form.
-    ARTICLE_PREFIXES = %w[وال فال بال كال ال لل].freeze
+    # A fused particle needs three letters left: with two, و/ب/ف/ك + ال is more
+    # often part of the word than a prefix.
+    ARTICLE_PREFIXES = { "وال" => 3, "فال" => 3, "بال" => 3, "كال" => 3, "لل" => 3, "ال" => 2 }.freeze
     ALLAH_FORMS = %w[الله لله والله فالله بالله تالله].freeze
+    # Words that start like the article but aren't it (after normalisation).
+    UNSTRIPPED = %w[اللهم الان الذي التي الذين اللذان اللتان اللذين اللتين اللاتي اللائي اللواتي].freeze
 
     module_function
 
@@ -34,8 +38,9 @@ module TypesenseSearch
     def stem_word(word)
       word = normalize(word).downcase
       return "الله" if ALLAH_FORMS.include?(word)
+      return word if UNSTRIPPED.include?(word)
 
-      prefix = ARTICLE_PREFIXES.find { |p| word.start_with?(p) && word.length - p.length >= 2 }
+      prefix, = ARTICLE_PREFIXES.find { |p, rest| word.start_with?(p) && word.length - p.length >= rest }
       prefix ? word.delete_prefix(prefix) : word
     end
 

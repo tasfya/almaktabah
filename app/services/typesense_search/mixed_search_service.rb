@@ -19,21 +19,29 @@ module TypesenseSearch
     def call
       return empty_result if selected_collections.empty?
 
-      plan = QueryPlan.new(@query)
+      search(QueryPlan.new(@query))
+    rescue ::Typesense::Error, Schema::Stale => e
+      Rails.logger.error("Typesense search error: #{e.message}")
+      empty_result
+    end
+
+    private
+
+    def search(plan)
       hits_response = fetch_union_hits(plan)
       if plan.relaxable? && hits_response["found"].to_i.zero?
         plan = plan.relaxed
         hits_response = fetch_union_hits(plan)
       end
       # Union search doesn't support facets, so we need a separate call
-      facets_response = fetch_facets(plan)
+      facets_response = Schema.check!(fetch_facets(plan))
       build_result(hits_response, facets_response, plan)
-    rescue ::Typesense::Error => e
-      Rails.logger.error("Typesense search error: #{e.message}")
-      empty_result
-    end
+    rescue Schema::Stale
+      raise unless plan.current?
 
-    private
+      Schema.reset!
+      search(QueryPlan.new(@query, current: false))
+    end
 
     def fetch_union_hits(plan)
       Client.multi_search.perform(
@@ -46,6 +54,9 @@ module TypesenseSearch
           "highlight_full_fields" => "title,description"
         }
       )
+    rescue ::Typesense::Error => e
+      Schema.check!(e)
+      raise
     end
 
     def fetch_facets(plan)

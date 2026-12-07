@@ -30,14 +30,23 @@ module TypesenseSearch
       ::Typesense::Client.new(::Typesense.configuration.merge(connection_timeout_seconds: 120, num_retries: 1))
     end
 
+    # A failed build deletes what it created, so a retry doesn't stack
+    # partial collections in Typesense's memory.
     def build
       started = Time.current
-      MODELS.map do |model|
+      log memory
+      names = []
+      MODELS.each do |model|
         name = "#{model.name}_#{started.to_i}_v#{Schema::VERSION}"
+        names << name
         elapsed = measure { build_collection(model, name, started) }
         log "#{name}: #{document_count(name)} documents in #{elapsed.round(1)}s"
-        name
-      end.tap { log "build: #{(Time.current - started).round(1)}s, #{memory}" }
+      end
+      log "build: #{(Time.current - started).round(1)}s, #{memory}"
+      names
+    rescue StandardError
+      names.each { |name| delete_quietly(name) }
+      raise
     end
 
     def swap(names = pending_builds)
@@ -47,15 +56,23 @@ module TypesenseSearch
         catch_up(model, name)
         verify(model, name)
       end
+      swapping = Time.current
       MODELS.zip(names).each do |model, name|
         @client.aliases.upsert(model.name, { "collection_name" => name })
         log "#{model.name} -> #{name}"
       end
+      # Writes made while verifying still went to the old collections.
+      MODELS.zip(names).each { |model, name| catch_up(model, name, since: swapping) }
       reset_model_caches
     end
 
+    # Models whose alias still points at a collection from before this schema
+    # (a swap that stopped halfway) are left as they are.
     def rollback
-      targets = MODELS.to_h { |model| [ model, metadata(model.name)["previous"] ] }
+      swapped = MODELS.select { |model| metadata(model.name)["schema_version"].to_i >= Schema::VERSION }
+      raise Error, "nothing to roll back" if swapped.empty?
+
+      targets = swapped.to_h { |model| [ model, metadata(model.name)["previous"] ] }
       missing = targets.select { |_, previous| previous.blank? || !collection?(previous) }.keys
       raise Error, "no previous collection kept for #{missing.map(&:name).join(', ')}" if missing.any?
 
@@ -108,9 +125,9 @@ module TypesenseSearch
 
     # Records saved or deleted while the build ran reached the old collection
     # only (the alias still pointed there).
-    def catch_up(model, name)
-      built_at = Time.zone.at(@client.collections[name].retrieve.dig("metadata", "built_at").to_i)
-      changed = model.where(updated_at: built_at..).to_a
+    def catch_up(model, name, since: nil)
+      since ||= Time.zone.at(@client.collections[name].retrieve.dig("metadata", "built_at").to_i)
+      changed = model.where(updated_at: since..).to_a
       import(model, name, changed.select { |record| indexable?(model, record) })
       stale = changed.reject { |record| indexable?(model, record) }.map { |record| record.id.to_s }
 
@@ -183,6 +200,13 @@ module TypesenseSearch
       @client.collections[name].retrieve["metadata"] || {}
     rescue ::Typesense::Error::ObjectNotFound
       {}
+    end
+
+    def delete_quietly(name)
+      @client.collections[name].delete
+      log "deleted partial #{name}"
+    rescue ::Typesense::Error::ObjectNotFound
+      nil
     end
 
     def document_count(name)
