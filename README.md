@@ -22,7 +22,10 @@ only through two GitHub Actions workflows:
 
 - **Deployment** runs after CI passes on `main`: it builds the app image once,
   deploys it to staging, smoke checks staging, then deploys the same image to
-  production.
+  production. It only ever deploys the tip of `main`: when commits land close
+  together and an older one's CI finishes last, its run skips (a notice in the
+  log) and the tip's own run deploys both. Re-running an old Deployment run
+  therefore deploys nothing; use Rollback to go back.
 - **Rollback** boots a previous release on demand (see below).
 
 Accessories (Typesense, Litestream) are part of that: change their config in

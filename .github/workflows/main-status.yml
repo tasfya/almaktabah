@@ -2,7 +2,8 @@ name: Main status
 
 # Stop the line: when CI or Deployment fails on main, open (or comment on) a
 # single "main is red" issue, which notifies the repository's watchers. A
-# successful Deployment means main is green again and closes it.
+# Deployment that put main's tip on production means main is green again and
+# closes it; one that skipped because main had moved on proves nothing.
 on:
   workflow_run:
     workflows: ["CI", "Deployment"]
@@ -11,6 +12,7 @@ on:
 
 permissions:
   issues: write
+  actions: read
 
 concurrency:
   group: main-status
@@ -30,6 +32,7 @@ jobs:
       WORKFLOW: ${{ github.event.workflow_run.name }}
       CONCLUSION: ${{ github.event.workflow_run.conclusion }}
       RUN_URL: ${{ github.event.workflow_run.html_url }}
+      RUN_ID: ${{ github.event.workflow_run.id }}
       SHA: ${{ github.event.workflow_run.head_sha }}
     steps:
       - name: Open, update or close the "main is red" issue
@@ -38,6 +41,12 @@ jobs:
             --json number,title --jq ".[] | select(.title == \"$TITLE\") | .number" | head -n 1)
 
           if [ "$CONCLUSION" = success ]; then
+            deployed=$(gh run view "$RUN_ID" --json jobs --jq \
+              '.jobs[] | select(.name == "deploy-production") | .steps[] | select(.name == "Kamal Deploy") | .conclusion')
+            if [ "$deployed" != success ]; then
+              echo "This Deployment did not deploy production (main had moved on); leaving the issue as it is."
+              exit 0
+            fi
             if [ -n "$issue" ]; then
               gh issue close "$issue" --comment "Green again: $WORKFLOW passed for $SHA ($RUN_URL)."
             fi
