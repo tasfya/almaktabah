@@ -23,11 +23,31 @@ RSpec.describe TypesenseSearch::ScholarMatch do
     expect(described_class.call("عبد العزيز")).to eq([ ibn_baz ])
   end
 
+  it "treats ابن and بن as one word, on either side" do
+    bin_baz = create(:scholar, full_name: "عبد العزيز بن باز", published: true)
+    ibn_qayyim = create(:scholar, full_name: "ابن القيم", published: true)
+
+    expect(described_class.call("ابن باز")).to contain_exactly(ibn_baz, bin_baz)
+    expect(described_class.call("بن القيم")).to eq([ ibn_qayyim ])
+    expect(described_class.call("بن")).to be_empty
+  end
+
   it "ignores queries made only of name particles or other words" do
     expect(described_class.call("ابن")).to be_empty
     expect(described_class.call("الله")).to be_empty
     expect(described_class.call("العزيز")).to be_empty
     expect(described_class.call("ابن باز الصلاة")).to be_empty
+  end
+end
+
+RSpec.describe TypesenseSearch::Highlighter do
+  it "marks بن for ابن and ابن for بن" do
+    expect(described_class.new("ابن باز").mark("عبد العزيز بن باز")).to eq("عبد العزيز <mark>بن</mark> <mark>باز</mark>")
+    expect(described_class.new("بن القيم").mark("ابن القيم")).to eq("<mark>ابن</mark> <mark>القيم</mark>")
+  end
+
+  it "prefix-matches a trailing ابن as typed, and بن only as a whole word" do
+    expect(described_class.new("ابن").mark("بنت ابناء بن ابن")).to eq("بنت <mark>ابناء</mark> <mark>بن</mark> <mark>ابن</mark>")
   end
 end
 

@@ -94,6 +94,7 @@ class Book < ApplicationRecord
 
     # Arabic language optimizations
     symbols_to_index [ "-", "_" ]
+    multi_way_synonyms TypesenseSearch::Schema::MULTI_WAY_SYNONYMS
     token_separators [ "-", "_" ]
   end
 

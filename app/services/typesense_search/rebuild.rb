@@ -119,6 +119,7 @@ module TypesenseSearch
         "metadata" => Schema::METADATA.merge("previous" => aliases[model.name], "built_at" => started.to_i)
       }.compact
       @client.collections.create(schema)
+      Schema.apply_synonyms(@client, name)
 
       model.find_in_batches(batch_size: BATCH_SIZE) do |group|
         import(model, name, group.select { |record| indexable?(model, record) })
