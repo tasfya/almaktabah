@@ -46,8 +46,18 @@ RSpec.describe SeriesDuplicateReport do
     text = report
 
     expect(section(text, "Likely duplicates")).not_to include("«")
-    expect(section(text, "Possible duplicates (related titles)")).to include("«شرح عمدة الأحكام»")
+    expect(section(text, "Possible duplicates")).to include("«شرح عمدة الأحكام»")
     expect(text).not_to include("«فضل الإسلام»")
+  end
+
+  it "keeps a small series whose lengths happen to match a big one among the possible duplicates" do
+    series_with("فضل الإسلام", [ 300, 400, 500 ])
+    series_with("شرح صحيح البخاري", (300..330).to_a + [ 400, 500 ])
+
+    text = report
+
+    expect(section(text, "Likely duplicates")).not_to include("«")
+    expect(section(text, "Possible duplicates")).to include("«فضل الإسلام»")
   end
 
   it "pairs only series of the same scholar" do

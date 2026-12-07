@@ -31,7 +31,7 @@ class SeriesDuplicateReport
   private
 
   def report_domain(domain)
-    series = Series.published.for_domain_id(domain.id).includes(:scholar).to_a
+    series = Series.published.for_domain_id(domain.id).distinct.includes(:scholar).to_a
     return if series.empty?
 
     durations = lesson_durations(series.map(&:id))
@@ -39,8 +39,8 @@ class SeriesDuplicateReport
     vague = series.select { vague?(_1) }
 
     @out.puts "## #{domain.host} — #{series.size} published series"
-    strong, possible = pairs.sort_by { [ -_1.overlap, _1.a.scholar.name, _1.a.title ] }.partition(&:strong)
-    { "Likely duplicates" => strong, "Possible duplicates (related titles)" => possible }.each do |heading, list|
+    strong, possible = pairs.sort_by { [ -_1.overlap, _1.a.scholar.name, _1.a.title.to_s ] }.partition(&:strong)
+    { "Likely duplicates" => strong, "Possible duplicates" => possible }.each do |heading, list|
       @out.puts "### #{heading} (#{list.size})"
       list.each { @out.puts "- #{line(_1.a, domain, durations)}\n  #{line(_1.b, domain, durations)}\n  why: #{_1.reasons.join("; ")}" }
     end
@@ -54,18 +54,22 @@ class SeriesDuplicateReport
     words_a = significant_words(a.title)
     words_b = significant_words(b.title)
     same_title = words_a == words_b
+    related_title = !same_title && (contains?(words_a, words_b) || contains?(words_b, words_a))
     reasons << "same title" if same_title
-    reasons << "one title contains the other" if !same_title && (contains?(words_a, words_b) || contains?(words_b, words_a))
+    reasons << "one title contains the other" if related_title
     count_a = durations[a.id].size
     count_b = durations[b.id].size
     reasons << "same lesson count (#{count_a})" if reasons.any? && count_a == count_b && count_a.positive?
-    matched, overlap = audio_overlap(durations[a.id], durations[b.id])
+    matched, overlap, share_of_larger = audio_overlap(durations[a.id], durations[b.id])
     shares_audio = matched >= MIN_MATCHED && overlap >= AUDIO_OVERLAP
     overlap = 0.0 unless shares_audio
     reasons << "#{matched} lessons (#{(overlap * 100).round}% of the smaller series) have a lesson of the same length in the other" if shares_audio
     return if reasons.empty?
 
-    Pair.new(a: a, b: b, reasons: reasons, overlap: overlap, strong: same_title || overlap >= STRONG_OVERLAP)
+    # Lengths match by chance against a big series, so audio alone is strong
+    # only when it also covers much of the larger one.
+    strong_audio = overlap >= STRONG_OVERLAP && (related_title || share_of_larger >= STRONG_OVERLAP)
+    Pair.new(a: a, b: b, reasons: reasons, overlap: overlap, strong: same_title || strong_audio)
   end
 
   def significant_words(title)
@@ -89,21 +93,21 @@ class SeriesDuplicateReport
 
   # Lessons of the smaller series (longer than a minute) matched one to one by
   # a lesson of the other series within a second of the same length, and
-  # their share of the smaller series.
+  # their share of the smaller and of the larger series.
   def audio_overlap(a, b)
     small, large = [ a, b ].map { |list| list.select { _1 >= MIN_DURATION }.sort }.sort_by(&:size)
-    return [ 0, 0.0 ] if small.empty?
+    return [ 0, 0.0, 0.0 ] if small.empty?
 
     remaining = large.tally
     matched = small.count do |duration|
       hit = [ duration, duration - 1, duration + 1 ].find { remaining[_1].to_i.positive? }
       remaining[hit] -= 1 if hit
     end
-    [ matched, matched.fdiv(small.size) ]
+    [ matched, matched.fdiv(small.size), matched.fdiv(large.size) ]
   end
 
   def line(series, domain, durations)
     url = URI::DEFAULT_PARSER.unescape(Rails.application.routes.url_helpers.series_url(series.scholar, series, host: domain.host, protocol: "https"))
-    "«#{series.title.strip}» — #{series.scholar.name}, #{durations[series.id].size} lessons — [##{series.id}](#{url})"
+    "«#{series.title.to_s.strip}» — #{series.scholar.name}, #{durations[series.id].size} lessons — [##{series.id}](#{url})"
   end
 end
