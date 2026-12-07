@@ -14,7 +14,7 @@ export default class extends Controller {
   connect() {
     this.onPopState = this.onPopState.bind(this)
     this.onKeyDown = this.onKeyDown.bind(this)
-    this.onViewportResize = this.onViewportResize.bind(this)
+    this.updateTouchAction = this.updateTouchAction.bind(this)
     this.onBeforeVisit = this.onBeforeVisit.bind(this)
     window.addEventListener("popstate", this.onPopState)
   }
@@ -135,7 +135,10 @@ export default class extends Controller {
     }
   }
 
-  onViewportResize() {
+  // Set through the CSSOM: the CSP carries a nonce, which disables
+  // 'unsafe-inline', so a style attribute in the markup is dropped. Left at
+  // auto, the browser claims horizontal drags and cancels the swipe.
+  updateTouchAction() {
     this.imageTarget.style.touchAction = this.zoomed() ? "pan-x pan-y pinch-zoom" : "pan-y pinch-zoom"
   }
 
@@ -149,7 +152,8 @@ export default class extends Controller {
     document.documentElement.style.overflow = "hidden"
     document.addEventListener("keydown", this.onKeyDown)
     document.addEventListener("turbo:before-visit", this.onBeforeVisit)
-    window.visualViewport?.addEventListener("resize", this.onViewportResize)
+    window.visualViewport?.addEventListener("resize", this.updateTouchAction)
+    this.updateTouchAction()
     this.render()
     this.dialogTarget.querySelector("button")?.focus()
   }
@@ -164,7 +168,7 @@ export default class extends Controller {
     document.documentElement.style.overflow = this.previousOverflow || ""
     document.removeEventListener("keydown", this.onKeyDown)
     document.removeEventListener("turbo:before-visit", this.onBeforeVisit)
-    window.visualViewport?.removeEventListener("resize", this.onViewportResize)
+    window.visualViewport?.removeEventListener("resize", this.updateTouchAction)
     this.playerObserver?.disconnect()
     this.playerObserver = null
     this.inertElements?.forEach((element) => { element.inert = false })
