@@ -1,0 +1,61 @@
+# Text definitions for the الفقه program in t.me/fiqhalbadr.
+# The channel has run the program once (the 1446 cycle, messages 3–301), and
+# that cycle is complete.
+# `caption` is a regex matched against channel captions and PDF names;
+# `schedule` is matched against schedule PDF rows after TelegramImport::ArabicFold.
+source: t.me/fiqhalbadr
+scholar_id: 4
+cycle_start_message_id: 3
+cycle_end_message_id: 301
+previous_cycle_start_message_id: 3
+# Its matn PDFs 6 (الدروس المهمة) and 275 (الأسباب والأعمال) have no «متن»
+# caption; lesson 56 of منهج السالكين was posted twice with the same video.
+schedule_start_year: 2024
+title_overrides:
+  6: متن الدروس المهمة لعامة الأمة
+  275: متن الأسباب والأعمال التي يضاعف بها الثواب
+program:
+  title: برنامج الفقه
+  description: |-
+    برنامج علمي في الفقه، يدرس فيه الطالب: الدروس المهمة لعامة الأمة، ومنهج السالكين، وأربع قواعد تدور الأحكام عليها، ورسالة لطيفة جامعة في أصول الفقه المهمة، والأسباب والأعمال التي يضاعف بها الثواب، من خلال شروح الشيخ عبد الرزاق بن عبد المحسن البدر.
+  cohort_key: "1448"
+  cohort_name: ١٤٤٨
+  time_zone: Asia/Riyadh
+texts:
+  - key: durus
+    title: الدروس المهمة لعامة الأمة
+    caption: الدروس المهمة
+    schedule: الدروس المهمة
+    expected_lessons: 12
+    matn_message_id: 6
+    matn_author_id: 61
+    series_title: شرح الدروس المهمة لعامة الأمة — برنامج الفقه
+  - key: manhaj
+    title: منهج السالكين وتوضيح الفقه في الدين
+    caption: منهج السالكين|منهج_السالكين
+    schedule: منهج السالكين
+    expected_lessons: 56
+    matn_author_id: 117
+    series_title: شرح منهج السالكين — برنامج الفقه
+  - key: qawaid
+    title: أربع قواعد تدور الأحكام عليها
+    caption: أربع قواعد|أربع_قواعد
+    schedule: أربع قواعد
+    expected_lessons: 1
+    matn_author_id: 255
+    series_title: شرح أربع قواعد تدور الأحكام عليها — برنامج الفقه
+  - key: usul
+    title: رسالة لطيفة جامعة في أصول الفقه المهمة
+    caption: رسالة لطيفة|رسالة_لطيفة
+    schedule: رسالة لطيفة
+    expected_lessons: 5
+    matn_author_id: 117
+    series_title: شرح رسالة لطيفة جامعة في أصول الفقه المهمة — برنامج الفقه
+  - key: asbab
+    title: الأسباب والأعمال التي يضاعف بها الثواب
+    caption: الأسباب والأعمال|الأسباب_والأعمال
+    schedule: يضاعف
+    expected_lessons: 6
+    matn_message_id: 275
+    matn_author_id: 117
+    series_title: شرح الأسباب والأعمال التي يضاعف بها الثواب — برنامج الفقه

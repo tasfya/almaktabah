@@ -12,7 +12,7 @@ module TelegramImport
   class ScheduleParser
     class Error < StandardError; end
 
-    ROW = %r{\A(?<title>.*?)\s{2,}(?<dates>\d+\s*/\s*\d+(?:\s*-\s*\d+\s*/\s*\d+)?)\s{2,}}
+    ROW = %r{\A(?<title>.*?)\s{2,}(?<dates>\d+\s*/\s*\d+(?:\s*[-–]\s*\d+\s*/\s*\d+)?)\s{2,}}
     BREAK = /إجازة/
 
     # texts: [{ "key" =>, "schedule" => }]
@@ -24,7 +24,20 @@ module TelegramImport
     end
 
     def rows
-      @rows ||= @lines.filter_map { |line| parse(line) }
+      @rows ||= begin
+        rows = []
+        wrapping = false
+        @lines.each do |line|
+          row = parse(line)
+          if row.nil? && wrapping && line.present?
+            continue_exam(rows.last, line)
+          else
+            rows << row if row.is_a?(Hash)
+            wrapping = row.is_a?(Hash) && row["kind"] == "exam"
+          end
+        end
+        rows
+      end
     end
 
     private
@@ -34,7 +47,9 @@ module TelegramImport
 
       match = ROW.match(line) or return
       title = TextCleaner.clean(match[:title])
-      dates = match[:dates].delete(" ").split("-").map { |d| d.split("/").map(&:to_i) }
+      return :placeholder if title.match?(/\A[-–]\z/)
+
+      dates = match[:dates].delete(" ").split(/[-–]/).map { |d| d.split("/").map(&:to_i) }
       exam?(title) ? exam_row(title, dates) : lesson_row(title, dates.first)
     end
 
@@ -56,9 +71,20 @@ module TelegramImport
       raise Error, "exam row matches no text: #{title}" if keys.empty?
 
       first, last = pairs.reverse.map { |month, day| date(month, day) }
-      range = TextCleaner.numbers(title).minmax if TextCleaner.numbers(title).size == 2
-      { "kind" => "exam", "title" => title, "text_keys" => keys, "range" => range,
+      { "kind" => "exam", "title" => title, "text_keys" => keys, "range" => range(title),
         "opens_on" => first, "closes_on" => last || first }
+    end
+
+    # An exam title the PDF wraps onto the next lines, which carry no dates.
+    def continue_exam(row, line)
+      row["title"] = "#{row['title']} #{TextCleaner.clean(line)}"
+      row["text_keys"] = text_keys(row["title"])
+      row["range"] = range(row["title"])
+    end
+
+    def range(title)
+      numbers = TextCleaner.numbers(title)
+      numbers.minmax if numbers.size == 2
     end
 
     def text_keys(title)

@@ -1,0 +1,1596 @@
+{
+  "source": "t.me/fiqhalbadr",
+  "scholar_id": 4,
+  "matn_author_name": null,
+  "program": {
+    "title": "برنامج الفقه",
+    "description": "برنامج علمي في الفقه، يدرس فيه الطالب: الدروس المهمة لعامة الأمة، ومنهج السالكين، وأربع قواعد تدور الأحكام عليها، ورسالة لطيفة جامعة في أصول الفقه المهمة، والأسباب والأعمال التي يضاعف بها الثواب، من خلال شروح الشيخ عبد الرزاق بن عبد المحسن البدر.",
+    "cohort_key": "1448",
+    "cohort_name": "١٤٤٨",
+    "time_zone": "Asia/Riyadh"
+  },
+  "export_last_message_id": 307,
+  "texts": [
+    {
+      "key": "durus",
+      "title": "الدروس المهمة لعامة الأمة",
+      "series_title": "شرح الدروس المهمة لعامة الأمة — برنامج الفقه",
+      "matn_author_id": 61,
+      "matn": {
+        "message_id": 6,
+        "file": "الدروس المهمة لعامة الأمة.pdf",
+        "title": "متن الدروس المهمة لعامة الأمة"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 7,
+          "audio_message_id": 8,
+          "audio_file": "01.mp3",
+          "video_id": "Q9rcSJmEIoU",
+          "title": "شرح الدروس المهمة لعامة الأمة (1) مقدمة والدرس الأول سورة الفاتحة وقصار السور",
+          "posted_on": "2024-08-31"
+        },
+        {
+          "n": 2,
+          "message_id": 10,
+          "audio_message_id": 11,
+          "audio_file": "02.mp3",
+          "video_id": "qkd5IJiav-E",
+          "title": "شرح الدروس المهمة لعامة الأمة (2) الدرس الثاني: شهادة أن لا إله إلا الله وأن محمداً رسول الله...",
+          "posted_on": "2024-09-01"
+        },
+        {
+          "n": 3,
+          "message_id": 13,
+          "audio_message_id": 14,
+          "audio_file": "03.mp3",
+          "video_id": "_ocZzwvR1w8",
+          "title": "شرح الدروس المهمة لعامة الأمة (3) الدرس الثالث: أركان الإيمان...",
+          "posted_on": "2024-09-02"
+        },
+        {
+          "n": 4,
+          "message_id": 18,
+          "audio_message_id": 19,
+          "audio_file": "04.mp3",
+          "video_id": "Vp0V8KeSQuU",
+          "title": "شرح الدروس المهمة لعامة الأمة (4) الدرس الرابع: أقسام التوحيد وأقسام الشرك",
+          "posted_on": "2024-09-07"
+        },
+        {
+          "n": 5,
+          "message_id": 21,
+          "audio_message_id": 22,
+          "audio_file": "05.mp3",
+          "video_id": "GahWZLORWdU",
+          "title": "شرح الدروس المهمة لعامة الأمة (5) الدرس الرابع: أقسام التوحيد وأقسام الشرك 21-12-1435",
+          "posted_on": "2024-09-08"
+        },
+        {
+          "n": 6,
+          "message_id": 24,
+          "audio_message_id": 25,
+          "audio_file": "06.mp3",
+          "video_id": "DS3-PPP2pn8",
+          "title": "شرح الدروس المهمة لعامة الأمة (6) من قوله: الدرس الخامس الإحسان",
+          "posted_on": "2024-09-09"
+        },
+        {
+          "n": 7,
+          "message_id": 28,
+          "audio_message_id": 29,
+          "audio_file": "07.mp3",
+          "video_id": "mi5-_9n4Y7A",
+          "title": "شرح الدروس المهمة لعامة الأمة (7) الدرس التاسع بيان التشهد",
+          "posted_on": "2024-09-14"
+        },
+        {
+          "n": 8,
+          "message_id": 31,
+          "audio_message_id": 32,
+          "audio_file": "08.mp3",
+          "video_id": "sUxtKwprUc4",
+          "title": "شرح الدروس المهمة لعامة الأمة (8) سنن الصلاة ومبطلات الصلاة",
+          "posted_on": "2024-09-15"
+        },
+        {
+          "n": 9,
+          "message_id": 34,
+          "audio_message_id": 35,
+          "audio_file": "09.mp3",
+          "video_id": "T4eVYIcYD9Y",
+          "title": "شرح الدروس المهمة لعامة الأمة (9) شروط الوضوء وفروضه ونواقضه",
+          "posted_on": "2024-09-16"
+        },
+        {
+          "n": 10,
+          "message_id": 38,
+          "audio_message_id": 39,
+          "audio_file": "10.mp3",
+          "video_id": "WJhbAv2fvXg",
+          "title": "شرح الدروس المهمة لعامة الأمة (10) التحلي بالأخلاق المشروعة لكل مسلم والتأدب بالآداب الإسلامية",
+          "posted_on": "2024-09-21"
+        },
+        {
+          "n": 11,
+          "message_id": 41,
+          "audio_message_id": 42,
+          "audio_file": "11.mp3",
+          "video_id": "j_5IwPV_FTg",
+          "title": "شرح الدروس المهمة لعامة الأمة (11) من قوله:ولهما عن سهل بن سعد رضي الله عنه..",
+          "posted_on": "2024-09-22"
+        },
+        {
+          "n": 12,
+          "message_id": 44,
+          "audio_message_id": 45,
+          "audio_file": "12.mp3",
+          "video_id": "wsShKIzX5e0",
+          "title": "شرح الدروس المهمة لعامة الأمة (12) تجهيز الميت والصلاة عليه ودفنه",
+          "posted_on": "2024-09-23"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 16,
+          "file": "شرح الدروس المهمة لعامة الأمة.pdf",
+          "title": "تفريغ شرح الدروس المهمة لعامة الأمة",
+          "from": 1,
+          "to": 12
+        }
+      ]
+    },
+    {
+      "key": "manhaj",
+      "title": "منهج السالكين وتوضيح الفقه في الدين",
+      "series_title": "شرح منهج السالكين — برنامج الفقه",
+      "matn_author_id": 117,
+      "matn": {
+        "message_id": 52,
+        "file": "منهج_السالكين_وتوضيح_الفقه_في_الدين.pdf",
+        "title": "متن منهج السالكين وتوضيح الفقه في الدين"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 53,
+          "audio_message_id": 54,
+          "audio_file": "001.mp3",
+          "video_id": "61TDhso3PN4",
+          "title": "شرح منهج السالكين (1) المقدمة",
+          "posted_on": "2024-09-28"
+        },
+        {
+          "n": 2,
+          "message_id": 57,
+          "audio_message_id": 58,
+          "audio_file": "002.mp3",
+          "video_id": "m71X9ym2z4c",
+          "title": "شرح منهج السالكين (2) فصل: وأما الصلاة فلها شروط تتقدم عليها",
+          "posted_on": "2024-09-29"
+        },
+        {
+          "n": 3,
+          "message_id": 60,
+          "audio_message_id": 61,
+          "audio_file": "003.mp3",
+          "video_id": "Y2lukNddhnY",
+          "title": "شرح منهج السالكين (3) باب الاستنجاء وآداب قضاء الحاجة",
+          "posted_on": "2024-09-30"
+        },
+        {
+          "n": 4,
+          "message_id": 64,
+          "audio_message_id": 65,
+          "audio_file": "004.mp3",
+          "video_id": "toERE4yBTRY",
+          "title": "شرح منهج السالكين (4) باب صفة الوضوء",
+          "posted_on": "2024-10-05"
+        },
+        {
+          "n": 5,
+          "message_id": 67,
+          "audio_message_id": 68,
+          "audio_file": "005.mp3",
+          "video_id": "PMLO4kvvnwY",
+          "title": "شرح منهج السالكين (5) فصل: فإن كان عليه خفان ونخوهما مسح عليهما…",
+          "posted_on": "2024-10-06"
+        },
+        {
+          "n": 6,
+          "message_id": 70,
+          "audio_message_id": 71,
+          "audio_file": "006.mp3",
+          "video_id": "CwA5_XbxyKM",
+          "title": "شرح منهج السالكين (6) باب نواقض الوضوء",
+          "posted_on": "2024-10-07"
+        },
+        {
+          "n": 7,
+          "message_id": 74,
+          "audio_message_id": 75,
+          "audio_file": "007.mp3",
+          "video_id": "DGFiY9YvcKc",
+          "title": "شرح منهج السالكين (7) باب التيمم",
+          "posted_on": "2024-10-12"
+        },
+        {
+          "n": 8,
+          "message_id": 77,
+          "audio_message_id": 78,
+          "audio_file": "008.mp3",
+          "video_id": "VKZoORcrqco",
+          "title": "شرح منهج السالكين (8) كتاب الصلاة",
+          "posted_on": "2024-10-13"
+        },
+        {
+          "n": 9,
+          "message_id": 80,
+          "audio_message_id": 81,
+          "audio_file": "009.mp3",
+          "video_id": "djNfTYfTM5I",
+          "title": "شرح منهج السالكين (9) قوله: ومنها: استقبال القبلة",
+          "posted_on": "2024-10-14"
+        },
+        {
+          "n": 10,
+          "message_id": 85,
+          "audio_message_id": 86,
+          "audio_file": "010.mp3",
+          "video_id": "DmrAL1pTIkI",
+          "title": "شرح منهج السالكين (10) باب صفة الصلاة",
+          "posted_on": "2024-10-19"
+        },
+        {
+          "n": 11,
+          "message_id": 88,
+          "audio_message_id": 89,
+          "audio_file": "011.mp3",
+          "video_id": "SCydqrNORck",
+          "title": "شرح منهج السالكين (11) باب صفة الصلاة",
+          "posted_on": "2024-10-20"
+        },
+        {
+          "n": 12,
+          "message_id": 91,
+          "audio_message_id": 92,
+          "audio_file": "012.mp3",
+          "video_id": "WX__zvFf4k4",
+          "title": "شرح منهج السالكين (12) باب صفة الصلاة",
+          "posted_on": "2024-10-21"
+        },
+        {
+          "n": 13,
+          "message_id": 95,
+          "audio_message_id": 96,
+          "audio_file": "013.mp3",
+          "video_id": "X-QQLAVBikA",
+          "title": "شرح منهج السالكين (13) باب صفة الصلاة",
+          "posted_on": "2024-10-26"
+        },
+        {
+          "n": 14,
+          "message_id": 98,
+          "audio_message_id": 99,
+          "audio_file": "014.mp3",
+          "video_id": "SQJRkz9sHI8",
+          "title": "شرح منهج السالكين (14) باب سجود السهو والتلاوة والشكر",
+          "posted_on": "2024-10-27"
+        },
+        {
+          "n": 15,
+          "message_id": 101,
+          "audio_message_id": 102,
+          "audio_file": "015.mp3",
+          "video_id": "8HGrSGS3uCA",
+          "title": "شرح منهج السالكين (15) باب مفسدات الصلاة ومكروهاتها",
+          "posted_on": "2024-10-28"
+        },
+        {
+          "n": 16,
+          "message_id": 106,
+          "audio_message_id": 107,
+          "audio_file": "016n.mp3",
+          "video_id": "bnHt9z7EdlI",
+          "title": "شرح منهج السالكين (16) باب صلاة التطوع",
+          "posted_on": "2024-11-02"
+        },
+        {
+          "n": 17,
+          "message_id": 109,
+          "audio_message_id": 110,
+          "audio_file": "017.mp3",
+          "video_id": "6dC2j9pMp6c",
+          "title": "شرح منهج السالكين (17) باب صلاة الجماعة والإمامة",
+          "posted_on": "2024-11-03"
+        },
+        {
+          "n": 18,
+          "message_id": 112,
+          "audio_message_id": 113,
+          "audio_file": "018.mp3",
+          "video_id": "-QBV6iO5-Uc",
+          "title": "شرح منهج السالكين (18) باب صلاة أهل الأعذار",
+          "posted_on": "2024-11-04"
+        },
+        {
+          "n": 19,
+          "message_id": 116,
+          "audio_message_id": 117,
+          "audio_file": "019.mp3",
+          "video_id": "8ZazXEROaZc",
+          "title": "شرح منهج السالكين (19) باب صلاة الجمعة",
+          "posted_on": "2024-11-09"
+        },
+        {
+          "n": 20,
+          "message_id": 119,
+          "audio_message_id": 120,
+          "audio_file": "020.mp3",
+          "video_id": "HnfvPQeaLvU",
+          "title": "شرح منهج السالكين (20) باب صلاة الجمعة",
+          "posted_on": "2024-11-10"
+        },
+        {
+          "n": 21,
+          "message_id": 122,
+          "audio_message_id": 123,
+          "audio_file": "021.mp3",
+          "video_id": "OeuIX7uXSKU",
+          "title": "شرح منهج السالكين (21) كتاب الجنائز",
+          "posted_on": "2024-11-11"
+        },
+        {
+          "n": 22,
+          "message_id": 127,
+          "audio_message_id": 128,
+          "audio_file": "022.mp3",
+          "video_id": "-jfOrIgqk0Y",
+          "title": "شرح منهج السالكين (22) كتاب الزكاة",
+          "posted_on": "2024-11-16"
+        },
+        {
+          "n": 23,
+          "message_id": 130,
+          "audio_message_id": 131,
+          "audio_file": "023.mp3",
+          "video_id": "60lj7ca6qb4",
+          "title": "شرح منهج السالكين (23) كتاب الزكاة",
+          "posted_on": "2024-11-17"
+        },
+        {
+          "n": 24,
+          "message_id": 133,
+          "audio_message_id": 134,
+          "audio_file": "024.mp3",
+          "video_id": "u_pvvlM40p4",
+          "title": "شرح منهج السالكين (24) كتاب الصيام",
+          "posted_on": "2024-11-18"
+        },
+        {
+          "n": 25,
+          "message_id": 137,
+          "audio_message_id": 138,
+          "audio_file": "025.mp3",
+          "video_id": "9Gfq6DoACFg",
+          "title": "شرح منهج السالكين (25) من قوله: ومن أفطر فعليه القضاء فقط، إذا كان فطره بأكل..",
+          "posted_on": "2024-11-23"
+        },
+        {
+          "n": 26,
+          "message_id": 140,
+          "audio_message_id": 141,
+          "audio_file": "026.mp3",
+          "video_id": "5_U_h6-7zYU",
+          "title": "شرح منهج السالكين (26) كتاب الحجّ",
+          "posted_on": "2024-11-24"
+        },
+        {
+          "n": 27,
+          "message_id": 143,
+          "audio_message_id": 144,
+          "audio_file": "027.mp3",
+          "video_id": "BwljrunuUX8",
+          "title": "شرح منهج السالكين (27) من قوله: ثم خرج من الباب إلى الصفا",
+          "posted_on": "2024-11-25"
+        },
+        {
+          "n": 28,
+          "message_id": 147,
+          "audio_message_id": 148,
+          "audio_file": "028.mp3",
+          "video_id": "N68yhV1Z2QI",
+          "title": "شرح منهج السالكين (28) من قوله: ثم أذن بلال، ثم أقام فصلى الظهر…",
+          "posted_on": "2024-11-30"
+        },
+        {
+          "n": 29,
+          "message_id": 150,
+          "audio_message_id": 151,
+          "audio_file": "029.mp3",
+          "video_id": "bcmKknMBYAo",
+          "title": "شرح منهج السالكين (29) ن قوله: والواجبات التي هي...",
+          "posted_on": "2024-12-01"
+        },
+        {
+          "n": 30,
+          "message_id": 153,
+          "audio_message_id": 154,
+          "audio_file": "030.mp3",
+          "video_id": "Pjd2G0Wn_3w",
+          "title": "شرح منهج السالكين (30) من قوله: وأعظم محظورات الإحرام: الجماع...",
+          "posted_on": "2024-12-02"
+        },
+        {
+          "n": 31,
+          "message_id": 158,
+          "audio_message_id": 159,
+          "audio_file": "031a.mp3",
+          "video_id": "yCsEDKP3Szw",
+          "title": "شرح منهج السالكين (31) من قوله: وشروط السعي…",
+          "posted_on": "2024-12-07"
+        },
+        {
+          "n": 32,
+          "message_id": 161,
+          "audio_message_id": 162,
+          "audio_file": "032.mp3",
+          "video_id": "gYfg5eyFN5M",
+          "title": "شرح منهج السالكين (32) كتاب البيوع",
+          "posted_on": "2024-12-08"
+        },
+        {
+          "n": 33,
+          "message_id": 164,
+          "audio_message_id": 165,
+          "audio_file": "033.mp3",
+          "video_id": "4gc1_xVHNQM",
+          "title": "شرح منهج السالكين (33) من قوله: ومن شروط البيع أيضا: أن لا يكون فيه ربًا",
+          "posted_on": "2024-12-09"
+        },
+        {
+          "n": 34,
+          "message_id": 168,
+          "audio_message_id": 169,
+          "audio_file": "034.mp3",
+          "video_id": "CybUy4Z30LE",
+          "title": "شرح منهج السالكين (34) من قوله: ومثل الربا الصريح: التحيّل عليه بالعينة…",
+          "posted_on": "2024-12-14"
+        },
+        {
+          "n": 35,
+          "message_id": 171,
+          "audio_message_id": 172,
+          "audio_file": "035.mp3",
+          "video_id": "0vQiC7AY5vI",
+          "title": "شرح منهج السالكين (35) من قوله: ومنها خيار التدليس...",
+          "posted_on": "2024-12-15"
+        },
+        {
+          "n": 36,
+          "message_id": 174,
+          "audio_message_id": 175,
+          "audio_file": "036.mp3",
+          "video_id": "bV923M_yw9w",
+          "title": "شرح منهج السالكين (36) من قوله: والضمان: أن يضمن الحق…",
+          "posted_on": "2024-12-16"
+        },
+        {
+          "n": 37,
+          "message_id": 178,
+          "audio_message_id": 179,
+          "audio_file": "037.mp3",
+          "video_id": "s3rAlr1qxAU",
+          "title": "شرح منهج السالكين (37) باب الوكالة والشركة والمساقاة والمزارعة…",
+          "posted_on": "2024-12-21"
+        },
+        {
+          "n": 38,
+          "message_id": 181,
+          "audio_message_id": 182,
+          "audio_file": "038.mp3",
+          "video_id": "Uq9p4yMLis4",
+          "title": "شرح منهج السالكين (38) باب إحياء الموات...",
+          "posted_on": "2024-12-22"
+        },
+        {
+          "n": 39,
+          "message_id": 184,
+          "audio_message_id": 185,
+          "audio_file": "039.mp3",
+          "video_id": "qJvv0IvDRdo",
+          "title": "شرح منهج السالكين (39) باب المسابقة والمغالبة…",
+          "posted_on": "2024-12-23"
+        },
+        {
+          "n": 40,
+          "message_id": 188,
+          "audio_message_id": 189,
+          "audio_file": "040n.mp3",
+          "video_id": "xVZ6eb1wTUU",
+          "title": "شرح منهج السالكين (40) باب الشفعة",
+          "posted_on": "2024-12-28"
+        },
+        {
+          "n": 41,
+          "message_id": 191,
+          "audio_message_id": 192,
+          "audio_file": "041.mp3",
+          "video_id": "20Vt9AWzAYk",
+          "title": "شرح منهج السالكين (41) من قوله: وكان النبي ﷺ يقبل الهدية…",
+          "posted_on": "2024-12-29"
+        },
+        {
+          "n": 42,
+          "message_id": 194,
+          "audio_message_id": 195,
+          "audio_file": "042.mp3",
+          "video_id": "dY0FnOF1W10",
+          "title": "شرح منهج السالكين (42) من قوله: وإذا كانت بنت وبنت ابن، فللبنت النصف…",
+          "posted_on": "2024-12-30"
+        },
+        {
+          "n": 43,
+          "message_id": 198,
+          "audio_message_id": 199,
+          "audio_file": "043n.mp3",
+          "video_id": "sjnjdfup70w",
+          "title": "شرح منهج السالكين (43) من قوله: وإذا اجتمعت فروض تزيد على المسألة...",
+          "posted_on": "2025-01-04"
+        },
+        {
+          "n": 44,
+          "message_id": 201,
+          "audio_message_id": 202,
+          "audio_file": "044.mp3",
+          "video_id": "lTfRP1z3VNA",
+          "title": "شرح منهج السالكين (44) باب العتق",
+          "posted_on": "2025-01-05"
+        },
+        {
+          "n": 45,
+          "message_id": 204,
+          "audio_message_id": 205,
+          "audio_file": "045.mp3",
+          "video_id": "gEa-wnwjnDI",
+          "title": "شرح منهج السالكين (45) كتاب النكاح",
+          "posted_on": "2025-01-06"
+        },
+        {
+          "n": 46,
+          "message_id": 209,
+          "audio_message_id": 210,
+          "audio_file": "046.mp3",
+          "video_id": "hnczd9aDyRw",
+          "title": "شرح منهج السالكين (46) باب شروط النكاح",
+          "posted_on": "2025-01-11"
+        },
+        {
+          "n": 47,
+          "message_id": 212,
+          "audio_message_id": 213,
+          "audio_file": "047.mp3",
+          "video_id": "aA5EcgWkkes",
+          "title": "شرح منهج السالكين (47) باب الشروط في النكاح",
+          "posted_on": "2025-01-12"
+        },
+        {
+          "n": 48,
+          "message_id": 215,
+          "audio_message_id": 216,
+          "audio_file": "048.mp3",
+          "video_id": "d8VL2C2F0nY",
+          "title": "شرح منهج السالكين (48) كباب عِشرة النساء",
+          "posted_on": "2025-01-13"
+        },
+        {
+          "n": 49,
+          "message_id": 219,
+          "audio_message_id": 220,
+          "audio_file": "049.mp3",
+          "video_id": "NAuDdBlenT8",
+          "title": "شرح منهج السالكين (49) كتاب الطلاق",
+          "posted_on": "2025-01-18"
+        },
+        {
+          "n": 50,
+          "message_id": 222,
+          "audio_message_id": 223,
+          "audio_file": "050n.mp3",
+          "video_id": "w7q5FjJdToI",
+          "title": "شرح منهج السالكين (50) من قوله: والظهار أن يقول لزوجته: أنت علي كظهر أمي...",
+          "posted_on": "2025-01-19"
+        },
+        {
+          "n": 51,
+          "message_id": 225,
+          "audio_message_id": 226,
+          "audio_file": "051.mp3",
+          "video_id": "82ZWL6uLJnE",
+          "title": "شرح منهج السالكين (51) من قوله: وإن كان قد دخل بها أو خلا بها...",
+          "posted_on": "2025-01-20"
+        },
+        {
+          "n": 52,
+          "message_id": 229,
+          "audio_message_id": 230,
+          "audio_file": "052.mp3",
+          "video_id": "94KGcr3_Q9c",
+          "title": "شرح منهج السالكين (52) كتاب الأطعمة",
+          "posted_on": "2025-01-25"
+        },
+        {
+          "n": 53,
+          "message_id": 232,
+          "audio_message_id": 233,
+          "audio_file": "053.mp3",
+          "video_id": "7bxEOw6SIeo",
+          "title": "شرح منهج السالكين (53) باب الأيمان والنذور",
+          "posted_on": "2025-01-26"
+        },
+        {
+          "n": 54,
+          "message_id": 235,
+          "audio_message_id": 236,
+          "audio_file": "054m.mp3",
+          "video_id": "xdt2RYxg91I",
+          "title": "شرح منهج السالكين (54) كتاب الجنايات",
+          "posted_on": "2025-01-27"
+        },
+        {
+          "n": 55,
+          "message_id": 239,
+          "audio_message_id": 240,
+          "audio_file": "055.mp3",
+          "video_id": "Mdb5PC9vib8",
+          "title": "شرح منهج السالكين (55) كتاب الحدود",
+          "posted_on": "2025-02-01"
+        },
+        {
+          "n": 56,
+          "message_id": 245,
+          "audio_message_id": 246,
+          "audio_file": "056.mp3",
+          "video_id": "Wi5_M5bMSh4",
+          "title": "شرح منهج السالكين (56) باب حكم المرتد",
+          "posted_on": "2025-02-03"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 63,
+          "file": "شرح منهج السالكين 1-3.pdf",
+          "title": "تفريغ شرح منهج السالكين 1-3",
+          "from": 1,
+          "to": 3
+        },
+        {
+          "message_id": 73,
+          "file": "شرح منهج السالكين 4-6.pdf",
+          "title": "تفريغ شرح منهج السالكين وتوضيح الفقه في الدين 4-6",
+          "from": 4,
+          "to": 6
+        },
+        {
+          "message_id": 84,
+          "file": "شرح منهج السالكين 7-9.pdf",
+          "title": "تفريغ شرح منهج السالكين 7-9",
+          "from": 7,
+          "to": 9
+        },
+        {
+          "message_id": 94,
+          "file": "شرح منهج السالكين 10-12.pdf",
+          "title": "تفريغ شرح منهج السالكين 10-12",
+          "from": 10,
+          "to": 12
+        },
+        {
+          "message_id": 104,
+          "file": "شرح منهج السالكين 13-15.pdf",
+          "title": "تفريغ شرح منهج السالكين 13-15",
+          "from": 13,
+          "to": 15
+        },
+        {
+          "message_id": 115,
+          "file": "شرح منهج السالكين 16-18.pdf",
+          "title": "تفريغ شرح منهج السالكين 16-18",
+          "from": 16,
+          "to": 18
+        },
+        {
+          "message_id": 125,
+          "file": "شرح منهج السالكين 19-21.pdf",
+          "title": "تفريغ شرح منهج السالكين 19-21",
+          "from": 19,
+          "to": 21
+        },
+        {
+          "message_id": 136,
+          "file": "شرح منهج السالكين 22-24.pdf",
+          "title": "تفريغ شرح منهج السالكين 22-24",
+          "from": 22,
+          "to": 24
+        },
+        {
+          "message_id": 146,
+          "file": "شرح منهج السالكين 25-27.pdf",
+          "title": "تفريغ شرح منهج السالكين 25-27",
+          "from": 25,
+          "to": 27
+        },
+        {
+          "message_id": 156,
+          "file": "شرح منهج السالكين 28-30.pdf",
+          "title": "تفريغ شرح منهج السالكين 28-30",
+          "from": 28,
+          "to": 30
+        },
+        {
+          "message_id": 167,
+          "file": "شرح منهج السالكين 31-33.pdf",
+          "title": "تفريغ شرح منهج السالكين 31-33",
+          "from": 31,
+          "to": 33
+        },
+        {
+          "message_id": 177,
+          "file": "شرح منهج السالكين 34-36.pdf",
+          "title": "تفريغ شرح منهج السالكين 34-36",
+          "from": 34,
+          "to": 36
+        },
+        {
+          "message_id": 187,
+          "file": "شرح منهج السالكين 37-39.pdf",
+          "title": "تفريغ شرح منهج السالكين 37-39",
+          "from": 37,
+          "to": 39
+        },
+        {
+          "message_id": 197,
+          "file": "شرح منهج السالكين 40-42.pdf",
+          "title": "تفريغ شرح منهج السالكين 40-42",
+          "from": 40,
+          "to": 42
+        },
+        {
+          "message_id": 207,
+          "file": "شرح منهج السالكين 43-45.pdf",
+          "title": "تفريغ شرح منهج السالكين 43-45",
+          "from": 43,
+          "to": 45
+        },
+        {
+          "message_id": 218,
+          "file": "شرح منهج السالكين 46-48.pdf",
+          "title": "تفريغ شرح منهج السالكين 46-48",
+          "from": 46,
+          "to": 48
+        },
+        {
+          "message_id": 228,
+          "file": "شرح منهج السالكين 49-51.pdf",
+          "title": "تفريغ شرح منهج السالكين 49-51",
+          "from": 49,
+          "to": 51
+        },
+        {
+          "message_id": 238,
+          "file": "شرح منهج السالكين 52-54.pdf",
+          "title": "تفريغ شرح منهج السالكين 52-54",
+          "from": 52,
+          "to": 54
+        },
+        {
+          "message_id": 248,
+          "file": "شرح منهج السالكين 55-56.pdf",
+          "title": "تفريغ شرح منهج السالكين 55-56",
+          "from": 55,
+          "to": 56
+        }
+      ]
+    },
+    {
+      "key": "qawaid",
+      "title": "أربع قواعد تدور الأحكام عليها",
+      "series_title": "شرح أربع قواعد تدور الأحكام عليها — برنامج الفقه",
+      "matn_author_id": 255,
+      "matn": {
+        "message_id": 250,
+        "file": "أربع_قواعد_من_قواعد_الدين_التي_تدور_الأحكام_عليها.pdf",
+        "title": "متن أربع قواعد من قواعد الدين التي تدور الأحكام عليها"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 251,
+          "audio_message_id": 252,
+          "audio_file": "01.mp3",
+          "video_id": "BAO2MaztbUo",
+          "title": "شرح أربع قواعد من قواعد الدين التي تدور الأحكام عليها",
+          "posted_on": "2025-02-08"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 262,
+          "file": "شرح_أربع_قواعد_تدور_الأحكام_عليها.pdf",
+          "title": "تفريغ شرح أربع قواعد تدور الأحكام عليها",
+          "from": 1,
+          "to": 1
+        }
+      ]
+    },
+    {
+      "key": "usul",
+      "title": "رسالة لطيفة جامعة في أصول الفقه المهمة",
+      "series_title": "شرح رسالة لطيفة جامعة في أصول الفقه المهمة — برنامج الفقه",
+      "matn_author_id": 117,
+      "matn": {
+        "message_id": 254,
+        "file": "رسالة_لطيفة_جامعة_في_أصول_الفقه_المهمة.pdf",
+        "title": "متن رسالة لطيفة جامعة في أصول الفقه المهمة"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 255,
+          "audio_message_id": 256,
+          "audio_file": "01.mp3",
+          "video_id": "CoJwCbbYPxs",
+          "title": "شرح رسالة لطيفة جامعة في أصول الفقه (1) من قوله: بسم الله الرحمن الرحيم",
+          "posted_on": "2025-02-09"
+        },
+        {
+          "n": 2,
+          "message_id": 258,
+          "audio_message_id": 259,
+          "audio_file": "02.mp3",
+          "video_id": "wz3eZ37gJiI",
+          "title": "شرح رسالة لطيفة جامعة في أصول الفقه (2) فصل الادلة التي يستند منها الفقه",
+          "posted_on": "2025-02-10"
+        },
+        {
+          "n": 3,
+          "message_id": 265,
+          "audio_message_id": 266,
+          "audio_file": "03.mp3",
+          "video_id": "QdMA_nglnoI",
+          "title": "شرح رسالة لطيفة جامعة في أصول الفقه (3) من قوله والأصل في الكلام الحقيقة",
+          "posted_on": "2025-02-15"
+        },
+        {
+          "n": 4,
+          "message_id": 268,
+          "audio_message_id": 269,
+          "audio_file": "04.mp3",
+          "video_id": "hhH4MjrfudQ",
+          "title": "شرح رسالة لطيفة جامعة في أصول الفقه (4) فصل وأما الإجماع فهو اتفاق العلماء...",
+          "posted_on": "2025-02-16"
+        },
+        {
+          "n": 5,
+          "message_id": 271,
+          "audio_message_id": 272,
+          "audio_file": "05.mp3",
+          "video_id": "7dOKzPXY-lM",
+          "title": "شرح رسالة لطيفة جامعة في أصول الفقه (5) من قوله ومن ذلك قولهم لا تتم الأحكام...",
+          "posted_on": "2025-02-17"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 263,
+          "file": "شرح_رسالة_لطيفة_جامعة_في_أصول_الفقه_المهمة_1_2.pdf",
+          "title": "تفريغ شرح رسالة لطيفة جامعة في أصول الفقه المهمة - 1-2",
+          "from": 1,
+          "to": 2
+        },
+        {
+          "message_id": 274,
+          "file": "شرح_رسالة_لطيفة_جامعة_في_أصول_الفقه_المهمة_3_5.pdf",
+          "title": "تفريغ شرح رسالة لطيفة جامعة في أصول الفقه المهمة - 3-5",
+          "from": 3,
+          "to": 5
+        }
+      ]
+    },
+    {
+      "key": "asbab",
+      "title": "الأسباب والأعمال التي يضاعف بها الثواب",
+      "series_title": "شرح الأسباب والأعمال التي يضاعف بها الثواب — برنامج الفقه",
+      "matn_author_id": 117,
+      "matn": {
+        "message_id": 275,
+        "file": "الأسباب_والأعمال_التي_يضاعف_بها_الثواب.pdf",
+        "title": "متن الأسباب والأعمال التي يضاعف بها الثواب"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 276,
+          "audio_message_id": 277,
+          "audio_file": "01.mp3",
+          "video_id": "GVzacYG9q9o",
+          "title": "شرح الأسباب والأعمال التي يضاعف بها الثواب (1)",
+          "posted_on": "2025-02-22"
+        },
+        {
+          "n": 2,
+          "message_id": 279,
+          "audio_message_id": 280,
+          "audio_file": "02.mp3",
+          "video_id": "ohryFAKXFPM",
+          "title": "شرح الأسباب والأعمال التي يضاعف بها الثواب (2)",
+          "posted_on": "2025-02-23"
+        },
+        {
+          "n": 3,
+          "message_id": 282,
+          "audio_message_id": 283,
+          "audio_file": "03.mp3",
+          "video_id": "9hWvO4V056M",
+          "title": "شرح الأسباب والأعمال التي يضاعف بها الثواب (3)",
+          "posted_on": "2025-02-24"
+        },
+        {
+          "n": 4,
+          "message_id": 289,
+          "audio_message_id": 290,
+          "audio_file": "04.mp3",
+          "video_id": "e--7tKA2u4Q",
+          "title": "شرح الأسباب والأعمال التي يضاعف بها الثواب (4)",
+          "posted_on": "2025-03-01"
+        },
+        {
+          "n": 5,
+          "message_id": 292,
+          "audio_message_id": 293,
+          "audio_file": "05.mp3",
+          "video_id": "BjyHZ_1T2ZA",
+          "title": "شرح الأسباب والأعمال التي يضاعف بها الثواب (5)",
+          "posted_on": "2025-03-02"
+        },
+        {
+          "n": 6,
+          "message_id": 295,
+          "audio_message_id": 296,
+          "audio_file": "06.mp3",
+          "video_id": "0_J38l5vygY",
+          "title": "شرح الأسباب والأعمال التي يضاعف بها الثواب (6)",
+          "posted_on": "2025-03-03"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 288,
+          "file": "شرح_الأسباب_والأعمال_التي_يضاعف_بها_الثواب_1_3.pdf",
+          "title": "تفريغ شرح الأسباب والأعمال التي يضاعف بها الثواب 1-3",
+          "from": 1,
+          "to": 3
+        },
+        {
+          "message_id": 298,
+          "file": "شرح_الأسباب_والأعمال_التي_يضاعف_بها_الثواب_4_6.pdf",
+          "title": "تفريغ شرح الأسباب والأعمال التي يضاعف بها الثواب 4-6",
+          "from": 4,
+          "to": 6
+        }
+      ]
+    }
+  ],
+  "schedule": [
+    {
+      "kind": "lesson",
+      "text_key": "durus",
+      "n": 1,
+      "date": "2024-08-31"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "durus",
+      "n": 2,
+      "date": "2024-09-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "durus",
+      "n": 3,
+      "date": "2024-09-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "durus",
+      "n": 4,
+      "date": "2024-09-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "durus",
+      "n": 5,
+      "date": "2024-09-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "durus",
+      "n": 6,
+      "date": "2024-09-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "durus",
+      "n": 7,
+      "date": "2024-09-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "durus",
+      "n": 8,
+      "date": "2024-09-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "durus",
+      "n": 9,
+      "date": "2024-09-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "durus",
+      "n": 10,
+      "date": "2024-09-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "durus",
+      "n": 11,
+      "date": "2024-09-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "durus",
+      "n": 12,
+      "date": "2024-09-23"
+    },
+    {
+      "kind": "exam",
+      "index": 1,
+      "title": "اختبار الدروس المهمة لعامة الأمة",
+      "text_keys": [
+        "durus"
+      ],
+      "range": null,
+      "after": {
+        "text_key": "durus",
+        "n": 12
+      },
+      "pdf_opens_on": "2024-09-24",
+      "pdf_closes_on": "2024-09-27",
+      "opens_at": "2024-09-24T15:14:02+03:00",
+      "closes_at": "2024-09-30T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 51
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 1,
+      "date": "2024-09-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 2,
+      "date": "2024-09-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 3,
+      "date": "2024-09-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 4,
+      "date": "2024-10-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 5,
+      "date": "2024-10-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 6,
+      "date": "2024-10-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 7,
+      "date": "2024-10-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 8,
+      "date": "2024-10-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 9,
+      "date": "2024-10-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 10,
+      "date": "2024-10-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 11,
+      "date": "2024-10-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 12,
+      "date": "2024-10-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 13,
+      "date": "2024-10-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 14,
+      "date": "2024-10-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 15,
+      "date": "2024-10-28"
+    },
+    {
+      "kind": "exam",
+      "index": 2,
+      "title": "اختبار منهج السالكين وتوضيح الفقه في الدين: من الدرس 1 إلى 15",
+      "text_keys": [
+        "manhaj"
+      ],
+      "range": [
+        1,
+        15
+      ],
+      "after": {
+        "text_key": "manhaj",
+        "n": 15
+      },
+      "pdf_opens_on": "2024-10-29",
+      "pdf_closes_on": "2024-11-01",
+      "opens_at": "2024-10-29T14:34:28+03:00",
+      "closes_at": "2024-11-04T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 105
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 16,
+      "date": "2024-11-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 17,
+      "date": "2024-11-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 18,
+      "date": "2024-11-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 19,
+      "date": "2024-11-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 20,
+      "date": "2024-11-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 21,
+      "date": "2024-11-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 22,
+      "date": "2024-11-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 23,
+      "date": "2024-11-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 24,
+      "date": "2024-11-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 25,
+      "date": "2024-11-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 26,
+      "date": "2024-11-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 27,
+      "date": "2024-11-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 28,
+      "date": "2024-11-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 29,
+      "date": "2024-12-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 30,
+      "date": "2024-12-02"
+    },
+    {
+      "kind": "exam",
+      "index": 3,
+      "title": "اختبار منهج السالكين وتوضيح الفقه في الدين: من الدرس 16 إلى 30",
+      "text_keys": [
+        "manhaj"
+      ],
+      "range": [
+        16,
+        30
+      ],
+      "after": {
+        "text_key": "manhaj",
+        "n": 30
+      },
+      "pdf_opens_on": "2024-12-03",
+      "pdf_closes_on": "2024-12-06",
+      "opens_at": "2024-12-03T14:24:01+03:00",
+      "closes_at": "2024-12-09T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 157
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 31,
+      "date": "2024-12-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 32,
+      "date": "2024-12-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 33,
+      "date": "2024-12-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 34,
+      "date": "2024-12-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 35,
+      "date": "2024-12-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 36,
+      "date": "2024-12-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 37,
+      "date": "2024-12-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 38,
+      "date": "2024-12-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 39,
+      "date": "2024-12-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 40,
+      "date": "2024-12-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 41,
+      "date": "2024-12-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 42,
+      "date": "2024-12-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 43,
+      "date": "2025-01-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 44,
+      "date": "2025-01-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 45,
+      "date": "2025-01-06"
+    },
+    {
+      "kind": "exam",
+      "index": 4,
+      "title": "اختبار منهج السالكين وتوضيح الفقه في الدين: من الدرس 31 إلى 45",
+      "text_keys": [
+        "manhaj"
+      ],
+      "range": [
+        31,
+        45
+      ],
+      "after": {
+        "text_key": "manhaj",
+        "n": 45
+      },
+      "pdf_opens_on": "2025-01-07",
+      "pdf_closes_on": "2025-01-10",
+      "opens_at": "2025-01-07T16:25:30+03:00",
+      "closes_at": "2025-01-13T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 208
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 46,
+      "date": "2025-01-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 47,
+      "date": "2025-01-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 48,
+      "date": "2025-01-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 49,
+      "date": "2025-01-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 50,
+      "date": "2025-01-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 51,
+      "date": "2025-01-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 52,
+      "date": "2025-01-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 53,
+      "date": "2025-01-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 54,
+      "date": "2025-01-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 55,
+      "date": "2025-02-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 56,
+      "date": "2025-02-02"
+    },
+    {
+      "kind": "exam",
+      "index": 5,
+      "title": "اختبار منهج السالكين وتوضيح الفقه في الدين: من الدرس 46 إلى 56",
+      "text_keys": [
+        "manhaj"
+      ],
+      "range": [
+        46,
+        56
+      ],
+      "after": {
+        "text_key": "manhaj",
+        "n": 56
+      },
+      "pdf_opens_on": "2025-02-04",
+      "pdf_closes_on": "2025-02-07",
+      "opens_at": "2025-02-04T15:30:37+03:00",
+      "closes_at": "2025-02-10T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 249
+    },
+    {
+      "kind": "lesson",
+      "text_key": "qawaid",
+      "n": 1,
+      "date": "2025-02-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 1,
+      "date": "2025-02-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 2,
+      "date": "2025-02-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 3,
+      "date": "2025-02-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 4,
+      "date": "2025-02-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 5,
+      "date": "2025-02-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "asbab",
+      "n": 1,
+      "date": "2025-02-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "asbab",
+      "n": 2,
+      "date": "2025-02-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "asbab",
+      "n": 3,
+      "date": "2025-02-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "asbab",
+      "n": 4,
+      "date": "2025-03-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "asbab",
+      "n": 5,
+      "date": "2025-03-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "asbab",
+      "n": 6,
+      "date": "2025-03-03"
+    },
+    {
+      "kind": "exam",
+      "index": 6,
+      "title": "اختبار أربع قواعد تدور الأحكام عليها، رسالة لطيفة جامعة في أصول الفقه المهمة، الأسباب والأعمال التي يضاعف بها الثواب",
+      "text_keys": [
+        "qawaid",
+        "usul",
+        "asbab"
+      ],
+      "range": null,
+      "after": {
+        "text_key": "asbab",
+        "n": 6
+      },
+      "pdf_opens_on": "2025-03-04",
+      "pdf_closes_on": "2025-03-07",
+      "opens_at": "2025-03-04T14:42:55+03:00",
+      "closes_at": "2025-03-10T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 299
+    }
+  ],
+  "warnings": []
+}
