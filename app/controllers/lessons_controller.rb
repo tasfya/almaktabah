@@ -7,6 +7,8 @@ class LessonsController < ApplicationController
     listed = @series.listed_lessons(@domain.id)
     page = listed.listed_before(@lesson).count / Series::LESSONS_PER_PAGE + 1
     @lessons_pagy, @series_lessons = pagy(listed, page: page, limit: Series::LESSONS_PER_PAGE, limit_extra: false)
+    @previous_lesson = @lesson.previous_in_series(@domain.id)
+    @next_lesson = @lesson.next_in_series(@domain.id)
 
     description = @lesson.description.to_s.truncate(MetaTags.config.description_limit)
     set_meta_tags(

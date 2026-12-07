@@ -5,8 +5,9 @@
   resource_link = resource_path_for(resource)
 
   linkable = local_assigns[:linkable].present? ? local_assigns[:linkable] : false
+  current = local_assigns.fetch(:current, false)
 %>
-<div class="p-4 hover:bg-gray-50 transition">
+<div class="p-4 transition <%= current ? "bg-primary/10 border-s-4 border-primary" : "hover:bg-gray-50" %>" <%= tag.attributes(data: { current_lesson: (true if current) }) %>>
   <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
     <div class="flex items-center gap-4 flex-1 min-w-0">
       <% if local_assigns[:with_icon].present? %>
@@ -30,7 +31,7 @@
       
         <div class="flex items-center gap-2 flex-wrap">
           <% if linkable %>
-            <%= link_to resource_link do %>
+            <%= link_to resource_link, aria: { current: ("page" if current) } do %>
               <h3 class="font-medium text-lg hover:link"><%= resource.title %></h3>
             <% end %>
           <% else %>

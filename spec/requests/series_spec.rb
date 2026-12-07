@@ -210,13 +210,13 @@ RSpec.describe "Series", type: :request do
     end
 
     describe "on a lesson page" do
-      it "lists the other lessons of the page the lesson falls on and links the series pages" do
+      it "lists the lessons of the page the lesson falls on, itself included, and links the series pages" do
         lesson = lessons[4]
 
         get series_lesson_path(scholar, published_series, lesson)
 
-        expect(listed_lesson_paths).to eq([ lessons[3], lessons[5] ].map { |l| series_lesson_path(scholar, published_series, l) })
-        expect(html.css("div.p-4 span.w-8").map { |span| span.text.strip }).to eq(%w[4 6])
+        expect(listed_lesson_paths).to eq(lessons[3..5].map { |l| series_lesson_path(scholar, published_series, l) })
+        expect(html.css("div.p-4 span.w-8").map { |span| span.text.strip }).to eq(%w[4 5 6])
         expect(pagination_hrefs).to include(series_path(scholar, published_series), series_path(scholar, published_series, page: 3))
         expect(pagination_hrefs).to all(satisfy { |href| !href.start_with?(series_lesson_path(scholar, published_series, lesson)) })
       end
@@ -224,7 +224,7 @@ RSpec.describe "Series", type: :request do
       it "finds the page of a lesson without a position" do
         get series_lesson_path(scholar, published_series, lessons.last)
 
-        expect(listed_lesson_paths).to eq([ series_lesson_path(scholar, published_series, lessons[6]) ])
+        expect(listed_lesson_paths).to eq([ lessons[6], lessons.last ].map { |l| series_lesson_path(scholar, published_series, l) })
       end
     end
   end

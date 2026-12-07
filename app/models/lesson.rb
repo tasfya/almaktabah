@@ -52,9 +52,22 @@ class Lesson < ApplicationRecord
     where("COALESCE(lessons.position, 999999) < :position OR (COALESCE(lessons.position, 999999) = :position AND lessons.id < :id)",
           position: lesson.position || 999999, id: lesson.id)
   }
+  scope :listed_after, ->(lesson) {
+    where("COALESCE(lessons.position, 999999) > :position OR (COALESCE(lessons.position, 999999) = :position AND lessons.id > :id)",
+          position: lesson.position || 999999, id: lesson.id)
+  }
   scope :with_playlist_card_data, -> { includes(series: :scholar).with_attached_audio.with_attached_final_audio.with_attached_video }
 
   default_scope { ordered_by_lesson_number }
+
+  def previous_in_series(domain_id)
+    series.listed_lessons(domain_id).listed_before(self)
+          .reorder(Arel.sql("COALESCE(lessons.position, 999999) DESC"), id: :desc).first
+  end
+
+  def next_in_series(domain_id)
+    series.listed_lessons(domain_id).listed_after(self).first
+  end
 
   # Ransack configuration
   def self.ransackable_attributes(auth_object = nil)
