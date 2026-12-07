@@ -32,7 +32,7 @@ RSpec.describe "Reminder opt-out", type: :request do
     expect(enrollment.reload.reminders_enabled).to be(false)
   end
 
-  it "works from an old browser that the rest of the site turns away" do
+  it "works from an old browser" do
     old_chrome = "Mozilla/5.0 (Linux; Android 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/100.0.4896.127 Mobile Safari/537.36"
 
     get reminder_opt_out_path(token: token), headers: { "User-Agent" => old_chrome }
