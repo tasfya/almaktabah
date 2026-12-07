@@ -1,0 +1,3166 @@
+{
+  "source": "t.me/adeiat_adhkar",
+  "scholar_id": 4,
+  "matn_author_name": null,
+  "program": {
+    "title": "برنامج الأدعية والأذكار",
+    "description": "برنامج علمي في الأدعية والأذكار، يدرس فيه الطالب: مجلسا في فوائد الذكر، وتحفة الأخيار ببيان جملة نافعة مما ورد في الكتاب والسنة من الأدعية والأذكار، والوابل الصيب ورافع الكلم الطيب، والكلم الطيب، والذكر والدعاء في ضوء الكتاب والسنة، من خلال شروح الشيخ عبد الرزاق بن عبد المحسن البدر.",
+    "cohort_key": "1448",
+    "cohort_name": "١٤٤٨",
+    "time_zone": "Asia/Riyadh"
+  },
+  "export_last_message_id": 2331,
+  "texts": [
+    {
+      "key": "majlis",
+      "title": "مجلس في فوائد الذكر",
+      "series_title": "مجلس في فوائد الذكر — برنامج الأدعية والأذكار",
+      "matn": null,
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 1214,
+          "audio_message_id": 1215,
+          "audio_file": "01.mp3",
+          "video_id": "TU1kUR2tETg",
+          "title": "مجلس في فوائد الذكر",
+          "posted_on": "2023-07-22"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 1224,
+          "file": "تفريغ مجلس في فوائد الذكر.pdf",
+          "title": "تفريغ مجلس في فوائد الذكر",
+          "from": 1,
+          "to": 1
+        }
+      ]
+    },
+    {
+      "key": "tuhfa",
+      "title": "تحفة الأخيار ببيان جملة نافعة مما ورد في الكتاب والسنة من الأدعية والأذكار",
+      "series_title": "شرح تحفة الأخيار — برنامج الأدعية والأذكار",
+      "matn_author_id": 61,
+      "matn": {
+        "message_id": 1217,
+        "file": "تحفة الأخيار.pdf",
+        "title": "متن تحفة الأخيار"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 1218,
+          "audio_message_id": 1219,
+          "audio_file": "001.mp3",
+          "video_id": "tchqKarSGgU",
+          "title": "شرح تحفة الأخيار ( 1 )",
+          "posted_on": "2023-07-23"
+        },
+        {
+          "n": 2,
+          "message_id": 1221,
+          "audio_message_id": 1222,
+          "audio_file": "002.mp3",
+          "video_id": "K223GL0jmww",
+          "title": "شرح تحفة الأخيار ( 2 )",
+          "posted_on": "2023-07-24"
+        },
+        {
+          "n": 3,
+          "message_id": 1226,
+          "audio_message_id": 1227,
+          "audio_file": "003.mp3",
+          "video_id": "H7aE8f-NJkw",
+          "title": "شرح تحفة الأخيار ( 3 )",
+          "posted_on": "2023-07-29"
+        },
+        {
+          "n": 4,
+          "message_id": 1229,
+          "audio_message_id": 1230,
+          "audio_file": "004.mp3",
+          "video_id": "CHKEXXVMQts",
+          "title": "شرح تحفة الأخيار ( 4 )",
+          "posted_on": "2023-07-30"
+        },
+        {
+          "n": 5,
+          "message_id": 1232,
+          "audio_message_id": 1233,
+          "audio_file": "005.mp3",
+          "video_id": "_QtdgRREQb0",
+          "title": "شرح تحفة الأخيار ( 5 )",
+          "posted_on": "2023-07-31"
+        },
+        {
+          "n": 6,
+          "message_id": 1236,
+          "audio_message_id": 1237,
+          "audio_file": "006.mp3",
+          "video_id": "wJdmWwwzSs0",
+          "title": "شرح تحفة الأخيار ٦",
+          "posted_on": "2023-08-05"
+        },
+        {
+          "n": 7,
+          "message_id": 1239,
+          "audio_message_id": 1240,
+          "audio_file": "007.mp3",
+          "video_id": "cbufQ6m7S9U",
+          "title": "شرح تحفة الأخيار ( 7 )",
+          "posted_on": "2023-08-06"
+        },
+        {
+          "n": 8,
+          "message_id": 1242,
+          "audio_message_id": 1243,
+          "audio_file": "008.mp3",
+          "video_id": "Ke_EpxUU8eM",
+          "title": "شرح تحفة الأخيار ( 8 )",
+          "posted_on": "2023-08-07"
+        },
+        {
+          "n": 9,
+          "message_id": 1246,
+          "audio_message_id": 1247,
+          "audio_file": "009.mp3",
+          "video_id": "sCbF0fqDLXA",
+          "title": "شرح تحفة الأخيار ( 9 )",
+          "posted_on": "2023-08-12"
+        },
+        {
+          "n": 10,
+          "message_id": 1249,
+          "audio_message_id": 1250,
+          "audio_file": "010.mp3",
+          "video_id": "YaojrDFxoI4",
+          "title": "شرح تحفة الأخيار ( 10 )",
+          "posted_on": "2023-08-13"
+        },
+        {
+          "n": 11,
+          "message_id": 1252,
+          "audio_message_id": 1253,
+          "audio_file": "011.mp3",
+          "video_id": "pkHF-A69sXI",
+          "title": "شرح تحفة الأخيار ( 11 )",
+          "posted_on": "2023-08-14"
+        },
+        {
+          "n": 12,
+          "message_id": 1257,
+          "audio_message_id": 1258,
+          "audio_file": "012.mp3",
+          "video_id": "ZD7F7gzm6Io",
+          "title": "شرح تحفة الأخيار ( 12 )",
+          "posted_on": "2023-08-19"
+        },
+        {
+          "n": 13,
+          "message_id": 1260,
+          "audio_message_id": 1261,
+          "audio_file": "013.mp3",
+          "video_id": "sqS0d50cpTE",
+          "title": "شرح تحفة الأخيار ( 13 )",
+          "posted_on": "2023-08-20"
+        },
+        {
+          "n": 14,
+          "message_id": 1263,
+          "audio_message_id": 1264,
+          "audio_file": "014.mp3",
+          "video_id": "ilsjGsnTgG0",
+          "title": "شرح تحفة الأخيار ( 14 )",
+          "posted_on": "2023-08-21"
+        },
+        {
+          "n": 15,
+          "message_id": 1267,
+          "audio_message_id": 1268,
+          "audio_file": "015.mp3",
+          "video_id": "XeokSkgzUgE",
+          "title": "شرح تحفة الأخيار ( 15 )",
+          "posted_on": "2023-08-26"
+        },
+        {
+          "n": 16,
+          "message_id": 1270,
+          "audio_message_id": 1271,
+          "audio_file": "016.mp3",
+          "video_id": "8s9fq7AwIfc",
+          "title": "شرح تحفة الأخيار ( 16 )",
+          "posted_on": "2023-08-27"
+        },
+        {
+          "n": 17,
+          "message_id": 1273,
+          "audio_message_id": 1274,
+          "audio_file": "017.mp3",
+          "video_id": "dt6osAyHysI",
+          "title": "شرح تحفة الأخيار ( 17 )",
+          "posted_on": "2023-08-28"
+        },
+        {
+          "n": 18,
+          "message_id": 1277,
+          "audio_message_id": 1278,
+          "audio_file": "018.mp3",
+          "video_id": "T-YhGp-zI64",
+          "title": "شرح تحفة الأخيار ( 18 )",
+          "posted_on": "2023-09-02"
+        },
+        {
+          "n": 19,
+          "message_id": 1280,
+          "audio_message_id": 1281,
+          "audio_file": "019.mp3",
+          "video_id": "-12pMB3DsPU",
+          "title": "شرح تحفة الأخيار ( 19 )",
+          "posted_on": "2023-09-03"
+        },
+        {
+          "n": 20,
+          "message_id": 1283,
+          "audio_message_id": 1284,
+          "audio_file": "020.mp3",
+          "video_id": "mzCpEJcM9cY",
+          "title": "شرح تحفة الأخيار ( 20 )",
+          "posted_on": "2023-09-04"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 1225,
+          "file": "تفريغ شرح تحفة الأخيار 1 - 2.pdf",
+          "title": "تفريغ شرح تحفة الأخيار 1 - 2",
+          "from": 1,
+          "to": 2
+        },
+        {
+          "message_id": 1235,
+          "file": "تفريغ شرح تحفة الأخيار 3 - 5.pdf",
+          "title": "تفريغ شرح تحفة الأخيار 3 - 5",
+          "from": 3,
+          "to": 5
+        },
+        {
+          "message_id": 1245,
+          "file": "تفريغ شرح تحفة الأخيار 6 - 8.pdf",
+          "title": "تفريغ شرح تحفة الأخيار 6 - 8",
+          "from": 6,
+          "to": 8
+        },
+        {
+          "message_id": 1255,
+          "file": "تفريغ شرح تحفة الأخيار 9 - 11.pdf",
+          "title": "تفريغ شرح تحفة الأخيار 9 - 11",
+          "from": 9,
+          "to": 11
+        },
+        {
+          "message_id": 1266,
+          "file": "تفريغ شرح تحفة الأخيار 12 - 14.pdf",
+          "title": "تفريغ شرح تحفة الأخيار 12 - 14",
+          "from": 12,
+          "to": 14
+        },
+        {
+          "message_id": 1276,
+          "file": "تفريغ شرح تحفة الأخيار 15 - 17.pdf",
+          "title": "تفريغ شرح تحفة الأخيار 15 - 17",
+          "from": 15,
+          "to": 17
+        },
+        {
+          "message_id": 1286,
+          "file": "تفريغ شرح تحفة الأخيار 18 - 20.pdf",
+          "title": "تفريغ شرح تحفة الأخيار 18 - 20",
+          "from": 18,
+          "to": 20
+        }
+      ]
+    },
+    {
+      "key": "wabil",
+      "title": "الوابل الصيب ورافع الكلم الطيب",
+      "series_title": "شرح الوابل الصيب — برنامج الأدعية والأذكار",
+      "matn_author_name": "محمد بن أبي بكر ابن قيم الجوزية",
+      "matn": {
+        "message_id": 1289,
+        "file": "الوابل الصيب ورافع الكلم الطيب.pdf",
+        "title": "الوابل الصيب ورافع الكلم الطيب"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 1290,
+          "audio_message_id": 1291,
+          "audio_file": "01.mp3",
+          "video_id": "LSv7uksDuCU",
+          "title": "شرح الوابل الصيب (1)",
+          "posted_on": "2023-09-09"
+        },
+        {
+          "n": 2,
+          "message_id": 1293,
+          "audio_message_id": 1294,
+          "audio_file": "02.mp3",
+          "video_id": "OVt4LxnGmwU",
+          "title": "شرح الوابل الصيب (2)",
+          "posted_on": "2023-09-10"
+        },
+        {
+          "n": 3,
+          "message_id": 1296,
+          "audio_message_id": 1297,
+          "audio_file": "03.mp3",
+          "video_id": "UE5iLqWgw5o",
+          "title": "شرح الوابل الصيب (3)",
+          "posted_on": "2023-09-11"
+        },
+        {
+          "n": 4,
+          "message_id": 1300,
+          "audio_message_id": 1301,
+          "audio_file": "04.mp3",
+          "video_id": "uMQ8r9jd3-k",
+          "title": "شرح الوابل الصيب ( 4 )",
+          "posted_on": "2023-09-16"
+        },
+        {
+          "n": 5,
+          "message_id": 1303,
+          "audio_message_id": 1304,
+          "audio_file": "05.mp3",
+          "video_id": "Ewn6j90VqIM",
+          "title": "شرح الوابل الصيب ( 5 )",
+          "posted_on": "2023-09-17"
+        },
+        {
+          "n": 6,
+          "message_id": 1306,
+          "audio_message_id": 1307,
+          "audio_file": "06.mp3",
+          "video_id": "i_yZt3N6a6w",
+          "title": "شرح الوابل الصيب ( 6 )",
+          "posted_on": "2023-09-18"
+        },
+        {
+          "n": 7,
+          "message_id": 1310,
+          "audio_message_id": 1311,
+          "audio_file": "07.mp3",
+          "video_id": "oW8BZ-IUXnY",
+          "title": "شرح الوابل الصيب ( 7 )",
+          "posted_on": "2023-09-23"
+        },
+        {
+          "n": 8,
+          "message_id": 1313,
+          "audio_message_id": 1314,
+          "audio_file": "08.mp3",
+          "video_id": "s-eJXXpOsMc",
+          "title": "شرح الوابل الصيب ( 8 )",
+          "posted_on": "2023-09-24"
+        },
+        {
+          "n": 9,
+          "message_id": 1316,
+          "audio_message_id": 1317,
+          "audio_file": "09.mp3",
+          "video_id": "PtG2BMmCS40",
+          "title": "شرح الوابل الصيب ( 9 )",
+          "posted_on": "2023-09-25"
+        },
+        {
+          "n": 10,
+          "message_id": 1320,
+          "audio_message_id": 1321,
+          "audio_file": "10.mp3",
+          "video_id": "Fa4ejKOZXLI",
+          "title": "شرح الوابل الصيب ( 10 )",
+          "posted_on": "2023-09-30"
+        },
+        {
+          "n": 11,
+          "message_id": 1323,
+          "audio_message_id": 1324,
+          "audio_file": "11.mp3",
+          "video_id": "eCaMS-Igqg4",
+          "title": "شرح الوابل الصيب ( 11 )",
+          "posted_on": "2023-10-01"
+        },
+        {
+          "n": 12,
+          "message_id": 1326,
+          "audio_message_id": 1327,
+          "audio_file": "12.mp3",
+          "video_id": "ra0q9Ndx6kA",
+          "title": "شرح الوابل الصيب ( 12 )",
+          "posted_on": "2023-10-02"
+        },
+        {
+          "n": 13,
+          "message_id": 1330,
+          "audio_message_id": 1331,
+          "audio_file": "13.mp3",
+          "video_id": "fbS_8PBLrEs",
+          "title": "شرح الوابل الصيب ( 13 )",
+          "posted_on": "2023-10-07"
+        },
+        {
+          "n": 14,
+          "message_id": 1333,
+          "audio_message_id": 1334,
+          "audio_file": "14.mp3",
+          "video_id": "bFE9XZF3Xig",
+          "title": "شرح الوابل الصيب ( 14 )",
+          "posted_on": "2023-10-08"
+        },
+        {
+          "n": 15,
+          "message_id": 1336,
+          "audio_message_id": 1337,
+          "audio_file": "15.mp3",
+          "video_id": "7wjUN3LdB0M",
+          "title": "شرح الوابل الصيب ( 15 )",
+          "posted_on": "2023-10-09"
+        },
+        {
+          "n": 16,
+          "message_id": 1340,
+          "audio_message_id": 1341,
+          "audio_file": "16.mp3",
+          "video_id": "p1j3ML6VfBA",
+          "title": "شرح الوابل الصيب ( 16 )",
+          "posted_on": "2023-10-14"
+        },
+        {
+          "n": 17,
+          "message_id": 1343,
+          "audio_message_id": 1344,
+          "audio_file": "17.mp3",
+          "video_id": "g3UoJnj5Q4A",
+          "title": "شرح الوابل الصيب ( 17 )",
+          "posted_on": "2023-10-15"
+        },
+        {
+          "n": 18,
+          "message_id": 1346,
+          "audio_message_id": 1347,
+          "audio_file": "18.mp3",
+          "video_id": "LewQhFPdjOU",
+          "title": "شرح الوابل الصيب ( 18 )",
+          "posted_on": "2023-10-16"
+        },
+        {
+          "n": 19,
+          "message_id": 1351,
+          "audio_message_id": 1352,
+          "audio_file": "19.mp3",
+          "video_id": "sVpm7vKGzvc",
+          "title": "شرح الوابل الصيب ( 19 )",
+          "posted_on": "2023-10-21"
+        },
+        {
+          "n": 20,
+          "message_id": 1354,
+          "audio_message_id": 1355,
+          "audio_file": "20.mp3",
+          "video_id": "Mcm7BxWhDkE",
+          "title": "شرح الوابل الصيب ( 20 )",
+          "posted_on": "2023-10-22"
+        },
+        {
+          "n": 21,
+          "message_id": 1357,
+          "audio_message_id": 1358,
+          "audio_file": "21.mp3",
+          "video_id": "cuKcB6i2ieE",
+          "title": "شرح الوابل الصيب ( 21 )",
+          "posted_on": "2023-10-23"
+        },
+        {
+          "n": 22,
+          "message_id": 1361,
+          "audio_message_id": 1362,
+          "audio_file": "22.mp3",
+          "video_id": "YL9q5JdMAY8",
+          "title": "شرح الوابل الصيب ( 22 )",
+          "posted_on": "2023-10-28"
+        },
+        {
+          "n": 23,
+          "message_id": 1364,
+          "audio_message_id": 1365,
+          "audio_file": "23.mp3",
+          "video_id": "SUMWIQVfj-U",
+          "title": "شرح الوابل الصيب ( 23 )",
+          "posted_on": "2023-10-29"
+        },
+        {
+          "n": 24,
+          "message_id": 1367,
+          "audio_message_id": 1368,
+          "audio_file": "24.mp3",
+          "video_id": "Y8T8ADvilTU",
+          "title": "شرح الوابل الصيب ( 24 )",
+          "posted_on": "2023-10-30"
+        },
+        {
+          "n": 25,
+          "message_id": 1371,
+          "audio_message_id": 1372,
+          "audio_file": "25.mp3",
+          "video_id": "Vu5JBqxsMvM",
+          "title": "شرح الوابل الصيب ( 25 )",
+          "posted_on": "2023-11-04"
+        },
+        {
+          "n": 26,
+          "message_id": 1374,
+          "audio_message_id": 1375,
+          "audio_file": "26.mp3",
+          "video_id": "Is1817pipjI",
+          "title": "شرح الوابل الصيب ( 26 )",
+          "posted_on": "2023-11-05"
+        },
+        {
+          "n": 27,
+          "message_id": 1377,
+          "audio_message_id": 1378,
+          "audio_file": "27.mp3",
+          "video_id": "wkauQ2cEXho",
+          "title": "شرح الوابل الصيب ( 27 )",
+          "posted_on": "2023-11-06"
+        },
+        {
+          "n": 28,
+          "message_id": 1381,
+          "audio_message_id": 1382,
+          "audio_file": "28.mp3",
+          "video_id": "qaNvio4OL-w",
+          "title": "شرح الوابل الصيب ( 28 )",
+          "posted_on": "2023-11-11"
+        },
+        {
+          "n": 29,
+          "message_id": 1384,
+          "audio_message_id": 1385,
+          "audio_file": "29.mp3",
+          "video_id": "0dDvvSA1570",
+          "title": "شرح الوابل الصيب ( 29 )",
+          "posted_on": "2023-11-12"
+        },
+        {
+          "n": 30,
+          "message_id": 1387,
+          "audio_message_id": 1388,
+          "audio_file": "30.mp3",
+          "video_id": "-QmH7BdrweE",
+          "title": "شرح الوابل الصيب ( 30 )",
+          "posted_on": "2023-11-13"
+        },
+        {
+          "n": 31,
+          "message_id": 1391,
+          "audio_message_id": 1392,
+          "audio_file": "31.mp3",
+          "video_id": "N9wcEFn1Kzk",
+          "title": "شرح الوابل الصيب ( 31 )",
+          "posted_on": "2023-11-18"
+        },
+        {
+          "n": 32,
+          "message_id": 1394,
+          "audio_message_id": 1395,
+          "audio_file": "32.mp3",
+          "video_id": "15eO2H4fwVc",
+          "title": "شرح الوابل الصيب ( 32 )",
+          "posted_on": "2023-11-19"
+        },
+        {
+          "n": 33,
+          "message_id": 1397,
+          "audio_message_id": 1398,
+          "audio_file": "33.mp3",
+          "video_id": "yz5soJl6UuY",
+          "title": "شرح الوابل الصيب ( 33 )",
+          "posted_on": "2023-11-20"
+        },
+        {
+          "n": 34,
+          "message_id": 1402,
+          "audio_message_id": 1403,
+          "audio_file": "34.mp3",
+          "video_id": "8jOjXKR7KIg",
+          "title": "شرح الوابل الصيب ( 34 )",
+          "posted_on": "2023-11-25"
+        },
+        {
+          "n": 35,
+          "message_id": 1405,
+          "audio_message_id": 1406,
+          "audio_file": "35.mp3",
+          "video_id": "Gu9pceVecDM",
+          "title": "شرح الوابل الصيب ( 35 )",
+          "posted_on": "2023-11-26"
+        },
+        {
+          "n": 36,
+          "message_id": 1408,
+          "audio_message_id": 1409,
+          "audio_file": "36.mp3",
+          "video_id": "zJUstO6UH_E",
+          "title": "شرح الوابل الصيب ( 36 )",
+          "posted_on": "2023-11-27"
+        },
+        {
+          "n": 37,
+          "message_id": 1413,
+          "audio_message_id": 1414,
+          "audio_file": "37.mp3",
+          "video_id": "AchEQ92I9Jw",
+          "title": "شرح الوابل الصيب ( 37 )",
+          "posted_on": "2023-12-02"
+        },
+        {
+          "n": 38,
+          "message_id": 1416,
+          "audio_message_id": 1417,
+          "audio_file": "38.mp3",
+          "video_id": "R0x8SXUy5Ek",
+          "title": "شرح الوابل الصيب ( 38 )",
+          "posted_on": "2023-12-03"
+        },
+        {
+          "n": 39,
+          "message_id": 1419,
+          "audio_message_id": 1420,
+          "audio_file": "39.mp3",
+          "video_id": "muNyg_ApX50",
+          "title": "شرح الوابل الصيب ( 39 )",
+          "posted_on": "2023-12-04"
+        },
+        {
+          "n": 40,
+          "message_id": 1423,
+          "audio_message_id": 1424,
+          "audio_file": "40.mp3",
+          "video_id": "XigI-xxrxF0",
+          "title": "شرح الوابل الصيب ( 40 )",
+          "posted_on": "2023-12-09"
+        },
+        {
+          "n": 41,
+          "message_id": 1426,
+          "audio_message_id": 1427,
+          "audio_file": "41.mp3",
+          "video_id": "F8mOE1mRn_c",
+          "title": "شرح الوابل الصيب ( 41 )",
+          "posted_on": "2023-12-10"
+        },
+        {
+          "n": 42,
+          "message_id": 1429,
+          "audio_message_id": 1430,
+          "audio_file": "42.mp3",
+          "video_id": "Ah5iejqOZO8",
+          "title": "شرح الوابل الصيب ( 42 )",
+          "posted_on": "2023-12-11"
+        },
+        {
+          "n": 43,
+          "message_id": 1433,
+          "audio_message_id": 1434,
+          "audio_file": "43.mp3",
+          "video_id": "9zTf6WTb5gw",
+          "title": "شرح الوابل الصيب ( 43 )",
+          "posted_on": "2023-12-16"
+        },
+        {
+          "n": 44,
+          "message_id": 1436,
+          "audio_message_id": 1437,
+          "audio_file": "44.mp3",
+          "video_id": "2swYwZr5L8c",
+          "title": "شرح الوابل الصيب ( 44 )",
+          "posted_on": "2023-12-17"
+        },
+        {
+          "n": 45,
+          "message_id": 1439,
+          "audio_message_id": 1440,
+          "audio_file": "45.mp3",
+          "video_id": "kc_lzWn6uP0",
+          "title": "شرح الوابل الصيب ( 45 )",
+          "posted_on": "2023-12-18"
+        },
+        {
+          "n": 46,
+          "message_id": 1443,
+          "audio_message_id": 1444,
+          "audio_file": "46.mp3",
+          "video_id": "fdlPc0jT-Xk",
+          "title": "شرح الوابل الصيب ( 46 )",
+          "posted_on": "2023-12-23"
+        },
+        {
+          "n": 47,
+          "message_id": 1446,
+          "audio_message_id": 1447,
+          "audio_file": "47.mp3",
+          "video_id": "TYITuU-95IQ",
+          "title": "شرح الوابل الصيب ( 47 )",
+          "posted_on": "2023-12-24"
+        },
+        {
+          "n": 48,
+          "message_id": 1449,
+          "audio_message_id": 1450,
+          "audio_file": "48.mp3",
+          "video_id": "0y9wFIRZEB4",
+          "title": "شرح الوابل الصيب ( 48 )",
+          "posted_on": "2023-12-25"
+        },
+        {
+          "n": 49,
+          "message_id": 1453,
+          "audio_message_id": 1454,
+          "audio_file": "49.mp3",
+          "video_id": "tyevOYybEhI",
+          "title": "شرح الوابل الصيب ( 49 )",
+          "posted_on": "2023-12-30"
+        },
+        {
+          "n": 50,
+          "message_id": 1456,
+          "audio_message_id": 1457,
+          "audio_file": "50.mp3",
+          "video_id": "lwOx8QIYnf0",
+          "title": "شرح الوابل الصيب ( 50 )",
+          "posted_on": "2023-12-31"
+        },
+        {
+          "n": 51,
+          "message_id": 1459,
+          "audio_message_id": 1460,
+          "audio_file": "51.mp3",
+          "video_id": "8gr8bsxfjrI",
+          "title": "شرح الوابل الصيب ( 51 )",
+          "posted_on": "2024-01-01"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 1299,
+          "file": "شرح الوابل الصيب 1 - 3.pdf",
+          "title": "تفريغ شرح الوابل الصيب 1 - 3",
+          "from": 1,
+          "to": 3
+        },
+        {
+          "message_id": 1309,
+          "file": "شرح الوابل الصيب 4 - 6.pdf",
+          "title": "تفريغ شرح الوابل الصيب 4 - 6",
+          "from": 4,
+          "to": 6
+        },
+        {
+          "message_id": 1319,
+          "file": "شرح الوابل الصيب 7 - 9.pdf",
+          "title": "تفريغ شرح الوابل الصيب 7 - 9",
+          "from": 7,
+          "to": 9
+        },
+        {
+          "message_id": 1329,
+          "file": "شرح الوابل الصيب 10 - 12.pdf",
+          "title": "تفريغ شرح الوابل الصيب 10 - 12",
+          "from": 10,
+          "to": 12
+        },
+        {
+          "message_id": 1339,
+          "file": "شرح الوابل الصيب 13 - 15.pdf",
+          "title": "تفريغ شرح الوابل الصيب 13 - 15",
+          "from": 13,
+          "to": 15
+        },
+        {
+          "message_id": 1349,
+          "file": "شرح الوابل الصيب 16 - 18.pdf",
+          "title": "تفريغ شرح الوابل الصيب 16 - 18",
+          "from": 16,
+          "to": 18
+        },
+        {
+          "message_id": 1360,
+          "file": "شرح الوابل الصيب 19 - 21.pdf",
+          "title": "تفريغ شرح الوابل الصيب 19 - 21",
+          "from": 19,
+          "to": 21
+        },
+        {
+          "message_id": 1370,
+          "file": "شرح الوابل الصيب 22 - 24.pdf",
+          "title": "تفريغ شرح الوابل الصيب 22 - 24",
+          "from": 22,
+          "to": 24
+        },
+        {
+          "message_id": 1380,
+          "file": "شرح الوابل الصيب 25 - 27.pdf",
+          "title": "تفريغ شرح الوابل الصيب 25 - 27",
+          "from": 25,
+          "to": 27
+        },
+        {
+          "message_id": 1390,
+          "file": "شرح الوابل الصيب 28 - 30.pdf",
+          "title": "تفريغ شرح الوابل الصيب 28 - 30",
+          "from": 28,
+          "to": 30
+        },
+        {
+          "message_id": 1400,
+          "file": "شرح الوابل الصيب 31 - 33.pdf",
+          "title": "تفريغ شرح الوابل الصيب 31 - 33",
+          "from": 31,
+          "to": 33
+        },
+        {
+          "message_id": 1411,
+          "file": "شرح الوابل الصيب 34 - 36.pdf",
+          "title": "تفريغ شرح الوابل الصيب 34 - 36",
+          "from": 34,
+          "to": 36
+        },
+        {
+          "message_id": 1422,
+          "file": "شرح الوابل الصيب 37 - 39.pdf",
+          "title": "تفريغ شرح الوابل الصيب 37 - 39",
+          "from": 37,
+          "to": 39
+        },
+        {
+          "message_id": 1432,
+          "file": "شرح الوابل الصيب 40 - 42.pdf",
+          "title": "تفريغ شرح الوابل الصيب 40 - 42",
+          "from": 40,
+          "to": 42
+        },
+        {
+          "message_id": 1442,
+          "file": "شرح الوابل الصيب 43 - 45.pdf",
+          "title": "تفريغ شرح الوابل الصيب 43 - 45",
+          "from": 43,
+          "to": 45
+        },
+        {
+          "message_id": 1452,
+          "file": "شرح الوابل الصيب 46 - 48.pdf",
+          "title": "تفريغ شرح الوابل الصيب 46 - 48",
+          "from": 46,
+          "to": 48
+        },
+        {
+          "message_id": 1462,
+          "file": "شرح الوابل الصيب 49 - 51.pdf",
+          "title": "تفريغ شرح الوابل الصيب 49 - 51",
+          "from": 49,
+          "to": 51
+        }
+      ]
+    },
+    {
+      "key": "kalim",
+      "title": "الكلم الطيب",
+      "series_title": "شرح الكلم الطيب — برنامج الأدعية والأذكار",
+      "matn_author_name": "أحمد بن عبد الحليم ابن تيمية",
+      "matn": {
+        "message_id": 1464,
+        "file": "الكلم الطيب.pdf",
+        "title": "متن الكلم الطيب"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 1465,
+          "audio_message_id": 1466,
+          "audio_file": "01.mp3",
+          "video_id": "zoFa3hFwkqQ",
+          "title": "شرح الكلم الطيب (1)",
+          "posted_on": "2024-01-06"
+        },
+        {
+          "n": 2,
+          "message_id": 1468,
+          "audio_message_id": 1469,
+          "audio_file": "02 (3).mp3",
+          "video_id": "Ussfqd0bxxQ",
+          "title": "شرح الكلم الطيب (2)",
+          "posted_on": "2024-01-07"
+        },
+        {
+          "n": 3,
+          "message_id": 1471,
+          "audio_message_id": 1472,
+          "audio_file": "03.mp3",
+          "video_id": "gi0TNQ-A-4Q",
+          "title": "شرح الكلم الطيب (3)",
+          "posted_on": "2024-01-08"
+        },
+        {
+          "n": 4,
+          "message_id": 1475,
+          "audio_message_id": 1476,
+          "audio_file": "04 (3).mp3",
+          "video_id": "d_oVE8q3RM8",
+          "title": "شرح الكلم الطيب (4)",
+          "posted_on": "2024-01-13"
+        },
+        {
+          "n": 5,
+          "message_id": 1478,
+          "audio_message_id": 1479,
+          "audio_file": "05 (3).mp3",
+          "video_id": "_2FrXUSdD7g",
+          "title": "شرح الكلم الطيب (5)",
+          "posted_on": "2024-01-14"
+        },
+        {
+          "n": 6,
+          "message_id": 1481,
+          "audio_message_id": 1482,
+          "audio_file": "06 (2).mp3",
+          "video_id": "2Ez5i9e368M",
+          "title": "شرح الكلم الطيب (6)",
+          "posted_on": "2024-01-15"
+        },
+        {
+          "n": 7,
+          "message_id": 1485,
+          "audio_message_id": 1486,
+          "audio_file": "07.mp3",
+          "video_id": "Iekf42ASNS4",
+          "title": "شرح الكلم الطيب (7)",
+          "posted_on": "2024-01-20"
+        },
+        {
+          "n": 8,
+          "message_id": 1488,
+          "audio_message_id": 1489,
+          "audio_file": "08.mp3",
+          "video_id": "7t2JOZkBomw",
+          "title": "شرح الكلم الطيب (8)",
+          "posted_on": "2024-01-21"
+        },
+        {
+          "n": 9,
+          "message_id": 1491,
+          "audio_message_id": 1492,
+          "audio_file": "09.mp3",
+          "video_id": "WWfrgBcazCA",
+          "title": "شرح الكلم الطيب (9)",
+          "posted_on": "2024-01-22"
+        },
+        {
+          "n": 10,
+          "message_id": 1495,
+          "audio_message_id": 1496,
+          "audio_file": "10.mp3",
+          "video_id": "47B_WGgJmuU",
+          "title": "شرح الكلم الطيب (10)",
+          "posted_on": "2024-01-27"
+        },
+        {
+          "n": 11,
+          "message_id": 1498,
+          "audio_message_id": 1499,
+          "audio_file": "11.mp3",
+          "video_id": "cFV5fFJwHpM",
+          "title": "شرح الكلم الطيب (11)",
+          "posted_on": "2024-01-28"
+        },
+        {
+          "n": 12,
+          "message_id": 1501,
+          "audio_message_id": 1502,
+          "audio_file": "12.mp3",
+          "video_id": "GDx0peF2IQg",
+          "title": "شرح الكلم الطيب (12)",
+          "posted_on": "2024-01-29"
+        },
+        {
+          "n": 13,
+          "message_id": 1505,
+          "audio_message_id": 1506,
+          "audio_file": "13.mp3",
+          "video_id": "cgh4niIEedE",
+          "title": "شرح الكلم الطيب (13)",
+          "posted_on": "2024-02-03"
+        },
+        {
+          "n": 14,
+          "message_id": 1508,
+          "audio_message_id": 1509,
+          "audio_file": "14.mp3",
+          "video_id": "Jx9CZuIXO-k",
+          "title": "شرح الكلم الطيب (14)",
+          "posted_on": "2024-02-04"
+        },
+        {
+          "n": 15,
+          "message_id": 1511,
+          "audio_message_id": 1512,
+          "audio_file": "15.mp3",
+          "video_id": "DSMsgKIwHlY",
+          "title": "شرح الكلم الطيب (15)",
+          "posted_on": "2024-02-05"
+        },
+        {
+          "n": 16,
+          "message_id": 1515,
+          "audio_message_id": 1516,
+          "audio_file": "16.mp3",
+          "video_id": "w3UCvZSrb6A",
+          "title": "شرح الكلم الطيب (16)",
+          "posted_on": "2024-02-10"
+        },
+        {
+          "n": 17,
+          "message_id": 1518,
+          "audio_message_id": 1519,
+          "audio_file": "17.mp3",
+          "video_id": "AyMHuEqZNKg",
+          "title": "شرح الكلم الطيب (17)",
+          "posted_on": "2024-02-11"
+        },
+        {
+          "n": 18,
+          "message_id": 1521,
+          "audio_message_id": 1522,
+          "audio_file": "18.mp3",
+          "video_id": "yFincDkfpxw",
+          "title": "شرح الكلم الطيب (18)",
+          "posted_on": "2024-02-12"
+        },
+        {
+          "n": 19,
+          "message_id": 1526,
+          "audio_message_id": 1527,
+          "audio_file": "19.mp3",
+          "video_id": "SWq48RFFjDw",
+          "title": "شرح الكلم الطيب (19)",
+          "posted_on": "2024-02-17"
+        },
+        {
+          "n": 20,
+          "message_id": 1529,
+          "audio_message_id": 1530,
+          "audio_file": "20.mp3",
+          "video_id": "KDIcN3AMQHU",
+          "title": "شرح الكلم الطيب (20)",
+          "posted_on": "2024-02-18"
+        },
+        {
+          "n": 21,
+          "message_id": 1532,
+          "audio_message_id": 1533,
+          "audio_file": "21.mp3",
+          "video_id": "2OEOWKZa5BQ",
+          "title": "شرح الكلم الطيب (21)",
+          "posted_on": "2024-02-19"
+        },
+        {
+          "n": 22,
+          "message_id": 1536,
+          "audio_message_id": 1537,
+          "audio_file": "22.mp3",
+          "video_id": "fXm07tH_ptY",
+          "title": "شرح الكلم الطيب (22)",
+          "posted_on": "2024-02-24"
+        },
+        {
+          "n": 23,
+          "message_id": 1539,
+          "audio_message_id": 1540,
+          "audio_file": "23.mp3",
+          "video_id": "ezKduX6U2CA",
+          "title": "شرح الكلم الطيب (23)",
+          "posted_on": "2024-02-25"
+        },
+        {
+          "n": 24,
+          "message_id": 1542,
+          "audio_message_id": 1543,
+          "audio_file": "24.mp3",
+          "video_id": "iReO65vgi5Q",
+          "title": "شرح الكلم الطيب (24)",
+          "posted_on": "2024-02-26"
+        },
+        {
+          "n": 25,
+          "message_id": 1546,
+          "audio_message_id": 1547,
+          "audio_file": "25.mp3",
+          "video_id": "hX4iHd03AB8",
+          "title": "شرح الكلم الطيب (25)",
+          "posted_on": "2024-03-02"
+        },
+        {
+          "n": 26,
+          "message_id": 1549,
+          "audio_message_id": 1550,
+          "audio_file": "26.mp3",
+          "video_id": "8z96HDehFQw",
+          "title": "شرح الكلم الطيب (26)",
+          "posted_on": "2024-03-03"
+        },
+        {
+          "n": 27,
+          "message_id": 1552,
+          "audio_message_id": 1553,
+          "audio_file": "27.mp3",
+          "video_id": "45eNH8JR3UU",
+          "title": "شرح الكلم الطيب (27)",
+          "posted_on": "2024-03-04"
+        },
+        {
+          "n": 28,
+          "message_id": 1560,
+          "audio_message_id": 1561,
+          "audio_file": "28.mp3",
+          "video_id": "NOYwP0PabcQ",
+          "title": "شرح الكلم الطيب (28)",
+          "posted_on": "2024-04-13"
+        },
+        {
+          "n": 29,
+          "message_id": 1564,
+          "audio_message_id": 1565,
+          "audio_file": "29.mp3",
+          "video_id": "UbLrCV1JOZI",
+          "title": "شرح الكلم الطيب (29)",
+          "posted_on": "2024-04-14"
+        },
+        {
+          "n": 30,
+          "message_id": 1567,
+          "audio_message_id": 1568,
+          "audio_file": "30.mp3",
+          "video_id": "hVrKsdBbk0g",
+          "title": "شرح الكلم الطيب (30)",
+          "posted_on": "2024-04-15"
+        },
+        {
+          "n": 31,
+          "message_id": 1574,
+          "audio_message_id": 1575,
+          "audio_file": "31.mp3",
+          "video_id": "egaIric6wDI",
+          "title": "شرح الكلم الطيب (31)",
+          "posted_on": "2024-04-20"
+        },
+        {
+          "n": 32,
+          "message_id": 1577,
+          "audio_message_id": 1578,
+          "audio_file": "32.mp3",
+          "video_id": "SR0uh8XM_4M",
+          "title": "شرح الكلم الطيب (32)",
+          "posted_on": "2024-04-21"
+        },
+        {
+          "n": 33,
+          "message_id": 1580,
+          "audio_message_id": 1581,
+          "audio_file": "33.mp3",
+          "video_id": "5x099cQq3IA",
+          "title": "شرح الكلم الطيب (33)",
+          "posted_on": "2024-04-22"
+        },
+        {
+          "n": 34,
+          "message_id": 1585,
+          "audio_message_id": 1586,
+          "audio_file": "34.mp3",
+          "video_id": "InRub42BReQ",
+          "title": "شرح الكلم الطيب (34)",
+          "posted_on": "2024-04-27"
+        },
+        {
+          "n": 35,
+          "message_id": 1588,
+          "audio_message_id": 1589,
+          "audio_file": "35.mp3",
+          "video_id": "59B-IYFjcWs",
+          "title": "شرح الكلم الطيب (35)",
+          "posted_on": "2024-04-28"
+        },
+        {
+          "n": 36,
+          "message_id": 1591,
+          "audio_message_id": 1592,
+          "audio_file": "36.mp3",
+          "video_id": "WtS3NxefBwo",
+          "title": "شرح الكلم الطيب (36)",
+          "posted_on": "2024-04-29"
+        },
+        {
+          "n": 37,
+          "message_id": 1595,
+          "audio_message_id": 1596,
+          "audio_file": "37.mp3",
+          "video_id": "TNIR4L2ogbs",
+          "title": "شرح الكلم الطيب (37)",
+          "posted_on": "2024-05-04"
+        },
+        {
+          "n": 38,
+          "message_id": 1598,
+          "audio_message_id": 1599,
+          "audio_file": "38.mp3",
+          "video_id": "3gt0kZtD2vE",
+          "title": "شرح الكلم الطيب (38)",
+          "posted_on": "2024-05-05"
+        },
+        {
+          "n": 39,
+          "message_id": 1601,
+          "audio_message_id": 1602,
+          "audio_file": "39.mp3",
+          "video_id": "cMNSl9QHqNk",
+          "title": "شرح الكلم الطيب (39)",
+          "posted_on": "2024-05-06"
+        },
+        {
+          "n": 40,
+          "message_id": 1606,
+          "audio_message_id": 1607,
+          "audio_file": "40.mp3",
+          "video_id": "IJgCCU443FE",
+          "title": "شرح الكلم الطيب (40)",
+          "posted_on": "2024-05-11"
+        },
+        {
+          "n": 41,
+          "message_id": 1609,
+          "audio_message_id": 1610,
+          "audio_file": "41.mp3",
+          "video_id": "05iDlMWrsEk",
+          "title": "شرح الكلم الطيب (41)",
+          "posted_on": "2024-05-12"
+        },
+        {
+          "n": 42,
+          "message_id": 1612,
+          "audio_message_id": 1613,
+          "audio_file": "42.mp3",
+          "video_id": "1Te6KcUK1T0",
+          "title": "شرح الكلم الطيب (42)",
+          "posted_on": "2024-05-13"
+        },
+        {
+          "n": 43,
+          "message_id": 1616,
+          "audio_message_id": 1617,
+          "audio_file": "43.mp3",
+          "video_id": "pAjhjxJt61M",
+          "title": "شرح الكلم الطيب (43)",
+          "posted_on": "2024-05-18"
+        },
+        {
+          "n": 44,
+          "message_id": 1619,
+          "audio_message_id": 1620,
+          "audio_file": "44.mp3",
+          "video_id": "Pxcegcu6MsY",
+          "title": "شرح الكلم الطيب (44)",
+          "posted_on": "2024-05-19"
+        },
+        {
+          "n": 45,
+          "message_id": 1622,
+          "audio_message_id": 1623,
+          "audio_file": "45.mp3",
+          "video_id": "x_5LdI2cvcQ",
+          "title": "شرح الكلم الطيب (45)",
+          "posted_on": "2024-05-20"
+        },
+        {
+          "n": 46,
+          "message_id": 1626,
+          "audio_message_id": 1627,
+          "audio_file": "46.mp3",
+          "video_id": "BkM6RSWTuiA",
+          "title": "شرح الكلم الطيب (46)",
+          "posted_on": "2024-05-25"
+        },
+        {
+          "n": 47,
+          "message_id": 1629,
+          "audio_message_id": 1630,
+          "audio_file": "47.mp3",
+          "video_id": "T-sXUzVFw1w",
+          "title": "شرح الكلم الطيب (47)",
+          "posted_on": "2024-05-26"
+        },
+        {
+          "n": 48,
+          "message_id": 1632,
+          "audio_message_id": 1633,
+          "audio_file": "48.mp3",
+          "video_id": "W-_IzSrFgNo",
+          "title": "شرح الكلم الطيب (48)",
+          "posted_on": "2024-05-27"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 1474,
+          "file": "تفريغ شرح الكلم الطيب 1 - 3.pdf",
+          "title": "تفريغ شرح الكلم الطيب 1 - 3",
+          "from": 1,
+          "to": 3
+        },
+        {
+          "message_id": 1484,
+          "file": "تفريغ شرح الكلم الطيب 4 - 6.pdf",
+          "title": "تفريغ شرح الكلم الطيب 4 - 6",
+          "from": 4,
+          "to": 6
+        },
+        {
+          "message_id": 1494,
+          "file": "تفريغ شرح الكلم الطيب 7 - 9.pdf",
+          "title": "تفريغ شرح الكلم الطيب 7 - 9",
+          "from": 7,
+          "to": 9
+        },
+        {
+          "message_id": 1504,
+          "file": "تفريغ شرح الكلم الطيب 10 - 12.pdf",
+          "title": "تفريغ شرح الكلم الطيب 10 - 12",
+          "from": 10,
+          "to": 12
+        },
+        {
+          "message_id": 1514,
+          "file": "تفريغ شرح الكلم الطيب 13 - 15.pdf",
+          "title": "تفريغ شرح الكلم الطيب 13 - 15",
+          "from": 13,
+          "to": 15
+        },
+        {
+          "message_id": 1524,
+          "file": "تفريغ شرح الكلم الطيب 16 - 18.pdf",
+          "title": "تفريغ شرح الكلم الطيب 16 - 18",
+          "from": 16,
+          "to": 18
+        },
+        {
+          "message_id": 1535,
+          "file": "تفريغ شرح الكلم الطيب 19 - 21.pdf",
+          "title": "تفريغ شرح الكلم الطيب 19 - 21",
+          "from": 19,
+          "to": 21
+        },
+        {
+          "message_id": 1545,
+          "file": "تفريغ شرح الكلم الطيب 22 - 24.pdf",
+          "title": "تفريغ شرح الكلم الطيب 22 - 24",
+          "from": 22,
+          "to": 24
+        },
+        {
+          "message_id": 1555,
+          "file": "تفريغ شرح الكلم الطيب 25 - 27.pdf",
+          "title": "تفريغ شرح الكلم الطيب 25 - 27",
+          "from": 25,
+          "to": 27
+        },
+        {
+          "message_id": 1570,
+          "file": "تفريغ شرح الكلم الطيب 28 - 30.pdf",
+          "title": "تفريغ شرح الكلم الطيب 28 - 30",
+          "from": 28,
+          "to": 30
+        },
+        {
+          "message_id": 1583,
+          "file": "تفريغ شرح الكلم الطيب 31- 33.pdf",
+          "title": "تفريغ شرح الكلم الطيب 31- 33",
+          "from": 31,
+          "to": 33
+        },
+        {
+          "message_id": 1594,
+          "file": "تفريغ شرح الكلم الطيب 34- 36.pdf",
+          "title": "تفريغ شرح الكلم الطيب 34- 36",
+          "from": 34,
+          "to": 36
+        },
+        {
+          "message_id": 1604,
+          "file": "تفريغ شرح الكلم الطيب 37- 39.pdf",
+          "title": "تفريغ شرح الكلم الطيب 37- 39",
+          "from": 37,
+          "to": 39
+        },
+        {
+          "message_id": 1615,
+          "file": "تفريغ شرح الكلم الطيب 40- 42.pdf",
+          "title": "تفريغ شرح الكلم الطيب 40- 42",
+          "from": 40,
+          "to": 42
+        },
+        {
+          "message_id": 1625,
+          "file": "تفريغ شرح الكلم الطيب 43- 45.pdf",
+          "title": "تفريغ شرح الكلم الطيب 43- 45",
+          "from": 43,
+          "to": 45
+        },
+        {
+          "message_id": 1635,
+          "file": "تفريغ شرح الكلم الطيب 46- 48.pdf",
+          "title": "تفريغ شرح الكلم الطيب 46-48",
+          "from": 46,
+          "to": 48
+        }
+      ]
+    },
+    {
+      "key": "dhikr",
+      "title": "الذكر والدعاء في ضوء الكتاب والسنة",
+      "series_title": "التعليق على الذكر والدعاء في ضوء الكتاب والسنة — برنامج الأدعية والأذكار",
+      "matn_author_id": 4,
+      "matn": {
+        "message_id": 1637,
+        "file": "الذكر_والدعاء_في_ضوء_الكتاب_والسنة.pdf",
+        "title": "الذكر والدعاء في ضوء الكتاب والسنة"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 1638,
+          "audio_message_id": 1639,
+          "audio_file": "01.mp3",
+          "video_id": "1gPLenIf2n8",
+          "title": "التعليق على كتاب الذكر والدعاء في ضوء الكتاب والسنة 01 مقدمة",
+          "posted_on": "2024-06-01"
+        },
+        {
+          "n": 2,
+          "message_id": 1641,
+          "audio_message_id": 1642,
+          "audio_file": "02.mp3",
+          "video_id": "YNtywSeKOlo",
+          "title": "التعليق على كتاب الذكر والدعاء في ضوء الكتاب والسنة 2 - فضل الذكر والأمر به",
+          "posted_on": "2024-06-02"
+        },
+        {
+          "n": 3,
+          "message_id": 1644,
+          "audio_message_id": 1645,
+          "audio_file": "03.mp3",
+          "video_id": "XndwifWnnZQ",
+          "title": "التعليق على كتاب الذكر والدعاء في ضوء الكتاب والسنة 3 - فضل الذكر والأمر به",
+          "posted_on": "2024-06-03"
+        },
+        {
+          "n": 4,
+          "message_id": 1654,
+          "audio_message_id": 1655,
+          "audio_file": "04.mp3",
+          "video_id": "wMlGsB4jzH0",
+          "title": "التعليق على كتاب الذكر والدعاء في ضوء الكتاب والسنة 4 - فضل الذكر والأمر به",
+          "posted_on": "2024-06-22"
+        },
+        {
+          "n": 5,
+          "message_id": 1657,
+          "audio_message_id": 1658,
+          "audio_file": "05.mp3",
+          "video_id": "3Vr_1EZ7Sxs",
+          "title": "لتعليق على كتاب الذكر والدعاء في ضوء الكتاب والسنة 5 - فضل الذكر والأمر به",
+          "posted_on": "2024-06-23"
+        },
+        {
+          "n": 6,
+          "message_id": 1660,
+          "audio_message_id": 1661,
+          "audio_file": "06.mp3",
+          "video_id": "mFhJU1wVnHQ",
+          "title": "التعليق على كتاب الذكر والدعاء في ضوء الكتاب والسنة 6 - شروط الدعاء وآدابه",
+          "posted_on": "2024-06-24"
+        },
+        {
+          "n": 7,
+          "message_id": 1664,
+          "audio_message_id": 1665,
+          "audio_file": "07.mp3",
+          "video_id": "SNyLpFpZTXs",
+          "title": "التعليق على كتاب الذكر والدعاء في ضوء الكتاب والسنة 7 - شروط الدعاء وآدابه",
+          "posted_on": "2024-06-29"
+        },
+        {
+          "n": 8,
+          "message_id": 1667,
+          "audio_message_id": 1668,
+          "audio_file": "08.mp3",
+          "video_id": "uiRcllXf6Tg",
+          "title": "التعليق على كتاب الذكر والدعاء في ضوء الكتاب والسنة 8 - فضل قراءة القرآن",
+          "posted_on": "2024-06-30"
+        },
+        {
+          "n": 9,
+          "message_id": 1670,
+          "audio_message_id": 1671,
+          "audio_file": "09.mp3",
+          "video_id": "ZQPa0ZqWkMA",
+          "title": "التعليق على كتاب الذكر والدعاء في ضوء الكتاب والسنة 9 - فضل التحميد والتكبير والتهليل والتسبيح",
+          "posted_on": "2024-07-01"
+        },
+        {
+          "n": 10,
+          "message_id": 1674,
+          "audio_message_id": 1675,
+          "audio_file": "10.mp3",
+          "video_id": "Bp9apNbAS50",
+          "title": "التعليق على كتاب الذكر والدعاء في ضوء الكتاب والسنة 10 - فضل التحميد والتكبير والتهليل والتسبيح",
+          "posted_on": "2024-07-06"
+        },
+        {
+          "n": 11,
+          "message_id": 1677,
+          "audio_message_id": 1678,
+          "audio_file": "11.mp3",
+          "video_id": "jcut3sba6RY",
+          "title": "التعليق على كتاب الذكر والدعاء في ضوء الكتاب والسنة 11 - فضل التحميد والتكبير والتهليل والتسبيح",
+          "posted_on": "2024-07-07"
+        },
+        {
+          "n": 12,
+          "message_id": 1680,
+          "audio_message_id": 1681,
+          "audio_file": "12.mp3",
+          "video_id": "6W1Dl3EtiHg",
+          "title": "التعليق على كتاب الذكر والدعاء في ضوء الكتاب والسنة 12 - فضل التحميد والتكبير والتهليل والتسبيح",
+          "posted_on": "2024-07-08"
+        },
+        {
+          "n": 13,
+          "message_id": 1684,
+          "audio_message_id": 1685,
+          "audio_file": "13.mp3",
+          "video_id": "k8fMVUYVRow",
+          "title": "التعليق على كتاب الذكر والدعاء في ضوء الكتاب والسنة 13 - أذكار طرفي النهار",
+          "posted_on": "2024-07-13"
+        },
+        {
+          "n": 14,
+          "message_id": 1687,
+          "audio_message_id": 1688,
+          "audio_file": "14.mp3",
+          "video_id": "ZDcGCDY-3XY",
+          "title": "التعليق على كتاب الذكر والدعاء في ضوء الكتاب والسنة 14 - أذكار طرفي النهار",
+          "posted_on": "2024-07-14"
+        },
+        {
+          "n": 15,
+          "message_id": 1690,
+          "audio_message_id": 1691,
+          "audio_file": "15.mp3",
+          "video_id": "4QilXaD3MqM",
+          "title": "التعليق على كتاب الذكر والدعاء في ضوء الكتاب والسنة 15 - أذكار النوم",
+          "posted_on": "2024-07-15"
+        },
+        {
+          "n": 16,
+          "message_id": 1695,
+          "audio_message_id": 1696,
+          "audio_file": "16.mp3",
+          "video_id": "_nckaTOC3LQ",
+          "title": "التعليق على كتاب الذكر والدعاء في ضوء الكتاب والسنة 16 - أذكار النوم",
+          "posted_on": "2024-07-20"
+        },
+        {
+          "n": 17,
+          "message_id": 1698,
+          "audio_message_id": 1699,
+          "audio_file": "17.mp3",
+          "video_id": "uBOrMHJF-8I",
+          "title": "التعليق على كتاب الذكر والدعاء في ضوء الكتاب والسنة 17 - أذكار الانتباه من النوم",
+          "posted_on": "2024-07-21"
+        },
+        {
+          "n": 18,
+          "message_id": 1701,
+          "audio_message_id": 1702,
+          "audio_file": "18.mp3",
+          "video_id": "PYkFy6W0jb0",
+          "title": "التعليق على كتاب الذكر والدعاء في ضوء الكتاب والسنة 18 - ما يقوله من رأى في منامه ما يحب أو يكره",
+          "posted_on": "2024-07-22"
+        },
+        {
+          "n": 19,
+          "message_id": 1705,
+          "audio_message_id": 1706,
+          "audio_file": "19.mp3",
+          "video_id": "S_VSlk6TPn8",
+          "title": "التعليق على كتاب الذكر والدعاء في ضوء الكتاب والسنة 19 - أذكار دخول الخلاء والخروج منه",
+          "posted_on": "2024-07-27"
+        },
+        {
+          "n": 20,
+          "message_id": 1708,
+          "audio_message_id": 1709,
+          "audio_file": "20.mp3",
+          "video_id": "9sqQhccNnkU",
+          "title": "التعليق على كتاب الذكر والدعاء في ضوء الكتاب والسنة 20 - أذكار الأذان",
+          "posted_on": "2024-07-28"
+        },
+        {
+          "n": 21,
+          "message_id": 1711,
+          "audio_message_id": 1712,
+          "audio_file": "21.mp3",
+          "video_id": "dBV2c7epOnw",
+          "title": "التعليق على كتاب الذكر والدعاء في ضوء الكتاب والسنة 21 - أذكار استفتاح الصلاة",
+          "posted_on": "2024-07-29"
+        },
+        {
+          "n": 22,
+          "message_id": 1715,
+          "audio_message_id": 1716,
+          "audio_file": "22.mp3",
+          "video_id": "RPwC_eK6Q1s",
+          "title": "التعليق على كتاب الذكر والدعاء في ضوء الكتاب والسنة 22 - ذكر التشهد والصلاة على النبي ﷺ",
+          "posted_on": "2024-08-03"
+        },
+        {
+          "n": 23,
+          "message_id": 1718,
+          "audio_message_id": 1719,
+          "audio_file": "23.mp3",
+          "video_id": "FGn_jxHhCkM",
+          "title": "التعليق على كتاب الذكر والدعاء في ضوء الكتاب والسنة 23 - الأدعِية فِي الصلاة وبعد التشهد",
+          "posted_on": "2024-08-04"
+        },
+        {
+          "n": 24,
+          "message_id": 1721,
+          "audio_message_id": 1722,
+          "audio_file": "24.mp3",
+          "video_id": "6vPDLCJU8Js",
+          "title": "التعليق على كتاب الذكر والدعاء في ضوء الكتاب والسنة 24 - الأذكار بعد السلام",
+          "posted_on": "2024-08-05"
+        },
+        {
+          "n": 25,
+          "message_id": 1725,
+          "audio_message_id": 1726,
+          "audio_file": "25.mp3",
+          "video_id": "Iez4MBpul-E",
+          "title": "التعليق على كتاب الذكر والدعاء في ضوء الكتاب والسنة 25 - دعاء الاستخارة",
+          "posted_on": "2024-08-10"
+        },
+        {
+          "n": 26,
+          "message_id": 1728,
+          "audio_message_id": 1729,
+          "audio_file": "26.mp3",
+          "video_id": "iRdB5Wl0btA",
+          "title": "التعليق على كتاب الذكر والدعاء في ضوء الكتاب والسنة 26 - أذكار الكرب والغم والهم والحزن",
+          "posted_on": "2024-08-11"
+        },
+        {
+          "n": 27,
+          "message_id": 1731,
+          "audio_message_id": 1732,
+          "audio_file": "27.mp3",
+          "video_id": "ZOVbK4YdPVs",
+          "title": "التعليق على كتاب الذكر والدعاء في ضوء الكتاب والسنة 27 - ما يقول إذا أصابته مصيبة",
+          "posted_on": "2024-08-13"
+        },
+        {
+          "n": 28,
+          "message_id": 1735,
+          "audio_message_id": 1736,
+          "audio_file": "28.mp3",
+          "video_id": "5P288y5QRSA",
+          "title": "التعليق على كتاب الذكر والدعاء في ضوء الكتاب والسنة 28 - الأذكار التي تطرد الشيطان",
+          "posted_on": "2024-08-17"
+        },
+        {
+          "n": 29,
+          "message_id": 1738,
+          "audio_message_id": 1739,
+          "audio_file": "29.mp3",
+          "video_id": "hL_9yUEtLJc",
+          "title": "التعليق على كتاب الذكر والدعاء في ضوء الكتاب والسنة 29 - ما يرقى به المريض",
+          "posted_on": "2024-08-18"
+        },
+        {
+          "n": 30,
+          "message_id": 1741,
+          "audio_message_id": 1742,
+          "audio_file": "30.mp3",
+          "video_id": "HpWY98lTGyU",
+          "title": "التعليق على كتاب الذكر والدعاء في ضوء الكتاب والسنة 30 - ما يقول من حضره الموت",
+          "posted_on": "2024-08-19"
+        },
+        {
+          "n": 31,
+          "message_id": 1746,
+          "audio_message_id": 1747,
+          "audio_file": "31.mp3",
+          "video_id": "gCjYq8Cspfg",
+          "title": "التعليق على كتاب الذكر والدعاء في ضوء الكتاب والسنة 31 - ذكر الاستسقاء",
+          "posted_on": "2024-08-24"
+        },
+        {
+          "n": 32,
+          "message_id": 1750,
+          "audio_message_id": 1751,
+          "audio_file": "32.mp3",
+          "video_id": "6MsCKjiMM64",
+          "title": "التعليق على كتاب الذكر والدعاء في ضوء الكتاب والسنة 32 - ما يقال عند سماع الرعد",
+          "posted_on": "2024-08-26"
+        },
+        {
+          "n": 33,
+          "message_id": 1753,
+          "audio_message_id": 1754,
+          "audio_file": "33.mp3",
+          "video_id": "zH-0US75F88",
+          "title": "التعليق على كتاب الذكر والدعاء في ضوء الكتاب والسنة 33 - الدعاء ليلة القدر",
+          "posted_on": "2024-08-27"
+        },
+        {
+          "n": 34,
+          "message_id": 1757,
+          "audio_message_id": 1758,
+          "audio_file": "34.mp3",
+          "video_id": "umdZMAlrxhU",
+          "title": "التعليق على كتاب الذكر والدعاء في ضوء الكتاب والسنة 34 - ما يقوله إِذا رأى قرية أو بلدة يريد دخولها",
+          "posted_on": "2024-08-31"
+        },
+        {
+          "n": 35,
+          "message_id": 1760,
+          "audio_message_id": 1761,
+          "audio_file": "35.mp3",
+          "video_id": "yolanZGyzIU",
+          "title": "التعليق على كتاب الذكر والدعاء في ضوء الكتاب والسنة 35 - ما يدعى بِه لأهلِ الطعامِ",
+          "posted_on": "2024-09-01"
+        },
+        {
+          "n": 36,
+          "message_id": 1763,
+          "audio_message_id": 1764,
+          "audio_file": "36.mp3",
+          "video_id": "HBuDFoJgszc",
+          "title": "التعليق على كتاب الذكر والدعاء في ضوء الكتاب والسنة 36 - ما يقال عند العطاس",
+          "posted_on": "2024-09-02"
+        },
+        {
+          "n": 37,
+          "message_id": 1767,
+          "audio_message_id": 1768,
+          "audio_file": "37.mp3",
+          "video_id": "rMLnv19hnWg",
+          "title": "التعليق على كتاب الذكر والدعاء في ضوء الكتاب والسنة 37 - ذكر النكاح والتهنئة به والدخول بالزوجة",
+          "posted_on": "2024-09-07"
+        },
+        {
+          "n": 38,
+          "message_id": 1770,
+          "audio_message_id": 1771,
+          "audio_file": "38.mp3",
+          "video_id": "H0OeDTMeBhw",
+          "title": "التعليق على كتاب الذكر والدعاء في ضوء الكتاب والسنة 38 - الذكر المتعلق بالمولود",
+          "posted_on": "2024-09-08"
+        },
+        {
+          "n": 39,
+          "message_id": 1773,
+          "audio_message_id": 1774,
+          "audio_file": "39.mp3",
+          "video_id": "v4trdEFBySo",
+          "title": "التعليق على كتاب الذكر والدعاء في ضوء الكتاب والسنة 39 - كفارة المجلس",
+          "posted_on": "2024-09-09"
+        },
+        {
+          "n": 40,
+          "message_id": 1777,
+          "audio_message_id": 1778,
+          "audio_file": "40.mp3",
+          "video_id": "1AoQ6hTKlRw",
+          "title": "التعليق على كتاب الذكر والدعاء في ضوء الكتاب والسنة 40 - كفارة المجلس",
+          "posted_on": "2024-09-14"
+        },
+        {
+          "n": 41,
+          "message_id": 1780,
+          "audio_message_id": 1781,
+          "audio_file": "41.mp3",
+          "video_id": "iIgQRBvgNiM",
+          "title": "التعليق على كتاب الذكر والدعاء في ضوء الكتاب والسنة 41 - جوامع من أدعية النبي وتعوذاته",
+          "posted_on": "2024-09-15"
+        },
+        {
+          "n": 42,
+          "message_id": 1783,
+          "audio_message_id": 1784,
+          "audio_file": "42.mp3",
+          "video_id": "bVgikP-QbWU",
+          "title": "التعليق على كتاب الذكر والدعاء في ضوء الكتاب والسنة 42 - جوامع من أدعية النبي وتعوذاته",
+          "posted_on": "2024-09-16"
+        },
+        {
+          "n": 43,
+          "message_id": 1787,
+          "audio_message_id": 1788,
+          "audio_file": "43.mp3",
+          "video_id": "XKN3Akp5rk4",
+          "title": "التعليق على كتاب الذكر والدعاء في ضوء الكتاب والسنة 43 - جوامع من أدعية النبي وتعوذاته",
+          "posted_on": "2024-09-21"
+        },
+        {
+          "n": 44,
+          "message_id": 1790,
+          "audio_message_id": 1791,
+          "audio_file": "44.mp3",
+          "video_id": "N4LFtiZq63E",
+          "title": "التعليق على كتاب الذكر والدعاء في ضوء الكتاب والسنة 44 - جوامع من أدعية النبي وتعوذاته",
+          "posted_on": "2024-09-22"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 1647,
+          "file": "تفريغ_التعليق_على_الذكر_والدعاء_في_ضوء_الكتاب_والسنة_1_3.pdf",
+          "title": "تفريغ التعليق على الذكر والدعاء في ضوء الكتاب والسنة 1- 3",
+          "from": 1,
+          "to": 3
+        },
+        {
+          "message_id": 1663,
+          "file": "تفريغ_التعليق_على_الذكر_والدعاء_في_ضوء_الكتاب_والسنة_4_6.pdf",
+          "title": "تفريغ التعليق على الذكر والدعاء في ضوء الكتاب والسنة 4 - 6",
+          "from": 4,
+          "to": 6
+        },
+        {
+          "message_id": 1673,
+          "file": "تفريغ_التعليق_على_الذكر_والدعاء_في_ضوء_الكتاب_والسنة_7_9.pdf",
+          "title": "تفريغ التعليق على الذكر والدعاء في ضوء الكتاب والسنة 7 - 9",
+          "from": 7,
+          "to": 9
+        },
+        {
+          "message_id": 1683,
+          "file": "تفريغ_التعليق_على_الذكر_والدعاء_في_ضوء_الكتاب_والسنة_10_12.pdf",
+          "title": "تفريغ التعليق على الذكر والدعاء في ضوء الكتاب والسنة 10 - 12",
+          "from": 10,
+          "to": 12
+        },
+        {
+          "message_id": 1693,
+          "file": "تفريغ_التعليق_على_الذكر_والدعاء_في_ضوء_الكتاب_والسنة_13_15.pdf",
+          "title": "تفريغ التعليق على الذكر والدعاء في ضوء الكتاب والسنة 13 - 15",
+          "from": 13,
+          "to": 15
+        },
+        {
+          "message_id": 1704,
+          "file": "تفريغ_التعليق_على_الذكر_والدعاء_في_ضوء_الكتاب_والسنة_16_18.pdf",
+          "title": "تفريغ التعليق على الذكر والدعاء في ضوء الكتاب والسنة 16 - 18",
+          "from": 16,
+          "to": 18
+        },
+        {
+          "message_id": 1714,
+          "file": "تفريغ_التعليق_على_الذكر_والدعاء_في_ضوء_الكتاب_والسنة_19_21.pdf",
+          "title": "تفريغ التعليق على الذكر والدعاء في ضوء الكتاب والسنة 19 - 21",
+          "from": 19,
+          "to": 21
+        },
+        {
+          "message_id": 1724,
+          "file": "تفريغ_التعليق_على_الذكر_والدعاء_في_ضوء_الكتاب_والسنة_22_24.pdf",
+          "title": "تفريغ التعليق على الذكر والدعاء في ضوء الكتاب والسنة 22 - 24",
+          "from": 22,
+          "to": 24
+        },
+        {
+          "message_id": 1734,
+          "file": "تفريغ_التعليق_على_الذكر_والدعاء_في_ضوء_الكتاب_والسنة_25_27.pdf",
+          "title": "تفريغ التعليق على الذكر والدعاء في ضوء الكتاب والسنة 25 - 27",
+          "from": 25,
+          "to": 27
+        },
+        {
+          "message_id": 1744,
+          "file": "تفريغ_التعليق_على_الذكر_والدعاء_في_ضوء_الكتاب_والسنة_28_30.pdf",
+          "title": "تفريغ التعليق على الذكر والدعاء في ضوء الكتاب والسنة 28 - 30",
+          "from": 28,
+          "to": 30
+        },
+        {
+          "message_id": 1756,
+          "file": "تفريغ_التعليق_على_الذكر_والدعاء_في_ضوء_الكتاب_والسنة_31_33.pdf",
+          "title": "تفريغ التعليق على الذكر والدعاء في ضوء الكتاب والسنة 31 - 33",
+          "from": 31,
+          "to": 33
+        },
+        {
+          "message_id": 1766,
+          "file": "تفريغ_التعليق_على_الذكر_والدعاء_في_ضوء_الكتاب_والسنة_34_36.pdf",
+          "title": "تفريغ التعليق على الذكر والدعاء في ضوء الكتاب والسنة 34 - 36",
+          "from": 34,
+          "to": 36
+        },
+        {
+          "message_id": 1776,
+          "file": "تفريغ_التعليق_على_الذكر_والدعاء_في_ضوء_الكتاب_والسنة_37_39.pdf",
+          "title": "تفريغ التعليق على الذكر والدعاء في ضوء الكتاب والسنة 37 - 39",
+          "from": 37,
+          "to": 39
+        },
+        {
+          "message_id": 1786,
+          "file": "تفريغ_التعليق_على_الذكر_والدعاء_في_ضوء_الكتاب_والسنة_40_42.pdf",
+          "title": "تفريغ التعليق على الذكر والدعاء في ضوء الكتاب والسنة 40 - 42",
+          "from": 40,
+          "to": 42
+        },
+        {
+          "message_id": 1793,
+          "file": "تفريغ_التعليق_على_الذكر_والدعاء_في_ضوء_الكتاب_والسنة_43_44.pdf",
+          "title": "تفريغ التعليق على الذكر والدعاء في ضوء الكتاب والسنة 43 - 44",
+          "from": 43,
+          "to": 44
+        }
+      ]
+    }
+  ],
+  "schedule": [
+    {
+      "kind": "lesson",
+      "text_key": "majlis",
+      "n": 1,
+      "date": "2023-07-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tuhfa",
+      "n": 1,
+      "date": "2023-07-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tuhfa",
+      "n": 2,
+      "date": "2023-07-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tuhfa",
+      "n": 3,
+      "date": "2023-07-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tuhfa",
+      "n": 4,
+      "date": "2023-07-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tuhfa",
+      "n": 5,
+      "date": "2023-07-31"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tuhfa",
+      "n": 6,
+      "date": "2023-08-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tuhfa",
+      "n": 7,
+      "date": "2023-08-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tuhfa",
+      "n": 8,
+      "date": "2023-08-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tuhfa",
+      "n": 9,
+      "date": "2023-08-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tuhfa",
+      "n": 10,
+      "date": "2023-08-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tuhfa",
+      "n": 11,
+      "date": "2023-08-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tuhfa",
+      "n": 12,
+      "date": "2023-08-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tuhfa",
+      "n": 13,
+      "date": "2023-08-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tuhfa",
+      "n": 14,
+      "date": "2023-08-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tuhfa",
+      "n": 15,
+      "date": "2023-08-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tuhfa",
+      "n": 16,
+      "date": "2023-08-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tuhfa",
+      "n": 17,
+      "date": "2023-08-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tuhfa",
+      "n": 18,
+      "date": "2023-09-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tuhfa",
+      "n": 19,
+      "date": "2023-09-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tuhfa",
+      "n": 20,
+      "date": "2023-09-04"
+    },
+    {
+      "kind": "exam",
+      "index": 1,
+      "title": "اختبار مجلس في فوائد الذكر، تحفة الأخيار ببيان جملة نافعة مما ورد في الكتاب والسنة من الأدعية والأذكار",
+      "text_keys": [
+        "majlis",
+        "tuhfa"
+      ],
+      "range": null,
+      "after": {
+        "text_key": "tuhfa",
+        "n": 20
+      },
+      "pdf_opens_on": "2023-09-05",
+      "pdf_closes_on": "2023-09-08",
+      "opens_at": "2023-09-05T18:01:10+03:00",
+      "closes_at": "2023-09-11T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 1288
+    },
+    {
+      "kind": "lesson",
+      "text_key": "wabil",
+      "n": 1,
+      "date": "2023-09-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "wabil",
+      "n": 2,
+      "date": "2023-09-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "wabil",
+      "n": 3,
+      "date": "2023-09-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "wabil",
+      "n": 4,
+      "date": "2023-09-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "wabil",
+      "n": 5,
+      "date": "2023-09-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "wabil",
+      "n": 6,
+      "date": "2023-09-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "wabil",
+      "n": 7,
+      "date": "2023-09-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "wabil",
+      "n": 8,
+      "date": "2023-09-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "wabil",
+      "n": 9,
+      "date": "2023-09-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "wabil",
+      "n": 10,
+      "date": "2023-09-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "wabil",
+      "n": 11,
+      "date": "2023-10-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "wabil",
+      "n": 12,
+      "date": "2023-10-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "wabil",
+      "n": 13,
+      "date": "2023-10-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "wabil",
+      "n": 14,
+      "date": "2023-10-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "wabil",
+      "n": 15,
+      "date": "2023-10-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "wabil",
+      "n": 16,
+      "date": "2023-10-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "wabil",
+      "n": 17,
+      "date": "2023-10-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "wabil",
+      "n": 18,
+      "date": "2023-10-16"
+    },
+    {
+      "kind": "exam",
+      "index": 2,
+      "title": "اختبار الوابل الصيب ورافع الكلم الطيب: من الدرس 1 إلى 18",
+      "text_keys": [
+        "wabil"
+      ],
+      "range": [
+        1,
+        18
+      ],
+      "after": {
+        "text_key": "wabil",
+        "n": 18
+      },
+      "pdf_opens_on": "2023-10-17",
+      "pdf_closes_on": "2023-10-20",
+      "opens_at": "2023-10-17T08:50:14+03:00",
+      "closes_at": "2023-10-23T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 1350
+    },
+    {
+      "kind": "lesson",
+      "text_key": "wabil",
+      "n": 19,
+      "date": "2023-10-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "wabil",
+      "n": 20,
+      "date": "2023-10-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "wabil",
+      "n": 21,
+      "date": "2023-10-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "wabil",
+      "n": 22,
+      "date": "2023-10-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "wabil",
+      "n": 23,
+      "date": "2023-10-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "wabil",
+      "n": 24,
+      "date": "2023-10-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "wabil",
+      "n": 25,
+      "date": "2023-11-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "wabil",
+      "n": 26,
+      "date": "2023-11-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "wabil",
+      "n": 27,
+      "date": "2023-11-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "wabil",
+      "n": 28,
+      "date": "2023-11-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "wabil",
+      "n": 29,
+      "date": "2023-11-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "wabil",
+      "n": 30,
+      "date": "2023-11-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "wabil",
+      "n": 31,
+      "date": "2023-11-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "wabil",
+      "n": 32,
+      "date": "2023-11-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "wabil",
+      "n": 33,
+      "date": "2023-11-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "wabil",
+      "n": 34,
+      "date": "2023-11-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "wabil",
+      "n": 35,
+      "date": "2023-11-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "wabil",
+      "n": 36,
+      "date": "2023-11-27"
+    },
+    {
+      "kind": "exam",
+      "index": 3,
+      "title": "اختبار الوابل الصيب ورافع الكلم الطيب: من الدرس 19 إلى 36",
+      "text_keys": [
+        "wabil"
+      ],
+      "range": [
+        19,
+        36
+      ],
+      "after": {
+        "text_key": "wabil",
+        "n": 36
+      },
+      "pdf_opens_on": "2023-11-28",
+      "pdf_closes_on": "2023-12-01",
+      "opens_at": "2023-11-29T13:49:28+03:00",
+      "closes_at": "2023-12-05T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 1412
+    },
+    {
+      "kind": "lesson",
+      "text_key": "wabil",
+      "n": 37,
+      "date": "2023-12-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "wabil",
+      "n": 38,
+      "date": "2023-12-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "wabil",
+      "n": 39,
+      "date": "2023-12-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "wabil",
+      "n": 40,
+      "date": "2023-12-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "wabil",
+      "n": 41,
+      "date": "2023-12-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "wabil",
+      "n": 42,
+      "date": "2023-12-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "wabil",
+      "n": 43,
+      "date": "2023-12-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "wabil",
+      "n": 44,
+      "date": "2023-12-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "wabil",
+      "n": 45,
+      "date": "2023-12-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "wabil",
+      "n": 46,
+      "date": "2023-12-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "wabil",
+      "n": 47,
+      "date": "2023-12-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "wabil",
+      "n": 48,
+      "date": "2023-12-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "wabil",
+      "n": 49,
+      "date": "2023-12-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "wabil",
+      "n": 50,
+      "date": "2023-12-31"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "wabil",
+      "n": 51,
+      "date": "2024-01-01"
+    },
+    {
+      "kind": "exam",
+      "index": 4,
+      "title": "اختبار الوابل الصيب ورافع الكلم الطيب: من الدرس 37 إلى 51",
+      "text_keys": [
+        "wabil"
+      ],
+      "range": [
+        37,
+        51
+      ],
+      "after": {
+        "text_key": "wabil",
+        "n": 51
+      },
+      "pdf_opens_on": "2024-01-02",
+      "pdf_closes_on": "2024-01-05",
+      "opens_at": "2024-01-02T10:00:24+03:00",
+      "closes_at": "2024-01-08T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 1463
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kalim",
+      "n": 1,
+      "date": "2024-01-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kalim",
+      "n": 2,
+      "date": "2024-01-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kalim",
+      "n": 3,
+      "date": "2024-01-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kalim",
+      "n": 4,
+      "date": "2024-01-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kalim",
+      "n": 5,
+      "date": "2024-01-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kalim",
+      "n": 6,
+      "date": "2024-01-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kalim",
+      "n": 7,
+      "date": "2024-01-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kalim",
+      "n": 8,
+      "date": "2024-01-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kalim",
+      "n": 9,
+      "date": "2024-01-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kalim",
+      "n": 10,
+      "date": "2024-01-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kalim",
+      "n": 11,
+      "date": "2024-01-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kalim",
+      "n": 12,
+      "date": "2024-01-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kalim",
+      "n": 13,
+      "date": "2024-02-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kalim",
+      "n": 14,
+      "date": "2024-02-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kalim",
+      "n": 15,
+      "date": "2024-02-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kalim",
+      "n": 16,
+      "date": "2024-02-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kalim",
+      "n": 17,
+      "date": "2024-02-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kalim",
+      "n": 18,
+      "date": "2024-02-12"
+    },
+    {
+      "kind": "exam",
+      "index": 5,
+      "title": "اختبار الكلم الطيب: من الدرس 1 إلى 18",
+      "text_keys": [
+        "kalim"
+      ],
+      "range": [
+        1,
+        18
+      ],
+      "after": {
+        "text_key": "kalim",
+        "n": 18
+      },
+      "pdf_opens_on": "2024-02-13",
+      "pdf_closes_on": "2024-02-16",
+      "opens_at": "2024-02-13T10:01:08+03:00",
+      "closes_at": "2024-02-19T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 1525
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kalim",
+      "n": 19,
+      "date": "2024-02-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kalim",
+      "n": 20,
+      "date": "2024-02-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kalim",
+      "n": 21,
+      "date": "2024-02-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kalim",
+      "n": 22,
+      "date": "2024-02-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kalim",
+      "n": 23,
+      "date": "2024-02-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kalim",
+      "n": 24,
+      "date": "2024-02-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kalim",
+      "n": 25,
+      "date": "2024-03-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kalim",
+      "n": 26,
+      "date": "2024-03-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kalim",
+      "n": 27,
+      "date": "2024-03-04"
+    },
+    {
+      "kind": "break",
+      "title": "إجازة رمضان وعيد الفطر"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kalim",
+      "n": 28,
+      "date": "2024-04-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kalim",
+      "n": 29,
+      "date": "2024-04-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kalim",
+      "n": 30,
+      "date": "2024-04-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kalim",
+      "n": 31,
+      "date": "2024-04-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kalim",
+      "n": 32,
+      "date": "2024-04-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kalim",
+      "n": 33,
+      "date": "2024-04-22"
+    },
+    {
+      "kind": "exam",
+      "index": 6,
+      "title": "اختبار الكلم الطيب: من الدرس 19 إلى 33",
+      "text_keys": [
+        "kalim"
+      ],
+      "range": [
+        19,
+        33
+      ],
+      "after": {
+        "text_key": "kalim",
+        "n": 33
+      },
+      "pdf_opens_on": "2024-04-23",
+      "pdf_closes_on": "2024-04-26",
+      "opens_at": "2024-04-23T10:00:20+03:00",
+      "closes_at": "2024-04-29T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 1584
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kalim",
+      "n": 34,
+      "date": "2024-04-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kalim",
+      "n": 35,
+      "date": "2024-04-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kalim",
+      "n": 36,
+      "date": "2024-04-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kalim",
+      "n": 37,
+      "date": "2024-05-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kalim",
+      "n": 38,
+      "date": "2024-05-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kalim",
+      "n": 39,
+      "date": "2024-05-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kalim",
+      "n": 40,
+      "date": "2024-05-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kalim",
+      "n": 41,
+      "date": "2024-05-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kalim",
+      "n": 42,
+      "date": "2024-05-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kalim",
+      "n": 43,
+      "date": "2024-05-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kalim",
+      "n": 44,
+      "date": "2024-05-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kalim",
+      "n": 45,
+      "date": "2024-05-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kalim",
+      "n": 46,
+      "date": "2024-05-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kalim",
+      "n": 47,
+      "date": "2024-05-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kalim",
+      "n": 48,
+      "date": "2024-05-27"
+    },
+    {
+      "kind": "exam",
+      "index": 7,
+      "title": "اختبار الكلم الطيب: من الدرس 34 إلى 48",
+      "text_keys": [
+        "kalim"
+      ],
+      "range": [
+        34,
+        48
+      ],
+      "after": {
+        "text_key": "kalim",
+        "n": 48
+      },
+      "pdf_opens_on": "2024-05-28",
+      "pdf_closes_on": "2024-05-31",
+      "opens_at": "2024-05-29T10:01:01+03:00",
+      "closes_at": "2024-06-04T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 1636
+    },
+    {
+      "kind": "lesson",
+      "text_key": "dhikr",
+      "n": 1,
+      "date": "2024-06-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "dhikr",
+      "n": 2,
+      "date": "2024-06-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "dhikr",
+      "n": 3,
+      "date": "2024-06-03"
+    },
+    {
+      "kind": "break",
+      "title": "إجازة الحج وعيد األضحى"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "dhikr",
+      "n": 4,
+      "date": "2024-06-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "dhikr",
+      "n": 5,
+      "date": "2024-06-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "dhikr",
+      "n": 6,
+      "date": "2024-06-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "dhikr",
+      "n": 7,
+      "date": "2024-06-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "dhikr",
+      "n": 8,
+      "date": "2024-06-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "dhikr",
+      "n": 9,
+      "date": "2024-07-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "dhikr",
+      "n": 10,
+      "date": "2024-07-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "dhikr",
+      "n": 11,
+      "date": "2024-07-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "dhikr",
+      "n": 12,
+      "date": "2024-07-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "dhikr",
+      "n": 13,
+      "date": "2024-07-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "dhikr",
+      "n": 14,
+      "date": "2024-07-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "dhikr",
+      "n": 15,
+      "date": "2024-07-15"
+    },
+    {
+      "kind": "exam",
+      "index": 8,
+      "title": "اختبار الذكر والدعاء في ضوء الكتاب والسنة: من الدرس 1 إلى 15",
+      "text_keys": [
+        "dhikr"
+      ],
+      "range": [
+        1,
+        15
+      ],
+      "after": {
+        "text_key": "dhikr",
+        "n": 15
+      },
+      "pdf_opens_on": "2024-07-16",
+      "pdf_closes_on": "2024-07-19",
+      "opens_at": "2024-07-16T10:02:14+03:00",
+      "closes_at": "2024-07-22T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 1694
+    },
+    {
+      "kind": "lesson",
+      "text_key": "dhikr",
+      "n": 16,
+      "date": "2024-07-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "dhikr",
+      "n": 17,
+      "date": "2024-07-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "dhikr",
+      "n": 18,
+      "date": "2024-07-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "dhikr",
+      "n": 19,
+      "date": "2024-07-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "dhikr",
+      "n": 20,
+      "date": "2024-07-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "dhikr",
+      "n": 21,
+      "date": "2024-07-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "dhikr",
+      "n": 22,
+      "date": "2024-08-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "dhikr",
+      "n": 23,
+      "date": "2024-08-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "dhikr",
+      "n": 24,
+      "date": "2024-08-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "dhikr",
+      "n": 25,
+      "date": "2024-08-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "dhikr",
+      "n": 26,
+      "date": "2024-08-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "dhikr",
+      "n": 27,
+      "date": "2024-08-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "dhikr",
+      "n": 28,
+      "date": "2024-08-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "dhikr",
+      "n": 29,
+      "date": "2024-08-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "dhikr",
+      "n": 30,
+      "date": "2024-08-19"
+    },
+    {
+      "kind": "exam",
+      "index": 9,
+      "title": "اختبار الذكر والدعاء في ضوء الكتاب والسنة: من الدرس 16 إلى 30",
+      "text_keys": [
+        "dhikr"
+      ],
+      "range": [
+        16,
+        30
+      ],
+      "after": {
+        "text_key": "dhikr",
+        "n": 30
+      },
+      "pdf_opens_on": "2024-08-20",
+      "pdf_closes_on": "2024-08-23",
+      "opens_at": "2024-08-20T10:30:37+03:00",
+      "closes_at": "2024-08-26T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 1745
+    },
+    {
+      "kind": "lesson",
+      "text_key": "dhikr",
+      "n": 31,
+      "date": "2024-08-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "dhikr",
+      "n": 32,
+      "date": "2024-08-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "dhikr",
+      "n": 33,
+      "date": "2024-08-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "dhikr",
+      "n": 34,
+      "date": "2024-08-31"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "dhikr",
+      "n": 35,
+      "date": "2024-09-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "dhikr",
+      "n": 36,
+      "date": "2024-09-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "dhikr",
+      "n": 37,
+      "date": "2024-09-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "dhikr",
+      "n": 38,
+      "date": "2024-09-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "dhikr",
+      "n": 39,
+      "date": "2024-09-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "dhikr",
+      "n": 40,
+      "date": "2024-09-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "dhikr",
+      "n": 41,
+      "date": "2024-09-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "dhikr",
+      "n": 42,
+      "date": "2024-09-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "dhikr",
+      "n": 43,
+      "date": "2024-09-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "dhikr",
+      "n": 44,
+      "date": "2024-09-22"
+    },
+    {
+      "kind": "exam",
+      "index": 10,
+      "title": "اختبار الذكر والدعاء في ضوء الكتاب والسنة: من الدرس 31 إلى 44",
+      "text_keys": [
+        "dhikr"
+      ],
+      "range": [
+        31,
+        44
+      ],
+      "after": {
+        "text_key": "dhikr",
+        "n": 44
+      },
+      "pdf_opens_on": "2024-09-23",
+      "pdf_closes_on": "2024-09-26",
+      "opens_at": "2024-09-23T15:21:58+03:00",
+      "closes_at": "2024-09-30T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 1794
+    }
+  ],
+  "warnings": []
+}
