@@ -278,6 +278,45 @@ RSpec.describe "API", type: :request do
 
       expect(json["count"]).to eq(2)
     end
+
+    it "pages lessons by id even where their position order differs" do
+      series = lesson.series
+      lesson.update_columns(position: 2)
+      later = create(:lesson, :with_final_audio, series: series, position: 1)
+
+      get "/api/transcriptions/pending", params: { type: "lesson", limit: 1 }, headers: auth_headers
+      expect(pending_ids).to eq([ [ "Lesson", lesson.id ] ])
+
+      get "/api/transcriptions/pending", params: { type: "lesson", after_id: lesson.id }, headers: auth_headers
+      expect(pending_ids).to eq([ [ "Lesson", later.id ] ])
+    end
+
+    it "refuses after_id without a type" do
+      get "/api/transcriptions/pending", params: { after_id: 1 }, headers: auth_headers
+
+      expect(response).to have_http_status(:unprocessable_entity)
+      expect(json).to eq("error" => "after_id needs a type")
+    end
+
+    it "skips unpublished records" do
+      fatwa.update_columns(published: false)
+
+      get "/api/transcriptions/pending", params: { type: "fatwa" }, headers: auth_headers
+
+      expect(json["pending"]).to be_empty
+    end
+
+    it "lists in id order from after_id, so a worker never sees a record twice" do
+      newer = create(:fatwa, scholar: scholar).tap do |f|
+        f.final_audio.attach(io: File.open(Rails.root.join("spec/files/audio.mp3")), filename: "audio.mp3")
+      end
+
+      get "/api/transcriptions/pending", params: { type: "fatwa" }, headers: auth_headers
+      expect(pending_ids).to eq([ [ "Fatwa", fatwa.id ], [ "Fatwa", newer.id ] ])
+
+      get "/api/transcriptions/pending", params: { type: "fatwa", after_id: fatwa.id }, headers: auth_headers
+      expect(pending_ids).to eq([ [ "Fatwa", newer.id ] ])
+    end
   end
 
   describe "POST /api/transcriptions/:type/:id/upload" do
@@ -319,6 +358,41 @@ RSpec.describe "API", type: :request do
         expect(json).to eq("error" => error)
         expect(lecture.reload.transcription_json).to be_blank
       end
+    end
+
+    it "refuses to overwrite an existing transcript" do
+      lecture.update_columns(transcription_json: { segments: [], provider: "elevenlabs" }.to_json)
+
+      post "/api/transcriptions/lecture/#{lecture.id}/upload", params: { transcription_json: transcription }, headers: auth_headers
+
+      expect(response).to have_http_status(:conflict)
+      expect(json).to eq("error" => "Already transcribed")
+      expect(lecture.reload.transcription_json).to include("elevenlabs")
+    end
+
+    it "overwrites an existing transcript when replace is set" do
+      lecture.update_columns(transcription_json: { segments: [] }.to_json)
+
+      post "/api/transcriptions/lecture/#{lecture.id}/upload",
+           params: { transcription_json: transcription, replace: "true" }, headers: auth_headers
+
+      expect(response).to have_http_status(:ok)
+      expect(lecture.reload.transcription_json).to eq(transcription)
+    end
+
+    it "reindexes the record so a lecture transcript becomes searchable" do
+      expect {
+        post "/api/transcriptions/lecture/#{lecture.id}/upload", params: { transcription_json: transcription }, headers: auth_headers
+      }.to have_enqueued_job(Typesense::TypesenseJob).with(lecture, "typesense_index!")
+    end
+
+    it "stores the transcript even when the record fails its own validations" do
+      lecture.update_columns(title: nil)
+
+      post "/api/transcriptions/lecture/#{lecture.id}/upload", params: { transcription_json: transcription }, headers: auth_headers
+
+      expect(response).to have_http_status(:ok)
+      expect(lecture.reload.transcription_json).to eq(transcription)
     end
 
     it "returns 404 for an unknown record" do
