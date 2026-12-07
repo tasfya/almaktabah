@@ -125,11 +125,29 @@ RSpec.describe "Pages with missing media", type: :request do
       end
     end
 
+    shared_examples "a video download gated on its object" do
+      it "offers the video download when its object exists" do
+        get path
+
+        expect(html.at_css("article a[data-video-download]")).to be_present
+      end
+
+      it "drops the video download when its object is gone" do
+        delete_object(record.video)
+
+        get path
+
+        expect(response).to have_http_status(:ok)
+        expect(html.at_css("a[data-video-download]")).to be_nil
+      end
+    end
+
     context "with a lecture" do
       let(:record) { create(:lecture, scholar: scholar).tap { |l| l.update!(domains: [ domain ]) } }
       let(:path) { lecture_path(scholar, record, kind: record.kind_for_url) }
 
       it_behaves_like "a video with a fallback"
+      it_behaves_like "a video download gated on its object"
     end
 
     context "with a lesson" do
@@ -138,6 +156,64 @@ RSpec.describe "Pages with missing media", type: :request do
       let(:path) { series_lesson_path(scholar, series, record) }
 
       it_behaves_like "a video with a fallback"
+      it_behaves_like "a video download gated on its object"
+    end
+
+    describe "lesson audio download" do
+      let(:series) { create(:series, scholar: scholar).tap { |s| s.update!(domains: [ domain ]) } }
+      let(:lesson) { create(:lesson, :with_video, series: series).tap { |l| l.update!(domains: [ domain ]) } }
+      let(:audio_download) { "a[aria-label='#{I18n.t('buttons.download_audio')}']" }
+
+      it "drops the audio download but keeps the play button and the video download when the audio object is gone" do
+        delete_object(lesson.best_audio)
+
+        get series_lesson_path(scholar, series, lesson)
+
+        expect(html.at_css(audio_download)).to be_nil
+        expect(html.at_css("article [data-controller~='play-button']")).to be_present
+        expect(html.at_css("a[data-video-download]")).to be_present
+      end
+
+      it "keeps the audio download when only the video object is gone" do
+        delete_object(lesson.video)
+
+        get series_lesson_path(scholar, series, lesson)
+
+        expect(html.at_css(audio_download)).to be_present
+      end
+    end
+
+    context "with a lesson that has only a video" do
+      let(:series) do
+        create(:series, scholar: scholar).tap do |s|
+          s.update!(domains: [ domain ])
+          create(:lesson, series: s).update!(domains: [ domain ])
+        end
+      end
+      let(:lesson) do
+        create(:lesson, :with_video, series: series).tap do |l|
+          l.audio.purge
+          l.final_audio.purge
+          l.update!(domains: [ domain ])
+        end
+      end
+
+      it "links the video download in the action row and the series list when its object exists" do
+        get series_lesson_path(scholar, series, lesson)
+
+        expect(html.css("a[download][href*='test_video']").size).to eq(2)
+      end
+
+      it "offers no download anywhere on the page when its object is gone" do
+        delete_object(lesson.video)
+
+        get series_lesson_path(scholar, series, lesson)
+
+        expect(response).to have_http_status(:ok)
+        expect(html.css("[data-playlist-card]").size).to eq(2)
+        expect(html.css("a[download][href*='test_video']")).to be_empty
+        expect(html.at_css("[data-media-fallback-target='notice']").text).to eq(I18n.t("common.media_unavailable"))
+      end
     end
 
     context "with a fatwa" do

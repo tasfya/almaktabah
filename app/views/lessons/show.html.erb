@@ -32,12 +32,14 @@
           <div class="flex flex-wrap items-center gap-4">
             <% if @lesson.has_any_audio? %>
               <%= play_button(resource: @lesson, klass: "btn btn-secondary btn-sm") %>
-              <%= link_to direct_download_url(@lesson.best_audio), download: true, target: "_blank", class: "btn btn-secondary btn-sm", aria: { label: t("buttons.download_audio") } do %>
-                <%= icon "arrow-down-tray", class: "size-4" %>
-                <%= t("buttons.download_audio") %>
+              <% if stored_file_available?(@lesson.best_audio) %>
+                <%= link_to direct_download_url(@lesson.best_audio), download: true, target: "_blank", class: "btn btn-secondary btn-sm", aria: { label: t("buttons.download_audio") } do %>
+                  <%= icon "arrow-down-tray", class: "size-4" %>
+                  <%= t("buttons.download_audio") %>
+                <% end %>
               <% end %>
             <% end %>
-            <% if @lesson.video? %>
+            <% if @lesson.video? && stored_file_available?(@lesson.video) %>
               <%= link_to direct_download_url(@lesson.video), download: true, target: "_blank", class: "btn btn-secondary btn-sm", aria: { label: t("buttons.download_video") }, data: { video_download: true } do %>
                 <%= icon "arrow-down-tray", class: "size-4" %>
                 <%= t("buttons.download_video") %>
