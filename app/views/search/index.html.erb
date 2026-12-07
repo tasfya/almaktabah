@@ -1,4 +1,5 @@
-<% content_for :title, t("navigation.#{controller_name}") %>
+<% content_for :title, search_page_heading %>
+<% set_meta_tags(title: search_page_heading) if @query.present? %>
 <%# Determine if sidebar has meaningful filters to show %>
 <% scholar_facets = @facets&.dig("scholar_name") || [] %>
 <% scholars_filter_active = @search_filters[:scholars].present? %>

@@ -34,7 +34,7 @@ module TypesenseSearch
     def highlighted_title
       return @highlighter.mark(title) if @highlighter&.match?(title)
 
-      find_highlight("title") || find_highlight("name") || title
+      full_highlight("title") || full_highlight("name") || title
     end
 
     def highlighted_description
@@ -44,6 +44,12 @@ module TypesenseSearch
     end
 
     private
+
+    # The whole field with its marks: a snippet is cut out of the middle.
+    def full_highlight(field)
+      highlight = @highlights.find { |h| h["field"] == field }
+      highlight && (highlight["value"].presence || highlight["snippet"])
+    end
 
     def find_highlight(field)
       highlight = @highlights.find { |h| h["field"] == field }

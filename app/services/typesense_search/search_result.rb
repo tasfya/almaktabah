@@ -1,7 +1,11 @@
 # frozen_string_literal: true
 
 module TypesenseSearch
-  SearchResult = Struct.new(:grouped_hits, :facets, :total_found, :page, :per_page, keyword_init: true) do
+  SearchResult = Struct.new(:grouped_hits, :facets, :total_found, :page, :per_page, :relaxed, keyword_init: true) do
+    # True when nothing matched every word exactly and the hits come from the
+    # typo-tolerant pass.
+    def relaxed? = relaxed.present?
+
     def total_pages
       return 0 if per_page.zero?
 

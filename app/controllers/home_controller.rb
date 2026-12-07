@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 class HomeController < ApplicationController
+  include SearchPage
+
   def index
     cache_page(duration: 1.day)
 
@@ -9,14 +11,7 @@ class HomeController < ApplicationController
     @all_content_types = TypesenseSearch::Collections::NAMES
 
     result = if @query.present?
-      TypesenseSearch::MixedSearchService.new(
-        query: @query,
-        domain_id: @domain&.id,
-        content_types: params[:content_types],
-        scholars: params[:scholars],
-        page: params[:page],
-        per_page: 21
-      ).call
+      mixed_search(@query, page: params[:page])
     else
       TypesenseSearch::HomeBrowseService.new(
         domain_id: @domain&.id,
@@ -32,8 +27,22 @@ class HomeController < ApplicationController
     @page = result.page
     @per_page = result.per_page
     @total_pages = result.total_pages
+    load_search_page_extras(result) { |query| mixed_search(query) }
 
     set_noindex_meta_tags
     render "search/index"
+  end
+
+  private
+
+  def mixed_search(query, page: 1)
+    TypesenseSearch::MixedSearchService.new(
+      query: query,
+      domain_id: @domain&.id,
+      content_types: params[:content_types],
+      scholars: params[:scholars],
+      page: page,
+      per_page: 21
+    ).call
   end
 end

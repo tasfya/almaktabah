@@ -4,7 +4,7 @@
       <%= icon "queue-list", class: "w-5 h-5 text-primary" %>
       <h2 class="card-title">
         <%= link_to series.url, class: "hover:text-primary stretched-link", data: { turbo_frame: "_top" } do %>
-          <%= sanitize(series.highlighted_title, tags: %w[mark]) %>
+          <span class="line-clamp-2"><%= sanitize(series.highlighted_title, tags: %w[mark]) %></span>
         <% end %>
       </h2>
     </div>

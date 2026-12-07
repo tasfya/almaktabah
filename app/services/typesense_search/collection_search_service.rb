@@ -113,7 +113,8 @@ module TypesenseSearch
         facets: facets,
         total_found: main_result["found"] || 0,
         page: @page,
-        per_page: @per_page
+        per_page: @per_page,
+        relaxed: plan.relaxed?
       )
     end
 
