@@ -20,11 +20,13 @@ module LessonTitleHelper
     scholar_names(series.scholar).each do |name|
       text = text.gsub(/(?:#{SHEIKH_TITLE.source})?#{loose(name)}#{HONORIFIC.source}/, " ")
     end
-    series_titles(series).each { |series_title| text = text.gsub(/#{WORK_PREFIX.source}#{loose(series_title)}#{HONORIFIC.source}/, " ") }
+    series_titles(series).each do |series_title|
+      pattern = "#{WORK_PREFIX.source}#{loose(series_title).source}#{HONORIFIC.source}"
+      text = text.sub(/\A\s*#{pattern}/, " ").sub(/#{pattern}[\s|\-–]*\z/, " ")
+    end
 
-    series_words = normalize(series.title)
     parts = text.split(SEPARATOR).map { |part| part.gsub(EDGES, "") }
-    parts = parts.reject { |part| part.empty? || series_words.include?(normalize(part)) }
+    parts = parts.reject { |part| part.empty? || repeats_series_title?(part, series) }
     short = parts.join(" - ").sub(/\s+(?:من|في)\z/, "").gsub(EDGES, "").squish
     short.match?(/\p{L}/) ? short : title
   end
@@ -46,6 +48,15 @@ module LessonTitleHelper
     words = names.first.to_s.split
     names << "#{words.first} #{words.last}" if words.size > 2
     names.uniq.sort_by { -_1.length }
+  end
+
+  # A part made of two or more whole words of the series title, like the
+  # first half of a series that covers two books.
+  def repeats_series_title?(part, series)
+    words = normalize(part)
+    return false unless words.include?(" ")
+
+    " #{normalize(series.title)} ".include?(" #{words} ")
   end
 
   def series_titles(series)

@@ -29,6 +29,17 @@ RSpec.describe LessonTitleHelper do
     end
   end
 
+  it "keeps parts that only share a word or a number with the series title" do
+    expect(short("المجلس 3 - 1", "دروس عام 1443")).to eq("المجلس 3 - 1")
+    expect(short("المجلس 3 - 3", "دروس عام 1443")).to eq("المجلس 3 - 3")
+    expect(short("كتاب الزكاة - الصيام - 3", "شرح كتاب الصيام والحج")).to eq("كتاب الزكاة - الصيام - 3")
+  end
+
+  it "does not cut a short series title out of the middle of a phrase" do
+    expect(short("باب صفة الصلاة - الدرس 2", "سلسلة الصلاة")).to eq("باب صفة الصلاة - الدرس 2")
+    expect(short("شرح كتاب التوحيد - الدرس 3", "التوحيد")).to eq("شرح كتاب التوحيد - الدرس 3")
+  end
+
   it "keeps the stored title when nothing would be left" do
     expect(short("شرح كتاب التوحيد - الشيخ محمد بن رمزان الهاجري", "شرح كتاب التوحيد")).to eq("شرح كتاب التوحيد - الشيخ محمد بن رمزان الهاجري")
   end
