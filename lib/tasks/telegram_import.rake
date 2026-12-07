@@ -14,7 +14,7 @@ namespace :telegram_import do
     texts = manifest["texts"]
     schedule = manifest["schedule"].group_by { _1["kind"] }
     puts "lessons per text: #{texts.to_h { [ _1['key'], _1['lessons'].size ] }}"
-    puts "lessons #{texts.sum { _1['lessons'].size }}, matn #{texts.size}, transcripts #{texts.sum { _1['transcripts'].size }}"
+    puts "lessons #{texts.sum { _1['lessons'].size }}, matn #{texts.count { _1['matn'] }}, transcripts #{texts.sum { _1['transcripts'].size }}"
     puts "schedule: #{schedule.transform_values(&:size)}"
     manifest["warnings"].each { puts "warning: #{_1}" }
     puts "wrote #{out}"

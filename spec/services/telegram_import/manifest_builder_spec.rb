@@ -109,7 +109,14 @@ RSpec.describe TelegramImport::ManifestBuilder do
       expect { manifest }.to raise_error(described_class::Error, /qawaid 1/)
 
       config["lesson_caption"] = '\A(شرح|تفسير)'
-      expect(texts["qawaid"]["lessons"].first).to include("message_id" => 107, "title" => "تفسير القواعد الأربع (1)")
+      expect(texts["qawaid"]["lessons"].first).to include("message_id" => 107, "title" => "تفسير القواعد الأربع ( 1 )")
+    end
+
+    it "tightens «( 1 )» to «(1)» only with tight_lesson_numbers" do
+      message(107)["text"] = "شرح القواعد الأربع ( 1 )"
+      config["tight_lesson_numbers"] = true
+
+      expect(texts["qawaid"]["lessons"].first["title"]).to eq("شرح القواعد الأربع (1)")
     end
 
     it "takes a captionless matn named by matn_message_id, and none for matn: false" do

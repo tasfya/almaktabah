@@ -77,6 +77,14 @@ RSpec.describe TelegramImport::LibraryImporter do
       expect(import.created.values.sum).to eq(0)
     end
 
+    it "refuses a text with a matn but no author before writing" do
+      manifest.delete("matn_author_name")
+      manifest["texts"][2].delete("matn_author_name")
+
+      expect { import }.to raise_error(TelegramImport::PreflightError, /usul_sitta has a matn but no matn author/)
+      expect(Lesson.count).to eq(0)
+    end
+
     it "refuses an unknown matn author id before writing" do
       manifest["texts"][1]["matn_author_id"] = 0
 

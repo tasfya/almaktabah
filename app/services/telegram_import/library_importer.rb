@@ -50,6 +50,8 @@ module TelegramImport
       texts.each do |text|
         if (id = text["matn_author_id"]) && !Scholar.exists?(id)
           problems << "matn author #{id} of #{text['key']} not found"
+        elsif text["matn"] && !text["matn_author_id"] && matn_author_name(text).blank?
+          problems << "#{text['key']} has a matn but no matn author"
         elsif !text["matn_author_id"] && state(matn_author_key(text)) == :deleted
           problems << "#{matn_author_key(text)} maps to a deleted record"
         end

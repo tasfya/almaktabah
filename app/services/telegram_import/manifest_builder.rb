@@ -108,10 +108,16 @@ module TelegramImport
           "audio_message_id" => audio["id"],
           "audio_file" => audio["file"],
           "video_id" => video_id,
-          "title" => TextCleaner.title(caption).gsub(/\(\s*(\d+)\s*\)/, '(\1)'),
+          "title" => lesson_title(caption),
           "posted_on" => local_time(message["date"]).to_date.iso8601
         }
       end
+    end
+
+    # `tight_lesson_numbers` writes «( 4 )» as «(4)».
+    def lesson_title(caption)
+      title = TextCleaner.title(caption)
+      @config["tight_lesson_numbers"] ? title.gsub(/\(\s*(\d+)\s*\)/, '(\1)') : title
     end
 
     # -- PDFs -----------------------------------------------------------------

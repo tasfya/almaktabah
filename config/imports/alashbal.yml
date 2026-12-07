@@ -17,10 +17,13 @@ exam_date_tolerance_days: 1
 # 1499 is the same file as 1509 (the whole printed شرح منظومة منهج الحق);
 # 1718 is a pocket edition of the الأرجوزة matn (1717).
 skip_messages: [1499, 1718]
+tight_lesson_numbers: true
 program:
   title: برنامج الأشبال العلمي
   description: |-
     برنامج علمي ميسر للأشبال، بشرح مبسط وخطة دراسية محكمة، يدرسون فيه: تفسير سورة الفاتحة وقصار السور، ومنظومة منهج الحق، والأصول الثلاثة، وكفاية المتعبد وتحفة المتزهد، والأرجوزة الميئية، من خلال شروح الشيخ عبد الرزاق بن عبد المحسن البدر.
+  # The import dates this cohort from the 1447 schedule; it is then moved to
+  # its real start and regenerated with Programs::ScheduleGenerator.
   cohort_key: "1448"
   cohort_name: ١٤٤٨
   time_zone: Asia/Riyadh
