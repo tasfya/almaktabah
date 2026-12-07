@@ -229,9 +229,10 @@ class AudioImportFixerJob < ApplicationJob
     # Need to also delete the blob with the bucket key to allow re-attachment
     key = record.generate_final_audio_bucket_key
 
-    # Delete the blob by key if it exists
+    # Delete the blob by key if it exists, unless another record owns it: the
+    # key comes from the position, which a renumbering gives to another lesson.
     blob = ActiveStorage::Blob.find_by(key: key)
-    blob&.purge
+    blob.purge if blob && blob.attachments.none? { |attachment| attachment.record != record }
 
     # Also purge the attachment
     record.final_audio.purge if record.final_audio.attached?

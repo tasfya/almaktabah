@@ -28,7 +28,9 @@ class LessonImportJob < ApplicationJob
       series: series,
       youtube_url: row.youtube_url,
       source_url: row.source_url,
-      position: parse_integer(row.position)
+      # Without a position the lesson goes to the end of its series, so a
+      # re-import must not look it up by a nil position.
+      **{ position: parse_integer(row.position) }.compact
     ) do |l|
       l.published    = published_at.present?
       l.published_at = published_at

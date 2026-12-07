@@ -9,8 +9,8 @@ RSpec.describe TelegramImport::ProgramBuilder, "with the committed manifest" do
 
   before do
     scholar = create(:scholar)
-    series = Series.create!(scholar: scholar, title: "series", published: false)
     manifest["texts"].each do |text|
+      series = Series.create!(scholar: scholar, title: "series #{text['key']}", published: false)
       text["lessons"].each do |lesson|
         record = Lesson.create!(series: series, title: lesson["title"], position: lesson["n"])
         lesson_keys[record.id] = "#{text['key']} #{lesson['n']}"

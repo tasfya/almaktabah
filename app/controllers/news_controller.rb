@@ -52,7 +52,7 @@ class NewsController < ApplicationController
       redirect_to news_path(@scholar, @news), status: :moved_permanently
     end
   rescue ActiveRecord::RecordNotFound
-    render_record_not_found(t("messages.news_not_found"), news_index_path)
+    redirect_to_serving_site(@scholar&.news) || render_record_not_found(t("messages.news_not_found"), news_index_path)
   end
 
   def setup_news_breadcrumbs

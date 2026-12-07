@@ -55,14 +55,73 @@ RSpec.describe "Missing media", type: :system, js: true do
     expect(page).to have_no_css("header [data-site-name]", visible: :visible)
   end
 
-  it "hides a lecture video whose object is gone and says it is unavailable" do
+  it "removes a lecture video whose object is gone, with its download link, and keeps the audio" do
     lecture = create(:lecture, scholar: scholar).tap { |l| l.update!(domains: [ domain ]) }
     delete_object(lecture.video)
 
     visit lecture_path(scholar, lecture, kind: lecture.kind_for_url)
 
-    expect(page).to have_no_css("article video")
-    expect(page).to have_text(I18n.t("common.media_unavailable"))
+    expect(page).to have_no_css("article [data-controller='media-fallback']", visible: :visible)
+    expect(page).to have_no_link(I18n.t("buttons.download_video"))
+    expect(page).to have_no_text(I18n.t("common.media_unavailable"))
+    expect(page).to have_link(I18n.t("buttons.download_audio"))
+    expect(page).to have_css("form[data-controller='play-button'] button")
+  end
+
+  describe "a lesson video" do
+    let(:series) { create(:series, scholar: scholar).tap { |s| s.update!(domains: [ domain ]) } }
+
+    it "is removed with its download link when its object is gone and the lesson has audio" do
+      lesson = create(:lesson, :with_video, series: series).tap { |l| l.update!(domains: [ domain ]) }
+      delete_object(lesson.video)
+
+      visit series_lesson_path(scholar, series, lesson)
+
+      expect(page).to have_no_css("article video", visible: :visible)
+      expect(page).to have_no_link(I18n.t("buttons.download_video"))
+      expect(page).to have_no_text(I18n.t("common.media_unavailable"))
+      expect(page).to have_link(I18n.t("buttons.download_audio"))
+      find("form[data-controller='play-button'] button[data-play-button-target='button']").click
+      expect(page).to have_css("#audio-player audio", visible: :all)
+    end
+
+    it "keeps a video that loads, with both labelled downloads" do
+      lesson = create(:lesson, :with_video, series: series).tap { |l| l.update!(domains: [ domain ]) }
+
+      visit series_lesson_path(scholar, series, lesson)
+
+      expect(page).to have_css("article video", visible: :visible)
+      expect(page.evaluate_async_script(<<~JS)).to be(true)
+        const done = arguments[0], v = document.querySelector("article video")
+        if (v.readyState >= 1) return done(true)
+        v.addEventListener("loadedmetadata", () => done(true))
+        v.addEventListener("error", () => done(false), true)
+      JS
+      expect(page).to have_css("article video", visible: :visible)
+      expect(page).to have_link(I18n.t("buttons.download_video"))
+      expect(page).to have_link(I18n.t("buttons.download_audio"))
+    end
+
+    it "is replaced by a notice when its audio object is gone too" do
+      lesson = create(:lesson, :with_video, series: series).tap { |l| l.update!(domains: [ domain ]) }
+      delete_object(lesson.video)
+      delete_object(lesson.audio)
+
+      visit series_lesson_path(scholar, series, lesson)
+
+      expect(page).to have_no_css("article video", visible: :visible)
+      expect(page).to have_text(I18n.t("common.media_unavailable"))
+    end
+
+    it "is replaced by a notice when its object is gone and the lesson has no audio" do
+      lesson = create(:lesson, :with_video, :without_audio, series: series).tap { |l| l.update!(domains: [ domain ]) }
+      delete_object(lesson.video)
+
+      visit series_lesson_path(scholar, series, lesson)
+
+      expect(page).to have_no_css("article video", visible: :visible)
+      expect(page).to have_text(I18n.t("common.media_unavailable"))
+    end
   end
 
   it "hides an audio player whose object is gone and says it is unavailable" do

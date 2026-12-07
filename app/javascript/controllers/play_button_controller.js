@@ -13,7 +13,17 @@ export default class extends ApplicationController {
     this.element.addEventListener("audio:playing", this.hideLoading.bind(this))
     this.element.addEventListener("audio:playing", this.#toggleAudioIcons.bind(this, true))
     this.element.addEventListener("audio:paused", this.#toggleAudioIcons.bind(this, false))
+    this.#reflectLoadedPlayer()
+  }
 
+  // After a Turbo visit the bottom player may already hold this record.
+  #reflectLoadedPlayer() {
+    const audio = document.getElementById(this.element.dataset.playerId)?.querySelector("audio")
+    if (!audio) return
+
+    const playing = !audio.paused
+    this.element.dataset.currentlyPlaying = playing.toString()
+    this.#toggleAudioIcons(playing)
   }
 
   disconnect() {
@@ -46,9 +56,10 @@ export default class extends ApplicationController {
   handleSubmit(event) {
     this.clearOtherPlayButtons()
 
-    const currentlyPlaying = event.target.dataset.currentlyPlaying === "true"
     if (this.#isPlayerLoaded(event)) {
       event.preventDefault()
+      const audio = document.getElementById(event.target.dataset.playerId).querySelector("audio")
+      const currentlyPlaying = audio ? !audio.paused : event.target.dataset.currentlyPlaying === "true"
       currentlyPlaying ? this.#pauseAllAudio() : this.#playAudio()
       event.target.dataset.currentlyPlaying = (!currentlyPlaying).toString()
       this.#toggleAudioIcons(!currentlyPlaying)

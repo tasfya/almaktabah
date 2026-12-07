@@ -63,10 +63,12 @@ RSpec.describe LessonImportJob, type: :job do
     expect(lesson.audio).not_to be_attached
   end
 
-  it "keeps a non-numeric position as nil" do
+  it "puts a lesson with a non-numeric position at the end of its series, once" do
     lesson = described_class.perform_now(row.merge("position" => "first"), domain.id)
+    again = described_class.perform_now(row.merge("position" => "first"), domain.id)
 
-    expect(lesson.position).to be_nil
+    expect(lesson.position).to eq(lesson.series.lessons.maximum(:position))
+    expect(again).to eq(lesson)
   end
 
   it "raises when the row has no series, since a lesson needs one" do

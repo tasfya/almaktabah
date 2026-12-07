@@ -40,6 +40,7 @@ RSpec.describe "Typesense schema contract", :typesense do
           expect(fields[name]).to include("type" => "string", "store" => false), "#{collection}.#{name} must be an indexed string (query_by)"
         end
         expect(fields["rank_boost"]).to include("type" => "int32")
+        expect(fields["category"]).to include("type" => "string", "facet" => true, "optional" => true)
       end
 
       it "carries the schema version the search services check" do

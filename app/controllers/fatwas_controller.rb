@@ -46,7 +46,7 @@ class FatwasController < ApplicationController
       redirect_to fatwa_path(@scholar, @fatwa), status: :moved_permanently
     end
   rescue ActiveRecord::RecordNotFound
-    render_record_not_found(t("messages.fatwa_not_found"), fatwas_path)
+    redirect_to_serving_site(@scholar&.fatwas) || render_record_not_found(t("messages.fatwa_not_found"), fatwas_path)
   end
 
   def setup_fatwas_breadcrumbs

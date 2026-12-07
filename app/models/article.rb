@@ -56,6 +56,9 @@ class Article < ApplicationRecord
     attribute :text_stem do
       TypesenseSearch::ArabicText.stem(content.present? ? content.to_plain_text : "")
     end
+    attribute :category do
+      category.presence
+    end
     attribute :rank_boost do
       TypesenseSearch::Schema::RANK_BOOST.fetch("Article")
     end

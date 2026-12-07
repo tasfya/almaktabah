@@ -55,6 +55,27 @@ class ApplicationController < ActionController::Base
     render "not_found/show", formats: :html, status: :not_found
   end
 
+  # A scholar site lists only its scholars' records. A published record it
+  # does not serve moves permanently to its canonical site, when that site
+  # serves it, so URLs the site once listed keep working.
+  def redirect_to_serving_site(scope)
+    return false unless scope && scholar_site?
+
+    record = scope.published.friendly.find(params[:id])
+    target = canonical_domain_for(record)
+    return false if target == @domain || target.host.blank?
+
+    port = ":#{request.port}" unless request.standard_port?
+    redirect_to "#{request.protocol}#{target.host}#{port}#{request.fullpath}", status: :moved_permanently, allow_other_host: true
+    true
+  rescue ActiveRecord::RecordNotFound
+    false
+  end
+
+  def scholar_site?
+    @domain && Scholar.where(site_domain_id: @domain.id).or(Scholar.where(default_domain_id: @domain.id)).exists?
+  end
+
   # A real 404 (not a redirect to the listing) so search engines drop the URL.
   # Never cached: the record may be published later.
   def render_record_not_found(message, back_path)
