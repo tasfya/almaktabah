@@ -1,6 +1,6 @@
 <div class="min-h-screen">
-  <div class="container mx-auto px-4 max-w-4xl">
-    <article class="bg-base-100 rounded-2xl shadow-xl overflow-hidden">
+  <div class="container mx-auto px-0 sm:px-4 max-w-4xl">
+    <article class="bg-base-100 sm:rounded-2xl sm:shadow-xl overflow-hidden">
       <% if @lesson.video? %>
         <%= render "shared/video_player", video: @lesson.video, alternative: @lesson.has_any_audio? && stored_file_available?(@lesson.best_audio) %>
       <% elsif @lesson.respond_to?(:youtube_url) && @lesson.youtube_url.present? %>
@@ -14,7 +14,7 @@
         </div>
       <% end %>
 
-      <div class="p-8 lg:p-12">
+      <div class="px-4 py-6 sm:p-8 lg:p-12">
         <header class="mb-10">
           <p class="uppercase tracking-wide text-sm text-base-content/50 mb-2">
             <%= link_to @series.title, series_path(@scholar, @series), class: "hover:link" %>
@@ -118,9 +118,9 @@
         <% if @series_lessons.size > 1 || @lessons_pagy.pages > 1 %>
           <section>
             <h2 class="text-2xl font-bold mb-6"><%= t('common.related_content') %></h2>
-            <div class="bg-base-200 rounded-xl overflow-hidden divide-y divide-base-300">
+            <div class="bg-base-200 -mx-4 sm:mx-0 sm:rounded-xl overflow-hidden divide-y divide-base-300">
               <% @series_lessons.each_with_index do |lesson, idx| %>
-                <%= render "shared/playlist_card", resource: lesson, linkable: true, index: @lessons_pagy.offset + idx, current: lesson == @lesson %>
+                <%= render "shared/playlist_card", resource: lesson, linkable: true, index: @lessons_pagy.offset + idx, current: lesson == @lesson, in_series: true %>
               <% end %>
             </div>
             <%= render "shared/pagination", pagy: @lessons_pagy, page_url: ->(page) { series_page_path(@scholar, @series, page) } %>

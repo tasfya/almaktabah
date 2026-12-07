@@ -176,7 +176,7 @@ RSpec.describe "Series", type: :request do
     it "numbers the lessons from the start of the series" do
       get series_path(scholar, published_series, page: 2)
 
-      expect(html.css("div.p-4 span.w-8").map { |span| span.text.strip }).to eq(%w[4 5 6])
+      expect(html.css("[data-lesson-index]").map { |span| span.text.strip }).to eq(%w[4 5 6])
     end
 
     it "gives later pages their own canonical URL and title" do
@@ -216,7 +216,7 @@ RSpec.describe "Series", type: :request do
         get series_lesson_path(scholar, published_series, lesson)
 
         expect(listed_lesson_paths).to eq(lessons[3..5].map { |l| series_lesson_path(scholar, published_series, l) })
-        expect(html.css("div.p-4 span.w-8").map { |span| span.text.strip }).to eq(%w[4 5 6])
+        expect(html.css("[data-lesson-index]").map { |span| span.text.strip }).to eq(%w[4 5 6])
         expect(pagination_hrefs).to include(series_path(scholar, published_series), series_path(scholar, published_series, page: 3))
         expect(pagination_hrefs).to all(satisfy { |href| !href.start_with?(series_lesson_path(scholar, published_series, lesson)) })
       end

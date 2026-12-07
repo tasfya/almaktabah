@@ -94,7 +94,7 @@ RSpec.describe "Share modal", type: :system, js: true do
       visit series_path(scholar, series)
 
       lessons.each do |lesson|
-        row = find("h3", text: lesson.title).ancestor("div.p-4")
+        row = find("h3", text: lesson.title).ancestor("[data-playlist-card]")
         row.find("[data-controller='share-trigger']").click
 
         lesson_url = series_lesson_url(scholar, series, lesson, host: page.server.host, port: page.server.port)
