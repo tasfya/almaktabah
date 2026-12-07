@@ -1,14 +1,14 @@
 # Text definitions for the العقيدة - المستوى الثاني program in t.me/mtoon_aqeeda.
 # The channel has run the program three times. The 1446 cycle (messages
 # 1458–2125, from its «آلية» post to the certificate announcement) is the
-# newest and is complete; 762 starts the 1443–1444 cycle before it.
+# newest and is complete; the 1443–1444 cycle before it starts at 761.
 # `caption` is a regex matched against channel captions and PDF names;
 # `schedule` is matched against schedule PDF rows after TelegramImport::ArabicFold.
 source: t.me/mtoon_aqeeda
 scholar_id: 4
 cycle_start_message_id: 1458
 cycle_end_message_id: 2125
-previous_cycle_start_message_id: 762
+previous_cycle_start_message_id: 761
 schedule_start_year: 2024
 # The المزني lessons are captioned «التعليق على شرح السنة للمزني (n)».
 lesson_caption: \A(شرح|التعليق على)
@@ -27,6 +27,15 @@ existing_books:
 missing_exam_posts: [8]
 # The last exam (التائية and الأدلة القواطع) was posted a day after the schedule's date.
 exam_date_tolerance_days: 1
+# Titles from captions with a stray space, a wrong word or «متن:» punctuation;
+# 1951 has no caption, so its title would come from the file name.
+title_overrides:
+  1951: منهج ودراسات لآيات الأسماء والصفات
+  1970: متن فائدة جليلة في قواعد الأسماء الحسنى
+  1986: تفريغ شرح فائدة جليلة في قواعد الأسماء الحسنى 1 - 6
+  1990: متن صريح السنة للطبري
+  2060: متن القصيدة التائية في القدر
+  2079: متن الأدلة القواطع والبراهين في إبطال أصول الملحدين
 program:
   title: برنامج العقيدة - المستوى الثاني
   description: |-
@@ -43,7 +52,7 @@ texts:
     schedule: الحائية
     expected_lessons: 6
     matn_message_id: 1462
-    matn_author_name: عبد الله بن سليمان بن أبي داود السجستاني
+    matn_author_name: عبد الله بن سليمان بن الأشعث السجستاني
     series_title: شرح المنظومة الحائية لابن أبي داود — برنامج العقيدة المستوى الثاني
   - key: muhimmat
     title: سؤال وجواب في أهم المهمات
