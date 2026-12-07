@@ -60,4 +60,20 @@ RSpec.describe TelegramImport::ScheduleParser do
                                "opens_on" => Date.new(2026, 1, 7), "closes_on" => Date.new(2026, 1, 10))
     expect(rows[3]).to include("text_keys" => %w[usul_sitta], "range" => nil)
   end
+
+  it "reads dates, lesson numbers and exam ranges written in Arabic-Indic digits, mixed with Latin ones" do
+    text = <<~TEXT
+      القواعد األربع ١           ٤/٢٠          ١٠/١١        السبت
+      القواعد األربع 5           5 /٤          ١٠/٢5        السبت
+      اختبار القواعد األربع (‪)5-١‬    5/١٧-5/١٤    ١١/٩-١١/6    الثالثاء إلى الجمعة
+    TEXT
+    rows = described_class.new(text, texts: config["texts"], start_year: 2024).rows
+
+    expect(rows.first(2)).to eq([
+      { "kind" => "lesson", "text_key" => "qawaid", "n" => 1, "date" => Date.new(2024, 4, 20) },
+      { "kind" => "lesson", "text_key" => "qawaid", "n" => 5, "date" => Date.new(2024, 5, 4) }
+    ])
+    expect(rows.last).to include("kind" => "exam", "text_keys" => %w[qawaid], "range" => [ 1, 5 ],
+                                 "opens_on" => Date.new(2024, 5, 14), "closes_on" => Date.new(2024, 5, 17))
+  end
 end

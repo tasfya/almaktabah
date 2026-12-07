@@ -17,7 +17,7 @@ module TelegramImport
 
     # texts: [{ "key" =>, "schedule" => }]
     def initialize(text, texts:, start_year:)
-      @lines = text.to_s.lines.map { |line| line.gsub(TextCleaner::INVISIBLE, "").strip }
+      @lines = text.to_s.lines.map { |line| TextCleaner.latin_digits(line.gsub(TextCleaner::INVISIBLE, "")).strip }
       @matchers = texts.map { |t| [ t.fetch("key"), ArabicFold.call(t.fetch("schedule")) ] }
       @year = start_year
       @month = nil
