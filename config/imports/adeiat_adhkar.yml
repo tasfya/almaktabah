@@ -55,14 +55,14 @@ texts:
     schedule: الوابل الصيب
     expected_lessons: 51
     matn_message_id: 1289
-    matn_author_name: محمد بن أبي بكر ابن قيم الجوزية
+    matn_author_id: 264
     series_title: شرح الوابل الصيب — برنامج الأدعية والأذكار
   - key: kalim
     title: الكلم الطيب
     caption: (?<!ورافع )الكلم الطيب
     schedule: الكلم الطيب
     expected_lessons: 48
-    matn_author_name: أحمد بن عبد الحليم ابن تيمية
+    matn_author_id: 269
     series_title: شرح الكلم الطيب — برنامج الأدعية والأذكار
   # al-Badr's own book (1431 هـ).
   - key: dhikr
