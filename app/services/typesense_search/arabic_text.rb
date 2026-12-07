@@ -53,5 +53,16 @@ module TypesenseSearch
     def query_stems(query)
       tokens(query).map { |w| stem_word(w) }.uniq
     end
+
+    # A word's stem with synonyms (ابن/بن) folded into one form, for matching
+    # in the app as Typesense matches at query time. The index keeps `stem`.
+    def match_word(word)
+      stem = stem_word(word)
+      Schema::SYNONYM_FORMS.fetch(stem, stem)
+    end
+
+    def match_stems(query)
+      tokens(query).map { |w| match_word(w) }.uniq
+    end
   end
 end

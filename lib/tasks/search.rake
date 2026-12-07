@@ -30,4 +30,12 @@ namespace :search do
   task status: :environment do
     TypesenseSearch::Rebuild.new.status
   end
+
+  desc "Put the search synonyms on every live collection (no reindex)"
+  task synonyms: :environment do
+    TypesenseSearch::Rebuild::MODELS.each do |model|
+      TypesenseSearch::Schema.apply_synonyms(TypesenseSearch::Client.instance, model.name)
+      puts "#{model.name}: #{TypesenseSearch::Schema::MULTI_WAY_SYNONYMS.flat_map(&:keys).join(', ')}"
+    end
+  end
 end

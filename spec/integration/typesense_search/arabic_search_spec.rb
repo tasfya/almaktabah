@@ -27,6 +27,38 @@ RSpec.describe "Arabic search", :typesense do
     expect(TypesenseSearch::Schema.current?).to be(true)
   end
 
+  describe "ابن and بن as one word" do
+    let(:bin_baz) { create(:scholar, full_name: "عبد العزيز بن باز") }
+    let(:ibn_uthaymin) { create(:scholar, full_name: "ابن عثيمين") }
+
+    before do
+      index_records(
+        create(:fatwa, title: "حكم صلاة الوتر", question: "س", answer: "ج", audio: nil, video: nil, scholar: bin_baz),
+        create(:fatwa, title: "حكم صيام الست", question: "س", answer: "ج", audio: nil, video: nil, scholar: ibn_uthaymin)
+      )
+    end
+
+    it "finds بن باز for ابن باز and ابن عثيمين for بن عثيمين, in the strict pass" do
+      result = TypesenseSearch::MixedSearchService.new(query: "ابن باز").call
+      expect(result).not_to be_relaxed
+      expect(result.grouped_hits[:mixed].map(&:title)).to eq([ "حكم صلاة الوتر" ])
+
+      result = TypesenseSearch::MixedSearchService.new(query: "بن عثيمين").call
+      expect(result).not_to be_relaxed
+      expect(result.grouped_hits[:mixed].map(&:title)).to eq([ "حكم صيام الست" ])
+    end
+
+    it "puts the synonyms on collections a rebuild creates" do
+      names = TypesenseSearch::Rebuild.new(out: StringIO.new).build
+      names.each do |name|
+        synonyms = Array(TypesenseSearch::Client.instance.collections[name].synonyms.retrieve["synonyms"])
+        expect(synonyms.map { |s| [ s["id"], s["synonyms"] ] }).to include([ "ibn", %w[ابن بن] ]), name
+      end
+    ensure
+      names&.each { |name| TypesenseSearch::Client.instance.collections[name].delete }
+    end
+  end
+
   describe "spelling variants (#783)" do
     before do
       index_records(

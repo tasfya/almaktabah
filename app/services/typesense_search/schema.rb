@@ -27,6 +27,14 @@ module TypesenseSearch
     # The topic shown as a chip on fatwas and lectures; filtered by topic pages.
     CATEGORY_FIELD = { "name" => "category", "type" => "string", "facet" => true, "optional" => true }.freeze
 
+    # Words Typesense treats as one at query time, so they need no reindex:
+    # scholars are stored as "بن باز" but searched as "ابن باز" too. Set on
+    # every collection the gem or Rebuild creates; `search:synonyms` puts them
+    # on the live ones.
+    MULTI_WAY_SYNONYMS = [ { "ibn" => %w[ابن بن] } ].freeze
+    # Each synonym to one form of its set, for matching done in the app.
+    SYNONYM_FORMS = MULTI_WAY_SYNONYMS.flat_map(&:values).flat_map { |words| words.map { |word| [ word, words.last ] } }.to_h.freeze
+
     # Within a band of similar relevance, series and books come first and
     # news last.
     RANK_BOOST = {
@@ -39,6 +47,12 @@ module TypesenseSearch
 
     def predefined_fields
       STEM_FIELD_DEFINITIONS + [ RANK_BOOST_FIELD, CATEGORY_FIELD ]
+    end
+
+    def apply_synonyms(client, collection)
+      MULTI_WAY_SYNONYMS.each do |synonyms|
+        synonyms.each { |id, words| client.collections[collection].synonyms.upsert(id, { "synonyms" => words }) }
+      end
     end
 
     def query_by(collection)

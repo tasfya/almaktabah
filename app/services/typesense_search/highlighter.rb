@@ -9,9 +9,11 @@ module TypesenseSearch
     SPLIT = /(#{ArabicText::WORD})/
 
     def initialize(query)
-      @stems = ArabicText.query_stems(query)
-      # Typesense prefix-matches the last query word (search as you type).
-      @prefix = @stems.last if query.to_s.match?(/[\p{L}\p{N}]\z/) && @stems.last.to_s.length >= 2
+      @stems = ArabicText.match_stems(query)
+      # Typesense prefix-matches the last query word as typed (search as you
+      # type); its synonyms only match whole words.
+      last = ArabicText.stem_word(ArabicText.tokens(query).last.to_s)
+      @prefix = last if query.to_s.match?(/[\p{L}\p{N}]\z/) && last.length >= 2
     end
 
     def match?(text)
@@ -45,8 +47,7 @@ module TypesenseSearch
     def matches_word?(word)
       return false if @stems.empty?
 
-      stem = ArabicText.stem_word(word)
-      @stems.include?(stem) || (@prefix && stem.start_with?(@prefix))
+      @stems.include?(ArabicText.match_word(word)) || (@prefix && ArabicText.stem_word(word).start_with?(@prefix))
     end
 
     def escape(text)
