@@ -138,4 +138,10 @@ Rails.application.routes.draw do
   root "home#index"
 
   get "/podcasts/feed", to: "podcasts#feed", as: "podcast_feed", defaults: { format: "xml" }
+
+  # Last, so it only catches paths nothing above matched. Active Storage
+  # (/rails/) and turbo-rails (/*_historical_location) draw their routes after
+  # the app's, so they must stay out of it.
+  match "*path", to: "not_found#show", via: :all, format: false,
+    constraints: ->(request) { !request.path.start_with?("/rails/") && !request.path.end_with?("_historical_location") }
 end

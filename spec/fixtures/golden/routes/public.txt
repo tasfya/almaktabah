@@ -67,3 +67,4 @@ PUT /my/account(.:format) learner_area/accounts#update
 DELETE /my/account(.:format) learner_area/accounts#destroy
 GET / home#index
 GET /podcasts/feed(.:format) podcasts#feed format=xml
+ANY /*path not_found#show
