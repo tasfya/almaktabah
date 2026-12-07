@@ -1,0 +1,1382 @@
+{
+  "source": "t.me/fiqhalhajj",
+  "scholar_id": 4,
+  "matn_author_name": null,
+  "program": {
+    "title": "برنامج فقه الصلاة",
+    "description": "برنامج علمي في فقه الطهارة والصلاة، يدرس فيه الطالب: أذكار الطهارة والصلاة، وكتاب الطهارة والصلاة من منهج السالكين، وكتاب الطهارة والصلاة من عمدة الأحكام، ويسمع كتاب تعظيم الصلاة، من خلال شروح الشيخ عبد الرزاق بن عبد المحسن البدر.",
+    "cohort_key": "1448",
+    "cohort_name": "١٤٤٨",
+    "time_zone": "Asia/Riyadh"
+  },
+  "export_last_message_id": 742,
+  "texts": [
+    {
+      "key": "adhkar",
+      "title": "أذكار الطهارة والصلاة",
+      "series_title": "شرح أذكار الطهارة والصلاة — برنامج فقه الصلاة",
+      "matn_author_id": 4,
+      "matn": {
+        "message_id": 355,
+        "file": "أذكار الطهارة والصلاة.pdf",
+        "title": "أذكار الطهارة والصلاة"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 356,
+          "audio_message_id": 357,
+          "audio_file": "01.mp3",
+          "video_id": "CX6qdIB7734",
+          "title": "شرح أذكار الطهارة والصلاة 1",
+          "posted_on": "2025-06-28"
+        },
+        {
+          "n": 2,
+          "message_id": 359,
+          "audio_message_id": 360,
+          "audio_file": "02.mp3",
+          "video_id": "xejwo8AW8Dk",
+          "title": "شرح أذكار الطهارة والصلاة 2",
+          "posted_on": "2025-06-29"
+        },
+        {
+          "n": 3,
+          "message_id": 362,
+          "audio_message_id": 363,
+          "audio_file": "03.mp3",
+          "video_id": "VlMZcjLrhIM",
+          "title": "شرح أذكار الطهارة والصلاة 3",
+          "posted_on": "2025-06-30"
+        },
+        {
+          "n": 4,
+          "message_id": 365,
+          "audio_message_id": 366,
+          "audio_file": "04.mp3",
+          "video_id": "-ALMYorqag8",
+          "title": "شرح أذكار الطهارة والصلاة 4",
+          "posted_on": "2025-07-05"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 375,
+          "file": "شرح أذكار الطهارة والصلاة 1-4.pdf",
+          "title": "تفريغ شرح أذكار الطهارة والصلاة 1-4",
+          "from": 1,
+          "to": 4
+        }
+      ]
+    },
+    {
+      "key": "manhaj",
+      "title": "كتاب الطهارة والصلاة من منهج السالكين",
+      "series_title": "شرح كتاب الطهارة والصلاة من منهج السالكين — برنامج فقه الصلاة",
+      "matn_author_id": 117,
+      "matn": {
+        "message_id": 371,
+        "file": "منهج_السالكين_وتوضيح_الفقه_في_الدين.pdf",
+        "title": "متن منهج السالكين وتوضيح الفقه في الدين",
+        "book_id": 121
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 372,
+          "audio_message_id": 373,
+          "audio_file": "001.mp3",
+          "video_id": "61TDhso3PN4",
+          "title": "شرح منهج السالكين (1) المقدمة",
+          "posted_on": "2025-07-06"
+        },
+        {
+          "n": 2,
+          "message_id": 376,
+          "audio_message_id": 377,
+          "audio_file": "002.mp3",
+          "video_id": "m71X9ym2z4c",
+          "title": "شرح منهج السالكين (2) فصل: وأما الصلاة فلها شروط تتقدم عليها",
+          "posted_on": "2025-07-07"
+        },
+        {
+          "n": 3,
+          "message_id": 379,
+          "audio_message_id": 380,
+          "audio_file": "003.mp3",
+          "video_id": "Y2lukNddhnY",
+          "title": "شرح منهج السالكين (3) باب الاستنجاء وآداب قضاء الحاجة",
+          "posted_on": "2025-07-12"
+        },
+        {
+          "n": 4,
+          "message_id": 382,
+          "audio_message_id": 383,
+          "audio_file": "004.mp3",
+          "video_id": "toERE4yBTRY",
+          "title": "شرح منهج السالكين (4) باب صفة الوضوء",
+          "posted_on": "2025-07-13"
+        },
+        {
+          "n": 5,
+          "message_id": 385,
+          "audio_message_id": 386,
+          "audio_file": "005.mp3",
+          "video_id": "PMLO4kvvnwY",
+          "title": "شرح منهج السالكين (5) فصل: فإن كان عليه خفان ونخوهما مسح عليهما…",
+          "posted_on": "2025-07-14"
+        },
+        {
+          "n": 6,
+          "message_id": 390,
+          "audio_message_id": 391,
+          "audio_file": "006.mp3",
+          "video_id": "CwA5_XbxyKM",
+          "title": "شرح منهج السالكين (6) باب نواقض الوضوء",
+          "posted_on": "2025-07-19"
+        },
+        {
+          "n": 7,
+          "message_id": 394,
+          "audio_message_id": 395,
+          "audio_file": "007.mp3",
+          "video_id": "DGFiY9YvcKc",
+          "title": "شرح منهج السالكين (7) باب التيمم",
+          "posted_on": "2025-07-20"
+        },
+        {
+          "n": 8,
+          "message_id": 397,
+          "audio_message_id": 398,
+          "audio_file": "008.mp3",
+          "video_id": "VKZoORcrqco",
+          "title": "شرح منهج السالكين (8) كتاب الصلاة",
+          "posted_on": "2025-07-21"
+        },
+        {
+          "n": 9,
+          "message_id": 400,
+          "audio_message_id": 401,
+          "audio_file": "009.mp3",
+          "video_id": "djNfTYfTM5I",
+          "title": "شرح منهج السالكين (9) قوله: ومنها: استقبال القبلة",
+          "posted_on": "2025-07-22"
+        },
+        {
+          "n": 10,
+          "message_id": 408,
+          "audio_message_id": 409,
+          "audio_file": "010.mp3",
+          "video_id": "DmrAL1pTIkI",
+          "title": "شرح منهج السالكين (10) باب صفة الصلاة",
+          "posted_on": "2025-07-26"
+        },
+        {
+          "n": 11,
+          "message_id": 414,
+          "audio_message_id": 415,
+          "audio_file": "011.mp3",
+          "video_id": "SCydqrNORck",
+          "title": "شرح منهج السالكين (11) باب صفة الصلاة",
+          "posted_on": "2025-07-28"
+        },
+        {
+          "n": 12,
+          "message_id": 421,
+          "audio_message_id": 422,
+          "audio_file": "012.mp3",
+          "video_id": "WX__zvFf4k4",
+          "title": "شرح منهج السالكين (12) باب صفة الصلاة",
+          "posted_on": "2025-08-02"
+        },
+        {
+          "n": 13,
+          "message_id": 424,
+          "audio_message_id": 425,
+          "audio_file": "013.mp3",
+          "video_id": "X-QQLAVBikA",
+          "title": "شرح منهج السالكين (13) باب صفة الصلاة",
+          "posted_on": "2025-08-03"
+        },
+        {
+          "n": 14,
+          "message_id": 427,
+          "audio_message_id": 428,
+          "audio_file": "014.mp3",
+          "video_id": "SQJRkz9sHI8",
+          "title": "شرح منهج السالكين (14) باب سجود السهو والتلاوة والشكر",
+          "posted_on": "2025-08-04"
+        },
+        {
+          "n": 15,
+          "message_id": 431,
+          "audio_message_id": 434,
+          "audio_file": "015.mp3",
+          "video_id": "8HGrSGS3uCA",
+          "title": "شرح منهج السالكين (15) باب صلاة التطوع",
+          "posted_on": "2025-08-09"
+        },
+        {
+          "n": 16,
+          "message_id": 436,
+          "audio_message_id": 437,
+          "audio_file": "016n.mp3",
+          "video_id": "bnHt9z7EdlI",
+          "title": "شرح منهج السالكين (16) باب صلاة التطوع",
+          "posted_on": "2025-08-10"
+        },
+        {
+          "n": 17,
+          "message_id": 439,
+          "audio_message_id": 440,
+          "audio_file": "017.mp3",
+          "video_id": "6dC2j9pMp6c",
+          "title": "شرح منهج السالكين (17) باب صلاة الجماعة والإمامة",
+          "posted_on": "2025-08-11"
+        },
+        {
+          "n": 18,
+          "message_id": 443,
+          "audio_message_id": 444,
+          "audio_file": "018.mp3",
+          "video_id": "-QBV6iO5-Uc",
+          "title": "شرح منهج السالكين (18) باب صلاة أهل الأعذار",
+          "posted_on": "2025-08-16"
+        },
+        {
+          "n": 19,
+          "message_id": 446,
+          "audio_message_id": 447,
+          "audio_file": "019.mp3",
+          "video_id": "8ZazXEROaZc",
+          "title": "شرح منهج السالكين (19) باب صلاة الجمعة",
+          "posted_on": "2025-08-17"
+        },
+        {
+          "n": 20,
+          "message_id": 449,
+          "audio_message_id": 450,
+          "audio_file": "020.mp3",
+          "video_id": "HnfvPQeaLvU",
+          "title": "شرح منهج السالكين (20) باب صلاة الجمعة",
+          "posted_on": "2025-08-18"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 388,
+          "file": "شرح منهج السالكين 1-3.pdf",
+          "title": "تفريغ شرح منهج السالكين 1-3",
+          "from": 1,
+          "to": 3,
+          "book_id": 122
+        },
+        {
+          "message_id": 389,
+          "file": "شرح منهج السالكين 4-6.pdf",
+          "title": "تفريغ شرح منهج السالكين وتوضيح الفقه في الدين 4-6",
+          "from": 4,
+          "to": 6,
+          "book_id": 123
+        },
+        {
+          "message_id": 404,
+          "file": "شرح منهج السالكين 7-9.pdf",
+          "title": "تفريغ شرح منهج السالكين 7-9",
+          "from": 7,
+          "to": 9,
+          "book_id": 124
+        },
+        {
+          "message_id": 420,
+          "file": "شرح منهج السالكين 10-12.pdf",
+          "title": "تفريغ شرح منهج السالكين 10-12",
+          "from": 10,
+          "to": 12,
+          "book_id": 125
+        },
+        {
+          "message_id": 430,
+          "file": "شرح منهج السالكين 13-15.pdf",
+          "title": "تفريغ شرح منهج السالكين 13-15",
+          "from": 13,
+          "to": 15,
+          "book_id": 126
+        },
+        {
+          "message_id": 442,
+          "file": "شرح منهج السالكين 16-18.pdf",
+          "title": "تفريغ شرح منهج السالكين 16-18",
+          "from": 16,
+          "to": 18,
+          "book_id": 127
+        },
+        {
+          "message_id": 452,
+          "file": "شرح منهج السالكين 19-21.pdf",
+          "title": "تفريغ شرح منهج السالكين 19-20",
+          "from": 19,
+          "to": 20,
+          "book_id": 128
+        }
+      ]
+    },
+    {
+      "key": "umda",
+      "title": "كتاب الطهارة والصلاة من عمدة الأحكام",
+      "series_title": "شرح كتاب الطهارة والصلاة من عمدة الأحكام — برنامج فقه الصلاة",
+      "matn_author_name": "عبد الغني بن عبد الواحد المقدسي",
+      "matn": {
+        "message_id": 712,
+        "file": "كتاب_الطهارة_والصلاة_من_عمدة_الأحكام.pdf",
+        "title": "متن كتاب الطهارة والصلاة من عمدة الأحكام"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 457,
+          "audio_message_id": 458,
+          "audio_file": "001.mp3",
+          "video_id": "CCejAYbwP68",
+          "title": "شرح كتاب الطهارة والصلاة من عمدة الأحكام (1) المقدمة",
+          "posted_on": "2025-08-23"
+        },
+        {
+          "n": 2,
+          "message_id": 460,
+          "audio_message_id": 461,
+          "audio_file": "002.mp3",
+          "video_id": "seNhvkIvzxY",
+          "title": "شرح كتاب الطهارة والصلاة من عمدة الأحكام (2) كتاب الطهارة",
+          "posted_on": "2025-08-24"
+        },
+        {
+          "n": 3,
+          "message_id": 463,
+          "audio_message_id": 464,
+          "audio_file": "003.mp3",
+          "video_id": "3CvB8ZowT9I",
+          "title": "شرح كتاب الطهارة والصلاة من عمدة الأحكام (3) كتاب الطهارة",
+          "posted_on": "2025-08-25"
+        },
+        {
+          "n": 4,
+          "message_id": 467,
+          "audio_message_id": 468,
+          "audio_file": "004.mp3",
+          "video_id": "3XPN-t7U_xo",
+          "title": "شرح كتاب الطهارة والصلاة من عمدة الأحكام (4) كتاب الطهارة",
+          "posted_on": "2025-08-30"
+        },
+        {
+          "n": 5,
+          "message_id": 470,
+          "audio_message_id": 471,
+          "audio_file": "005.mp3",
+          "video_id": "sPyVgIYVh9Q",
+          "title": "شرح كتاب الطهارة والصلاة من عمدة الأحكام (5) كتاب الطهارة",
+          "posted_on": "2025-08-31"
+        },
+        {
+          "n": 6,
+          "message_id": 473,
+          "audio_message_id": 474,
+          "audio_file": "006.mp3",
+          "video_id": "9qclv7RXc6g",
+          "title": "شرح كتاب الطهارة والصلاة من عمدة الأحكام (6) باب الاستطابة",
+          "posted_on": "2025-09-01"
+        },
+        {
+          "n": 7,
+          "message_id": 477,
+          "audio_message_id": 478,
+          "audio_file": "007.mp3",
+          "video_id": "5HEh-XZTeHI",
+          "title": "شرح كتاب الطهارة والصلاة من عمدة الأحكام (7) باب السواك",
+          "posted_on": "2025-09-06"
+        },
+        {
+          "n": 8,
+          "message_id": 480,
+          "audio_message_id": 481,
+          "audio_file": "008.mp3",
+          "video_id": "T_WVcKyk0Yw",
+          "title": "شرح كتاب الطهارة والصلاة من عمدة الأحكام (8) باب المسح على الخفين",
+          "posted_on": "2025-09-07"
+        },
+        {
+          "n": 9,
+          "message_id": 483,
+          "audio_message_id": 484,
+          "audio_file": "009.mp3",
+          "video_id": "EDNYDB1QtBk",
+          "title": "شرح كتاب الطهارة والصلاة من عمدة الأحكام (9) باب في المذي وغيره",
+          "posted_on": "2025-09-08"
+        },
+        {
+          "n": 10,
+          "message_id": 487,
+          "audio_message_id": 488,
+          "audio_file": "010.mp3",
+          "video_id": "aNe67dxjKU4",
+          "title": "شرح كتاب الطهارة والصلاة من عمدة الأحكام (10) باب في المذي وغيره",
+          "posted_on": "2025-09-13"
+        },
+        {
+          "n": 11,
+          "message_id": 490,
+          "audio_message_id": 491,
+          "audio_file": "011.mp3",
+          "video_id": "NRBNiWMBABo",
+          "title": "شرح كتاب الطهارة والصلاة من عمدة الأحكام (11) باب الجنابة",
+          "posted_on": "2025-09-14"
+        },
+        {
+          "n": 12,
+          "message_id": 493,
+          "audio_message_id": 494,
+          "audio_file": "012.mp3",
+          "video_id": "s7aC6Ohz0ts",
+          "title": "شرح كتاب الطهارة والصلاة من عمدة الأحكام (12) باب التيمم",
+          "posted_on": "2025-09-15"
+        },
+        {
+          "n": 13,
+          "message_id": 498,
+          "audio_message_id": 499,
+          "audio_file": "013.mp3",
+          "video_id": "hhJOdS43oH8",
+          "title": "شرح كتاب الطهارة والصلاة من عمدة الأحكام (13) باب الحيض",
+          "posted_on": "2025-09-20"
+        },
+        {
+          "n": 14,
+          "message_id": 501,
+          "audio_message_id": 502,
+          "audio_file": "014.mp3",
+          "video_id": "Zi6SDpGibik",
+          "title": "شرح كتاب الطهارة والصلاة من عمدة الأحكام (14) كتاب الصلاة",
+          "posted_on": "2025-09-21"
+        },
+        {
+          "n": 15,
+          "message_id": 504,
+          "audio_message_id": 505,
+          "audio_file": "015.mp3",
+          "video_id": "0LDkivCHj1c",
+          "title": "شرح كتاب الطهارة والصلاة من عمدة الأحكام (15) باب المواقيت",
+          "posted_on": "2025-09-22"
+        },
+        {
+          "n": 16,
+          "message_id": 508,
+          "audio_message_id": 509,
+          "audio_file": "016.mp3",
+          "video_id": "wWOH6q91Mv0",
+          "title": "شرح كتاب الطهارة والصلاة من عمدة الأحكام (16) باب فضل الجماعة ووجوبها",
+          "posted_on": "2025-09-27"
+        },
+        {
+          "n": 17,
+          "message_id": 511,
+          "audio_message_id": 512,
+          "audio_file": "017.mp3",
+          "video_id": "iVCvLz3vYv0",
+          "title": "شرح كتاب الطهارة والصلاة من عمدة الأحكام (17) باب الأذان",
+          "posted_on": "2025-09-28"
+        },
+        {
+          "n": 18,
+          "message_id": 514,
+          "audio_message_id": 515,
+          "audio_file": "018.mp3",
+          "video_id": "bZlroUatH3Y",
+          "title": "شرح كتاب الطهارة والصلاة من عمدة الأحكام (18) باب استقبال القبلة",
+          "posted_on": "2025-09-29"
+        },
+        {
+          "n": 19,
+          "message_id": 518,
+          "audio_message_id": 519,
+          "audio_file": "019.mp3",
+          "video_id": "ZkzWlrX2Uy8",
+          "title": "شرح كتاب الطهارة والصلاة من عمدة الأحكام (19) باب الإمامة",
+          "posted_on": "2025-10-04"
+        },
+        {
+          "n": 20,
+          "message_id": 521,
+          "audio_message_id": 522,
+          "audio_file": "020.mp3",
+          "video_id": "skFNwiHsRB8",
+          "title": "شرح كتاب الطهارة والصلاة من عمدة الأحكام (20) باب صفة صلاة النبي ﷺ",
+          "posted_on": "2025-10-05"
+        },
+        {
+          "n": 21,
+          "message_id": 524,
+          "audio_message_id": 525,
+          "audio_file": "021.mp3",
+          "video_id": "xDRk2F8sIQU",
+          "title": "شرح كتاب الطهارة والصلاة من عمدة الأحكام (21) باب صفة صلاة النبي ﷺ",
+          "posted_on": "2025-10-06"
+        },
+        {
+          "n": 22,
+          "message_id": 529,
+          "audio_message_id": 530,
+          "audio_file": "022.mp3",
+          "video_id": "s8_MQU5z_YE",
+          "title": "شرح كتاب الطهارة والصلاة من عمدة الأحكام (22) باب صفة صلاة النبي ﷺ",
+          "posted_on": "2025-10-11"
+        },
+        {
+          "n": 23,
+          "message_id": 534,
+          "audio_message_id": 535,
+          "audio_file": "023.mp3",
+          "video_id": "8RBPzykmfzk",
+          "title": "شرح كتاب الطهارة والصلاة من عمدة الأحكام (23) باب وجوب الطمأنينة في الركوع والسجود",
+          "posted_on": "2025-10-12"
+        },
+        {
+          "n": 24,
+          "message_id": 537,
+          "audio_message_id": 538,
+          "audio_file": "024.mp3",
+          "video_id": "e7W9lVnFcw8",
+          "title": "شرح كتاب الطهارة والصلاة من عمدة الأحكام (24)باب القراءة في الصلاة",
+          "posted_on": "2025-10-13"
+        },
+        {
+          "n": 25,
+          "message_id": 542,
+          "audio_message_id": 543,
+          "audio_file": "025.mp3",
+          "video_id": "Lyw3p37Vx2w",
+          "title": "شرح كتاب الطهارة والصلاة من عمدة الأحكام (25) باب سجود السهو",
+          "posted_on": "2025-10-18"
+        },
+        {
+          "n": 26,
+          "message_id": 545,
+          "audio_message_id": 546,
+          "audio_file": "026.mp3",
+          "video_id": "7KgHhLaDtQY",
+          "title": "شرح كتاب الطهارة والصلاة من عمدة الأحكام (26) باب المرور بين يدي المصلي",
+          "posted_on": "2025-10-19"
+        },
+        {
+          "n": 27,
+          "message_id": 548,
+          "audio_message_id": 549,
+          "audio_file": "027.mp3",
+          "video_id": "107_eMfW70A",
+          "title": "شرح كتاب الطهارة والصلاة من عمدة الأحكام (27) باب جامع",
+          "posted_on": "2025-10-20"
+        },
+        {
+          "n": 28,
+          "message_id": 552,
+          "audio_message_id": 553,
+          "audio_file": "028.mp3",
+          "video_id": "-iuYx6_8H18",
+          "title": "شرح كتاب الطهارة والصلاة من عمدة الأحكام (28) باب التشهد",
+          "posted_on": "2025-10-25"
+        },
+        {
+          "n": 29,
+          "message_id": 555,
+          "audio_message_id": 556,
+          "audio_file": "029.mp3",
+          "video_id": "IhgAvK2QmDc",
+          "title": "شرح كتاب الطهارة والصلاة من عمدة الأحكام (29) باب التشهد",
+          "posted_on": "2025-10-26"
+        },
+        {
+          "n": 30,
+          "message_id": 558,
+          "audio_message_id": 559,
+          "audio_file": "030.mp3",
+          "video_id": "ywHofA6_9N4",
+          "title": "شرح كتاب الطهارة والصلاة من عمدة الأحكام (30) باب الوتر",
+          "posted_on": "2025-10-27"
+        },
+        {
+          "n": 31,
+          "message_id": 562,
+          "audio_message_id": 563,
+          "audio_file": "031.mp3",
+          "video_id": "Y5u3jV5sXOk",
+          "title": "شرح كتاب الطهارة والصلاة من عمدة الأحكام (31) باب الذكر عقيب الصلاة",
+          "posted_on": "2025-11-01"
+        },
+        {
+          "n": 32,
+          "message_id": 565,
+          "audio_message_id": 567,
+          "audio_file": "032.mp3",
+          "video_id": "ggJMtknWsrg",
+          "title": "شرح كتاب الطهارة والصلاة من عمدة الأحكام (32) باب الذكر عقيب الصلاة",
+          "posted_on": "2025-11-02"
+        },
+        {
+          "n": 33,
+          "message_id": 569,
+          "audio_message_id": 570,
+          "audio_file": "033.mp3",
+          "video_id": "CptfZ42PL34",
+          "title": "شرح كتاب الطهارة والصلاة من عمدة الأحكام (33) باب الجمع بين الصلاتين في السفر-باب قصر الصلاة في السفر",
+          "posted_on": "2025-11-03"
+        },
+        {
+          "n": 34,
+          "message_id": 573,
+          "audio_message_id": 574,
+          "audio_file": "034.mp3",
+          "video_id": "bC8qcBay3X0",
+          "title": "شرح كتاب الطهارة والصلاة من عمدة الأحكام (34) باب الجمعة",
+          "posted_on": "2025-11-08"
+        },
+        {
+          "n": 35,
+          "message_id": 576,
+          "audio_message_id": 577,
+          "audio_file": "035.mp3",
+          "video_id": "vPtEZ4j1wHE",
+          "title": "شرح كتاب الطهارة والصلاة من عمدة الأحكام (35) باب العيدين",
+          "posted_on": "2025-11-09"
+        },
+        {
+          "n": 36,
+          "message_id": 579,
+          "audio_message_id": 580,
+          "audio_file": "036.mp3",
+          "video_id": "38vn96Q8ZII",
+          "title": "شرح كتاب الطهارة والصلاة من عمدة الأحكام (36) باب صلاة الكسوف",
+          "posted_on": "2025-11-10"
+        },
+        {
+          "n": 37,
+          "message_id": 583,
+          "audio_message_id": 584,
+          "audio_file": "037.mp3",
+          "video_id": "5uRVFuEKi9M",
+          "title": "شرح كتاب الطهارة والصلاة من عمدة الأحكام (37) باب صلاة الاستسقاء",
+          "posted_on": "2025-11-15"
+        },
+        {
+          "n": 38,
+          "message_id": 586,
+          "audio_message_id": 587,
+          "audio_file": "038.mp3",
+          "video_id": "SYNfpQpYN7A",
+          "title": "شرح كتاب الطهارة والصلاة من عمدة الأحكام (38) باب صلاة الخوف",
+          "posted_on": "2025-11-16"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 466,
+          "file": "شرح_كتاب_الطهارة_والصلاة_من_عمدة_الأحكام_1_3.pdf",
+          "title": "تفريغ شرح كتاب الطهارة والصلاة من عمدة الأحكام 1-3",
+          "from": 1,
+          "to": 3
+        },
+        {
+          "message_id": 476,
+          "file": "شرح_كتاب_الطهارة_والصلاة_من_عمدة_الأحكام_4_6.pdf",
+          "title": "تفريغ شرح كتاب الطهارة والصلاة من عمدة الأحكام 4-6",
+          "from": 4,
+          "to": 6
+        },
+        {
+          "message_id": 486,
+          "file": "شرح_كتاب_الطهارة_والصلاة_من_عمدة_الأحكام_7_9.pdf",
+          "title": "تفريغ شرح كتاب الطهارة والصلاة من عمدة الأحكام 7-9",
+          "from": 7,
+          "to": 9
+        },
+        {
+          "message_id": 496,
+          "file": "شرح_كتاب_الطهارة_والصلاة_من_عمدة_الأحكام_10_12.pdf",
+          "title": "تفريغ شرح كتاب الطهارة والصلاة من عمدة الأحكام 10-12",
+          "from": 10,
+          "to": 12
+        },
+        {
+          "message_id": 507,
+          "file": "شرح_كتاب_الطهارة_والصلاة_من_عمدة_الأحكام_13_15.pdf",
+          "title": "تفريغ شرح كتاب الطهارة والصلاة من عمدة الأحكام 13-15",
+          "from": 13,
+          "to": 15
+        },
+        {
+          "message_id": 517,
+          "file": "شرح_كتاب_الطهارة_والصلاة_من_عمدة_الأحكام_16_18.pdf",
+          "title": "تفريغ شرح كتاب الطهارة والصلاة من عمدة الأحكام 16-18",
+          "from": 16,
+          "to": 18
+        },
+        {
+          "message_id": 527,
+          "file": "شرح_كتاب_الطهارة_والصلاة_من_عمدة_الأحكام_19_21.pdf",
+          "title": "تفريغ شرح كتاب الطهارة والصلاة من عمدة الأحكام 19-21",
+          "from": 19,
+          "to": 21
+        },
+        {
+          "message_id": 540,
+          "file": "شرح_كتاب_الطهارة_والصلاة_من_عمدة_الأحكام_22_24.pdf",
+          "title": "تفريغ شرح كتاب الطهارة والصلاة من عمدة الأحكام 22-24",
+          "from": 22,
+          "to": 24
+        },
+        {
+          "message_id": 551,
+          "file": "شرح_كتاب_الطهارة_والصلاة_من_عمدة_الأحكام_25_27.pdf",
+          "title": "تفريغ شرح كتاب الطهارة والصلاة من عمدة الأحكام 25-27",
+          "from": 25,
+          "to": 27
+        },
+        {
+          "message_id": 561,
+          "file": "شرح_كتاب_الطهارة_والصلاة_من_عمدة_الأحكام_28_30.pdf",
+          "title": "تفريغ شرح كتاب الطهارة والصلاة من عمدة الأحكام 28-30",
+          "from": 28,
+          "to": 30
+        },
+        {
+          "message_id": 572,
+          "file": "شرح_كتاب_الطهارة_والصلاة_من_عمدة_الأحكام_31_33.pdf",
+          "title": "تفريغ شرح كتاب الطهارة والصلاة من عمدة الأحكام 31-33",
+          "from": 31,
+          "to": 33
+        },
+        {
+          "message_id": 582,
+          "file": "شرح_كتاب_الطهارة_والصلاة_من_عمدة_الأحكام_34_36.pdf",
+          "title": "تفريغ شرح كتاب الطهارة والصلاة من عمدة الأحكام 34-36",
+          "from": 34,
+          "to": 36
+        },
+        {
+          "message_id": 593,
+          "file": "شرح_كتاب_الطهارة_والصلاة_من_عمدة_الأحكام_37_38.pdf",
+          "title": "تفريغ شرح كتاب الطهارة والصلاة من عمدة الأحكام 37-38",
+          "from": 37,
+          "to": 38
+        }
+      ]
+    },
+    {
+      "key": "taazim",
+      "title": "تعظيم الصلاة",
+      "series_title": "قراءة كتاب تعظيم الصلاة — برنامج فقه الصلاة",
+      "matn_author_id": 4,
+      "matn": {
+        "message_id": 589,
+        "file": "تعظيم الصلاة.pdf",
+        "title": "تعظيم الصلاة"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 590,
+          "audio_message_id": 591,
+          "audio_file": "تعظيم الصلاة 1 .mp3",
+          "video_id": "ESKmRtrz4VQ",
+          "title": "قراءة كتاب تعظيم الصلاة (1)",
+          "posted_on": "2025-11-17"
+        },
+        {
+          "n": 2,
+          "message_id": 595,
+          "audio_message_id": 596,
+          "audio_file": "02.mp3",
+          "video_id": "uki0ziGdo4w",
+          "title": "قراءة كتاب تعظيم الصلاة (2)",
+          "posted_on": "2025-11-22"
+        },
+        {
+          "n": 3,
+          "message_id": 598,
+          "audio_message_id": 599,
+          "audio_file": "03.mp3",
+          "video_id": "VBoncjTdA0s",
+          "title": "قراءة كتاب تعظيم الصلاة (3)",
+          "posted_on": "2025-11-23"
+        },
+        {
+          "n": 4,
+          "message_id": 601,
+          "audio_message_id": 602,
+          "audio_file": "04.mp3",
+          "video_id": "zP7KUb-2lC4",
+          "title": "قراءة كتاب تعظيم الصلاة (4)",
+          "posted_on": "2025-11-24"
+        },
+        {
+          "n": 5,
+          "message_id": 605,
+          "audio_message_id": 606,
+          "audio_file": "05.mp3",
+          "video_id": "ci1qczyb__g",
+          "title": "قراءة كتاب تعظيم الصلاة (5)",
+          "posted_on": "2025-11-29"
+        },
+        {
+          "n": 6,
+          "message_id": 608,
+          "audio_message_id": 609,
+          "audio_file": "06.mp3",
+          "video_id": "XQqME1IqFiI",
+          "title": "قراءة كتاب تعظيم الصلاة (6)",
+          "posted_on": "2025-11-30"
+        }
+      ],
+      "transcripts": []
+    }
+  ],
+  "schedule": [
+    {
+      "kind": "lesson",
+      "text_key": "adhkar",
+      "n": 1,
+      "date": "2025-06-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adhkar",
+      "n": 2,
+      "date": "2025-06-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adhkar",
+      "n": 3,
+      "date": "2025-06-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adhkar",
+      "n": 4,
+      "date": "2025-07-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 1,
+      "date": "2025-07-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 2,
+      "date": "2025-07-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 3,
+      "date": "2025-07-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 4,
+      "date": "2025-07-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 5,
+      "date": "2025-07-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 6,
+      "date": "2025-07-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 7,
+      "date": "2025-07-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 8,
+      "date": "2025-07-21"
+    },
+    {
+      "kind": "exam",
+      "index": 1,
+      "title": "اختبار أذكار الطهارة والصلاة، كتاب الطهارة والصلاة من منهج السالكين: من الدرس 1 إلى 8",
+      "text_keys": [
+        "adhkar",
+        "manhaj"
+      ],
+      "range": [
+        1,
+        8
+      ],
+      "after": {
+        "text_key": "manhaj",
+        "n": 8
+      },
+      "pdf_opens_on": "2025-07-22",
+      "pdf_closes_on": "2025-07-25",
+      "opens_at": "2025-07-22T12:02:03+03:00",
+      "closes_at": "2025-07-28T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 403
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 9,
+      "date": "2025-07-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 10,
+      "date": "2025-07-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 11,
+      "date": "2025-07-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 12,
+      "date": "2025-08-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 13,
+      "date": "2025-08-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 14,
+      "date": "2025-08-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 15,
+      "date": "2025-08-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 16,
+      "date": "2025-08-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 17,
+      "date": "2025-08-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 18,
+      "date": "2025-08-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 19,
+      "date": "2025-08-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 20,
+      "date": "2025-08-18"
+    },
+    {
+      "kind": "exam",
+      "index": 2,
+      "title": "اختبار كتاب الطهارة والصلاة من منهج السالكين: من الدرس 9 إلى 20",
+      "text_keys": [
+        "manhaj"
+      ],
+      "range": [
+        9,
+        20
+      ],
+      "after": {
+        "text_key": "manhaj",
+        "n": 20
+      },
+      "pdf_opens_on": "2025-08-19",
+      "pdf_closes_on": "2025-08-22",
+      "opens_at": "2025-08-19T18:18:38+03:00",
+      "closes_at": "2025-08-25T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 453
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 1,
+      "date": "2025-08-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 2,
+      "date": "2025-08-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 3,
+      "date": "2025-08-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 4,
+      "date": "2025-08-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 5,
+      "date": "2025-08-31"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 6,
+      "date": "2025-09-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 7,
+      "date": "2025-09-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 8,
+      "date": "2025-09-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 9,
+      "date": "2025-09-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 10,
+      "date": "2025-09-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 11,
+      "date": "2025-09-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 12,
+      "date": "2025-09-15"
+    },
+    {
+      "kind": "exam",
+      "index": 3,
+      "title": "اختبار كتاب الطهارة والصلاة من عمدة الأحكام: من الدرس 1 إلى 12",
+      "text_keys": [
+        "umda"
+      ],
+      "range": [
+        1,
+        12
+      ],
+      "after": {
+        "text_key": "umda",
+        "n": 12
+      },
+      "pdf_opens_on": "2025-09-16",
+      "pdf_closes_on": "2025-09-19",
+      "opens_at": "2025-09-16T17:44:18+03:00",
+      "closes_at": "2025-09-22T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 497
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 13,
+      "date": "2025-09-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 14,
+      "date": "2025-09-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 15,
+      "date": "2025-09-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 16,
+      "date": "2025-09-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 17,
+      "date": "2025-09-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 18,
+      "date": "2025-09-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 19,
+      "date": "2025-10-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 20,
+      "date": "2025-10-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 21,
+      "date": "2025-10-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 22,
+      "date": "2025-10-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 23,
+      "date": "2025-10-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 24,
+      "date": "2025-10-13"
+    },
+    {
+      "kind": "exam",
+      "index": 4,
+      "title": "اختبار كتاب الطهارة والصلاة من عمدة الأحكام: من الدرس 13 إلى 24",
+      "text_keys": [
+        "umda"
+      ],
+      "range": [
+        13,
+        24
+      ],
+      "after": {
+        "text_key": "umda",
+        "n": 24
+      },
+      "pdf_opens_on": "2025-10-14",
+      "pdf_closes_on": "2025-10-17",
+      "opens_at": "2025-10-14T17:06:57+03:00",
+      "closes_at": "2025-10-20T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 541
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 25,
+      "date": "2025-10-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 26,
+      "date": "2025-10-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 27,
+      "date": "2025-10-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 28,
+      "date": "2025-10-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 29,
+      "date": "2025-10-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 30,
+      "date": "2025-10-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 31,
+      "date": "2025-11-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 32,
+      "date": "2025-11-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 33,
+      "date": "2025-11-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 34,
+      "date": "2025-11-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 35,
+      "date": "2025-11-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 36,
+      "date": "2025-11-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 37,
+      "date": "2025-11-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 38,
+      "date": "2025-11-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "taazim",
+      "n": 1,
+      "date": "2025-11-17"
+    },
+    {
+      "kind": "exam",
+      "index": 5,
+      "title": "اختبار كتاب الطهارة والصلاة من عمدة الأحكام: من الدرس 25 إلى 38",
+      "text_keys": [
+        "umda"
+      ],
+      "range": [
+        25,
+        38
+      ],
+      "after": {
+        "text_key": "taazim",
+        "n": 1
+      },
+      "pdf_opens_on": "2025-11-18",
+      "pdf_closes_on": "2025-11-21",
+      "opens_at": "2025-11-18T15:31:40+03:00",
+      "closes_at": "2025-11-24T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 594
+    },
+    {
+      "kind": "lesson",
+      "text_key": "taazim",
+      "n": 2,
+      "date": "2025-11-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "taazim",
+      "n": 3,
+      "date": "2025-11-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "taazim",
+      "n": 4,
+      "date": "2025-11-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "taazim",
+      "n": 5,
+      "date": "2025-11-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "taazim",
+      "n": 6,
+      "date": "2025-11-30"
+    },
+    {
+      "kind": "exam",
+      "index": 6,
+      "title": "اختبار تعظيم الصلاة",
+      "text_keys": [
+        "taazim"
+      ],
+      "range": null,
+      "after": {
+        "text_key": "taazim",
+        "n": 6
+      },
+      "pdf_opens_on": "2025-12-01",
+      "pdf_closes_on": "2025-12-04",
+      "opens_at": "2025-12-03T04:29:34+03:00",
+      "closes_at": "2025-12-08T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 612
+    }
+  ],
+  "warnings": []
+}

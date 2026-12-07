@@ -129,6 +129,29 @@ RSpec.describe TelegramImport::ProgramBuilder, "with the committed الفقه ma
   end
 end
 
+RSpec.describe TelegramImport::ProgramBuilder, "with the committed فقه الصلاة manifest" do
+  include_context "a committed manifest built into a program", "data/imports/fiqhalsalah/manifest.json"
+
+  it "creates 68 lessons, 4 matn, 21 hidden transcripts and 6 exams, one slot per item" do
+    report = build
+
+    expect(report.created).to eq("Program" => 1, "Cohort" => 1, "Exam" => 6, "ProgramItem" => 99, "CohortSlot" => 99)
+    expect(program.program_items.group(:kind).count).to eq("lesson" => 68, "book" => 25, "exam" => 6)
+    expect(program.program_items.where(hidden: true).count).to eq(21)
+  end
+
+  it "places each exam right after the last lesson it covers, the first one covering two texts" do
+    build
+
+    items = program.program_items.to_a
+    after = items.each_with_index.select { |item, _| item.exam? }.map do |_, index|
+      items[0...index].reverse.find(&:lesson?).then { lesson_keys[_1.lesson_id] }
+    end
+    expect(after).to eq([ "manhaj 8", "manhaj 20", "umda 12", "umda 24", "umda 38", "taazim 6" ])
+    expect(program.exams.order(:id).first.title).to include("أذكار الطهارة والصلاة", "منهج السالكين")
+  end
+end
+
 RSpec.describe TelegramImport::ProgramBuilder, "with the committed العقيدة المستوى الخامس manifest" do
   include_context "a committed manifest built into a program", "data/imports/aqeedaa5/manifest.json"
 
