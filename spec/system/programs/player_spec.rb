@@ -54,7 +54,9 @@ RSpec.describe "Learner player", type: :system, js: true do
     wait_until("back did not seek") { audio_property("currentTime").between?(24.5, 25.5) }
     click_button I18n.t("programs.player.forward")
     click_button I18n.t("programs.player.forward")
-    wait_until("forward did not stop at the end") { audio_property("currentTime") == audio_property("duration") }
+    # Chrome refines an MP3's duration once it has decoded the end, so a seek
+    # to the first estimate can land a few hundredths of a second short.
+    wait_until("forward did not stop at the end") { audio_property("duration") - audio_property("currentTime") < 0.5 }
 
     click_button I18n.t("programs.player.speed")
     expect(page).to have_button(I18n.t("programs.player.speed"), text: "1.25×")
