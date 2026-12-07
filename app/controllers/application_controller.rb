@@ -48,6 +48,13 @@ class ApplicationController < ActionController::Base
     render file: Rails.public_path.join("404.html"), status: :not_found, layout: false, content_type: "text/html"
   end
 
+  # The site's Arabic 404 page, for paths that match nothing on this site.
+  def render_page_not_found
+    no_store
+    set_meta_tags(title: t("not_found_page.title"), noindex: true)
+    render "not_found/show", formats: :html, status: :not_found
+  end
+
   # A scholar site lists only its scholars' records. A published record it
   # does not serve moves permanently to its canonical site, when that site
   # serves it, so URLs the site once listed keep working.

@@ -19,7 +19,7 @@
     <% end %>
     <div class="flex items-center gap-2 mb-2">
       <% if lecture.scholar_name.present? %>
-        <span class="text-sm text-base-content/70"><%= t('search.results.sheikh') %> <%= lecture.scholar_name %></span>
+        <span class="text-sm text-base-content/70"><%= t('search.results.sheikh') %> <%= scholar_name_link(lecture.scholar_name, lecture.scholar_slug, class: "relative z-10") %></span>
       <% end %>
       <% if lecture.duration.present? && lecture.duration > 0 %>
         <div class="badge badge-outline badge-sm gap-1">

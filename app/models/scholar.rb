@@ -18,6 +18,11 @@ class Scholar < ApplicationRecord
 
   friendly_id :name, use: [ :slugged, :history, :sequentially_slugged ]
 
+  # The scholar's own site, never the hub.
+  def own_site_domain
+    [ site_domain, default_domain ].compact.find { |domain| !domain.hub? }
+  end
+
   # Helper method to get full name
   def name
     "#{full_name}".strip

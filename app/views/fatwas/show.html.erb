@@ -16,7 +16,7 @@
             <% if @fatwa.scholar.present? %>
               <div class="flex items-center gap-2 text-base-content/70">
                 <%= icon "user", class: "size-4" %>
-                <span class="font-medium"><%= @fatwa.scholar.full_name %></span>
+                <span class="font-medium"><%= scholar_name_link(@fatwa.scholar.name, @fatwa.scholar.slug) %></span>
               </div>
             <% end %>
             <% if @fatwa.scholar.present? && @fatwa.category.present? %>

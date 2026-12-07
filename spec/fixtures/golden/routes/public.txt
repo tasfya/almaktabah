@@ -12,6 +12,7 @@ GET /%D8%A7%D9%84%D9%83%D8%AA%D8%A8(.:format) books#index
 GET /%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D8%B6%D8%B1%D8%A7%D8%AA(.:format) lectures#index
 GET /%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D8%B3%D9%84(.:format) series#index
 GET /%D8%A7%D9%84%D9%85%D9%82%D8%A7%D9%84%D8%A7%D8%AA(.:format) articles#index
+GET /%D8%A7%D9%84%D8%B9%D9%84%D9%85%D8%A7%D8%A1(.:format) scholars#index
 GET /:scholar_id/%D8%A7%D9%84%D9%83%D8%AA%D8%A8/:id(.:format) books#show
 GET /:scholar_id/%D8%A7%D9%84%D9%85%D9%82%D8%A7%D9%84%D8%A7%D8%AA/:id(.:format) articles#show
 GET /:scholar_id/%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D8%B3%D9%84/:series_id/%D8%A7%D9%84%D8%AF%D8%B1%D9%88%D8%B3/:id(.:format) lessons#show
@@ -67,4 +68,5 @@ PUT /my/account(.:format) learner_area/accounts#update
 DELETE /my/account(.:format) learner_area/accounts#destroy
 GET / home#index
 GET /podcasts/feed(.:format) podcasts#feed format=xml
+GET /:scholar_id scholars#show
 ANY /*path not_found#show

@@ -102,6 +102,9 @@
         <% available_content_types.each do |ct| %>
           <%= link_to t("navigation.#{content_type_nav_key(ct[:type])}"), content_type_path(ct[:type]), class: "text-secondary-content hover:link" %>
         <% end %>
+        <% if @domain&.hub? %>
+          <%= link_to t("navigation.scholars"), scholars_path, class: "text-secondary-content hover:link" %>
+        <% end %>
         <% if programs_nav? %>
           <%= link_to t("navigation.programs"), programs_path, class: "text-secondary-content hover:link" %>
           <%= link_to learner_dashboard_path, class: "text-secondary-content hover:link ms-auto inline-flex items-center gap-1" do %>
@@ -127,6 +130,9 @@
         <%= link_to t('navigation.home'), root_path, class: "block py-2 hover:link" %>
         <% available_content_types.each do |ct| %>
           <%= link_to t("navigation.#{content_type_nav_key(ct[:type])}"), content_type_path(ct[:type]), class: "block py-2 hover:link" %>
+        <% end %>
+        <% if @domain&.hub? %>
+          <%= link_to t("navigation.scholars"), scholars_path, class: "block py-2 hover:link" %>
         <% end %>
         <% if programs_nav? %>
           <%= link_to t("navigation.programs"), programs_path, class: "block py-2 hover:link" %>

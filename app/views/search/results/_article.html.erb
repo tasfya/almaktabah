@@ -10,7 +10,7 @@
     </div>
     <% if article.scholar_name.present? %>
       <div class="flex items-center gap-2 mb-2">
-        <span class="text-sm text-base-content/70"><%= t('search.results.sheikh') %> <%= article.scholar_name %></span>
+        <span class="text-sm text-base-content/70"><%= t('search.results.sheikh') %> <%= scholar_name_link(article.scholar_name, article.scholar_slug, class: "relative z-10") %></span>
       </div>
     <% end %>
     <% if article.read_time.present? && article.read_time > 0 %>

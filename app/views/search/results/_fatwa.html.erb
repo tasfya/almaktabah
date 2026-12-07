@@ -14,7 +14,7 @@
     </div>
     <% if fatwa.scholar_name.present? %>
       <div class="flex items-center gap-2 mb-2">
-        <span class="text-sm text-base-content/70"><%= t('search.results.sheikh') %> <%= fatwa.scholar_name %></span>
+        <span class="text-sm text-base-content/70"><%= t('search.results.sheikh') %> <%= scholar_name_link(fatwa.scholar_name, fatwa.scholar_slug, class: "relative z-10") %></span>
       </div>
     <% end %>
     <% if fatwa.snippet %>

@@ -5,8 +5,6 @@ class NotFoundController < ApplicationController
   skip_forgery_protection
 
   def show
-    no_store
-    set_meta_tags(title: t("not_found_page.title"), noindex: true)
-    render formats: :html, status: :not_found
+    render_page_not_found
   end
 end
