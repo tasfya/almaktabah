@@ -60,6 +60,12 @@ RSpec.describe "Unknown routes", type: :request do
       expect(response).to have_http_status(:ok)
     end
 
+    it "leaves turbo-rails' native-app routes to turbo-rails" do
+      get "/recede_historical_location"
+
+      expect(response).to have_http_status(:ok)
+    end
+
     it "leaves Active Storage's routes to Active Storage" do
       get "/rails/active_storage/blobs/redirect/bogus/file.mp3"
 
