@@ -36,7 +36,7 @@
     <%# Topics Filter Section - listings only. The counts are the site's totals, %>
     <%# so they show only while no query or scholar narrows the list. %>
     <% active_topics = @search_filters[:topics].to_a %>
-    <% topic_counts = @topic_catalog&.counts || {} %>
+    <% topic_counts = @topic_catalog&.filter_counts || {} %>
     <% if topic_counts.any? || active_topics.any? %>
       <% show_topic_counts = @query.blank? && @search_filters[:scholars].blank? %>
       <div class="card bg-base-100 border border-base-300 shadow-sm <%= 'mt-4' if scholar_facets.size > 1 || scholars_filter_active %>" data-topic-filter>

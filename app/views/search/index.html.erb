@@ -4,7 +4,7 @@
 <% scholars_filter_active = @search_filters[:scholars].present? %>
 <% show_scholars_filter = scholar_facets.size > 1 || scholars_filter_active %>
 <% show_content_type_filter = !@hide_content_type_filter %>
-<% show_topics_filter = @topic_catalog&.counts.present? || @search_filters[:topics].present? %>
+<% show_topics_filter = @topic_catalog&.filter_counts.present? || @search_filters[:topics].present? %>
 <% show_sidebar = show_scholars_filter || show_content_type_filter || show_topics_filter %>
 <%# Filtering navigates this frame with turbo_action "advance", so every filter %>
 <%# state becomes a real history entry with a matching server-rendered snapshot %>

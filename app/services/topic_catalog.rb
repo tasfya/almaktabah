@@ -9,6 +9,9 @@
 class TopicCatalog
   UNCATEGORIZED = "غير مصنف"
   MIN_ITEMS = 2
+  # The listing filter needs this share of the listed items in browsable
+  # topics other than the largest one (see #filter_counts).
+  MIN_FILTER_SHARE = 0.2
   MODELS = { "fatwa" => "Fatwa", "lecture" => "Lecture", "series" => "Series" }.freeze
 
   def self.for(domain, type)
@@ -32,6 +35,20 @@ class TopicCatalog
     end
   end
 
+  # The topics offered as a listing filter. Most records carry no topic, or a
+  # catch-all one (most of a site's fatwas under «فتاوى متنوعة»), and then a
+  # filter would hide nearly everything whatever you pick. So the filter is
+  # offered only when a fair share of the listed items sit in topics other
+  # than the largest one. Chips and the related block still use #counts.
+  def filter_counts
+    @filter_counts ||= if counts.size < 2
+      {}
+    else
+      spread = counts.values.sum - counts.values.max
+      spread >= MIN_FILTER_SHARE * listed_count ? counts : {}
+    end
+  end
+
   def browsable?(topic)
     topic.present? && counts.key?(topic)
   end
@@ -50,6 +67,10 @@ class TopicCatalog
   end
 
   private
+
+  def listed_count
+    Rails.cache.fetch([ "topic_catalog_listed", @domain_id, @model.name ], expires_in: 1.hour) { on_site.count }
+  end
 
   # Published records listed on the site, each once. A series is listed only
   # once it has a published lesson (Series#listed?).
