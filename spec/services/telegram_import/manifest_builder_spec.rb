@@ -205,6 +205,13 @@ RSpec.describe TelegramImport::ManifestBuilder do
         .to eq([ { "message_id" => 116, "title" => "تفريغ تعليق على القواعد الأربع" } ])
     end
 
+    it "matches an anchored transcript_caption on the file name of a PDF without a caption" do
+      message(116).merge!("text" => "", "file" => "تعليق على القواعد الأربع.pdf")
+      config["transcript_caption"] = '\Aتعليق على'
+
+      expect(texts["qawaid"]["transcripts"].map { _1["message_id"] }).to eq([ 116 ])
+    end
+
     it "pairs later exam posts with their own rows past the missing_exam_posts" do
       message(124).merge!("text" => message(124)["text"].sub(/\A.*$/, "اختبار الأصول الستة من الدرس 1 إلى 3:"),
                           "date" => Time.new(2026, 1, 5, 12, 0, 0, "+03:00").to_i)

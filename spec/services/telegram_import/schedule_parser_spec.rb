@@ -35,6 +35,23 @@ RSpec.describe TelegramImport::ScheduleParser do
     ])
   end
 
+  it "reads an exam window whose opening date carries the year" do
+    text = <<~TEXT
+      القواعد األربع 1          12/30              6/29        االثنين
+      اختبار القواعد األربع     1/2 – 2025/1/1      7/2 – 7/1    األربعاء إلى الخميس
+    TEXT
+    rows = described_class.new(text, texts: config["texts"], start_year: 2024).rows
+
+    expect(rows.last).to include("kind" => "exam", "opens_on" => Date.new(2025, 1, 1), "closes_on" => Date.new(2025, 1, 2))
+  end
+
+  it "raises on a written year that is not the current or the next one, such as a Hijri date" do
+    text = "القواعد األربع 1          1447/7/1         السبت\n"
+
+    expect { described_class.new(text, texts: config["texts"], start_year: 2025).rows }
+      .to raise_error(described_class::Error, %r{1447/7/1})
+  end
+
   it "reads a right-to-left exam window as opens → closes and finds every text it covers" do
     expect(exams.first).to include("text_keys" => %w[wajibuna qawaid usul_sitta], "range" => nil,
                                    "opens_on" => Date.new(2025, 11, 19), "closes_on" => Date.new(2025, 11, 21))

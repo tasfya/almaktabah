@@ -158,7 +158,7 @@ module TelegramImport
         caption = TextCleaner.clean(message["text"])
         name = TextCleaner.clean(File.basename(file, ".*").tr("_", " "))
         kind = if caption.start_with?("متن") || matn_message_ids.include?(message["id"]) then "matn"
-        elsif "#{caption} #{name}".match?(transcript_caption) || name.start_with?("شرح") then "transcript"
+        elsif [ caption, name ].any? { _1.match?(transcript_caption) } || name.start_with?("شرح") then "transcript"
         end
         key = text_key_for("#{caption} #{name}")
         next unless kind && key

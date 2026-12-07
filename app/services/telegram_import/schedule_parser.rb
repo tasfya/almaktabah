@@ -13,7 +13,8 @@ module TelegramImport
   class ScheduleParser
     class Error < StandardError; end
 
-    ROW = %r{\A(?<title>.*?)\s{2,}(?<dates>(?:\d{4}\s*/\s*)?\d+\s*/\s*\d+(?:\s*[-–]\s*\d+\s*/\s*\d+)?)\s{2,}}
+    DATE = %r{(?:\d{4}\s*/\s*)?\d+\s*/\s*\d+}
+    ROW = %r{\A(?<title>.*?)\s{2,}(?<dates>#{DATE}(?:\s*[-–]\s*#{DATE})?)\s{2,}}
     BREAK = /إجازة/
 
     # texts: [{ "key" =>, "schedule" => }]
@@ -95,7 +96,10 @@ module TelegramImport
 
     def date(*parts)
       year, month, day = parts.size == 3 ? parts : [ nil, *parts ]
-      if year then @year = year
+      if year
+        raise Error, "date #{parts.join('/')} is not in #{@year} or #{@year + 1}" unless year.in?(@year..@year + 1)
+
+        @year = year
       elsif @month && month < @month then @year += 1
       end
       @month = month
