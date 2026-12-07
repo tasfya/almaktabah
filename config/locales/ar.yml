@@ -36,6 +36,7 @@ ar:
       title: "الفلاتر"
       scholars: "العلماء"
       content_types: "أنواع المحتوى"
+      topics: "المواضيع"
       apply: "تطبيق الفلاتر"
       clear_all: "مسح الفلاتر"
     new_search: "بحث جديد"
@@ -870,6 +871,9 @@ ar:
     fatwa_not_found: "الفتوى غير موجودة"
     news_not_found: "الخبر غير موجود"
     invalid_resource: "المحتوى غير موجود"
+  topics:
+    more_in_topic: "المزيد في هذا الموضوع"
+    view_all: "عرض الكل"
   scholars:
     index:
       title: "العلماء"

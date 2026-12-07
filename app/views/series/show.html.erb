@@ -23,9 +23,7 @@
               </div>
               <div class="flex flex-wrap items-center gap-3">
                 <% if @series.category.present? %>
-                  <span class="badge badge-outline">
-                    <%= @series.category %>
-                  </span>
+                  <%= topic_chip(@series.category, "series", css: "badge badge-outline") %>
                 <% end %>
                 <span class="badge badge-outline">
                   <%= pluralize(@series.lessons.published.count, 'درس') %>

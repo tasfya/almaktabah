@@ -10,9 +10,9 @@
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
     </svg>
     <span><%= t('search.filters.title') %></span>
-    <% if @search_filters[:scholars].present? || @search_filters[:content_types].present? %>
+    <% if @search_filters[:scholars].present? || @search_filters[:content_types].present? || @search_filters[:topics].present? %>
       <div class="badge badge-primary badge-sm">
-        <%= @search_filters[:scholars].to_a.count + @search_filters[:content_types].to_a.count %>
+        <%= @search_filters[:scholars].to_a.count + @search_filters[:content_types].to_a.count + @search_filters[:topics].to_a.count %>
       </div>
     <% end %>
   </button>

@@ -123,6 +123,7 @@ class ApplicationController < ActionController::Base
     (params[:page].present? && params[:page].to_i > 1) ||
       params[:q].present? ||
       params[:scholars].present? ||
+      params[:topics].present? ||
       params[:content_types].present?
   end
 

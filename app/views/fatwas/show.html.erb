@@ -23,9 +23,7 @@
               <span class="text-base-content/30">|</span>
             <% end %>
             <% if @fatwa.category.present? %>
-              <span class="badge badge-outline badge-lg">
-                <%= @fatwa.category %>
-              </span>
+              <%= topic_chip(@fatwa.category, "fatwa") %>
             <% end %>
           </div>
           <h1 class="text-3xl lg:text-4xl font-bold leading-tight">
@@ -102,6 +100,7 @@
           </section>
         <% end %>
 
+        <%= render "shared/more_in_topic", record: @fatwa, type: "fatwa" %>
       </div>
     </article>
   </div>
