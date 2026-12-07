@@ -19,7 +19,7 @@ class Fatwa < ApplicationRecord
   has_rich_text :question
   has_rich_text :answer
 
-  typesense enqueue: true, if: :published? do
+  typesense enqueue: true, if: [ :published?, :linkable? ] do
     attribute :title
     attribute :content_text do
       question_text = question.present? ? question.to_plain_text : ""

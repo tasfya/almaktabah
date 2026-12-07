@@ -13,7 +13,7 @@ class News < ApplicationRecord
   validates :published_at, presence: true, if: :published?
   validates :slug, presence: true, uniqueness: true
 
-  typesense enqueue: true, if: :published? do
+  typesense enqueue: true, if: [ :published?, :linkable? ] do
     attribute :title
     attribute :description do
       description || ""

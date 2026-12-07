@@ -16,6 +16,11 @@ module Sluggable
       slug || super
     end
 
+    # A record without a slug has no URL, so search can't link to it.
+    def linkable?
+      slug.present?
+    end
+
     protected
 
     def should_generate_new_friendly_id?

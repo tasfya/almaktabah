@@ -57,6 +57,31 @@ RSpec.describe TypesenseSearch::Rebuild, :typesense do
     expect(client.collections["Lecture"].retrieve["num_documents"]).to eq(0)
   end
 
+  it "leaves out records without a slug, in the build and in the swap's count" do
+    linked = lecture("شرح الأصول الثلاثة")
+    placeholder = lecture("-")
+    expect(placeholder.slug).to be_blank
+
+    names = rebuild.build
+    rebuild.swap(names)
+
+    ids = client.collections["Lecture"].documents.export(include_fields: "id").split("\n").map { |l| JSON.parse(l)["id"] }
+    expect(ids).to eq([ linked.id.to_s ])
+  end
+
+  it "fails the build and names the documents Typesense rejects" do
+    rejected = lecture("درس مرفوض")
+    lecture("درس مقبول")
+    settings = Lecture.typesense_settings
+    allow(settings).to receive(:get_attributes).and_wrap_original do |original, record|
+      attributes = original.call(record)
+      record.id == rejected.id ? attributes.merge("slug" => 42) : attributes
+    end
+
+    expect { rebuild.build }.to raise_error(described_class::Error, /Lecture_.*1 documents rejected \(ids #{rejected.id}\)/)
+    expect(client.collections.retrieve.map { |c| c["name"] }.grep(/_v#{TypesenseSearch::Schema::VERSION}\z/)).to be_empty
+  end
+
   it "refuses to swap when a build is missing" do
     expect { rebuild.swap([]) }.to raise_error(described_class::Error)
   end

@@ -151,8 +151,16 @@ module TypesenseSearch
         model.typesense_settings.get_attributes(record).merge("id" => record.id.to_s).to_json
       end.join("\n")
       results = @client.collections[name].documents.import(jsonl, action: "upsert")
-      failures = Array(results).reject { |line| line["success"] }
-      raise Error, "#{name}: #{failures.size} documents failed, first: #{failures.first}" if failures.any?
+      failures = import_results(results).each_with_index.reject { |line, _| line["success"] }
+      return if failures.empty?
+
+      ids = failures.map { |_, index| records[index].id }
+      raise Error, "#{name}: #{failures.size} documents rejected (ids #{ids.first(20).join(', ')}), first: #{failures.first.first}"
+    end
+
+    # The client answers a JSONL string with a JSONL string, one line per document.
+    def import_results(results)
+      results.is_a?(String) ? results.split("\n").map { |line| JSON.parse(line) } : Array(results)
     end
 
     def indexable?(model, record)

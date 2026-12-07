@@ -11,7 +11,7 @@ class Article < ApplicationRecord
 
   validates :title, presence: true
 
-  typesense enqueue: true, if: :published? do
+  typesense enqueue: true, if: [ :published?, :linkable? ] do
     attribute :title
     attribute :content_text do
       content.present? ? content.to_plain_text : ""

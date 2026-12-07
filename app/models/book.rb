@@ -16,7 +16,7 @@ class Book < ApplicationRecord
   validates :scholar, presence: true
   validates :title, presence: true, uniqueness: true
 
-  typesense enqueue: true, if: :published? do
+  typesense enqueue: true, if: [ :published?, :linkable? ] do
     attribute :title
     attribute :description do
       description || ""
