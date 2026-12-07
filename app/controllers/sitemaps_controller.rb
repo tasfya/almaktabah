@@ -30,8 +30,10 @@ class SitemapsController < ApplicationController
 
   private
 
+  # Both ETags carry the Domain: two sites with the same pages must not
+  # validate each other's sitemap in a cache shared between hosts.
   def sitemap_index_etag
-    @content_pages.map { |cp| "#{cp[:type]}-#{cp[:page]}" }.join("-")
+    [ @domain.id, *@content_pages.map { |cp| "#{cp[:type]}-#{cp[:page]}" } ].join("-")
   end
 
   def sitemap_index_last_modified
@@ -41,6 +43,6 @@ class SitemapsController < ApplicationController
   end
 
   def content_etag
-    "#{@type}-#{@page}-#{@sitemap_service.latest_updated_at(@type)&.to_i}"
+    "#{@domain.id}-#{@type}-#{@page}-#{@sitemap_service.latest_updated_at(@type)&.to_i}"
   end
 end

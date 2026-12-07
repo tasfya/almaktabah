@@ -33,6 +33,23 @@ RSpec.describe "Sitemaps", type: :request do
     end
   end
 
+  describe "ETags across sites" do
+    before { other_domain }
+
+    [ "/sitemap.xml", "/sitemaps/static.xml" ].each do |path|
+      it "does not let one site's ETag validate the same #{path} on another site" do
+        get path
+        etag = response.headers["ETag"]
+
+        host! other_domain.host
+        get path, headers: { "If-None-Match" => etag }
+
+        expect(response).to have_http_status(:ok)
+        expect(response.headers["ETag"]).not_to eq(etag)
+      end
+    end
+  end
+
   describe "GET /sitemaps/:type.xml" do
     context "with type=static" do
       it "includes the root and about URLs" do
