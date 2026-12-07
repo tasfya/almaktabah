@@ -11,10 +11,6 @@ cycle_start_message_id: 773
 cycle_end_message_id: 1143
 previous_cycle_start_message_id: 390
 schedule_start_year: 2025
-# The schedule PDF writes one row's date with its year («2026/1/3», lesson 19
-# of الأربعين الصغرى). The manifest is built from the `pdftotext -layout` text
-# with that date written «1/3» like every other row; left as is, the row takes
-# its Hijri date and the schedule rolls over into a second new year.
 # Lessons on Ibn Rajab's text are captioned «تعليق على شرح حديث أبي الدرداء …».
 lesson_caption: \A(شرح|تعليق)
 # The two short hadith texts have no matn PDF (imported without one): their
