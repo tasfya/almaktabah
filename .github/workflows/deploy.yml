@@ -33,6 +33,8 @@ jobs:
       github.event.workflow_run.head_branch == 'main' &&
       github.event.workflow_run.head_repository.full_name == github.repository
     runs-on: blacksmith-4vcpu-ubuntu-2404
+    outputs:
+      current: ${{ steps.tip.outputs.current }}
     env:
       KAMAL_REGISTRY_PASSWORD: ${{ secrets.KAMAL_REGISTRY_PASSWORD }}
       KAMAL_REGISTRY_USERNAME: mohamedrez
@@ -45,28 +47,49 @@ jobs:
           ref: ${{ github.event.workflow_run.head_sha }}
           fetch-depth: 1
           submodules: false #TODO: enable this back when we need to deploy frontend
+
+      # Deploying an older commit than main's tip would roll the environment
+      # back: when two commits land close together, the older one's CI can
+      # finish last. The tip's own Deployment deploys this commit too.
+      - name: Skip unless this commit is the tip of main
+        id: tip
+        run: |
+          set -euo pipefail
+          tip=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
+          if [ "$tip" = "$VERSION" ]; then
+            echo current=true >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Not deploying $VERSION: main has moved on to $tip, whose own Deployment deploys this commit too."
+          fi
+
       - name: Set up Docker Buildx
+        if: steps.tip.outputs.current == 'true'
         uses: docker/setup-buildx-action@v4
 
       - name: Expose GitHub Runtime for cache
+        if: steps.tip.outputs.current == 'true'
         uses: crazy-max/ghaction-github-runtime@v4
 
       # Kamal comes from Gemfile.lock, so production is deployed with the same
       # version developers run.
       - name: Set up Ruby
+        if: steps.tip.outputs.current == 'true'
         uses: ruby/setup-ruby@v1
         with:
           ruby-version: .ruby-version
           bundler-cache: true
 
       - name: Show Kamal version
+        if: steps.tip.outputs.current == 'true'
         run: bin/kamal version
 
       - name: Build and push the app image
+        if: steps.tip.outputs.current == 'true'
         run: bin/kamal build push
 
       # Pinned by digest, so staging is built on exactly the image just pushed.
       - name: Push the staging image
+        if: steps.tip.outputs.current == 'true'
         run: |
           # A manifest's digest is the sha256 of its raw bytes.
           digest=sha256:$(docker buildx imagetools inspect --raw "mohamedrez/almaktabah:$VERSION" | sha256sum | cut -d' ' -f1)
@@ -75,8 +98,11 @@ jobs:
                 --tag "mohamedrez/almaktabah-staging:$VERSION" -
 
   deploy-production:
-    # Production deploys only once the same commit is up on staging.
+    # Production deploys only once the same commit is up on staging. Not even
+    # queued when staging skipped: a queued job would replace one already
+    # pending in the group (a newer deploy or a Rollback).
     needs: deploy-staging
+    if: needs.deploy-staging.outputs.current == 'true'
     runs-on: blacksmith-4vcpu-ubuntu-2404
     concurrency:
       group: deploy-production
@@ -107,35 +133,56 @@ jobs:
           fetch-depth: 1
           submodules: false #TODO: enable this back when we need to deploy frontend
 
+      # See the build job.
+      - name: Skip unless this commit is the tip of main
+        id: tip
+        run: |
+          set -euo pipefail
+          tip=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
+          if [ "$tip" = "$VERSION" ]; then
+            echo current=true >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Not deploying $VERSION: main has moved on to $tip, whose own Deployment deploys this commit too."
+          fi
+
       - name: Set up Ruby
+        if: steps.tip.outputs.current == 'true'
         uses: ruby/setup-ruby@v1
         with:
           ruby-version: .ruby-version
           bundler-cache: true
 
       - name: Show Kamal version
+        if: steps.tip.outputs.current == 'true'
         run: bin/kamal version
 
       - uses: webfactory/ssh-agent@e83874834305fe9a4a2997156cb26c5de65a8555
+        if: steps.tip.outputs.current == 'true'
         with:
           ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
 
       # `kamal deploy` never boots or reboots accessories; bin/reconcile-accessory
       # reboots one when its config changed and starts it otherwise.
       - name: Reconcile Typesense
+        if: steps.tip.outputs.current == 'true'
         run: bin/reconcile-accessory typesense
 
       - name: Kamal Deploy
+        if: steps.tip.outputs.current == 'true'
         run: |
           echo "Deploying to production"
           bin/kamal deploy --skip-push
 
       - name: Reconcile Litestream
+        if: steps.tip.outputs.current == 'true'
         run: bin/reconcile-accessory litestream
 
   deploy-staging:
     needs: build
+    if: needs.build.outputs.current == 'true'
     runs-on: blacksmith-4vcpu-ubuntu-2404
+    outputs:
+      current: ${{ steps.tip.outputs.current }}
     concurrency:
       group: deploy-staging
       cancel-in-progress: false
@@ -156,30 +203,48 @@ jobs:
           fetch-depth: 1
           submodules: false #TODO: enable this back when we need to deploy frontend
 
+      # See the build job.
+      - name: Skip unless this commit is the tip of main
+        id: tip
+        run: |
+          set -euo pipefail
+          tip=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
+          if [ "$tip" = "$VERSION" ]; then
+            echo current=true >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Not deploying $VERSION: main has moved on to $tip, whose own Deployment deploys this commit too."
+          fi
+
       - name: Set up Ruby
+        if: steps.tip.outputs.current == 'true'
         uses: ruby/setup-ruby@v1
         with:
           ruby-version: .ruby-version
           bundler-cache: true
 
       - name: Show Kamal version
+        if: steps.tip.outputs.current == 'true'
         run: bin/kamal version
 
       - uses: webfactory/ssh-agent@e83874834305fe9a4a2997156cb26c5de65a8555
+        if: steps.tip.outputs.current == 'true'
         with:
           ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
 
       # The app's first boot seeds and reindexes into Typesense, so it has to be
       # up before the deploy.
       - name: Reconcile Typesense
+        if: steps.tip.outputs.current == 'true'
         run: bin/reconcile-accessory typesense kamal_config/deploy.staging.yml
 
       - name: Kamal Deploy
+        if: steps.tip.outputs.current == 'true'
         run: |
           echo "Deploying to staging"
           bin/kamal deploy --skip-push -c kamal_config/deploy.staging.yml
 
       - name: Smoke check staging
+        if: steps.tip.outputs.current == 'true'
         run: |
           curl --fail --silent --show-error --retry 5 --retry-all-errors --retry-delay 5 \
             https://staging.3ilm.org/up > /dev/null
