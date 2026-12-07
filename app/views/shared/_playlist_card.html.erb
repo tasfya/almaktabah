@@ -64,8 +64,10 @@
       <% end %>
     <% elsif resource.respond_to?(:video?) && resource.video? %>
       <%= video_modal_button(resource:, klass: "btn btn-secondary btn-sm") %>
-      <%= link_to(direct_download_url(resource.video), download: true, target: "_blank", class: "btn btn-secondary btn-sm w-fit") do %>
-        <%= icon "arrow-down-tray", class: "size-3 sm:size-5" %>
+      <% if stored_file_available?(resource.video) %>
+        <%= link_to(direct_download_url(resource.video), download: true, target: "_blank", class: "btn btn-secondary btn-sm w-fit") do %>
+          <%= icon "arrow-down-tray", class: "size-3 sm:size-5" %>
+        <% end %>
       <% end %>
     <% elsif resource.respond_to?(:youtube_url?) && resource.youtube_url? %>
       <%= youtube_modal_button(resource:, klass: "btn btn-secondary btn-sm") %>

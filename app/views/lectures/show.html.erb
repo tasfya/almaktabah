@@ -50,7 +50,7 @@
                 <%= t(".text_pdf") %>
               <% end %>
             <% end %>
-            <% if @lecture.video? %>
+            <% if @lecture.video? && stored_file_available?(@lecture.video) %>
               <%= link_to direct_download_url(@lecture.video), download: true, target: "_blank", class: "btn btn-secondary btn-sm", aria: { label: t("buttons.download_video") }, data: { video_download: true } do %>
                 <%= icon "arrow-down-tray", class: "size-4" %>
                 <%= t("buttons.download_video") %>
