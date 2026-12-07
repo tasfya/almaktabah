@@ -16,7 +16,7 @@ RSpec.describe Lessons::OrderAudit do
     create(:lesson, series: series, position: 1, title: "01. مقدمة")
     create(:lesson, series: series, position: 2, title: "03. الثالث")
     create(:lesson, series: series, position: 3, title: "02. الثاني")
-    placeholder = create(:lesson, series: series, position: 4).tap { _1.update_column(:title, "2222") }
+    placeholder = create(:lesson, series: series, position: 4).tap { _1.update_columns(title: "2222", description: "2222") }
     create(:lesson, series: series, position: 9999)
     placeholder.update_column(:position, placeholder.id + 100)
     placeholder.update_column(:id, placeholder.id + 100)
@@ -24,6 +24,7 @@ RSpec.describe Lessons::OrderAudit do
     found = kinds
 
     expect(found[:placeholder_lesson_titles]).to eq([ series ])
+    expect(found[:placeholder_lesson_descriptions]).to eq([ series ])
     expect(found[:sentinel_or_missing_position]).to eq([ series ])
     expect(found[:position_copied_from_id]).to eq([ series ])
     expect(found[:title_numbers_partly_out_of_order]).to eq([ series ])
