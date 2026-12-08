@@ -16,7 +16,6 @@ export default class extends Controller {
     this.audio = this.element.querySelector("audio")
     if (!this.audio) return
 
-    this.resumed = false
     this.lastSaved = null
     this.nearEnd = false
     this.listeners = {
@@ -67,10 +66,16 @@ export default class extends Controller {
 
   // Runs once metadata is known, so the duration can bound the seek. Nothing
   // is saved before it, or an early pause would overwrite the saved position.
+  // The player sits in a turbo-permanent container and reconnects on every
+  // visit, so the flag lives on the <audio>: only a newly loaded lesson resumes.
+  get resumed() {
+    return this.audio.dataset.resumed === "true"
+  }
+
   resume() {
     if (this.resumed) return
 
-    this.resumed = true
+    this.audio.dataset.resumed = "true"
     this.applySpeed(this.storedSpeed())
     const start = this.startSeconds()
     if (start > 0 && (!Number.isFinite(this.audio.duration) || start < this.audio.duration - 5)) {
