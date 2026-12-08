@@ -1,0 +1,64 @@
+# Text definitions for the أحاديث الأحكام (المستوى الأول) program in
+# t.me/ahadeethahkam.
+# The channel re-broadcasts the program; the 1445–1446 cycle (messages
+# 1563–2057, its «آلية» post through the certificate announcement) is the
+# newest one and is complete. Later posts are announcements only.
+# `caption` is a regex matched against channel captions and PDF names;
+# `schedule` is matched against schedule PDF rows after TelegramImport::ArabicFold.
+source: t.me/ahadeethahkam
+scholar_id: 4
+cycle_start_message_id: 1563
+cycle_end_message_id: 2057
+# الأربعين النووية 10 and 11 (1694, 1696) were posted as captioned MP3s with
+# no caption message of their own; the 1443 cycle posted them as regular
+# lessons (1190, 1193) with the same video ids, so they come from there.
+previous_cycle_start_message_id: 1062
+schedule_start_year: 2024
+# عمدة الأحكام 62, 66, 69, 71 and 73: the MP3 was posted just before its
+# caption (the 1443 cycle has the same order, and its lesson 73 would pick up
+# lesson 74's MP3), so the caption is paired with it here.
+lesson_overrides:
+  2006: {audio_message_id: 2005}
+  2020: {audio_message_id: 2019}
+  2032: {audio_message_id: 2031}
+  2039: {audio_message_id: 2038}
+  2046: {audio_message_id: 2045}
+# The كفاية المتعبد matn (1567) is the same file as the الأشبال program's
+# matn, already in the library as Book 107.
+existing_books:
+  1567: 107
+# 1577–1640 are the same full printed «شرح كفاية المتعبد» book as 1659, which
+# is kept (231 pages, posted weekly).
+skip_messages: [1577, 1587, 1597, 1608, 1620, 1630, 1640]
+# Caption 2026 reads «.شرح عمدة الأحكام (68)».
+lesson_caption: \A\.?شرح
+tight_lesson_numbers: true
+program:
+  title: برنامج أحاديث الأحكام
+  description: |-
+    برنامج علمي في أحاديث الأحكام (المستوى الأول)، يدرس فيه الطالب: كفاية المتعبد وتحفة المتزهد، والأربعين النووية، وعمدة الأحكام، من خلال شروح الشيخ عبد الرزاق بن عبد المحسن البدر.
+  cohort_key: "1448"
+  cohort_name: ١٤٤٨
+  time_zone: Asia/Riyadh
+texts:
+  - key: kifaya
+    title: كفاية المتعبد وتحفة المتزهد
+    caption: كفاية المتعبد
+    schedule: كفاية المتعبد
+    expected_lessons: 24
+    matn_author_id: 256
+    series_title: شرح كفاية المتعبد وتحفة المتزهد — برنامج أحاديث الأحكام
+  - key: arbaeen
+    title: الأربعون النووية
+    caption: الأربعين النووية|الأربعون النووية
+    schedule: الأربعون النووية
+    expected_lessons: 36
+    matn_author_name: يحيى بن شرف النووي
+    series_title: شرح الأربعين النووية — برنامج أحاديث الأحكام
+  - key: umda
+    title: عمدة الأحكام
+    caption: عمدة الأحكام|عمدة_الأحكام
+    schedule: عمدة الأحكام
+    expected_lessons: 74
+    matn_author_id: 265
+    series_title: شرح عمدة الأحكام — برنامج أحاديث الأحكام
