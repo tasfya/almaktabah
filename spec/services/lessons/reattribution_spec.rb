@@ -1,7 +1,7 @@
 require "rails_helper"
 
 RSpec.describe Lessons::Reattribution do
-  let!(:site) { create(:domain, host: "localhost") }
+  let!(:site) { create(:domain, host: "localhost", name: Domain::ILM_NAME) }
   let(:owner) { create(:scholar) }
   let(:other) { create(:scholar) }
   let!(:merged) { create(:series, scholar: owner, title: "شرح العقيدة التدمرية", published: true, published_at: 1.day.ago) }
@@ -34,7 +34,7 @@ RSpec.describe Lessons::Reattribution do
 
     target = Series.find_by!(scholar: other, title: "شرح العقيدة التدمرية")
     expect(target).to be_published
-    expect(target.domains).to include(site)
+    expect(target.domains).to contain_exactly(site)
     expect(target.lessons.order(:position).pluck(:id, :position)).to eq([ [ moved_one.id, 2 ], [ moved_two.id, 3 ] ])
     expect(own_lesson.reload.series).to eq(merged)
     expect(moved_one.reload).to be_served_on(site)
@@ -82,14 +82,6 @@ RSpec.describe Lessons::Reattribution do
     expect(Series.where(scholar: other)).to be_empty
   end
 
-  it "refuses everything when a moved lesson would stop being served on a site" do
-    create(:series, :without_domain, scholar: other, title: "شرح العقيدة التدمرية", published: true, published_at: 1.day.ago)
-    write_csv([ move_row(moved_one, position: 2) ])
-
-    expect { described_class.new(csv_path, dry_run: false, out: out).call }.to raise_error(described_class::Invalid, /no longer served/)
-    expect(moved_one.reload.series).to eq(merged)
-  end
-
   it "skips rows a previous run already applied, so the full run can follow a pilot" do
     write_csv([ move_row(moved_one, position: 2), move_row(moved_two, position: 3) ])
     described_class.new(csv_path, dry_run: false, out: out).call
@@ -98,13 +90,21 @@ RSpec.describe Lessons::Reattribution do
     expect(out.string).to include("already moved: 2 lessons")
   end
 
-  it "keeps a new series off the scholar's own site, where the moved lessons are not" do
-    other.update!(site_domain: create(:domain, host: "scholar.example.test"))
+  it "moves the series and its lessons off the old scholar's site and onto the new scholar's" do
+    old_site = create(:domain, host: "owner.example.test")
+    new_site = create(:domain, host: "other.example.test")
+    owner.update!(site_domain: old_site)
+    other.update!(site_domain: new_site)
+    [ merged, own_lesson, moved_one ].each { _1.domain_assignments.create!(domain: old_site) }
     write_csv([ move_row(moved_one, position: 2) ])
 
     described_class.new(csv_path, dry_run: false, out: out).call
 
-    expect(Series.find_by!(scholar: other).domains).to contain_exactly(site)
+    expect(Series.find_by!(scholar: other).domains).to contain_exactly(site, new_site)
+    expect(moved_one.reload.domains).to contain_exactly(site, new_site)
+    expect(own_lesson.reload.domains).to contain_exactly(site, old_site)
+    expect(out.string).to include("sites: 1 lessons removed from owner.example.test", "sites: 1 lessons added to other.example.test",
+                                  "sites: 1 series added to other.example.test")
   end
 
   it "refuses to merge into an existing series that holds other lessons" do
@@ -113,6 +113,14 @@ RSpec.describe Lessons::Reattribution do
     write_csv([ move_row(moved_one, position: 2) ])
 
     expect { described_class.new(csv_path, dry_run: false, out: out).call }.to raise_error(described_class::Invalid, /already holds 1 other/)
+  end
+
+  it "refuses to move served lessons into an existing unpublished series" do
+    create(:series, scholar: other, title: "شرح العقيدة التدمرية", published: false)
+    write_csv([ move_row(moved_one, position: 2) ])
+
+    expect { described_class.new(csv_path, dry_run: false, out: out).call }.to raise_error(described_class::Invalid, /is unpublished/)
+    expect(moved_one.reload.series).to eq(merged)
   end
 
   it "reports a source series left without lessons" do
