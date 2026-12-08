@@ -231,8 +231,9 @@ class AudioImportFixerJob < ApplicationJob
 
     # Delete the blob by key if it exists, unless another record owns it: the
     # key comes from the position, which a renumbering gives to another lesson.
+    # A doubled original kept after trimming is never deleted.
     blob = ActiveStorage::Blob.find_by(key: key)
-    blob.purge if blob && blob.attachments.none? { |attachment| attachment.record != record }
+    blob.purge if blob && blob.attachments.none? { |attachment| attachment.record != record || attachment.name == "doubled_final_audio" }
 
     # Also purge the attachment
     record.final_audio.purge if record.final_audio.attached?

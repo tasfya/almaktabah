@@ -15,6 +15,9 @@ class Fatwa < ApplicationRecord
   has_one_attached :audio, service: Rails.application.config.public_storage
   has_one_attached :video, service: Rails.application.config.public_storage
   has_one_attached :final_audio, service: :public_media_aws
+  # The final_audio that played the recording twice, kept after trimming (#866).
+  # Never purged, not even with the record.
+  has_one_attached :doubled_final_audio, service: :public_media_aws, dependent: false
 
   has_rich_text :question
   has_rich_text :answer
