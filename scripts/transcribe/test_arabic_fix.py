@@ -1,3 +1,5 @@
+import pathlib
+import tempfile
 import unittest
 
 import arabic_fix
@@ -46,6 +48,15 @@ class ArabicFixTest(unittest.TestCase):
         for word in ["اشهد", "احذر", "اعرف", "اعمل", "ابعث", "املك", "احمد", "اقبل", "احتسب", "اثنى",
                      "وال", "واخرج", "وانزل", "فانزل", "وانس", "اللهم"]:
             self.assertNotIn(word, table)
+
+    def test_version_changes_with_the_table(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = pathlib.Path(d, "fixes.tsv")
+            path.write_text("الى\tإلى\n", encoding="utf-8")
+            before = arabic_fix.version(path)
+            self.assertEqual(arabic_fix.version(path), before)
+            path.write_text("او\tأو\n", encoding="utf-8")
+            self.assertNotEqual(arabic_fix.version(path), before)
 
 
 if __name__ == "__main__":

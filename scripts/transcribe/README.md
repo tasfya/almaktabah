@@ -63,6 +63,12 @@ To rebuild the table, export a word list ("word<TAB>count", every Arabic word
 of the rich texts and ElevenLabs transcripts, tashkeel removed, count ≥ 3)
 from production and run `build_fixes.py <list>`.
 
+Each uploaded transcript records the repair in `postprocess`
+(`{"name": "arabic_fix", "version": …}`): the version is a hash of
+`arabic_fixes.tsv` and `arabic_fix.py`, so it changes whenever the table or the
+rules do. Transcripts without the field were repaired with the table and rules
+as first released, before the field was added.
+
 ## Audio
 
 The worker decodes every file to two channels and mixes them itself: some old
