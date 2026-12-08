@@ -16,8 +16,8 @@ RSpec.describe RepeatedAudioTrimmer do
 
   after { FileUtils.rm_rf(dir) }
 
-  def trim(dry_run: false, **overrides)
-    described_class.new(lesson.reload, blob_id: original.id, checksum: original.checksum, split:, dry_run:, **overrides).call
+  def trim(mode: :apply, **overrides)
+    described_class.new(lesson.reload, blob_id: original.id, checksum: original.checksum, split:, mode:, **overrides).call
   end
 
   it "serves the first copy from a new blob and keeps the original attached" do
@@ -39,7 +39,7 @@ RSpec.describe RepeatedAudioTrimmer do
     fatwa.final_audio.attach(io: File.open(dir.join("twice.mp3")), filename: "f.mp3", content_type: "audio/mpeg")
     blob = fatwa.final_audio.blob.tap(&:analyze)
 
-    result = described_class.new(fatwa, blob_id: blob.id, checksum: blob.checksum, split:, dry_run: false).call
+    result = described_class.new(fatwa, blob_id: blob.id, checksum: blob.checksum, split:, mode: :apply).call
 
     expect(result.status).to eq(:trimmed)
     expect(fatwa.reload.doubled_final_audio.blob).to eq(blob)
@@ -52,7 +52,7 @@ RSpec.describe RepeatedAudioTrimmer do
     lesson.final_audio.attach(io: File.open(dir.join("cover.mp3")), filename: "12.mp3", content_type: "audio/mpeg")
     blob = lesson.reload.final_audio.blob.tap(&:analyze)
 
-    result = described_class.new(lesson, blob_id: blob.id, checksum: blob.checksum, split:, dry_run: false).call
+    result = described_class.new(lesson, blob_id: blob.id, checksum: blob.checksum, split:, mode: :apply).call
 
     expect(result).to have_attributes(status: :trimmed)
     streams = `ffprobe -v error -show_entries stream=codec_type -of csv=p=0 #{ActiveStorage::Blob.service.path_for(lesson.reload.final_audio.blob.key).shellescape}`
@@ -69,7 +69,7 @@ RSpec.describe RepeatedAudioTrimmer do
   end
 
   it "writes and uploads nothing on a dry run" do
-    expect { expect(trim(dry_run: true).status).to eq(:planned) }
+    expect { expect(trim(mode: :dry_run).status).to eq(:planned) }
       .not_to change { [ ActiveStorage::Blob.count, ActiveStorage::Attachment.count, lesson.reload.duration ] }
   end
 
@@ -90,13 +90,31 @@ RSpec.describe RepeatedAudioTrimmer do
     expect(trim.status).to eq(:trimmed)
   end
 
-  it "replaces a copy left by a run that stopped between upload and swap" do
-    leftover = ActiveStorage::Blob.create_and_upload!(io: StringIO.new("x"), filename: "12.mp3",
-                                                      key: described_class.new_key(original.key),
-                                                      metadata: { "trimmed_from_blob_id" => original.id })
+  it "stages a copy without serving it, then serves that same copy" do
+    staged = trim(mode: :stage)
+
+    expect(staged.status).to eq(:staged)
+    expect(lesson.reload.final_audio.blob).to eq(original)
+    expect(lesson.doubled_final_audio).not_to be_attached
+    expect(lesson.duration).to eq(24)
+    expect(trim(mode: :stage).status).to eq(:skipped)
+
+    applied = trim
+
+    expect(applied).to have_attributes(status: :trimmed, new_blob_id: staged.new_blob_id)
+    expect(lesson.reload.final_audio.blob.id).to eq(staged.new_blob_id)
+    expect(lesson.doubled_final_audio.blob).to eq(original)
+    expect(lesson.duration).to eq(12)
+  end
+
+  it "replaces a copy whose upload never reached storage" do
+    broken = ActiveStorage::Blob.create_and_upload!(io: StringIO.new("x"), filename: "12.mp3",
+                                                    key: described_class.new_key(original.key),
+                                                    metadata: { "trimmed_from_blob_id" => original.id })
+    broken.service.delete(broken.key)
 
     expect(trim.status).to eq(:trimmed)
-    expect(ActiveStorage::Blob.exists?(leftover.id)).to be(false)
+    expect(ActiveStorage::Blob.exists?(broken.id)).to be(false)
   end
 
   it "refuses when the new key belongs to something else" do

@@ -9,6 +9,10 @@ require "open3"
 # first copy is cut without re-encoding and uploaded as a new blob under a new
 # key. The original blob is never deleted or overwritten: it stays attached to
 # the record as doubled_final_audio, so swapping back restores it.
+#
+# Modes: :dry_run cuts and checks only; :stage also uploads the cut, without
+# serving it, so it can be listened to first; :apply serves it, reusing a
+# staged copy as is when there is one.
 class RepeatedAudioTrimmer
   class Refused < StandardError; end
 
@@ -22,12 +26,16 @@ class RepeatedAudioTrimmer
 
   Outcome = Data.define(:status, :message, :old_blob_id, :new_blob_id, :old_duration, :new_duration)
 
-  def initialize(record, blob_id:, checksum:, split:, dry_run: true)
+  MODES = %i[dry_run stage apply].freeze
+
+  def initialize(record, blob_id:, checksum:, split:, mode: :dry_run)
+    raise ArgumentError, "unknown mode #{mode}" unless MODES.include?(mode)
+
     @record = record
     @blob_id = blob_id.to_i
     @checksum = checksum
     @split = split.to_f
-    @dry_run = dry_run
+    @mode = mode
   end
 
   def call
@@ -36,14 +44,26 @@ class RepeatedAudioTrimmer
     blob = current_blob!
     old_duration = blob.metadata["duration"].to_f
 
+    if (staged = staged_copy(blob)) && @mode != :dry_run
+      return outcome(:skipped, "already staged", old_blob_id: blob.id, new_blob_id: staged.id) if @mode == :stage
+
+      new_duration = staged.metadata["duration"].to_f
+      swap(blob, staged, new_duration)
+      return outcome(:trimmed, "trimmed (staged copy)", old_blob_id: blob.id, new_blob_id: staged.id, old_duration:, new_duration:)
+    end
+
     blob.open(tmpdir: Rails.root.join("tmp")) do |source|
       Dir.mktmpdir("trim", Rails.root.join("tmp")) do |dir|
         trimmed = File.join(dir, "trimmed.mp3")
         cut(source.path, trimmed)
         new_duration = check!(trimmed, blob)
-        return outcome(:planned, "would trim", old_blob_id: blob.id, old_duration:, new_duration:) if @dry_run
+        return outcome(:planned, "would trim", old_blob_id: blob.id, old_duration:, new_duration:) if @mode == :dry_run
 
         new_blob = upload(blob, trimmed, new_duration)
+        if @mode == :stage
+          return outcome(:staged, "staged #{new_blob.key}", old_blob_id: blob.id, new_blob_id: new_blob.id, old_duration:, new_duration:)
+        end
+
         begin
           swap(blob, new_blob, new_duration)
         rescue StandardError
@@ -103,9 +123,8 @@ class RepeatedAudioTrimmer
   def upload(blob, path, duration)
     key = self.class.new_key(blob.key)
     if (taken = ActiveStorage::Blob.find_by(key:))
-      # A run that stopped between upload and swap leaves its own copy behind.
-      leftover = taken.metadata["trimmed_from_blob_id"] == blob.id && taken.attachments.none?
-      raise Refused, "key #{key} is already taken" unless leftover
+      # An upload that failed leaves its blob row without a file behind.
+      raise Refused, "key #{key} is already taken" unless own_copy?(taken, blob)
 
       taken.purge
     end
@@ -120,6 +139,15 @@ class RepeatedAudioTrimmer
       )
     end
   end
+
+  # A cut uploaded earlier for this blob, by :stage or by a run that stopped
+  # before the swap, and still not served.
+  def staged_copy(blob)
+    copy = ActiveStorage::Blob.find_by(key: self.class.new_key(blob.key))
+    copy if copy && own_copy?(copy, blob) && copy.service.exist?(copy.key)
+  end
+
+  def own_copy?(copy, blob) = copy.metadata["trimmed_from_blob_id"] == blob.id && copy.attachments.none?
 
   # Attachment rows are changed directly: attach would save the record and
   # run its callbacks, and replacing a has_one_attached purges the old blob.
