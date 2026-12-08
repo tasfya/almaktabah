@@ -154,6 +154,8 @@ class RepeatedAudioTrimmer
       @record.update_columns(changes)
     end
     @record.reload
+    # Search results carry the audio URL; update_columns skipped the reindex.
+    Typesense::TypesenseJob.perform_later(@record, "typesense_index!") if @record.respond_to?(:typesense_index!)
   end
 
   def outcome(status, message, old_blob_id: nil, new_blob_id: nil, old_duration: nil, new_duration: nil)

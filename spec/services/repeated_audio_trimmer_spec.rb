@@ -39,6 +39,15 @@ RSpec.describe RepeatedAudioTrimmer do
     expect(RepeatedAudioDetector.call(ActiveStorage::Blob.service.path_for(lesson.final_audio.blob.key)).verdict).to eq(:single)
   end
 
+  it "reindexes a record whose search document carries the audio URL" do
+    lecture = create(:lecture)
+    lecture.final_audio.attach(io: File.open(dir.join("twice.mp3")), filename: "l.mp3", content_type: "audio/mpeg")
+    blob = lecture.final_audio.blob.tap(&:analyze)
+
+    expect { serve(record: lecture, blob:) }
+      .to have_enqueued_job(Typesense::TypesenseJob).with(lecture, "typesense_index!")
+  end
+
   it "keeps a fatwa's original too (fatwas have no duration column)" do
     fatwa = create(:fatwa)
     fatwa.final_audio.attach(io: File.open(dir.join("twice.mp3")), filename: "f.mp3", content_type: "audio/mpeg")
