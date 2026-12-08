@@ -29,10 +29,7 @@ RSpec.describe AudioOptimizer do
     let(:vbr) { dir.join("vbr.mp3") }
 
     before do
-      system("ffmpeg", "-v", "error", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono:d=10",
-             "-f", "lavfi", "-i", "anoisesrc=duration=20:amplitude=0.5",
-             "-filter_complex", "[0][1]concat=n=2:v=0:a=1", "-ac", "1",
-             "-c:a", "libmp3lame", "-q:a", "0", "-write_xing", "0", vbr.to_s, exception: true)
+      make_vbr_without_xing(vbr)
       expect(duration(vbr)).not_to be_within(2).of(30)
     end
 
@@ -44,7 +41,7 @@ RSpec.describe AudioOptimizer do
 
   context "when the transcode comes out short" do
     before do
-      movie = instance_double(FFMPEG::Movie, duration: duration(single))
+      movie = instance_double(FFMPEG::Movie)
       allow(movie).to receive(:transcode) do |path|
         system("ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "sine=frequency=440:duration=0.5",
                "-c:a", "libmp3lame", "-b:a", "32k", path.to_s, exception: true)

@@ -160,8 +160,7 @@ class AudioImportFixerJob < ApplicationJob
   end
 
   def extract_duration(file_path)
-    movie = FFMPEG::Movie.new(file_path)
-    movie.duration
+    AudioDuration.measure(file_path)
   rescue => e
     Rails.logger.warn "[AudioImportFixer] Failed to extract duration: #{e.message}"
     nil
