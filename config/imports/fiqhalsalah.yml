@@ -1,0 +1,82 @@
+# Text definitions for the فقه الصلاة program in t.me/fiqhalhajj.
+# The channel also carries one-off seasonal courses (فقه الحج 1445 and 1446,
+# فقه الصيام 1446) before message 350; they are not part of this program.
+# The 1447 cycle (messages 354–614: «آلية» post to the end-of-program
+# notices) is complete; the 1448 cycle starts at 616 and is still running.
+# Its only schedule is 532 («بعد التعديل»). pdftotext -layout puts the closing
+# date of its 4th and 5th exam windows («-10/14» / «10/17») on a line of its
+# own: join it back («10/17-10/14») before building the manifest.
+# `caption` is a regex matched against channel captions and PDF names;
+# `schedule` is matched against schedule PDF rows after TelegramImport::ArabicFold.
+source: t.me/fiqhalhajj
+scholar_id: 4
+cycle_start_message_id: 354
+cycle_end_message_id: 614
+previous_cycle_start_message_id: 354
+schedule_start_year: 2025
+# تعظيم الصلاة is read, not explained: «قراءة كتاب تعظيم الصلاة (1)».
+lesson_caption: \A(شرح|قراءة)
+# The تعظيم الصلاة exam was posted on 12/3, two days into its PDF window.
+exam_date_tolerance_days: 2
+# 355 and 589 have no «متن» caption (589 has none at all). The 1447 cycle
+# posted no matn of عمدة الأحكام; 712, from the 1448 cycle, is its excerpt of
+# كتاب الطهارة والصلاة. 507's caption misspells «تفريغ» as «نفريغ».
+title_overrides:
+  589: تعظيم الصلاة
+  712: متن كتاب الطهارة والصلاة من عمدة الأحكام
+  507: تفريغ شرح كتاب الطهارة والصلاة من عمدة الأحكام 13-15
+  # 452 also covers lesson 21 of the full منهج السالكين, outside this program;
+  # it is linked (existing_books), so this title only sets its range.
+  452: تفريغ شرح منهج السالكين 19-20
+# The منهج السالكين matn and transcripts are byte-identical to the files the
+# fiqhalbadr import brought in (its messages 52, 63, 73, 84, 94, 104, 115, 125):
+# they link those Books. Its 20 lessons share their YouTube videos with
+# fiqhalbadr's منهج السالكين 1–20, so they are linked too (no new series).
+existing_books:
+  371: 121
+  388: 122
+  389: 123
+  404: 124
+  420: 125
+  430: 126
+  442: 127
+  452: 128
+program:
+  title: برنامج فقه الصلاة
+  description: |-
+    برنامج علمي في فقه الطهارة والصلاة، يدرس فيه الطالب: أذكار الطهارة والصلاة، وكتاب الطهارة والصلاة من منهج السالكين، وكتاب الطهارة والصلاة من عمدة الأحكام، ويسمع كتاب تعظيم الصلاة، من خلال شروح الشيخ عبد الرزاق بن عبد المحسن البدر.
+  cohort_key: "1448"
+  cohort_name: ١٤٤٨
+  time_zone: Asia/Riyadh
+texts:
+  - key: adhkar
+    title: أذكار الطهارة والصلاة
+    caption: أذكار الطهارة
+    schedule: أذكار الطهارة
+    expected_lessons: 4
+    matn_message_id: 355
+    matn_author_id: 4
+    series_title: شرح أذكار الطهارة والصلاة — برنامج فقه الصلاة
+  - key: manhaj
+    title: كتاب الطهارة والصلاة من منهج السالكين
+    caption: منهج السالكين|منهج_السالكين
+    schedule: منهج السالكين
+    expected_lessons: 20
+    matn_author_id: 117
+    series_title: شرح كتاب الطهارة والصلاة من منهج السالكين — برنامج فقه الصلاة
+  - key: umda
+    title: كتاب الطهارة والصلاة من عمدة الأحكام
+    caption: عمدة الأحكام|عمدة_الأحكام
+    schedule: عمدة
+    expected_lessons: 38
+    matn_message_id: 712
+    matn_author_id: 265
+    series_title: شرح كتاب الطهارة والصلاة من عمدة الأحكام — برنامج فقه الصلاة
+  - key: taazim
+    title: تعظيم الصلاة
+    caption: تعظيم الصلاة
+    schedule: تعظيم
+    expected_lessons: 6
+    matn_message_id: 589
+    matn_author_id: 4
+    series_title: قراءة كتاب تعظيم الصلاة — برنامج فقه الصلاة
