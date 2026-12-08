@@ -65,6 +65,7 @@ class Run:
         self.counts = {}
         self.audio_seconds = 0.0
         self.fixes = arabic_fix.load()
+        self.postprocess = {"name": "arabic_fix", "version": arabic_fix.version()}
 
     def pending(self, after_id, limit):
         r = self.api.get(f"{self.args.server}/api/transcriptions/pending",
@@ -117,7 +118,7 @@ class Run:
     def repaired(self, transcription):
         text = arabic_fix.fix(transcription["text"], self.fixes)
         segments = [{**s, "text": arabic_fix.fix(s["text"], self.fixes)} for s in transcription["segments"]]
-        return {**transcription, "text": text, "segments": segments}
+        return {**transcription, "text": text, "segments": segments, "postprocess": self.postprocess}
 
     def upload(self, result):
         payload = {"transcription_json": json.dumps(self.repaired(result["transcription"]), ensure_ascii=False)}

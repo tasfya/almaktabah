@@ -12,6 +12,7 @@ tell real words apart: a word that already carries أ/إ/آ (كأن is not كا�
 against ه (كتابة is not كتابه), and an alef inside the word (سال is not سأل).
 """
 
+import hashlib
 import pathlib
 import re
 
@@ -91,6 +92,12 @@ def build(counts):
         if bare and repairs(bare, best):
             table[bare] = best
     return table
+
+
+def version(path=FIXES_FILE):
+    """Identifies the table and the rules together: both decide what is repaired."""
+    digest = hashlib.sha256(path.read_bytes() + pathlib.Path(__file__).read_bytes())
+    return digest.hexdigest()[:12]
 
 
 def load(path=FIXES_FILE):
