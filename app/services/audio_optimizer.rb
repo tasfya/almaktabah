@@ -1,5 +1,6 @@
 require "streamio-ffmpeg"
 require "fileutils"
+require "open3"
 
 class AudioOptimizer
   def initialize(input_path, output_path = nil, bitrate: "32k")
@@ -11,7 +12,8 @@ class AudioOptimizer
   def optimize
     single_copy = single_copy_of_doubled_input
     movie = FFMPEG::Movie.new(single_copy&.path || @input_path)
-    input_duration = movie.duration
+    input_duration = decoded_duration(single_copy&.path || @input_path)
+    check_header_duration(single_copy&.path || @input_path, movie.duration, input_duration)
     puts "Optimizing audio file: #{@input_path} to #{@output_path} as MP3 (speech-optimized)"
     puts "Input audio duration: #{input_duration.round(2)}s"
 
@@ -23,9 +25,7 @@ class AudioOptimizer
 
     movie.transcode(@output_path, options)
 
-    # Validate output duration matches input
-    output_movie = FFMPEG::Movie.new(@output_path)
-    output_duration = output_movie.duration
+    output_duration = decoded_duration(@output_path)
     duration_diff = (input_duration - output_duration).abs
 
     puts "Output audio duration: #{output_duration.round(2)}s (diff: #{duration_diff.round(2)}s)"
@@ -43,6 +43,30 @@ class AudioOptimizer
   end
 
   private
+
+  # A header that states the duration (Xing/Info, or a container's own) must
+  # match what decodes, or the source itself is cut short. Only a bitrate
+  # estimate is allowed to be off.
+  def check_header_duration(path, header_duration, decoded)
+    return if (header_duration.to_f - decoded).abs <= 2.0
+
+    _out, err, _status = Open3.capture3("ffprobe", "-v", "warning", "-i", path)
+    return if err.include?("Estimating duration from bitrate")
+
+    raise "Duration mismatch in source! Header: #{header_duration.to_f.round(2)}s, decoded: #{decoded.round(2)}s"
+  end
+
+  # Telegram MP3s are often VBR without a Xing header, so the header duration
+  # is a bitrate estimate that can be off by many seconds. Decoding measures
+  # what actually plays, for the input and the output alike.
+  def decoded_duration(path)
+    out, err, status = Open3.capture3("ffmpeg", "-nostdin", "-v", "error", "-i", path,
+                                      "-map", "0:a:0", "-f", "null", "-progress", "pipe:1", "-")
+    micros = out.scan(/^out_time_us=(\d+)$/).last&.first
+    raise "Could not measure the duration of #{path}: #{err.strip}" unless status.success? && micros
+
+    micros.to_i / 1_000_000.0
+  end
 
   # Some imported files are the same MP3 written twice back to back. The header
   # describes one copy, but decoding plays both, so transcode one copy only.
