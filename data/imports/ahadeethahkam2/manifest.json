@@ -1,0 +1,2038 @@
+{
+  "source": "t.me/ahadeethahkam2",
+  "scholar_id": 4,
+  "matn_author_name": null,
+  "program": {
+    "title": "برنامج أحاديث الأحكام - المستوى الثاني",
+    "description": "برنامج علمي في الحديث، يدرس فيه الطالب: شرح حديث «احرص على ما ينفعك واستعن بالله»، وشرح حديث «من يرد الله به خيرا يفقهه في الدين»، والتعليق على شرح حديث أبي الدرداء في طلب العلم لابن رجب، وجوامع الأخبار لابن سعدي، وكتاب الكبائر للذهبي، وتحريم القتل وتعظيمه لعبد الغني المقدسي، والأربعين الصغرى للبيهقي، من خلال شروح الشيخ عبد الرزاق بن عبد المحسن البدر.",
+    "cohort_key": "1448",
+    "cohort_name": "١٤٤٨",
+    "time_zone": "Asia/Riyadh"
+  },
+  "export_last_message_id": 1145,
+  "texts": [
+    {
+      "key": "ihris",
+      "title": "حديث احرص على ما ينفعك واستعن بالله",
+      "series_title": "شرح حديث احرص على ما ينفعك — برنامج أحاديث الأحكام المستوى الثاني",
+      "matn": null,
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 777,
+          "audio_message_id": 778,
+          "audio_file": "01.mp3",
+          "video_id": "fwAt7k7PrZ8",
+          "title": "شرح حديث احرص على ما ينفعك واستعن بالله ...",
+          "posted_on": "2025-06-28"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 786,
+          "file": "شرح_حديث_احرص_على_ما_ينفعك_واستعن_بالله.pdf",
+          "title": "تفريغ شرح حديث احرص على ما ينفعك واستعن باللّه",
+          "from": 1,
+          "to": 1
+        }
+      ]
+    },
+    {
+      "key": "yurid",
+      "title": "حديث من يرد الله به خيرا يفقهه في الدين",
+      "series_title": "شرح حديث من يرد الله به خيرا يفقهه في الدين — برنامج أحاديث الأحكام المستوى الثاني",
+      "matn": null,
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 780,
+          "audio_message_id": 781,
+          "audio_file": "01.mp3",
+          "video_id": "0O9M1yq_jjw",
+          "title": "شرح حديث: من يرد الله به خيراً يفقهه في الدين (1)",
+          "posted_on": "2025-06-29"
+        },
+        {
+          "n": 2,
+          "message_id": 783,
+          "audio_message_id": 784,
+          "audio_file": "02.mp3",
+          "video_id": "8OKA1yivM1k",
+          "title": "شرح حديث: من يرد الله به خيراً يفقهه في الدين (2)",
+          "posted_on": "2025-06-30"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 787,
+          "file": "شرح_حديث_من_يرد_الله_به_خيراً_يفقه_في_الدين.pdf",
+          "title": "تفريغ شرح حديث من يرد الله به خيراً يفقه في الدين",
+          "from": 1,
+          "to": 2
+        }
+      ]
+    },
+    {
+      "key": "darda",
+      "title": "شرح حديث أبي الدرداء في طلب العلم",
+      "series_title": "التعليق على شرح حديث أبي الدرداء في طلب العلم — برنامج أحاديث الأحكام المستوى الثاني",
+      "matn_author_name": "عبد الرحمن بن أحمد بن رجب الحنبلي",
+      "matn": {
+        "message_id": 788,
+        "file": "متن_شرح_حديث_أبي_الدرداء_في_طلب_العلم_لابن_رجب.pdf",
+        "title": "متن شرح حديث أبي الدرداء في طلب العلم لابن رجب"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 789,
+          "audio_message_id": 790,
+          "audio_file": "01.mp3",
+          "video_id": "f3Zzy07YrEo",
+          "title": "تعليق على شرح حديث أبي الدرداء في طلب العلم لابن رجب (1)",
+          "posted_on": "2025-07-05"
+        },
+        {
+          "n": 2,
+          "message_id": 792,
+          "audio_message_id": 793,
+          "audio_file": "02.mp3",
+          "video_id": "cUPJ8SUiu1o",
+          "title": "تعليق على شرح حديث أبي الدرداء في طلب العلم لابن رجب (2)",
+          "posted_on": "2025-07-06"
+        },
+        {
+          "n": 3,
+          "message_id": 795,
+          "audio_message_id": 796,
+          "audio_file": "03.mp3",
+          "video_id": "rx0Lra_xBLA",
+          "title": "تعليق على شرح حديث أبي الدرداء في طلب العلم لابن رجب (3)",
+          "posted_on": "2025-07-07"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 799,
+          "file": "التعليق_على_شرح_حديث_أبي_الدرداء_في_طلب_العلم_لابن_رجب.pdf",
+          "title": "تفريغ التعليق على شرح حديث أبي الدرداء في طلب العلم لابن رجب",
+          "from": 1,
+          "to": 3
+        }
+      ]
+    },
+    {
+      "key": "jawami",
+      "title": "جوامع الأخبار",
+      "series_title": "شرح جوامع الأخبار — برنامج أحاديث الأحكام المستوى الثاني",
+      "matn_author_id": 117,
+      "matn": {
+        "message_id": 801,
+        "file": "متن جوامع الأخبار.pdf",
+        "title": "متن جوامع الأخبار"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 802,
+          "audio_message_id": 803,
+          "audio_file": "01.mp3",
+          "video_id": "cmtUskC_ynY",
+          "title": "شرح جوامع الأخبار 1",
+          "posted_on": "2025-07-12"
+        },
+        {
+          "n": 2,
+          "message_id": 805,
+          "audio_message_id": 806,
+          "audio_file": "02.mp3",
+          "video_id": "yFHDkS9A510",
+          "title": "شرح جوامع الأخبار 2",
+          "posted_on": "2025-07-13"
+        },
+        {
+          "n": 3,
+          "message_id": 808,
+          "audio_message_id": 809,
+          "audio_file": "03.mp3",
+          "video_id": "RKSrGkeLNio",
+          "title": "شرح جوامع الأخبار 3",
+          "posted_on": "2025-07-14"
+        },
+        {
+          "n": 4,
+          "message_id": 814,
+          "audio_message_id": 815,
+          "audio_file": "04.mp3",
+          "video_id": "Y6IRK27L5-0",
+          "title": "شرح جوامع الأخبار 4",
+          "posted_on": "2025-07-19"
+        },
+        {
+          "n": 5,
+          "message_id": 817,
+          "audio_message_id": 818,
+          "audio_file": "05.mp3",
+          "video_id": "MxuntkitWGM",
+          "title": "شرح جوامع الأخبار (5)",
+          "posted_on": "2025-07-20"
+        },
+        {
+          "n": 6,
+          "message_id": 820,
+          "audio_message_id": 821,
+          "audio_file": "06.mp3",
+          "video_id": "BDmYqtpdgCk",
+          "title": "شرح جوامع الأخبار (6)",
+          "posted_on": "2025-07-21"
+        },
+        {
+          "n": 7,
+          "message_id": 824,
+          "audio_message_id": 825,
+          "audio_file": "07.mp3",
+          "video_id": "mrTgA_QfChw",
+          "title": "شرح جوامع الأخبار (7)",
+          "posted_on": "2025-07-26"
+        },
+        {
+          "n": 8,
+          "message_id": 827,
+          "audio_message_id": 828,
+          "audio_file": "08.mp3",
+          "video_id": "pR69D_3SKWE",
+          "title": "شرح جوامع الأخبار (8)",
+          "posted_on": "2025-07-27"
+        },
+        {
+          "n": 9,
+          "message_id": 830,
+          "audio_message_id": 831,
+          "audio_file": "09.mp3",
+          "video_id": "goODDcfO1O4",
+          "title": "شرح جوامع الأخبار (9)",
+          "posted_on": "2025-07-29"
+        },
+        {
+          "n": 10,
+          "message_id": 834,
+          "audio_message_id": 835,
+          "audio_file": "10.mp3",
+          "video_id": "oT77_srJguk",
+          "title": "شرح جوامع الأخبار (10)",
+          "posted_on": "2025-08-02"
+        },
+        {
+          "n": 11,
+          "message_id": 837,
+          "audio_message_id": 838,
+          "audio_file": "11.mp3",
+          "video_id": "epJG9lnjt2g",
+          "title": "شرح جوامع الأخبار (11)",
+          "posted_on": "2025-08-03"
+        },
+        {
+          "n": 12,
+          "message_id": 840,
+          "audio_message_id": 841,
+          "audio_file": "12.mp3",
+          "video_id": "P-EH-q9H9uc",
+          "title": "شرح جوامع الأخبار (12)",
+          "posted_on": "2025-08-04"
+        },
+        {
+          "n": 13,
+          "message_id": 845,
+          "audio_message_id": 846,
+          "audio_file": "13.mp3",
+          "video_id": "Fuwu0VxC3Ew",
+          "title": "شرح جوامع الأخبار (13)",
+          "posted_on": "2025-08-09"
+        },
+        {
+          "n": 14,
+          "message_id": 848,
+          "audio_message_id": 849,
+          "audio_file": "14.mp3",
+          "video_id": "9-Z3ro0DtBk",
+          "title": "شرح جوامع الأخبار (14)",
+          "posted_on": "2025-08-10"
+        },
+        {
+          "n": 15,
+          "message_id": 851,
+          "audio_message_id": 852,
+          "audio_file": "15.mp3",
+          "video_id": "SFZib8IFES8",
+          "title": "شرح جوامع الأخبار (15)",
+          "posted_on": "2025-08-11"
+        },
+        {
+          "n": 16,
+          "message_id": 855,
+          "audio_message_id": 856,
+          "audio_file": "16.mp3",
+          "video_id": "lY_Yk-gED50",
+          "title": "شرح جوامع الأخبار (16)",
+          "posted_on": "2025-08-16"
+        },
+        {
+          "n": 17,
+          "message_id": 861,
+          "audio_message_id": 862,
+          "audio_file": "17.mp3",
+          "video_id": "yyciB-vC9AU",
+          "title": "شرح جوامع الأخبار (17)",
+          "posted_on": "2025-08-17"
+        },
+        {
+          "n": 18,
+          "message_id": 864,
+          "audio_message_id": 865,
+          "audio_file": "18.mp3",
+          "video_id": "7IlrCvGbSR0",
+          "title": "شرح جوامع الأخبار (18)",
+          "posted_on": "2025-08-18"
+        },
+        {
+          "n": 19,
+          "message_id": 868,
+          "audio_message_id": 869,
+          "audio_file": "19.mp3",
+          "video_id": "A9ywkpyMwKo",
+          "title": "شرح جوامع الأخبار (19)",
+          "posted_on": "2025-08-23"
+        },
+        {
+          "n": 20,
+          "message_id": 871,
+          "audio_message_id": 872,
+          "audio_file": "20.mp3",
+          "video_id": "8b7BQvySVXw",
+          "title": "شرح جوامع الأخبار (20)",
+          "posted_on": "2025-08-24"
+        },
+        {
+          "n": 21,
+          "message_id": 874,
+          "audio_message_id": 875,
+          "audio_file": "21.mp3",
+          "video_id": "faA_xs4ak5A",
+          "title": "شرح جوامع الأخبار (21)",
+          "posted_on": "2025-08-25"
+        },
+        {
+          "n": 22,
+          "message_id": 879,
+          "audio_message_id": 880,
+          "audio_file": "22.mp3",
+          "video_id": "UnJ1RqZKSVA",
+          "title": "شرح جوامع الأخبار (22)",
+          "posted_on": "2025-08-30"
+        },
+        {
+          "n": 23,
+          "message_id": 882,
+          "audio_message_id": 883,
+          "audio_file": "23.mp3",
+          "video_id": "QbcF9yxaGFQ",
+          "title": "شرح جوامع الأخبار (23)",
+          "posted_on": "2025-08-31"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 811,
+          "file": "شرح_جوامع_الأخبار_للسعدي_البدر_الدروس1_3.pdf",
+          "title": "تفريغ شرح جوامع الأخبار للسعدي-البدر الدروس1-3",
+          "from": 1,
+          "to": 3
+        },
+        {
+          "message_id": 823,
+          "file": "شرح_جوامع_الأخبار_للسعدي_البدر_الدروس4_6_.pdf",
+          "title": "تفريغ شرح جوامع الأخبار للسعدي-البدر الدروس4-6",
+          "from": 4,
+          "to": 6
+        },
+        {
+          "message_id": 833,
+          "file": "شرح جوامع الأخبار للسعدي-البدر 7-9.pdf",
+          "title": "تفريغ شرح جوامع الأخبار للسعدي 7-9",
+          "from": 7,
+          "to": 9
+        },
+        {
+          "message_id": 843,
+          "file": "شرح_جوامع_الأخبار_للسعدي_البدر_10_12_.pdf",
+          "title": "تفريغ شرح جوامع الأخبار للسعدي-البدر 10-12",
+          "from": 10,
+          "to": 12
+        },
+        {
+          "message_id": 854,
+          "file": "شرح_جوامع_الأخبار_للسعدي_البدر_ن13_15_.pdf",
+          "title": "تفريغ شرح جوامع الأخبار للسعدي 13-15",
+          "from": 13,
+          "to": 15
+        },
+        {
+          "message_id": 867,
+          "file": "شرح جوامع الأخبار للسعدي 16-18.pdf",
+          "title": "تفريغ شرح جوامع الأخبار للسعدي 16-18",
+          "from": 16,
+          "to": 18
+        },
+        {
+          "message_id": 877,
+          "file": "شرح جوامع الأخبار للسعدي 19-21.pdf",
+          "title": "تفريغ شرح جوامع الأخبار للسعدي 19-21",
+          "from": 19,
+          "to": 21
+        },
+        {
+          "message_id": 885,
+          "file": "شرح جوامع الأخبار للسعدي 22-23.pdf",
+          "title": "تفريغ شرح جوامع الأخبار للسعدي 22-23",
+          "from": 22,
+          "to": 23
+        }
+      ]
+    },
+    {
+      "key": "kabair",
+      "title": "الكبائر",
+      "series_title": "شرح كتاب الكبائر للذهبي — برنامج أحاديث الأحكام المستوى الثاني",
+      "matn_author_name": "محمد بن أحمد بن عثمان الذهبي",
+      "matn": {
+        "message_id": 886,
+        "file": "كتاب الكبائر للذهبي.pdf",
+        "title": "متن كتاب الكبائر للذهبي رحمه الله"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 887,
+          "audio_message_id": 888,
+          "audio_file": "001.mp3",
+          "video_id": "TtVl0a4axJE",
+          "title": "شرح الكبائر للذهبي (01)",
+          "posted_on": "2025-09-01"
+        },
+        {
+          "n": 2,
+          "message_id": 891,
+          "audio_message_id": 892,
+          "audio_file": "002.mp3",
+          "video_id": "SJ3xa6hqy_U",
+          "title": "شرح الكبائر للذهبي (02)",
+          "posted_on": "2025-09-06"
+        },
+        {
+          "n": 3,
+          "message_id": 894,
+          "audio_message_id": 895,
+          "audio_file": "003.mp3",
+          "video_id": "ThftP-aFeNY",
+          "title": "شرح الكبائر للذهبي (03)",
+          "posted_on": "2025-09-07"
+        },
+        {
+          "n": 4,
+          "message_id": 897,
+          "audio_message_id": 898,
+          "audio_file": "004.mp3",
+          "video_id": "g2Z59kRss7Q",
+          "title": "شرح الكبائر للذهبي (04)",
+          "posted_on": "2025-09-08"
+        },
+        {
+          "n": 5,
+          "message_id": 901,
+          "audio_message_id": 902,
+          "audio_file": "005.mp3",
+          "video_id": "i9FbyOTzFfs",
+          "title": "شرح الكبائر للذهبي (05)",
+          "posted_on": "2025-09-13"
+        },
+        {
+          "n": 6,
+          "message_id": 904,
+          "audio_message_id": 905,
+          "audio_file": "006.mp3",
+          "video_id": "f8RVKOen7H8",
+          "title": "شرح الكبائر للذهبي (06)",
+          "posted_on": "2025-09-14"
+        },
+        {
+          "n": 7,
+          "message_id": 907,
+          "audio_message_id": 908,
+          "audio_file": "007.mp3",
+          "video_id": "i3raCDbXmog",
+          "title": "شرح الكبائر للذهبي (07)",
+          "posted_on": "2025-09-15"
+        },
+        {
+          "n": 8,
+          "message_id": 913,
+          "audio_message_id": 914,
+          "audio_file": "008.mp3",
+          "video_id": "dqocxylplbY",
+          "title": "شرح كتاب الكبائر للذهبي 8",
+          "posted_on": "2025-09-20"
+        },
+        {
+          "n": 9,
+          "message_id": 916,
+          "audio_message_id": 917,
+          "audio_file": "009.mp3",
+          "video_id": "nFJ4V3DO2Ws",
+          "title": "شرح كتاب الكبائر للذهبي 9",
+          "posted_on": "2025-09-21"
+        },
+        {
+          "n": 10,
+          "message_id": 919,
+          "audio_message_id": 920,
+          "audio_file": "010.mp3",
+          "video_id": "HeCKmfoJZHA",
+          "title": "شرح كتاب الكبائر للذهبي 10",
+          "posted_on": "2025-09-22"
+        },
+        {
+          "n": 11,
+          "message_id": 926,
+          "audio_message_id": 927,
+          "audio_file": "011.mp3",
+          "video_id": "36O5sTd2tTw",
+          "title": "شرح كتاب الكبائر للذهبي 11",
+          "posted_on": "2025-09-27"
+        },
+        {
+          "n": 12,
+          "message_id": 929,
+          "audio_message_id": 930,
+          "audio_file": "012.mp3",
+          "video_id": "ijXswYdzuAI",
+          "title": "شرح كتاب الكبائر للذهبي 12",
+          "posted_on": "2025-09-28"
+        },
+        {
+          "n": 13,
+          "message_id": 932,
+          "audio_message_id": 933,
+          "audio_file": "013.mp3",
+          "video_id": "gMmbL6KaADU",
+          "title": "شرح كتاب الكبائر للذهبي 13",
+          "posted_on": "2025-09-29"
+        },
+        {
+          "n": 14,
+          "message_id": 937,
+          "audio_message_id": 938,
+          "audio_file": "014.mp3",
+          "video_id": "k26nK98z__s",
+          "title": "شرح كتاب الكبائر للذهبي 14",
+          "posted_on": "2025-10-04"
+        },
+        {
+          "n": 15,
+          "message_id": 940,
+          "audio_message_id": 941,
+          "audio_file": "015.mp3",
+          "video_id": "v9hTvLBitYc",
+          "title": "شرح كتاب الكبائر للذهبي 15",
+          "posted_on": "2025-10-05"
+        },
+        {
+          "n": 16,
+          "message_id": 943,
+          "audio_message_id": 944,
+          "audio_file": "016.mp3",
+          "video_id": "n7rumCZNgNw",
+          "title": "شرح كتاب الكبائر للذهبي 16",
+          "posted_on": "2025-10-06"
+        },
+        {
+          "n": 17,
+          "message_id": 947,
+          "audio_message_id": 948,
+          "audio_file": "017.mp3",
+          "video_id": "nuwId7JFHgI",
+          "title": "شرح كتاب الكبائر للذهبي 17",
+          "posted_on": "2025-10-11"
+        },
+        {
+          "n": 18,
+          "message_id": 950,
+          "audio_message_id": 951,
+          "audio_file": "018.mp3",
+          "video_id": "3SyaElsC5II",
+          "title": "شرح كتاب الكبائر للذهبي 18",
+          "posted_on": "2025-10-12"
+        },
+        {
+          "n": 19,
+          "message_id": 953,
+          "audio_message_id": 954,
+          "audio_file": "019.mp3",
+          "video_id": "SvNZ1qb4qo4",
+          "title": "شرح كتاب الكبائر للذهبي (19)",
+          "posted_on": "2025-10-13"
+        },
+        {
+          "n": 20,
+          "message_id": 957,
+          "audio_message_id": 958,
+          "audio_file": "020.mp3",
+          "video_id": "0yVszdUTGxM",
+          "title": "شرح كتاب الكبائر للذهبي (20)",
+          "posted_on": "2025-10-18"
+        },
+        {
+          "n": 21,
+          "message_id": 960,
+          "audio_message_id": 961,
+          "audio_file": "021.mp3",
+          "video_id": "wgqHHmpFMR0",
+          "title": "شرح كتاب الكبائر للذهبي (21)",
+          "posted_on": "2025-10-19"
+        },
+        {
+          "n": 22,
+          "message_id": 963,
+          "audio_message_id": 964,
+          "audio_file": "022.mp3",
+          "video_id": "64DBoXP0pFU",
+          "title": "شرح كتاب الكبائر للذهبي (22)",
+          "posted_on": "2025-10-20"
+        },
+        {
+          "n": 23,
+          "message_id": 967,
+          "audio_message_id": 968,
+          "audio_file": "023.mp3",
+          "video_id": "DIowIupyxp4",
+          "title": "شرح كتاب الكبائر للذهبي (23)",
+          "posted_on": "2025-10-25"
+        },
+        {
+          "n": 24,
+          "message_id": 970,
+          "audio_message_id": 971,
+          "audio_file": "024.mp3",
+          "video_id": "NKn2OEvzDx0",
+          "title": "شرح كتاب الكبائر للذهبي (24)",
+          "posted_on": "2025-10-26"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 900,
+          "file": "شرح كتاب الكبائر 1-4.pdf",
+          "title": "تفريغ شرح كتاب الكبائر للذهبي",
+          "from": 1,
+          "to": 24
+        },
+        {
+          "message_id": 922,
+          "file": "تفريغ شرح كتاب الكبائر 5 - 10.pdf",
+          "title": "تفريغ شرح كتاب الكبائر للذهبي 5 - 10",
+          "from": 5,
+          "to": 10
+        },
+        {
+          "message_id": 935,
+          "file": "تفريغ شرح كتاب الكبائر 11 - 13.pdf",
+          "title": "تفريغ شرح كتاب الكبائر للذهبي 11 - 13",
+          "from": 11,
+          "to": 13
+        },
+        {
+          "message_id": 946,
+          "file": "تفريغ شرح كتاب الكبائر 14 - 16.pdf",
+          "title": "تفريغ شرح كتاب الكبائر للذهبي 14 - 16",
+          "from": 14,
+          "to": 16
+        },
+        {
+          "message_id": 956,
+          "file": "تفريغ شرح كتاب الكبائر 17 - 19.pdf",
+          "title": "تفريغ شرح كتاب الكبائر للذهبي 17 - 19",
+          "from": 17,
+          "to": 19
+        },
+        {
+          "message_id": 966,
+          "file": "تفريغ شرح كتاب الكبائر 20 - 22.pdf",
+          "title": "تفريغ شرح كتاب الكبائر للذهبي 20 - 22",
+          "from": 20,
+          "to": 22
+        },
+        {
+          "message_id": 973,
+          "file": "تفريغ شرح كتاب الكبائر 23 - 24.pdf",
+          "title": "تفريغ شرح كتاب الكبائر للذهبي 23 - 24",
+          "from": 23,
+          "to": 24
+        }
+      ]
+    },
+    {
+      "key": "qatl",
+      "title": "تحريم القتل وتعظيمه",
+      "series_title": "شرح تحريم القتل وتعظيمه — برنامج أحاديث الأحكام المستوى الثاني",
+      "matn_author_id": 265,
+      "matn": {
+        "message_id": 974,
+        "file": "تحريم_القتل_وتعظيمه_لعبد_الغني_المقدسي.pdf",
+        "title": "متن تحريم القتل وتعظيمه لعبد الغني المقدسي"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 975,
+          "audio_message_id": 976,
+          "audio_file": "01.mp3",
+          "video_id": "5i_f9HEYRr4",
+          "title": "شرح تحريم القتل وتعظيمه لعبد الغني المقدسي ( 1 )",
+          "posted_on": "2025-10-27"
+        },
+        {
+          "n": 2,
+          "message_id": 980,
+          "audio_message_id": 981,
+          "audio_file": "02.mp3",
+          "video_id": "rOiD5eYTu60",
+          "title": "شرح تحريم القتل وتعظيمه لعبد الغني المقدسي ( 2 )",
+          "posted_on": "2025-11-01"
+        },
+        {
+          "n": 3,
+          "message_id": 983,
+          "audio_message_id": 984,
+          "audio_file": "03.mp3",
+          "video_id": "MDwrtEDQ598",
+          "title": "شرح تحريم القتل وتعظيمه لعبد الغني المقدسي ( 3 )",
+          "posted_on": "2025-11-02"
+        },
+        {
+          "n": 4,
+          "message_id": 987,
+          "audio_message_id": 988,
+          "audio_file": "04.mp3",
+          "video_id": "SqoSkDpOIO4",
+          "title": "شرح تحريم القتل وتعظيمه لعبد الغني المقدسي ( 4 )",
+          "posted_on": "2025-11-03"
+        },
+        {
+          "n": 5,
+          "message_id": 991,
+          "audio_message_id": 992,
+          "audio_file": "05.mp3",
+          "video_id": "BcNuxYEgtXU",
+          "title": "شرح تحريم القتل وتعظيمه لعبد الغني المقدسي ( 5 )",
+          "posted_on": "2025-11-08"
+        },
+        {
+          "n": 6,
+          "message_id": 994,
+          "audio_message_id": 995,
+          "audio_file": "06.mp3",
+          "video_id": "5H_553uPmdg",
+          "title": "شرح تحريم القتل وتعظيمه لعبد الغني المقدسي ( 6 )",
+          "posted_on": "2025-11-09"
+        },
+        {
+          "n": 7,
+          "message_id": 997,
+          "audio_message_id": 998,
+          "audio_file": "07.mp3",
+          "video_id": "viBUDMsVUCg",
+          "title": "شرح تحريم القتل وتعظيمه لعبد الغني المقدسي ( 7 )",
+          "posted_on": "2025-11-10"
+        },
+        {
+          "n": 8,
+          "message_id": 1001,
+          "audio_message_id": 1002,
+          "audio_file": "08.mp3",
+          "video_id": "mSU-8urfBEA",
+          "title": "شرح تحريم القتل وتعظيمه لعبد الغني المقدسي ( 8 )",
+          "posted_on": "2025-11-15"
+        },
+        {
+          "n": 9,
+          "message_id": 1004,
+          "audio_message_id": 1005,
+          "audio_file": "09.mp3",
+          "video_id": "g6pPMhAIS68",
+          "title": "شرح تحريم القتل وتعظيمه لعبد الغني المقدسي ( 9 )",
+          "posted_on": "2025-11-16"
+        },
+        {
+          "n": 10,
+          "message_id": 1007,
+          "audio_message_id": 1008,
+          "audio_file": "10.mp3",
+          "video_id": "-j1DIaa4YoM",
+          "title": "شرح تحريم القتل وتعظيمه لعبد الغني المقدسي ( 10 )",
+          "posted_on": "2025-11-17"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 990,
+          "file": "تفريغ_شرح_تحريم_القتل_وتعظيمه_لعبد_الغني_المقدسي_1_4.pdf",
+          "title": "تفريغ شرح تحريم القتل وتعظيمه لعبد الغني المقدسي 1 - 4",
+          "from": 1,
+          "to": 4
+        },
+        {
+          "message_id": 1000,
+          "file": "تفريغ_شرح_تحريم_القتل_وتعظيمه_لعبد_الغني_المقدسي_5_7.pdf",
+          "title": "تفريغ شرح تحريم القتل وتعظيمه لعبد الغني المقدسي 5 - 7",
+          "from": 5,
+          "to": 7
+        },
+        {
+          "message_id": 1010,
+          "file": "تفريغ_شرح_تحريم_القتل_وتعظيمه_لعبد_الغني_المقدسي_8_10.pdf",
+          "title": "تفريغ شرح تحريم القتل وتعظيمه لعبد الغني المقدسي 8 - 10",
+          "from": 8,
+          "to": 10
+        }
+      ]
+    },
+    {
+      "key": "arbaun",
+      "title": "الأربعون الصغرى",
+      "series_title": "شرح الأربعين الصغرى للبيهقي — برنامج أحاديث الأحكام المستوى الثاني",
+      "matn_author_name": "أحمد بن الحسين البيهقي",
+      "matn": {
+        "message_id": 1012,
+        "file": "الأربعون الصغرى للبيهقي.pdf",
+        "title": "متن الأربعون الصغرى للبيهقي"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 1013,
+          "audio_message_id": 1014,
+          "audio_file": "01.mp3",
+          "video_id": "hhZ5d4mLo_0",
+          "title": "شرح الأربعون الصغرى للبيهقي (1)",
+          "posted_on": "2025-11-22"
+        },
+        {
+          "n": 2,
+          "message_id": 1016,
+          "audio_message_id": 1017,
+          "audio_file": "02.mp3",
+          "video_id": "mZNoQGkrbjI",
+          "title": "شرح الأربعون الصغرى للبيهقي (2)",
+          "posted_on": "2025-11-23"
+        },
+        {
+          "n": 3,
+          "message_id": 1019,
+          "audio_message_id": 1020,
+          "audio_file": "03.mp3",
+          "video_id": "zQtX58YbTVk",
+          "title": "شرح الأربعون الصغرى للبيهقي (3)",
+          "posted_on": "2025-11-24"
+        },
+        {
+          "n": 4,
+          "message_id": 1023,
+          "audio_message_id": 1024,
+          "audio_file": "04.mp3",
+          "video_id": "l3dsNUkk7D4",
+          "title": "شرح الأربعون الصغرى للبيهقي (4)",
+          "posted_on": "2025-11-29"
+        },
+        {
+          "n": 5,
+          "message_id": 1026,
+          "audio_message_id": 1027,
+          "audio_file": "05.mp3",
+          "video_id": "u-HCFmbUxwQ",
+          "title": "شرح الأربعون الصغرى للبيهقي (5)",
+          "posted_on": "2025-11-30"
+        },
+        {
+          "n": 6,
+          "message_id": 1029,
+          "audio_message_id": 1030,
+          "audio_file": "06.mp3",
+          "video_id": "L3Hbdw8M0KQ",
+          "title": "شرح الأربعون الصغرى للبيهقي (6)",
+          "posted_on": "2025-12-01"
+        },
+        {
+          "n": 7,
+          "message_id": 1033,
+          "audio_message_id": 1034,
+          "audio_file": "07.mp3",
+          "video_id": "n8js4fj3CwQ",
+          "title": "شرح الأربعون الصغرى للبيهقي (7)",
+          "posted_on": "2025-12-06"
+        },
+        {
+          "n": 8,
+          "message_id": 1036,
+          "audio_message_id": 1037,
+          "audio_file": "08.mp3",
+          "video_id": "U3aXgCetpg4",
+          "title": "شرح الأربعون الصغرى للبيهقي (8)",
+          "posted_on": "2025-12-07"
+        },
+        {
+          "n": 9,
+          "message_id": 1039,
+          "audio_message_id": 1040,
+          "audio_file": "09.mp3",
+          "video_id": "R0sEH_O8ZAI",
+          "title": "شرح الأربعون الصغرى للبيهقي (9)",
+          "posted_on": "2025-12-08"
+        },
+        {
+          "n": 10,
+          "message_id": 1043,
+          "audio_message_id": 1044,
+          "audio_file": "10.mp3",
+          "video_id": "gn9WBO7wloU",
+          "title": "شرح الأربعون الصغرى للبيهقي (10)",
+          "posted_on": "2025-12-13"
+        },
+        {
+          "n": 11,
+          "message_id": 1046,
+          "audio_message_id": 1047,
+          "audio_file": "11.mp3",
+          "video_id": "bWbhZ4oo2xo",
+          "title": "شرح الأربعون الصغرى للبيهقي (11)",
+          "posted_on": "2025-12-14"
+        },
+        {
+          "n": 12,
+          "message_id": 1049,
+          "audio_message_id": 1050,
+          "audio_file": "12.mp3",
+          "video_id": "SqnZq4nPKZU",
+          "title": "شرح الأربعون الصغرى للبيهقي (12)",
+          "posted_on": "2025-12-15"
+        },
+        {
+          "n": 13,
+          "message_id": 1053,
+          "audio_message_id": 1054,
+          "audio_file": "13.mp3",
+          "video_id": "YCPr2hyzF2Y",
+          "title": "شرح الأربعون الصغرى للبيهقي (13)",
+          "posted_on": "2025-12-20"
+        },
+        {
+          "n": 14,
+          "message_id": 1056,
+          "audio_message_id": 1057,
+          "audio_file": "14.mp3",
+          "video_id": "D6ZhbUI081Q",
+          "title": "شرح الأربعون الصغرى للبيهقي (14)",
+          "posted_on": "2025-12-21"
+        },
+        {
+          "n": 15,
+          "message_id": 1059,
+          "audio_message_id": 1060,
+          "audio_file": "15.mp3",
+          "video_id": "tvNpvK9j0sg",
+          "title": "شرح الأربعون الصغرى للبيهقي (15)",
+          "posted_on": "2025-12-22"
+        },
+        {
+          "n": 16,
+          "message_id": 1063,
+          "audio_message_id": 1064,
+          "audio_file": "16.mp3",
+          "video_id": "RFQk5AJ1Wuw",
+          "title": "شرح الأربعون الصغرى للبيهقي (16)",
+          "posted_on": "2025-12-27"
+        },
+        {
+          "n": 17,
+          "message_id": 1066,
+          "audio_message_id": 1067,
+          "audio_file": "17.mp3",
+          "video_id": "yEJ8Pehqrqw",
+          "title": "شرح الأربعون الصغرى للبيهقي (17)",
+          "posted_on": "2025-12-28"
+        },
+        {
+          "n": 18,
+          "message_id": 1069,
+          "audio_message_id": 1070,
+          "audio_file": "18.mp3",
+          "video_id": "7GoTCLs28PE",
+          "title": "شرح الأربعون الصغرى للبيهقي (18)",
+          "posted_on": "2025-12-29"
+        },
+        {
+          "n": 19,
+          "message_id": 1074,
+          "audio_message_id": 1075,
+          "audio_file": "19.mp3",
+          "video_id": "Kv37nbIcsFI",
+          "title": "شرح الأربعون الصغرى للبيهقي (19)",
+          "posted_on": "2026-01-03"
+        },
+        {
+          "n": 20,
+          "message_id": 1077,
+          "audio_message_id": 1078,
+          "audio_file": "20.mp3",
+          "video_id": "xWWOTwj3yRw",
+          "title": "شرح الأربعون الصغرى للبيهقي (20)",
+          "posted_on": "2026-01-04"
+        },
+        {
+          "n": 21,
+          "message_id": 1080,
+          "audio_message_id": 1081,
+          "audio_file": "21.mp3",
+          "video_id": "ZSuJKh1edQY",
+          "title": "شرح الأربعون الصغرى للبيهقي (21)",
+          "posted_on": "2026-01-05"
+        },
+        {
+          "n": 22,
+          "message_id": 1084,
+          "audio_message_id": 1085,
+          "audio_file": "22.mp3",
+          "video_id": "ozrLsffN_Bo",
+          "title": "شرح الأربعون الصغرى للبيهقي (22)",
+          "posted_on": "2026-01-10"
+        },
+        {
+          "n": 23,
+          "message_id": 1087,
+          "audio_message_id": 1088,
+          "audio_file": "23.mp3",
+          "video_id": "Plj3DCA8sNo",
+          "title": "شرح الأربعون الصغرى للبيهقي (23)",
+          "posted_on": "2026-01-11"
+        },
+        {
+          "n": 24,
+          "message_id": 1090,
+          "audio_message_id": 1091,
+          "audio_file": "24.mp3",
+          "video_id": "L8ymgcdPfHU",
+          "title": "شرح الأربعون الصغرى للبيهقي (24)",
+          "posted_on": "2026-01-12"
+        },
+        {
+          "n": 25,
+          "message_id": 1094,
+          "audio_message_id": 1095,
+          "audio_file": "25.mp3",
+          "video_id": "-WKoN7-a44Y",
+          "title": "شرح الأربعون الصغرى للبيهقي (25)",
+          "posted_on": "2026-01-17"
+        },
+        {
+          "n": 26,
+          "message_id": 1097,
+          "audio_message_id": 1098,
+          "audio_file": "26.mp3",
+          "video_id": "CJuqFlH-7Ek",
+          "title": "شرح الأربعون الصغرى للبيهقي (26)",
+          "posted_on": "2026-01-18"
+        },
+        {
+          "n": 27,
+          "message_id": 1100,
+          "audio_message_id": 1101,
+          "audio_file": "27.mp3",
+          "video_id": "X5M5C1ch3rE",
+          "title": "شرح الأربعون الصغرى للبيهقي (27)",
+          "posted_on": "2026-01-19"
+        },
+        {
+          "n": 28,
+          "message_id": 1104,
+          "audio_message_id": 1105,
+          "audio_file": "28.mp3",
+          "video_id": "LzHIb-g42Xo",
+          "title": "شرح الأربعون الصغرى للبيهقي (28)",
+          "posted_on": "2026-01-24"
+        },
+        {
+          "n": 29,
+          "message_id": 1107,
+          "audio_message_id": 1108,
+          "audio_file": "29.mp3",
+          "video_id": "QPjIVYVWVFE",
+          "title": "شرح الأربعون الصغرى للبيهقي (29)",
+          "posted_on": "2026-01-25"
+        },
+        {
+          "n": 30,
+          "message_id": 1110,
+          "audio_message_id": 1111,
+          "audio_file": "30.mp3",
+          "video_id": "yXOCvbLbX4Y",
+          "title": "شرح الأربعون الصغرى للبيهقي (30)",
+          "posted_on": "2026-01-26"
+        },
+        {
+          "n": 31,
+          "message_id": 1114,
+          "audio_message_id": 1115,
+          "audio_file": "31.mp3",
+          "video_id": "-fcEP5sJFh0",
+          "title": "شرح الأربعون الصغرى للبيهقي (31)",
+          "posted_on": "2026-01-31"
+        },
+        {
+          "n": 32,
+          "message_id": 1117,
+          "audio_message_id": 1118,
+          "audio_file": "32.mp3",
+          "video_id": "VnrhHhoMlM0",
+          "title": "شرح الأربعون الصغرى للبيهقي (32)",
+          "posted_on": "2026-02-01"
+        },
+        {
+          "n": 33,
+          "message_id": 1120,
+          "audio_message_id": 1121,
+          "audio_file": "33.mp3",
+          "video_id": "4OFQYlg0A_Y",
+          "title": "شرح الأربعون الصغرى للبيهقي (33)",
+          "posted_on": "2026-02-02"
+        },
+        {
+          "n": 34,
+          "message_id": 1124,
+          "audio_message_id": 1125,
+          "audio_file": "34.mp3",
+          "video_id": "BlVXJUFCkYA",
+          "title": "شرح الأربعون الصغرى للبيهقي (34)",
+          "posted_on": "2026-02-07"
+        },
+        {
+          "n": 35,
+          "message_id": 1127,
+          "audio_message_id": 1128,
+          "audio_file": "35.mp3",
+          "video_id": "BcurW-GCHow",
+          "title": "شرح الأربعون الصغرى للبيهقي (35)",
+          "posted_on": "2026-02-08"
+        },
+        {
+          "n": 36,
+          "message_id": 1130,
+          "audio_message_id": 1131,
+          "audio_file": "36.mp3",
+          "video_id": "9M0HY3uQtaI",
+          "title": "شرح الأربعون الصغرى للبيهقي (36)",
+          "posted_on": "2026-02-09"
+        },
+        {
+          "n": 37,
+          "message_id": 1134,
+          "audio_message_id": 1135,
+          "audio_file": "37.mp3",
+          "video_id": "FNhDLXi175o",
+          "title": "شرح الأربعون الصغرى للبيهقي (37)",
+          "posted_on": "2026-02-14"
+        },
+        {
+          "n": 38,
+          "message_id": 1137,
+          "audio_message_id": 1138,
+          "audio_file": "38.mp3",
+          "video_id": "NhJDPRLw1Ao",
+          "title": "شرح الأربعون الصغرى للبيهقي (38)",
+          "posted_on": "2026-02-15"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 1022,
+          "file": "تفريغ_شرح_الأربعون_الصغرى_للبيهقي_1_3.pdf",
+          "title": "تفريغ شرح الأربعون الصغرى للبيهقي 1 - 3",
+          "from": 1,
+          "to": 3
+        },
+        {
+          "message_id": 1032,
+          "file": "تفريغ_شرح_الأربعون_الصغرى_للبيهقي_4_6.pdf",
+          "title": "تفريغ شرح الأربعون الصغرى للبيهقي 4 - 6",
+          "from": 4,
+          "to": 6
+        },
+        {
+          "message_id": 1042,
+          "file": "تفريغ_شرح_الأربعون_الصغرى_للبيهقي_7_9.pdf",
+          "title": "تفريغ شرح الأربعون الصغرى للبيهقي 7 - 9",
+          "from": 7,
+          "to": 9
+        },
+        {
+          "message_id": 1052,
+          "file": "تفريغ_شرح_الأربعون_الصغرى_للبيهقي_10_12.pdf",
+          "title": "تفريغ شرح الأربعون الصغرى للبيهقي 10 - 12",
+          "from": 10,
+          "to": 12
+        },
+        {
+          "message_id": 1062,
+          "file": "تفريغ_شرح_الأربعون_الصغرى_للبيهقي_13_15.pdf",
+          "title": "تفريغ شرح الأربعون الصغرى للبيهقي 13 - 15",
+          "from": 13,
+          "to": 15
+        },
+        {
+          "message_id": 1072,
+          "file": "تفريغ_شرح_الأربعون_الصغرى_للبيهقي_16_18.pdf",
+          "title": "تفريغ شرح الأربعون الصغرى للبيهقي 16 - 18",
+          "from": 16,
+          "to": 18
+        },
+        {
+          "message_id": 1083,
+          "file": "تفريغ_شرح_الأربعون_الصغرى_للبيهقي_19_21.pdf",
+          "title": "تفريغ شرح الأربعون الصغرى للبيهقي 19 - 21",
+          "from": 19,
+          "to": 21
+        },
+        {
+          "message_id": 1093,
+          "file": "تفريغ_شرح_الأربعون_الصغرى_للبيهقي_22_24.pdf",
+          "title": "تفريغ شرح الأربعون الصغرى للبيهقي 22 - 24",
+          "from": 22,
+          "to": 24
+        },
+        {
+          "message_id": 1103,
+          "file": "تفريغ_شرح_الأربعون_الصغرى_للبيهقي_25_27.pdf",
+          "title": "تفريغ شرح الأربعون الصغرى للبيهقي 25 - 27",
+          "from": 25,
+          "to": 27
+        },
+        {
+          "message_id": 1113,
+          "file": "تفريغ_شرح_الأربعون_الصغرى_للبيهقي_28_30.pdf",
+          "title": "تفريغ شرح الأربعون الصغرى للبيهقي 28 - 30",
+          "from": 28,
+          "to": 30
+        },
+        {
+          "message_id": 1123,
+          "file": "تفريغ_شرح_الأربعون_الصغرى_للبيهقي_31_33.pdf",
+          "title": "تفريغ شرح الأربعون الصغرى للبيهقي 31 - 33",
+          "from": 31,
+          "to": 33
+        },
+        {
+          "message_id": 1133,
+          "file": "تفريغ_شرح_الأربعون_الصغرى_للبيهقي_34_36.pdf",
+          "title": "تفريغ شرح الأربعون الصغرى للبيهقي 34 - 36",
+          "from": 34,
+          "to": 36
+        },
+        {
+          "message_id": 1140,
+          "file": "تفريغ_شرح_الأربعون_الصغرى_للبيهقي_37_38.pdf",
+          "title": "تفريغ شرح الأربعون الصغرى للبيهقي 37 - 38",
+          "from": 37,
+          "to": 38
+        }
+      ]
+    }
+  ],
+  "schedule": [
+    {
+      "kind": "lesson",
+      "text_key": "ihris",
+      "n": 1,
+      "date": "2025-06-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "yurid",
+      "n": 1,
+      "date": "2025-06-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "yurid",
+      "n": 2,
+      "date": "2025-06-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "darda",
+      "n": 1,
+      "date": "2025-07-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "darda",
+      "n": 2,
+      "date": "2025-07-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "darda",
+      "n": 3,
+      "date": "2025-07-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "jawami",
+      "n": 1,
+      "date": "2025-07-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "jawami",
+      "n": 2,
+      "date": "2025-07-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "jawami",
+      "n": 3,
+      "date": "2025-07-14"
+    },
+    {
+      "kind": "exam",
+      "index": 1,
+      "title": "اختبار حديث احرص على ما ينفعك واستعن بالله، حديث من يرد الله به خيرا يفقهه في الدين، شرح حديث أبي الدرداء في طلب العلم",
+      "text_keys": [
+        "ihris",
+        "yurid",
+        "darda"
+      ],
+      "range": null,
+      "after": {
+        "text_key": "jawami",
+        "n": 3
+      },
+      "pdf_opens_on": "2025-07-15",
+      "pdf_closes_on": "2025-07-18",
+      "opens_at": "2025-07-15T20:04:34+03:00",
+      "closes_at": "2025-07-21T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 813
+    },
+    {
+      "kind": "lesson",
+      "text_key": "jawami",
+      "n": 4,
+      "date": "2025-07-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "jawami",
+      "n": 5,
+      "date": "2025-07-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "jawami",
+      "n": 6,
+      "date": "2025-07-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "jawami",
+      "n": 7,
+      "date": "2025-07-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "jawami",
+      "n": 8,
+      "date": "2025-07-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "jawami",
+      "n": 9,
+      "date": "2025-07-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "jawami",
+      "n": 10,
+      "date": "2025-08-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "jawami",
+      "n": 11,
+      "date": "2025-08-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "jawami",
+      "n": 12,
+      "date": "2025-08-04"
+    },
+    {
+      "kind": "exam",
+      "index": 2,
+      "title": "اختبار جوامع الأخبار: من الدرس 1 إلى 12",
+      "text_keys": [
+        "jawami"
+      ],
+      "range": [
+        1,
+        12
+      ],
+      "after": {
+        "text_key": "jawami",
+        "n": 12
+      },
+      "pdf_opens_on": "2025-08-05",
+      "pdf_closes_on": "2025-08-08",
+      "opens_at": "2025-08-05T12:00:32+03:00",
+      "closes_at": "2025-08-11T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 844
+    },
+    {
+      "kind": "lesson",
+      "text_key": "jawami",
+      "n": 13,
+      "date": "2025-08-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "jawami",
+      "n": 14,
+      "date": "2025-08-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "jawami",
+      "n": 15,
+      "date": "2025-08-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "jawami",
+      "n": 16,
+      "date": "2025-08-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "jawami",
+      "n": 17,
+      "date": "2025-08-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "jawami",
+      "n": 18,
+      "date": "2025-08-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "jawami",
+      "n": 19,
+      "date": "2025-08-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "jawami",
+      "n": 20,
+      "date": "2025-08-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "jawami",
+      "n": 21,
+      "date": "2025-08-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "jawami",
+      "n": 22,
+      "date": "2025-08-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "jawami",
+      "n": 23,
+      "date": "2025-08-31"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kabair",
+      "n": 1,
+      "date": "2025-09-01"
+    },
+    {
+      "kind": "exam",
+      "index": 3,
+      "title": "اختبار جوامع الأخبار: من الدرس 13 إلى 23",
+      "text_keys": [
+        "jawami"
+      ],
+      "range": [
+        13,
+        23
+      ],
+      "after": {
+        "text_key": "kabair",
+        "n": 1
+      },
+      "pdf_opens_on": "2025-09-02",
+      "pdf_closes_on": "2025-09-05",
+      "opens_at": "2025-09-02T12:16:01+03:00",
+      "closes_at": "2025-09-08T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 890
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kabair",
+      "n": 2,
+      "date": "2025-09-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kabair",
+      "n": 3,
+      "date": "2025-09-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kabair",
+      "n": 4,
+      "date": "2025-09-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kabair",
+      "n": 5,
+      "date": "2025-09-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kabair",
+      "n": 6,
+      "date": "2025-09-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kabair",
+      "n": 7,
+      "date": "2025-09-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kabair",
+      "n": 8,
+      "date": "2025-09-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kabair",
+      "n": 9,
+      "date": "2025-09-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kabair",
+      "n": 10,
+      "date": "2025-09-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kabair",
+      "n": 11,
+      "date": "2025-09-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kabair",
+      "n": 12,
+      "date": "2025-09-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kabair",
+      "n": 13,
+      "date": "2025-09-29"
+    },
+    {
+      "kind": "exam",
+      "index": 4,
+      "title": "اختبار الكبائر: من الدرس 1 إلى 13",
+      "text_keys": [
+        "kabair"
+      ],
+      "range": [
+        1,
+        13
+      ],
+      "after": {
+        "text_key": "kabair",
+        "n": 13
+      },
+      "pdf_opens_on": "2025-09-30",
+      "pdf_closes_on": "2025-10-03",
+      "opens_at": "2025-09-30T13:22:31+03:00",
+      "closes_at": "2025-10-06T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 936
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kabair",
+      "n": 14,
+      "date": "2025-10-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kabair",
+      "n": 15,
+      "date": "2025-10-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kabair",
+      "n": 16,
+      "date": "2025-10-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kabair",
+      "n": 17,
+      "date": "2025-10-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kabair",
+      "n": 18,
+      "date": "2025-10-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kabair",
+      "n": 19,
+      "date": "2025-10-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kabair",
+      "n": 20,
+      "date": "2025-10-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kabair",
+      "n": 21,
+      "date": "2025-10-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kabair",
+      "n": 22,
+      "date": "2025-10-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kabair",
+      "n": 23,
+      "date": "2025-10-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kabair",
+      "n": 24,
+      "date": "2025-10-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "qatl",
+      "n": 1,
+      "date": "2025-10-27"
+    },
+    {
+      "kind": "exam",
+      "index": 5,
+      "title": "اختبار الكبائر: من الدرس 14 إلى 24",
+      "text_keys": [
+        "kabair"
+      ],
+      "range": [
+        14,
+        24
+      ],
+      "after": {
+        "text_key": "qatl",
+        "n": 1
+      },
+      "pdf_opens_on": "2025-10-28",
+      "pdf_closes_on": "2025-10-31",
+      "opens_at": "2025-10-28T12:02:35+03:00",
+      "closes_at": "2025-11-03T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 979
+    },
+    {
+      "kind": "lesson",
+      "text_key": "qatl",
+      "n": 2,
+      "date": "2025-11-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "qatl",
+      "n": 3,
+      "date": "2025-11-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "qatl",
+      "n": 4,
+      "date": "2025-11-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "qatl",
+      "n": 5,
+      "date": "2025-11-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "qatl",
+      "n": 6,
+      "date": "2025-11-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "qatl",
+      "n": 7,
+      "date": "2025-11-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "qatl",
+      "n": 8,
+      "date": "2025-11-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "qatl",
+      "n": 9,
+      "date": "2025-11-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "qatl",
+      "n": 10,
+      "date": "2025-11-17"
+    },
+    {
+      "kind": "exam",
+      "index": 6,
+      "title": "اختبار تحريم القتل وتعظيمه",
+      "text_keys": [
+        "qatl"
+      ],
+      "range": null,
+      "after": {
+        "text_key": "qatl",
+        "n": 10
+      },
+      "pdf_opens_on": "2025-11-18",
+      "pdf_closes_on": "2025-11-21",
+      "opens_at": "2025-11-18T12:05:21+03:00",
+      "closes_at": "2025-11-24T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 1011
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaun",
+      "n": 1,
+      "date": "2025-11-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaun",
+      "n": 2,
+      "date": "2025-11-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaun",
+      "n": 3,
+      "date": "2025-11-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaun",
+      "n": 4,
+      "date": "2025-11-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaun",
+      "n": 5,
+      "date": "2025-11-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaun",
+      "n": 6,
+      "date": "2025-12-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaun",
+      "n": 7,
+      "date": "2025-12-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaun",
+      "n": 8,
+      "date": "2025-12-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaun",
+      "n": 9,
+      "date": "2025-12-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaun",
+      "n": 10,
+      "date": "2025-12-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaun",
+      "n": 11,
+      "date": "2025-12-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaun",
+      "n": 12,
+      "date": "2025-12-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaun",
+      "n": 13,
+      "date": "2025-12-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaun",
+      "n": 14,
+      "date": "2025-12-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaun",
+      "n": 15,
+      "date": "2025-12-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaun",
+      "n": 16,
+      "date": "2025-12-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaun",
+      "n": 17,
+      "date": "2025-12-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaun",
+      "n": 18,
+      "date": "2025-12-29"
+    },
+    {
+      "kind": "exam",
+      "index": 7,
+      "title": "اختبار الأربعون الصغرى: من الدرس 1 إلى 18",
+      "text_keys": [
+        "arbaun"
+      ],
+      "range": [
+        1,
+        18
+      ],
+      "after": {
+        "text_key": "arbaun",
+        "n": 18
+      },
+      "pdf_opens_on": "2025-12-30",
+      "pdf_closes_on": "2026-01-02",
+      "opens_at": "2025-12-30T12:03:27+03:00",
+      "closes_at": "2026-01-05T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 1073
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaun",
+      "n": 19,
+      "date": "2026-01-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaun",
+      "n": 20,
+      "date": "2026-01-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaun",
+      "n": 21,
+      "date": "2026-01-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaun",
+      "n": 22,
+      "date": "2026-01-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaun",
+      "n": 23,
+      "date": "2026-01-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaun",
+      "n": 24,
+      "date": "2026-01-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaun",
+      "n": 25,
+      "date": "2026-01-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaun",
+      "n": 26,
+      "date": "2026-01-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaun",
+      "n": 27,
+      "date": "2026-01-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaun",
+      "n": 28,
+      "date": "2026-01-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaun",
+      "n": 29,
+      "date": "2026-01-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaun",
+      "n": 30,
+      "date": "2026-01-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaun",
+      "n": 31,
+      "date": "2026-01-31"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaun",
+      "n": 32,
+      "date": "2026-02-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaun",
+      "n": 33,
+      "date": "2026-02-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaun",
+      "n": 34,
+      "date": "2026-02-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaun",
+      "n": 35,
+      "date": "2026-02-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaun",
+      "n": 36,
+      "date": "2026-02-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaun",
+      "n": 37,
+      "date": "2026-02-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arbaun",
+      "n": 38,
+      "date": "2026-02-15"
+    },
+    {
+      "kind": "exam",
+      "index": 8,
+      "title": "اختبار الأربعون الصغرى: من الدرس 19 إلى 38",
+      "text_keys": [
+        "arbaun"
+      ],
+      "range": [
+        19,
+        38
+      ],
+      "after": {
+        "text_key": "arbaun",
+        "n": 38
+      },
+      "pdf_opens_on": "2026-02-16",
+      "pdf_closes_on": "2026-02-19",
+      "opens_at": "2026-02-16T12:10:14+03:00",
+      "closes_at": "2026-02-23T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 1141
+    }
+  ],
+  "warnings": []
+}

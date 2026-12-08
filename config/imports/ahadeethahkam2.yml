@@ -1,0 +1,89 @@
+# Text definitions for the أحاديث الأحكام - المستوى الثاني program in
+# t.me/ahadeethahkam2.
+# The channel has run the program three times; the 1447 cycle (messages
+# 773–1143, from its «آلية برنامج» post to the certificate announcement) is
+# the newest and is complete. The 1444 cycle starts at 390.
+# `caption` is a regex matched against channel captions and PDF names;
+# `schedule` is matched against schedule PDF rows after TelegramImport::ArabicFold.
+source: t.me/ahadeethahkam2
+scholar_id: 4
+cycle_start_message_id: 773
+cycle_end_message_id: 1143
+previous_cycle_start_message_id: 390
+schedule_start_year: 2025
+# Lessons on Ibn Rajab's text are captioned «تعليق على شرح حديث أبي الدرداء …».
+lesson_caption: \A(شرح|تعليق)
+# The two short hadith texts have no matn PDF (imported without one): their
+# lessons are a commentary on the hadith itself. Message 776 (al-Sa'di's fatwa on «احرص على ما ينفعك»)
+# is supporting reading, not a matn, so it is not imported.
+# 900 is captioned «1 - 4» but is the program's full electronic edition of the
+# كتاب الكبائر شرح (271 pages): titled without numbers, it covers the whole text.
+# The other كتاب الكبائر transcripts name al-Dhahabi, to tell them from the
+# transcripts of Ibn Abd al-Wahhab's book of the same name.
+title_overrides:
+  900: تفريغ شرح كتاب الكبائر للذهبي
+  922: تفريغ شرح كتاب الكبائر للذهبي 5 - 10
+  935: تفريغ شرح كتاب الكبائر للذهبي 11 - 13
+  946: تفريغ شرح كتاب الكبائر للذهبي 14 - 16
+  956: تفريغ شرح كتاب الكبائر للذهبي 17 - 19
+  966: تفريغ شرح كتاب الكبائر للذهبي 20 - 22
+  973: تفريغ شرح كتاب الكبائر للذهبي 23 - 24
+program:
+  title: برنامج أحاديث الأحكام - المستوى الثاني
+  description: |-
+    برنامج علمي في الحديث، يدرس فيه الطالب: شرح حديث «احرص على ما ينفعك واستعن بالله»، وشرح حديث «من يرد الله به خيرا يفقهه في الدين»، والتعليق على شرح حديث أبي الدرداء في طلب العلم لابن رجب، وجوامع الأخبار لابن سعدي، وكتاب الكبائر للذهبي، وتحريم القتل وتعظيمه لعبد الغني المقدسي، والأربعين الصغرى للبيهقي، من خلال شروح الشيخ عبد الرزاق بن عبد المحسن البدر.
+  # The import dates this cohort from the 1447 schedule; it is then moved to
+  # its real start and regenerated with Programs::ScheduleGenerator.
+  cohort_key: "1448"
+  cohort_name: ١٤٤٨
+  time_zone: Asia/Riyadh
+texts:
+  - key: ihris
+    title: حديث احرص على ما ينفعك واستعن بالله
+    caption: احرص على ما ينفعك
+    schedule: احرص
+    expected_lessons: 1
+    matn: false
+    series_title: شرح حديث احرص على ما ينفعك — برنامج أحاديث الأحكام المستوى الثاني
+  - key: yurid
+    title: حديث من يرد الله به خيرا يفقهه في الدين
+    caption: يُ?رد الله به خير
+    schedule: يرد
+    expected_lessons: 2
+    matn: false
+    series_title: شرح حديث من يرد الله به خيرا يفقهه في الدين — برنامج أحاديث الأحكام المستوى الثاني
+  - key: darda
+    title: شرح حديث أبي الدرداء في طلب العلم
+    caption: أبي الدرداء
+    schedule: الدرداء
+    expected_lessons: 3
+    matn_author_name: عبد الرحمن بن أحمد بن رجب الحنبلي
+    series_title: التعليق على شرح حديث أبي الدرداء في طلب العلم — برنامج أحاديث الأحكام المستوى الثاني
+  - key: jawami
+    title: جوامع الأخبار
+    caption: جوامع الأخبار
+    schedule: جوامع
+    expected_lessons: 23
+    matn_author_id: 117
+    series_title: شرح جوامع الأخبار — برنامج أحاديث الأحكام المستوى الثاني
+  - key: kabair
+    title: الكبائر
+    caption: الكبائر
+    schedule: الكبائر
+    expected_lessons: 24
+    matn_author_name: محمد بن أحمد بن عثمان الذهبي
+    series_title: شرح كتاب الكبائر للذهبي — برنامج أحاديث الأحكام المستوى الثاني
+  - key: qatl
+    title: تحريم القتل وتعظيمه
+    caption: تحريم القتل
+    schedule: تحريم
+    expected_lessons: 10
+    matn_author_id: 265
+    series_title: شرح تحريم القتل وتعظيمه — برنامج أحاديث الأحكام المستوى الثاني
+  - key: arbaun
+    title: الأربعون الصغرى
+    caption: الأربعون الصغرى|الأربعين الصغرى
+    schedule: الصغرى
+    expected_lessons: 38
+    matn_author_name: أحمد بن الحسين البيهقي
+    series_title: شرح الأربعين الصغرى للبيهقي — برنامج أحاديث الأحكام المستوى الثاني
