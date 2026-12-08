@@ -1,0 +1,3643 @@
+{
+  "source": "t.me/adab_akhlaq",
+  "scholar_id": 4,
+  "matn_author_name": null,
+  "program": {
+    "title": "برنامج الآداب والأخلاق",
+    "description": "برنامج علمي في الآداب والأخلاق، يدرس فيه الطالب: رسالة حسن الخلق للسعدي، وقصيدة عنوان الحكم للبستي، ومنظومة أبي إسحاق الإلبيري، والمنظومة الميمية في الوصايا والآداب العلمية، وأخلاق حملة القرآن للآجري، والأدب المفرد للبخاري، من خلال شروح الشيخ عبد الرزاق بن عبد المحسن البدر.",
+    "cohort_key": "1448",
+    "cohort_name": "١٤٤٨",
+    "time_zone": "Asia/Riyadh"
+  },
+  "export_last_message_id": 2783,
+  "texts": [
+    {
+      "key": "husn",
+      "title": "رسالة حسن الخلق",
+      "series_title": "التعليق على رسالة حسن الخلق — برنامج الآداب والأخلاق",
+      "matn_author_id": 117,
+      "matn": {
+        "message_id": 2103,
+        "file": "حسن الخلق للسعدي.pdf",
+        "title": "متن رسالة حسن الخلق للسعدي"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 2104,
+          "audio_message_id": 2105,
+          "audio_file": "1_1439.mp3",
+          "video_id": "ROTyrtLdczY",
+          "title": "تعليق على رسالة حسن الخلق للسعدي",
+          "posted_on": "2024-11-23"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 2121,
+          "file": "_تعليق_على_رسالة_حسن_الخلق_للسعدي_1439.pdf",
+          "title": "تفريغ التعليق على رسالة حسن الخلق للسعدي",
+          "from": 1,
+          "to": 1
+        }
+      ]
+    },
+    {
+      "key": "hikam",
+      "title": "قصيدة عنوان الحكم",
+      "series_title": "شرح قصيدة عنوان الحكم — برنامج الآداب والأخلاق",
+      "matn_author_name": "علي بن محمد البستي",
+      "matn": {
+        "message_id": 2107,
+        "file": "قصيدة عنوان الحكم للبستي.pdf",
+        "title": "متن قصيدة عنوان الحكم للبستي"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 2108,
+          "audio_message_id": 2109,
+          "audio_file": "01.mp3",
+          "video_id": "521nEZwalE4",
+          "title": "شرح قصيدة عنوان الحكم للبستي (1)",
+          "posted_on": "2024-11-24"
+        },
+        {
+          "n": 2,
+          "message_id": 2114,
+          "audio_message_id": 2115,
+          "audio_file": "02.mp3",
+          "video_id": "hfu6WyiI_uI",
+          "title": "شرح قصيدة عنوان الحكم للبستي (2)",
+          "posted_on": "2024-11-25"
+        },
+        {
+          "n": 3,
+          "message_id": 2117,
+          "audio_message_id": 2118,
+          "audio_file": "03.mp3",
+          "video_id": "7VbI9wDPKkc",
+          "title": "شرح قصيدة عنوان الحكم للبستي (3)",
+          "posted_on": "2024-11-26"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 2120,
+          "file": "_تفريغ_شرح_قصيدة_عنوان_الحكم_من_الدرس_1_إلى_3.pdf",
+          "title": "تفريغ شرح قصيدة عنوان الحكم من الدرس 1 إلى 3",
+          "from": 1,
+          "to": 3
+        }
+      ]
+    },
+    {
+      "key": "ilbiri",
+      "title": "منظومة أبي إسحاق الإلبيري",
+      "series_title": "شرح منظومة أبي إسحاق الإلبيري — برنامج الآداب والأخلاق",
+      "matn_author_name": "إبراهيم بن مسعود الإلبيري",
+      "matn": {
+        "message_id": 2122,
+        "file": "منظومة أبي إسحاق الألبيري.pdf",
+        "title": "متن منظومة أبي إسحاق الإلبيري"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 2123,
+          "audio_message_id": 2124,
+          "audio_file": "01.mp3",
+          "video_id": "wnjcLamheWU",
+          "title": "شرح منظومة أبي إسحاق الألبيري (1)",
+          "posted_on": "2024-11-30"
+        },
+        {
+          "n": 2,
+          "message_id": 2126,
+          "audio_message_id": 2127,
+          "audio_file": "02.mp3",
+          "video_id": "I-IksFOutM8",
+          "title": "شرح منظومة أبي إسحاق الألبيري (2)",
+          "posted_on": "2024-12-01"
+        },
+        {
+          "n": 3,
+          "message_id": 2129,
+          "audio_message_id": 2130,
+          "audio_file": "03.mp3",
+          "video_id": "NGUa4LD90CU",
+          "title": "شرح منظومة أبي إسحاق الألبيري (3)",
+          "posted_on": "2024-12-02"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 2132,
+          "file": "_تفريغ_شرح_منظومة_الألبيري_من_الدرس_1_إلى_3.pdf",
+          "title": "تفريغ شرح منظومة الألبيري من الدرس 1 إلى 3",
+          "from": 1,
+          "to": 3
+        }
+      ]
+    },
+    {
+      "key": "mimiya",
+      "title": "المنظومة الميمية في الوصايا والآداب العلمية",
+      "series_title": "شرح المنظومة الميمية في الوصايا والآداب العلمية — برنامج الآداب والأخلاق",
+      "matn_author_id": 258,
+      "matn": {
+        "message_id": 2135,
+        "file": "المنظومة_الميمية_في_الوصايا_والآداب_العلمية.pdf",
+        "title": "متن المنظومة الميمية في الوصايا والآداب العلمية"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 2137,
+          "audio_message_id": 2138,
+          "audio_file": "01.mp3",
+          "video_id": "UpqUoPuXQw4",
+          "title": "شرح المنظومة الميمية في الوصايا والآداب العلمية (1)",
+          "posted_on": "2024-12-07"
+        },
+        {
+          "n": 2,
+          "message_id": 2141,
+          "audio_message_id": 2140,
+          "audio_file": "02.mp3",
+          "video_id": "oGFHq5svJ2Q",
+          "title": "شرح المنظومة الميمية في الوصايا والآداب العلمية ٢",
+          "posted_on": "2024-12-08"
+        },
+        {
+          "n": 3,
+          "message_id": 2143,
+          "audio_message_id": 2144,
+          "audio_file": "03.mp3",
+          "video_id": "I8ZdZhtaCl0",
+          "title": "شرح المنظومة الميمية في الوصايا والآداب العلمية ٣",
+          "posted_on": "2024-12-09"
+        },
+        {
+          "n": 4,
+          "message_id": 2146,
+          "audio_message_id": 2147,
+          "audio_file": "04.mp3",
+          "video_id": "UCOM2DnFO3g",
+          "title": "شرح المنظومة الميمية في الوصايا والآداب العلمية ٤",
+          "posted_on": "2024-12-10"
+        },
+        {
+          "n": 5,
+          "message_id": 2150,
+          "audio_message_id": 2151,
+          "audio_file": "05.mp3",
+          "video_id": "iUd5t-FnaYM",
+          "title": "شرح المنظومة الميمية في الوصايا والآداب العلمية (5)",
+          "posted_on": "2024-12-14"
+        },
+        {
+          "n": 6,
+          "message_id": 2153,
+          "audio_message_id": 2154,
+          "audio_file": "06.mp3",
+          "video_id": "_D0_NbMao-0",
+          "title": "شرح المنظومة الميمية في الوصايا والآداب العلمية (6)",
+          "posted_on": "2024-12-15"
+        },
+        {
+          "n": 7,
+          "message_id": 2156,
+          "audio_message_id": 2157,
+          "audio_file": "07.mp3",
+          "video_id": "2uzy-RIgy5U",
+          "title": "شرح المنظومة الميمية في الوصايا والآداب العلمية (7)",
+          "posted_on": "2024-12-16"
+        },
+        {
+          "n": 8,
+          "message_id": 2159,
+          "audio_message_id": 2160,
+          "audio_file": "08.mp3",
+          "video_id": "9J20_ECA6P0",
+          "title": "شرح المنظومة الميمية في الوصايا والآداب العلمية (8)",
+          "posted_on": "2024-12-17"
+        },
+        {
+          "n": 9,
+          "message_id": 2163,
+          "audio_message_id": 2164,
+          "audio_file": "09.mp3",
+          "video_id": "UcfVMccAcK8",
+          "title": "شرح المنظومة الميمية في الوصايا والآداب العلمية (9)",
+          "posted_on": "2024-12-21"
+        },
+        {
+          "n": 10,
+          "message_id": 2166,
+          "audio_message_id": 2167,
+          "audio_file": "10.mp3",
+          "video_id": "3YUXoIduKKM",
+          "title": "شرح المنظومة الميمية في الوصايا والآداب العلمية (10)",
+          "posted_on": "2024-12-22"
+        },
+        {
+          "n": 11,
+          "message_id": 2169,
+          "audio_message_id": 2170,
+          "audio_file": "11.mp3",
+          "video_id": "7byh7ign1ws",
+          "title": "شرح المنظومة الميمية في الوصايا والآداب العلمية (11)",
+          "posted_on": "2024-12-23"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 2149,
+          "file": "شرح_المنظومة_الميمية_في_الوصايا_والآداب_العلمية.pdf",
+          "title": "تفريغ شرح المنظومة الميمية في الوصايا والآداب العلمية",
+          "from": 1,
+          "to": 11
+        }
+      ]
+    },
+    {
+      "key": "hamalat",
+      "title": "أخلاق حملة القرآن",
+      "series_title": "شرح أخلاق حملة القرآن — برنامج الآداب والأخلاق",
+      "matn_author_id": 263,
+      "matn": {
+        "message_id": 2173,
+        "file": "أخلاق حملة القرآن.pdf",
+        "title": "متن أخلاق حملة القرآن"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 2174,
+          "audio_message_id": 2175,
+          "audio_file": "01.mp3",
+          "video_id": "5aAI1X_5It4",
+          "title": "شرح أخلاق حملة القرآن للآجري (1)",
+          "posted_on": "2024-12-24"
+        },
+        {
+          "n": 2,
+          "message_id": 2178,
+          "audio_message_id": 2179,
+          "audio_file": "02.mp3",
+          "video_id": "xwqmjVMIspk",
+          "title": "شرح أخلاق حملة القرآن للآجري (2)",
+          "posted_on": "2024-12-28"
+        },
+        {
+          "n": 3,
+          "message_id": 2181,
+          "audio_message_id": 2182,
+          "audio_file": "03.mp3",
+          "video_id": "__IQ-r_Ie1w",
+          "title": "شرح أخلاق حملة القرآن للآجري (3)",
+          "posted_on": "2024-12-29"
+        },
+        {
+          "n": 4,
+          "message_id": 2184,
+          "audio_message_id": 2185,
+          "audio_file": "04.mp3",
+          "video_id": "3F61Pjjax-8",
+          "title": "شرح أخلاق حملة القرآن للآجري (4)",
+          "posted_on": "2024-12-30"
+        },
+        {
+          "n": 5,
+          "message_id": 2187,
+          "audio_message_id": 2188,
+          "audio_file": "05.mp3",
+          "video_id": "IbFbRmOeogI",
+          "title": "شرح أخلاق حملة القرآن للآجري (5)",
+          "posted_on": "2024-12-31"
+        },
+        {
+          "n": 6,
+          "message_id": 2191,
+          "audio_message_id": 2192,
+          "audio_file": "06.mp3",
+          "video_id": "AG5DO2becSU",
+          "title": "شرح أخلاق حملة القرآن للآجري (6)",
+          "posted_on": "2025-01-04"
+        },
+        {
+          "n": 7,
+          "message_id": 2194,
+          "audio_message_id": 2195,
+          "audio_file": "07.mp3",
+          "video_id": "gCc8efwvLgM",
+          "title": "شرح أخلاق حملة القرآن للآجري (7)",
+          "posted_on": "2025-01-05"
+        },
+        {
+          "n": 8,
+          "message_id": 2197,
+          "audio_message_id": 2198,
+          "audio_file": "08.mp3",
+          "video_id": "oRpZDLeO7OQ",
+          "title": "شرح أخلاق حملة القرآن للآجري (8)",
+          "posted_on": "2025-01-06"
+        },
+        {
+          "n": 9,
+          "message_id": 2200,
+          "audio_message_id": 2201,
+          "audio_file": "09.mp3",
+          "video_id": "8XRuTdjam4A",
+          "title": "شرح أخلاق حملة القرآن للآجري (9)",
+          "posted_on": "2025-01-07"
+        },
+        {
+          "n": 10,
+          "message_id": 2203,
+          "audio_message_id": 2204,
+          "audio_file": "10.mp3",
+          "video_id": "-u-oi12hOEc",
+          "title": "شرح أخلاق حملة القرآن للآجري (10)",
+          "posted_on": "2025-01-11"
+        },
+        {
+          "n": 11,
+          "message_id": 2206,
+          "audio_message_id": 2207,
+          "audio_file": "11.mp3",
+          "video_id": "k1DejyVUsgM",
+          "title": "شرح أخلاق حملة القرآن للآجري (11)",
+          "posted_on": "2025-01-12"
+        },
+        {
+          "n": 12,
+          "message_id": 2209,
+          "audio_message_id": 2210,
+          "audio_file": "12.mp3",
+          "video_id": "vd4o-6uxTxE",
+          "title": "شرح أخلاق حملة القرآن للآجري (12)",
+          "posted_on": "2025-01-13"
+        },
+        {
+          "n": 13,
+          "message_id": 2212,
+          "audio_message_id": 2213,
+          "audio_file": "13.mp3",
+          "video_id": "wKxPHPjpHrI",
+          "title": "شرح أخلاق حملة القرآن للآجري (13)",
+          "posted_on": "2025-01-14"
+        },
+        {
+          "n": 14,
+          "message_id": 2216,
+          "audio_message_id": 2217,
+          "audio_file": "14.mp3",
+          "video_id": "eRzM2HHAqAw",
+          "title": "شرح أخلاق حملة القرآن للآجري (14)",
+          "posted_on": "2025-01-18"
+        },
+        {
+          "n": 15,
+          "message_id": 2219,
+          "audio_message_id": 2220,
+          "audio_file": "15.mp3",
+          "video_id": "n5aWKP-_6S0",
+          "title": "شرح أخلاق حملة القرآن للآجري (15)",
+          "posted_on": "2025-01-19"
+        },
+        {
+          "n": 16,
+          "message_id": 2222,
+          "audio_message_id": 2223,
+          "audio_file": "16.mp3",
+          "video_id": "2WxiSxvNyaE",
+          "title": "شرح أخلاق حملة القرآن للآجري (16)",
+          "posted_on": "2025-01-20"
+        },
+        {
+          "n": 17,
+          "message_id": 2225,
+          "audio_message_id": 2226,
+          "audio_file": "17.mp3",
+          "video_id": "3d5MjQE1-UI",
+          "title": "شرح أخلاق حملة القرآن للآجري (17)",
+          "posted_on": "2025-01-21"
+        },
+        {
+          "n": 18,
+          "message_id": 2229,
+          "audio_message_id": 2230,
+          "audio_file": "18.mp3",
+          "video_id": "ASiestsh-IY",
+          "title": "شرح أخلاق حملة القرآن للآجري (18)",
+          "posted_on": "2025-01-25"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 2190,
+          "file": "التبيان في شرح أخلاق حملة القرآن.pdf",
+          "title": "تفريغ التبيان في شرح أخلاق حملة القرآن",
+          "from": 1,
+          "to": 18
+        }
+      ]
+    },
+    {
+      "key": "adab",
+      "title": "الأدب المفرد",
+      "series_title": "شرح الأدب المفرد — برنامج الآداب والأخلاق",
+      "matn_author_name": "محمد بن إسماعيل البخاري",
+      "matn": {
+        "message_id": 2232,
+        "file": "الأدب المفرد.pdf",
+        "title": "متن الأدب المفرد"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 2233,
+          "audio_message_id": 2234,
+          "audio_file": "001.mp3",
+          "video_id": "T6jEiyPblj8",
+          "title": "شرح الأدب المفرد (1)",
+          "posted_on": "2025-01-26"
+        },
+        {
+          "n": 2,
+          "message_id": 2236,
+          "audio_message_id": 2237,
+          "audio_file": "002.mp3",
+          "video_id": "z0cjH2fLg08",
+          "title": "شرح الأدب المفرد (2)",
+          "posted_on": "2025-01-27"
+        },
+        {
+          "n": 3,
+          "message_id": 2239,
+          "audio_message_id": 2240,
+          "audio_file": "003.mp3",
+          "video_id": "e1vSdbn2x4k",
+          "title": "شرح الأدب المفرد (3)",
+          "posted_on": "2025-01-28"
+        },
+        {
+          "n": 4,
+          "message_id": 2244,
+          "audio_message_id": 2245,
+          "audio_file": "004.mp3",
+          "video_id": "TGReopstwP0",
+          "title": "شرح الأدب المفرد (4)",
+          "posted_on": "2025-02-01"
+        },
+        {
+          "n": 5,
+          "message_id": 2247,
+          "audio_message_id": 2248,
+          "audio_file": "005.mp3",
+          "video_id": "Q5j8m8alonc",
+          "title": "شرح الأدب المفرد (5)",
+          "posted_on": "2025-02-02"
+        },
+        {
+          "n": 6,
+          "message_id": 2250,
+          "audio_message_id": 2251,
+          "audio_file": "006.mp3",
+          "video_id": "popMmA4wFiw",
+          "title": "شرح الأدب المفرد (6)",
+          "posted_on": "2025-02-03"
+        },
+        {
+          "n": 7,
+          "message_id": 2253,
+          "audio_message_id": 2254,
+          "audio_file": "007.mp3",
+          "video_id": "1UzXtXFA_TI",
+          "title": "شرح الأدب المفرد (7)",
+          "posted_on": "2025-02-04"
+        },
+        {
+          "n": 8,
+          "message_id": 2257,
+          "audio_message_id": 2258,
+          "audio_file": "008.mp3",
+          "video_id": "gtwOqW_5Uos",
+          "title": "شرح الأدب المفرد (8)",
+          "posted_on": "2025-02-08"
+        },
+        {
+          "n": 9,
+          "message_id": 2260,
+          "audio_message_id": 2261,
+          "audio_file": "009.mp3",
+          "video_id": "sTLqsSYZiWk",
+          "title": "شرح الأدب المفرد (9)",
+          "posted_on": "2025-02-09"
+        },
+        {
+          "n": 10,
+          "message_id": 2263,
+          "audio_message_id": 2264,
+          "audio_file": "010.mp3",
+          "video_id": "sHXnBC-kmn0",
+          "title": "شرح الأدب المفرد (10)",
+          "posted_on": "2025-02-10"
+        },
+        {
+          "n": 11,
+          "message_id": 2266,
+          "audio_message_id": 2267,
+          "audio_file": "011.mp3",
+          "video_id": "N3pIqYxPmm0",
+          "title": "شرح الأدب المفرد (11)",
+          "posted_on": "2025-02-11"
+        },
+        {
+          "n": 12,
+          "message_id": 2271,
+          "audio_message_id": 2272,
+          "audio_file": "012.mp3",
+          "video_id": "2QR7HZYunMc",
+          "title": "شرح الأدب المفرد (12)",
+          "posted_on": "2025-02-15"
+        },
+        {
+          "n": 13,
+          "message_id": 2274,
+          "audio_message_id": 2275,
+          "audio_file": "013.mp3",
+          "video_id": "AWP80BIOg78",
+          "title": "شرح الأدب المفرد (13)",
+          "posted_on": "2025-02-16"
+        },
+        {
+          "n": 14,
+          "message_id": 2277,
+          "audio_message_id": 2278,
+          "audio_file": "014.mp3",
+          "video_id": "gLy1jHTqNvw",
+          "title": "شرح الأدب المفرد (14)",
+          "posted_on": "2025-02-17"
+        },
+        {
+          "n": 15,
+          "message_id": 2280,
+          "audio_message_id": 2281,
+          "audio_file": "015.mp3",
+          "video_id": "K9mkGZQs_yE",
+          "title": "شرح الأدب المفرد (15)",
+          "posted_on": "2025-02-18"
+        },
+        {
+          "n": 16,
+          "message_id": 2284,
+          "audio_message_id": 2285,
+          "audio_file": "016.mp3",
+          "video_id": "pKadja8XYy0",
+          "title": "شرح الأدب المفرد (16)",
+          "posted_on": "2025-02-22"
+        },
+        {
+          "n": 17,
+          "message_id": 2287,
+          "audio_message_id": 2288,
+          "audio_file": "017.mp3",
+          "video_id": "p3OiGyyyD00",
+          "title": "شرح الأدب المفرد (17)",
+          "posted_on": "2025-02-23"
+        },
+        {
+          "n": 18,
+          "message_id": 2290,
+          "audio_message_id": 2291,
+          "audio_file": "018.mp3",
+          "video_id": "MsJkU68xy3w",
+          "title": "شرح الأدب المفرد (18)",
+          "posted_on": "2025-02-24"
+        },
+        {
+          "n": 19,
+          "message_id": 2293,
+          "audio_message_id": 2294,
+          "audio_file": "019.mp3",
+          "video_id": "7mJe7MWcc_E",
+          "title": "شرح الأدب المفرد (19)",
+          "posted_on": "2025-02-25"
+        },
+        {
+          "n": 20,
+          "message_id": 2297,
+          "audio_message_id": 2298,
+          "audio_file": "020.mp3",
+          "video_id": "8eOrGs6fQQA",
+          "title": "شرح الأدب المفرد (20)",
+          "posted_on": "2025-04-05"
+        },
+        {
+          "n": 21,
+          "message_id": 2300,
+          "audio_message_id": 2301,
+          "audio_file": "021.mp3",
+          "video_id": "BWHndKvma6E",
+          "title": "شرح الأدب المفرد (21)",
+          "posted_on": "2025-04-06"
+        },
+        {
+          "n": 22,
+          "message_id": 2303,
+          "audio_message_id": 2304,
+          "audio_file": "022.mp3",
+          "video_id": "cdFLxaUn7R8",
+          "title": "شرح الأدب المفرد (22)",
+          "posted_on": "2025-04-07"
+        },
+        {
+          "n": 23,
+          "message_id": 2306,
+          "audio_message_id": 2307,
+          "audio_file": "023.mp3",
+          "video_id": "vjKl0qBlB0U",
+          "title": "شرح الأدب المفرد (23)",
+          "posted_on": "2025-04-08"
+        },
+        {
+          "n": 24,
+          "message_id": 2311,
+          "audio_message_id": 2312,
+          "audio_file": "024.mp3",
+          "video_id": "pLpNcZlk4oI",
+          "title": "شرح الأدب المفرد (24)",
+          "posted_on": "2025-04-12"
+        },
+        {
+          "n": 25,
+          "message_id": 2314,
+          "audio_message_id": 2315,
+          "audio_file": "025.mp3",
+          "video_id": "mbODbuBy3Ps",
+          "title": "شرح الأدب المفرد (25)",
+          "posted_on": "2025-04-13"
+        },
+        {
+          "n": 26,
+          "message_id": 2317,
+          "audio_message_id": 2318,
+          "audio_file": "026.mp3",
+          "video_id": "nWHYI7ikHJ8",
+          "title": "شرح الأدب المفرد (26)",
+          "posted_on": "2025-04-14"
+        },
+        {
+          "n": 27,
+          "message_id": 2320,
+          "audio_message_id": 2321,
+          "audio_file": "027.mp3",
+          "video_id": "pDjNI3jqXa4",
+          "title": "شرح الأدب المفرد (27)",
+          "posted_on": "2025-04-15"
+        },
+        {
+          "n": 28,
+          "message_id": 2324,
+          "audio_message_id": 2325,
+          "audio_file": "028.mp3",
+          "video_id": "eCp6ThVDHzg",
+          "title": "شرح الأدب المفرد (28)",
+          "posted_on": "2025-04-19"
+        },
+        {
+          "n": 29,
+          "message_id": 2327,
+          "audio_message_id": 2328,
+          "audio_file": "029.mp3",
+          "video_id": "Evi_QMz1lxY",
+          "title": "شرح الأدب المفرد (29)",
+          "posted_on": "2025-04-20"
+        },
+        {
+          "n": 30,
+          "message_id": 2330,
+          "audio_message_id": 2331,
+          "audio_file": "030.mp3",
+          "video_id": "g7xbEUgQ3Qo",
+          "title": "شرح الأدب المفرد (30)",
+          "posted_on": "2025-04-21"
+        },
+        {
+          "n": 31,
+          "message_id": 2333,
+          "audio_message_id": 2334,
+          "audio_file": "031.mp3",
+          "video_id": "aqZgzmh8KKE",
+          "title": "شرح الأدب المفرد (31)",
+          "posted_on": "2025-04-22"
+        },
+        {
+          "n": 32,
+          "message_id": 2338,
+          "audio_message_id": 2339,
+          "audio_file": "032.mp3",
+          "video_id": "GrcjpIpS4-o",
+          "title": "شرح الأدب المفرد (32)",
+          "posted_on": "2025-04-26"
+        },
+        {
+          "n": 33,
+          "message_id": 2341,
+          "audio_message_id": 2342,
+          "audio_file": "033.mp3",
+          "video_id": "OR-jgedzawI",
+          "title": "شرح الأدب المفرد (33)",
+          "posted_on": "2025-04-27"
+        },
+        {
+          "n": 34,
+          "message_id": 2344,
+          "audio_message_id": 2345,
+          "audio_file": "034.mp3",
+          "video_id": "pt65eBSeEcA",
+          "title": "شرح الأدب المفرد (34)",
+          "posted_on": "2025-04-28"
+        },
+        {
+          "n": 35,
+          "message_id": 2347,
+          "audio_message_id": 2348,
+          "audio_file": "035.mp3",
+          "video_id": "iOgeB7JWV0U",
+          "title": "شرح الأدب المفرد (35)",
+          "posted_on": "2025-04-30"
+        },
+        {
+          "n": 36,
+          "message_id": 2351,
+          "audio_message_id": 2352,
+          "audio_file": "036.mp3",
+          "video_id": "PkjPfruJ7R8",
+          "title": "شرح الأدب المفرد (36)",
+          "posted_on": "2025-05-03"
+        },
+        {
+          "n": 37,
+          "message_id": 2354,
+          "audio_message_id": 2355,
+          "audio_file": "037.mp3",
+          "video_id": "5ROpbE8PyvU",
+          "title": "شرح الأدب المفرد (37)",
+          "posted_on": "2025-05-04"
+        },
+        {
+          "n": 38,
+          "message_id": 2357,
+          "audio_message_id": 2358,
+          "audio_file": "038.mp3",
+          "video_id": "9MNjEANFT7M",
+          "title": "شرح الأدب المفرد (38)",
+          "posted_on": "2025-05-05"
+        },
+        {
+          "n": 39,
+          "message_id": 2360,
+          "audio_message_id": 2361,
+          "audio_file": "039.mp3",
+          "video_id": "MBjbasyWqRY",
+          "title": "شرح الأدب المفرد (39)",
+          "posted_on": "2025-05-06"
+        },
+        {
+          "n": 40,
+          "message_id": 2364,
+          "audio_message_id": 2365,
+          "audio_file": "040.mp3",
+          "video_id": "wCr_7osTv50",
+          "title": "شرح الأدب المفرد (40)",
+          "posted_on": "2025-05-10"
+        },
+        {
+          "n": 41,
+          "message_id": 2368,
+          "audio_message_id": 2369,
+          "audio_file": "041.mp3",
+          "video_id": "d8o15doxO6Q",
+          "title": "شرح الأدب المفرد (41)",
+          "posted_on": "2025-05-11"
+        },
+        {
+          "n": 42,
+          "message_id": 2371,
+          "audio_message_id": 2372,
+          "audio_file": "042.mp3",
+          "video_id": "UoWOBVSHGYE",
+          "title": "شرح الأدب المفرد (42)",
+          "posted_on": "2025-05-12"
+        },
+        {
+          "n": 43,
+          "message_id": 2374,
+          "audio_message_id": 2375,
+          "audio_file": "043.mp3",
+          "video_id": "OrwLjILEIJU",
+          "title": "شرح الأدب المفرد (43)",
+          "posted_on": "2025-05-13"
+        },
+        {
+          "n": 44,
+          "message_id": 2379,
+          "audio_message_id": 2380,
+          "audio_file": "044.mp3",
+          "video_id": "pYZGMB_oZCA",
+          "title": "شرح الأدب المفرد (44)",
+          "posted_on": "2025-05-17"
+        },
+        {
+          "n": 45,
+          "message_id": 2382,
+          "audio_message_id": 2383,
+          "audio_file": "045.mp3",
+          "video_id": "hywZGLievm0",
+          "title": "شرح الأدب المفرد (45)",
+          "posted_on": "2025-05-18"
+        },
+        {
+          "n": 46,
+          "message_id": 2385,
+          "audio_message_id": 2386,
+          "audio_file": "046.mp3",
+          "video_id": "iGj2JGvqBDI",
+          "title": "شرح الأدب المفرد (46)",
+          "posted_on": "2025-05-19"
+        },
+        {
+          "n": 47,
+          "message_id": 2388,
+          "audio_message_id": 2389,
+          "audio_file": "047.mp3",
+          "video_id": "xPwKvuA6Bps",
+          "title": "شرح الأدب المفرد (47)",
+          "posted_on": "2025-05-20"
+        },
+        {
+          "n": 48,
+          "message_id": 2392,
+          "audio_message_id": 2393,
+          "audio_file": "048.mp3",
+          "video_id": "dZDgHoSl92o",
+          "title": "شرح الأدب المفرد (48)",
+          "posted_on": "2025-05-24"
+        },
+        {
+          "n": 49,
+          "message_id": 2395,
+          "audio_message_id": 2396,
+          "audio_file": "049.mp3",
+          "video_id": "02oyj5xhGbQ",
+          "title": "شرح الأدب المفرد (49)",
+          "posted_on": "2025-05-25"
+        },
+        {
+          "n": 50,
+          "message_id": 2398,
+          "audio_message_id": 2399,
+          "audio_file": "050.mp3",
+          "video_id": "vYq68Qv_PPg",
+          "title": "شرح الأدب المفرد (50)",
+          "posted_on": "2025-05-26"
+        },
+        {
+          "n": 51,
+          "message_id": 2401,
+          "audio_message_id": 2402,
+          "audio_file": "051.mp3",
+          "video_id": "vEHsGLQfJrY",
+          "title": "شرح الأدب المفرد (51)",
+          "posted_on": "2025-05-27"
+        },
+        {
+          "n": 52,
+          "message_id": 2405,
+          "audio_message_id": 2406,
+          "audio_file": "052.mp3",
+          "video_id": "vF-zIgykAys",
+          "title": "شرح الأدب المفرد (52)",
+          "posted_on": "2025-05-31"
+        },
+        {
+          "n": 53,
+          "message_id": 2408,
+          "audio_message_id": 2409,
+          "audio_file": "053.mp3",
+          "video_id": "D5ExI-vAmQk",
+          "title": "شرح الأدب المفرد (53)",
+          "posted_on": "2025-06-01"
+        },
+        {
+          "n": 54,
+          "message_id": 2411,
+          "audio_message_id": 2412,
+          "audio_file": "054.mp3",
+          "video_id": "lHxSNASH1eA",
+          "title": "شرح الأدب المفرد (54)",
+          "posted_on": "2025-06-02"
+        },
+        {
+          "n": 55,
+          "message_id": 2414,
+          "audio_message_id": 2415,
+          "audio_file": "055.mp3",
+          "video_id": "aJB9fWptPBw",
+          "title": "شرح الأدب المفرد (55)",
+          "posted_on": "2025-06-03"
+        },
+        {
+          "n": 56,
+          "message_id": 2418,
+          "audio_message_id": 2419,
+          "audio_file": "056.mp3",
+          "video_id": "cB8BSkJ9Yb4",
+          "title": "شرح الأدب المفرد (56)",
+          "posted_on": "2025-06-14"
+        },
+        {
+          "n": 57,
+          "message_id": 2421,
+          "audio_message_id": 2422,
+          "audio_file": "057.mp3",
+          "video_id": "pFGfSDDJjZY",
+          "title": "شرح الأدب المفرد (57)",
+          "posted_on": "2025-06-15"
+        },
+        {
+          "n": 58,
+          "message_id": 2424,
+          "audio_message_id": 2425,
+          "audio_file": "058.mp3",
+          "video_id": "Oq5ICLaWsxw",
+          "title": "شرح الأدب المفرد (58)",
+          "posted_on": "2025-06-16"
+        },
+        {
+          "n": 59,
+          "message_id": 2427,
+          "audio_message_id": 2428,
+          "audio_file": "059.mp3",
+          "video_id": "FMAMrQA5J8Y",
+          "title": "شرح الأدب المفرد (59)",
+          "posted_on": "2025-06-17"
+        },
+        {
+          "n": 60,
+          "message_id": 2431,
+          "audio_message_id": 2432,
+          "audio_file": "060.mp3",
+          "video_id": "peAFl449Yrg",
+          "title": "شرح الأدب المفرد (60)",
+          "posted_on": "2025-06-21"
+        },
+        {
+          "n": 61,
+          "message_id": 2435,
+          "audio_message_id": 2436,
+          "audio_file": "061.mp3",
+          "video_id": "VEgRUO946as",
+          "title": "شرح الأدب المفرد (61)",
+          "posted_on": "2025-06-22"
+        },
+        {
+          "n": 62,
+          "message_id": 2438,
+          "audio_message_id": 2439,
+          "audio_file": "062.mp3",
+          "video_id": "DG3UuFtt_uE",
+          "title": "شرح الأدب المفرد (62)",
+          "posted_on": "2025-06-23"
+        },
+        {
+          "n": 63,
+          "message_id": 2441,
+          "audio_message_id": 2442,
+          "audio_file": "063.mp3",
+          "video_id": "NZhZHVDYgDw",
+          "title": "شرح الأدب المفرد (63)",
+          "posted_on": "2025-06-24"
+        },
+        {
+          "n": 64,
+          "message_id": 2446,
+          "audio_message_id": 2447,
+          "audio_file": "064.mp3",
+          "video_id": "S6Ihe5KP1nc",
+          "title": "شرح الأدب المفرد (64)",
+          "posted_on": "2025-06-28"
+        },
+        {
+          "n": 65,
+          "message_id": 2449,
+          "audio_message_id": 2450,
+          "audio_file": "065.mp3",
+          "video_id": "i55-qvlUX-0",
+          "title": "شرح الأدب المفرد (65)",
+          "posted_on": "2025-06-29"
+        },
+        {
+          "n": 66,
+          "message_id": 2452,
+          "audio_message_id": 2453,
+          "audio_file": "066.mp3",
+          "video_id": "IPS0dLYx8sw",
+          "title": "شرح الأدب المفرد (66)",
+          "posted_on": "2025-06-30"
+        },
+        {
+          "n": 67,
+          "message_id": 2455,
+          "audio_message_id": 2456,
+          "audio_file": "067.mp3",
+          "video_id": "VEckP9KE09w",
+          "title": "شرح الأدب المفرد (67)",
+          "posted_on": "2025-07-01"
+        },
+        {
+          "n": 68,
+          "message_id": 2459,
+          "audio_message_id": 2460,
+          "audio_file": "068.mp3",
+          "video_id": "2QMxSZOPogw",
+          "title": "شرح الأدب المفرد (68)",
+          "posted_on": "2025-07-05"
+        },
+        {
+          "n": 69,
+          "message_id": 2462,
+          "audio_message_id": 2463,
+          "audio_file": "069.mp3",
+          "video_id": "szqNSkcZLSw",
+          "title": "شرح الأدب المفرد (69)",
+          "posted_on": "2025-07-06"
+        },
+        {
+          "n": 70,
+          "message_id": 2465,
+          "audio_message_id": 2466,
+          "audio_file": "070.mp3",
+          "video_id": "oHjGO0iHPnU",
+          "title": "شرح الأدب المفرد (70)",
+          "posted_on": "2025-07-07"
+        },
+        {
+          "n": 71,
+          "message_id": 2468,
+          "audio_message_id": 2469,
+          "audio_file": "071.mp3",
+          "video_id": "RnCfKyvlnKY",
+          "title": "شرح الأدب المفرد (71)",
+          "posted_on": "2025-07-08"
+        },
+        {
+          "n": 72,
+          "message_id": 2472,
+          "audio_message_id": 2473,
+          "audio_file": "072.mp3",
+          "video_id": "0MlWTbxWP_c",
+          "title": "شرح الأدب المفرد (72)",
+          "posted_on": "2025-07-12"
+        },
+        {
+          "n": 73,
+          "message_id": 2475,
+          "audio_message_id": 2476,
+          "audio_file": "073.mp3",
+          "video_id": "9IYbUGVgSuk",
+          "title": "شرح الأدب المفرد (73)",
+          "posted_on": "2025-07-13"
+        },
+        {
+          "n": 74,
+          "message_id": 2478,
+          "audio_message_id": 2479,
+          "audio_file": "074.mp3",
+          "video_id": "1PAE6nagrpo",
+          "title": "شرح الأدب المفرد (74)",
+          "posted_on": "2025-07-14"
+        },
+        {
+          "n": 75,
+          "message_id": 2481,
+          "audio_message_id": 2482,
+          "audio_file": "075.mp3",
+          "video_id": "EM5ivtPWS1M",
+          "title": "شرح الأدب المفرد (75)",
+          "posted_on": "2025-07-15"
+        },
+        {
+          "n": 76,
+          "message_id": 2485,
+          "audio_message_id": 2486,
+          "audio_file": "076.mp3",
+          "video_id": "-bmUqRuWGo8",
+          "title": "شرح الأدب المفرد (76)",
+          "posted_on": "2025-07-19"
+        },
+        {
+          "n": 77,
+          "message_id": 2488,
+          "audio_message_id": 2489,
+          "audio_file": "077.mp3",
+          "video_id": "5_T-mw_HuSw",
+          "title": "شرح الأدب المفرد (77)",
+          "posted_on": "2025-07-20"
+        },
+        {
+          "n": 78,
+          "message_id": 2491,
+          "audio_message_id": 2492,
+          "audio_file": "078.mp3",
+          "video_id": "MHXL0jDm6xk",
+          "title": "شرح الأدب المفرد (78)",
+          "posted_on": "2025-07-21"
+        },
+        {
+          "n": 79,
+          "message_id": 2497,
+          "audio_message_id": 2498,
+          "audio_file": "079.mp3",
+          "video_id": "JMF7lFpP-1c",
+          "title": "شرح الأدب المفرد (79)",
+          "posted_on": "2025-07-22"
+        },
+        {
+          "n": 80,
+          "message_id": 2501,
+          "audio_message_id": 2502,
+          "audio_file": "080.mp3",
+          "video_id": "39p-d8MtRx8",
+          "title": "شرح الأدب المفرد (80)",
+          "posted_on": "2025-07-26"
+        },
+        {
+          "n": 81,
+          "message_id": 2504,
+          "audio_message_id": 2505,
+          "audio_file": "081.mp3",
+          "video_id": "32LFqNAEZC4",
+          "title": "شرح الأدب المفرد (81)",
+          "posted_on": "2025-07-27"
+        },
+        {
+          "n": 82,
+          "message_id": 2507,
+          "audio_message_id": 2508,
+          "audio_file": "082.mp3",
+          "video_id": "A3vC7Gu05pw",
+          "title": "شرح الأدب المفرد (82)",
+          "posted_on": "2025-07-29"
+        },
+        {
+          "n": 83,
+          "message_id": 2510,
+          "audio_message_id": 2511,
+          "audio_file": "083.mp3",
+          "video_id": "xarzF_sDzE4",
+          "title": "شرح الأدب المفرد (83)",
+          "posted_on": "2025-07-29"
+        },
+        {
+          "n": 84,
+          "message_id": 2515,
+          "audio_message_id": 2516,
+          "audio_file": "084.mp3",
+          "video_id": "eXfOrzBg_1s",
+          "title": "شرح الأدب المفرد (84)",
+          "posted_on": "2025-08-02"
+        },
+        {
+          "n": 85,
+          "message_id": 2518,
+          "audio_message_id": 2519,
+          "audio_file": "085.mp3",
+          "video_id": "FjpKxvwYS-g",
+          "title": "شرح الأدب المفرد (85)",
+          "posted_on": "2025-08-03"
+        },
+        {
+          "n": 86,
+          "message_id": 2521,
+          "audio_message_id": 2522,
+          "audio_file": "086.mp3",
+          "video_id": "dKGFtEo1WDo",
+          "title": "شرح الأدب المفرد (86)",
+          "posted_on": "2025-08-04"
+        },
+        {
+          "n": 87,
+          "message_id": 2524,
+          "audio_message_id": 2525,
+          "audio_file": "087.mp3",
+          "video_id": "IlUNimWeN1I",
+          "title": "شرح الأدب المفرد (87)",
+          "posted_on": "2025-08-05"
+        },
+        {
+          "n": 88,
+          "message_id": 2528,
+          "audio_message_id": 2529,
+          "audio_file": "088.mp3",
+          "video_id": "wattGUvkzTU",
+          "title": "شرح الأدب المفرد (88)",
+          "posted_on": "2025-08-09"
+        },
+        {
+          "n": 89,
+          "message_id": 2531,
+          "audio_message_id": 2532,
+          "audio_file": "089.mp3",
+          "video_id": "Zu-EEeYKLoE",
+          "title": "شرح الأدب المفرد (89)",
+          "posted_on": "2025-08-10"
+        },
+        {
+          "n": 90,
+          "message_id": 2534,
+          "audio_message_id": 2535,
+          "audio_file": "090.mp3",
+          "video_id": "_CUfbZNEnBs",
+          "title": "شرح الأدب المفرد (90)",
+          "posted_on": "2025-08-11"
+        },
+        {
+          "n": 91,
+          "message_id": 2537,
+          "audio_message_id": 2538,
+          "audio_file": "091.mp3",
+          "video_id": "obeajOXVl0Y",
+          "title": "شرح الأدب المفرد (91)",
+          "posted_on": "2025-08-12"
+        },
+        {
+          "n": 92,
+          "message_id": 2541,
+          "audio_message_id": 2542,
+          "audio_file": "092.mp3",
+          "video_id": "kxKrckWMX5U",
+          "title": "شرح الأدب المفرد (92)",
+          "posted_on": "2025-08-16"
+        },
+        {
+          "n": 93,
+          "message_id": 2544,
+          "audio_message_id": 2545,
+          "audio_file": "093.mp3",
+          "video_id": "2SoNLCnuNXs",
+          "title": "شرح الأدب المفرد (93)",
+          "posted_on": "2025-08-17"
+        },
+        {
+          "n": 94,
+          "message_id": 2547,
+          "audio_message_id": 2548,
+          "audio_file": "094.mp3",
+          "video_id": "WfTYNRWzqbY",
+          "title": "شرح الأدب المفرد (94)",
+          "posted_on": "2025-08-18"
+        },
+        {
+          "n": 95,
+          "message_id": 2550,
+          "audio_message_id": 2551,
+          "audio_file": "095.mp3",
+          "video_id": "D2eRJbJou_c",
+          "title": "شرح الأدب المفرد (95)",
+          "posted_on": "2025-08-19"
+        },
+        {
+          "n": 96,
+          "message_id": 2554,
+          "audio_message_id": 2555,
+          "audio_file": "096.mp3",
+          "video_id": "Q1H7DWYfUyg",
+          "title": "شرح الأدب المفرد (96)",
+          "posted_on": "2025-08-23"
+        },
+        {
+          "n": 97,
+          "message_id": 2557,
+          "audio_message_id": 2558,
+          "audio_file": "097.mp3",
+          "video_id": "yhxb6JlmP88",
+          "title": "شرح الأدب المفرد (97)",
+          "posted_on": "2025-08-24"
+        },
+        {
+          "n": 98,
+          "message_id": 2560,
+          "audio_message_id": 2561,
+          "audio_file": "098.mp3",
+          "video_id": "OEtQlVlOMNE",
+          "title": "شرح الأدب المفرد (98)",
+          "posted_on": "2025-08-25"
+        },
+        {
+          "n": 99,
+          "message_id": 2563,
+          "audio_message_id": 2564,
+          "audio_file": "099.mp3",
+          "video_id": "HGJWj8aTNhY",
+          "title": "شرح الأدب المفرد (99)",
+          "posted_on": "2025-08-26"
+        },
+        {
+          "n": 100,
+          "message_id": 2567,
+          "audio_message_id": 2568,
+          "audio_file": "100.mp3",
+          "video_id": "7j1HGNT8eEU",
+          "title": "شرح الأدب المفرد (100)",
+          "posted_on": "2025-08-30"
+        },
+        {
+          "n": 101,
+          "message_id": 2570,
+          "audio_message_id": 2571,
+          "audio_file": "101.mp3",
+          "video_id": "pLUPswF5-YE",
+          "title": "شرح الأدب المفرد (101)",
+          "posted_on": "2025-08-31"
+        },
+        {
+          "n": 102,
+          "message_id": 2573,
+          "audio_message_id": 2574,
+          "audio_file": "102.mp3",
+          "video_id": "JI-pTcPi_40",
+          "title": "شرح الأدب المفرد (102)",
+          "posted_on": "2025-09-01"
+        },
+        {
+          "n": 103,
+          "message_id": 2576,
+          "audio_message_id": 2577,
+          "audio_file": "103.mp3",
+          "video_id": "TNeWARABxSU",
+          "title": "شرح الأدب المفرد (103)",
+          "posted_on": "2025-09-02"
+        },
+        {
+          "n": 104,
+          "message_id": 2581,
+          "audio_message_id": 2582,
+          "audio_file": "104.mp3",
+          "video_id": "ewvLFRG_Pzs",
+          "title": "شرح الأدب المفرد (104)",
+          "posted_on": "2025-09-06"
+        },
+        {
+          "n": 105,
+          "message_id": 2584,
+          "audio_message_id": 2585,
+          "audio_file": "105.mp3",
+          "video_id": "ggi-SA9bhyg",
+          "title": "شرح الأدب المفرد (105)",
+          "posted_on": "2025-09-07"
+        },
+        {
+          "n": 106,
+          "message_id": 2587,
+          "audio_message_id": 2588,
+          "audio_file": "106.mp3",
+          "video_id": "y8gEh2ETr-8",
+          "title": "شرح الأدب المفرد (106)",
+          "posted_on": "2025-09-08"
+        },
+        {
+          "n": 107,
+          "message_id": 2590,
+          "audio_message_id": 2591,
+          "audio_file": "107.mp3",
+          "video_id": "xYIYg_ws5k8",
+          "title": "شرح الأدب المفرد (107)",
+          "posted_on": "2025-09-09"
+        },
+        {
+          "n": 108,
+          "message_id": 2594,
+          "audio_message_id": 2595,
+          "audio_file": "108.mp3",
+          "video_id": "sf_aYI6DKDM",
+          "title": "شرح الأدب المفرد (108)",
+          "posted_on": "2025-09-13"
+        },
+        {
+          "n": 109,
+          "message_id": 2597,
+          "audio_message_id": 2598,
+          "audio_file": "109.mp3",
+          "video_id": "THPBu1Ia7ow",
+          "title": "شرح الأدب المفرد (109)",
+          "posted_on": "2025-09-14"
+        },
+        {
+          "n": 110,
+          "message_id": 2600,
+          "audio_message_id": 2601,
+          "audio_file": "110.mp3",
+          "video_id": "-JghH-FGqKQ",
+          "title": "شرح الأدب المفرد (110)",
+          "posted_on": "2025-09-15"
+        },
+        {
+          "n": 111,
+          "message_id": 2603,
+          "audio_message_id": 2604,
+          "audio_file": "111.mp3",
+          "video_id": "FwaD2oQuhzg",
+          "title": "شرح الأدب المفرد (111)",
+          "posted_on": "2025-09-16"
+        },
+        {
+          "n": 112,
+          "message_id": 2607,
+          "audio_message_id": 2608,
+          "audio_file": "112.mp3",
+          "video_id": "DqypNh9_S6Q",
+          "title": "شرح الأدب المفرد (112)",
+          "posted_on": "2025-09-20"
+        },
+        {
+          "n": 113,
+          "message_id": 2610,
+          "audio_message_id": 2611,
+          "audio_file": "113.mp3",
+          "video_id": "jSMpNqaeYBM",
+          "title": "شرح الأدب المفرد (113)",
+          "posted_on": "2025-09-21"
+        },
+        {
+          "n": 114,
+          "message_id": 2613,
+          "audio_message_id": 2614,
+          "audio_file": "114.mp3",
+          "video_id": "U37cCQXC3rU",
+          "title": "شرح الأدب المفرد (114)",
+          "posted_on": "2025-09-22"
+        },
+        {
+          "n": 115,
+          "message_id": 2616,
+          "audio_message_id": 2617,
+          "audio_file": "115.mp3",
+          "video_id": "2XnE-I2pqjI",
+          "title": "شرح الأدب المفرد (115)",
+          "posted_on": "2025-09-23"
+        },
+        {
+          "n": 116,
+          "message_id": 2620,
+          "audio_message_id": 2621,
+          "audio_file": "116.mp3",
+          "video_id": "Gac4vgANxFo",
+          "title": "شرح الأدب المفرد (116)",
+          "posted_on": "2025-09-27"
+        },
+        {
+          "n": 117,
+          "message_id": 2623,
+          "audio_message_id": 2624,
+          "audio_file": "117.mp3",
+          "video_id": "dNmcc-CXOCg",
+          "title": "شرح الأدب المفرد (117)",
+          "posted_on": "2025-09-28"
+        },
+        {
+          "n": 118,
+          "message_id": 2626,
+          "audio_message_id": 2627,
+          "audio_file": "118.mp3",
+          "video_id": "Ua6G4Ue8Xi0",
+          "title": "شرح الأدب المفرد (118)",
+          "posted_on": "2025-09-29"
+        },
+        {
+          "n": 119,
+          "message_id": 2629,
+          "audio_message_id": 2630,
+          "audio_file": "119.mp3",
+          "video_id": "WJISUblCZo0",
+          "title": "شرح الأدب المفرد (119)",
+          "posted_on": "2025-09-30"
+        },
+        {
+          "n": 120,
+          "message_id": 2633,
+          "audio_message_id": 2634,
+          "audio_file": "120.mp3",
+          "video_id": "_PvCL1rnkqM",
+          "title": "شرح الأدب المفرد (120)",
+          "posted_on": "2025-10-04"
+        },
+        {
+          "n": 121,
+          "message_id": 2636,
+          "audio_message_id": 2637,
+          "audio_file": "121.mp3",
+          "video_id": "qSYGsXgMTOc",
+          "title": "شرح الأدب المفرد (121)",
+          "posted_on": "2025-10-05"
+        },
+        {
+          "n": 122,
+          "message_id": 2639,
+          "audio_message_id": 2640,
+          "audio_file": "122.mp3",
+          "video_id": "_57QjX-QF9Q",
+          "title": "شرح الأدب المفرد (122)",
+          "posted_on": "2025-10-06"
+        },
+        {
+          "n": 123,
+          "message_id": 2642,
+          "audio_message_id": 2643,
+          "audio_file": "123.mp3",
+          "video_id": "3k-RPVfmFSo",
+          "title": "شرح الأدب المفرد (123)",
+          "posted_on": "2025-10-07"
+        },
+        {
+          "n": 124,
+          "message_id": 2647,
+          "audio_message_id": 2648,
+          "audio_file": "124.mp3",
+          "video_id": "0uDxm3UxExE",
+          "title": "شرح الأدب المفرد (124)",
+          "posted_on": "2025-10-11"
+        },
+        {
+          "n": 125,
+          "message_id": 2650,
+          "audio_message_id": 2651,
+          "audio_file": "125.mp3",
+          "video_id": "2cmqwFPnZiM",
+          "title": "شرح الأدب المفرد (125)",
+          "posted_on": "2025-10-12"
+        },
+        {
+          "n": 126,
+          "message_id": 2653,
+          "audio_message_id": 2654,
+          "audio_file": "126.mp3",
+          "video_id": "diMNUEF6x8E",
+          "title": "شرح الأدب المفرد (126)",
+          "posted_on": "2025-10-13"
+        },
+        {
+          "n": 127,
+          "message_id": 2656,
+          "audio_message_id": 2657,
+          "audio_file": "127.mp3",
+          "video_id": "B04FMXC9iIw",
+          "title": "شرح الأدب المفرد (127)",
+          "posted_on": "2025-10-14"
+        },
+        {
+          "n": 128,
+          "message_id": 2660,
+          "audio_message_id": 2661,
+          "audio_file": "128.mp3",
+          "video_id": "it7TetH45cA",
+          "title": "شرح الأدب المفرد (128)",
+          "posted_on": "2025-10-18"
+        },
+        {
+          "n": 129,
+          "message_id": 2663,
+          "audio_message_id": 2664,
+          "audio_file": "129.mp3",
+          "video_id": "7csIL4io-Bc",
+          "title": "شرح الأدب المفرد (129)",
+          "posted_on": "2025-10-19"
+        },
+        {
+          "n": 130,
+          "message_id": 2666,
+          "audio_message_id": 2667,
+          "audio_file": "130.mp3",
+          "video_id": "DIOZcSJREpE",
+          "title": "شرح الأدب المفرد (130)",
+          "posted_on": "2025-10-20"
+        },
+        {
+          "n": 131,
+          "message_id": 2669,
+          "audio_message_id": 2670,
+          "audio_file": "131.mp3",
+          "video_id": "EDIcmzfuY4M",
+          "title": "شرح الأدب المفرد (131)",
+          "posted_on": "2025-10-21"
+        },
+        {
+          "n": 132,
+          "message_id": 2673,
+          "audio_message_id": 2674,
+          "audio_file": "132.mp3",
+          "video_id": "HhlDD5qymg4",
+          "title": "شرح الأدب المفرد (132)",
+          "posted_on": "2025-10-25"
+        },
+        {
+          "n": 133,
+          "message_id": 2676,
+          "audio_message_id": 2677,
+          "audio_file": "133.mp3",
+          "video_id": "bl6UNbnWkxU",
+          "title": "شرح الأدب المفرد (133)",
+          "posted_on": "2025-10-26"
+        },
+        {
+          "n": 134,
+          "message_id": 2679,
+          "audio_message_id": 2680,
+          "audio_file": "134.mp3",
+          "video_id": "6g85SuGgaqM",
+          "title": "شرح الأدب المفرد (134)",
+          "posted_on": "2025-10-27"
+        },
+        {
+          "n": 135,
+          "message_id": 2682,
+          "audio_message_id": 2683,
+          "audio_file": "135.mp3",
+          "video_id": "Q9h8AN51X_4",
+          "title": "شرح الأدب المفرد (135)",
+          "posted_on": "2025-10-28"
+        },
+        {
+          "n": 136,
+          "message_id": 2686,
+          "audio_message_id": 2687,
+          "audio_file": "136.mp3",
+          "video_id": "r9-RyxhjwAs",
+          "title": "شرح الأدب المفرد (136)",
+          "posted_on": "2025-11-01"
+        },
+        {
+          "n": 137,
+          "message_id": 2689,
+          "audio_message_id": 2690,
+          "audio_file": "137.mp3",
+          "video_id": "XpF6WP9kI_E",
+          "title": "شرح الأدب المفرد (137)",
+          "posted_on": "2025-11-02"
+        },
+        {
+          "n": 138,
+          "message_id": 2693,
+          "audio_message_id": 2694,
+          "audio_file": "138.mp3",
+          "video_id": "WYLSuCvnKZQ",
+          "title": "شرح الأدب المفرد (138)",
+          "posted_on": "2025-11-03"
+        },
+        {
+          "n": 139,
+          "message_id": 2696,
+          "audio_message_id": 2697,
+          "audio_file": "139.mp3",
+          "video_id": "IOMECiD5Kck",
+          "title": "شرح الأدب المفرد (139)",
+          "posted_on": "2025-11-04"
+        },
+        {
+          "n": 140,
+          "message_id": 2700,
+          "audio_message_id": 2701,
+          "audio_file": "140.mp3",
+          "video_id": "B3KtORCRvgQ",
+          "title": "شرح الأدب المفرد (140)",
+          "posted_on": "2025-11-08"
+        },
+        {
+          "n": 141,
+          "message_id": 2703,
+          "audio_message_id": 2704,
+          "audio_file": "141.mp3",
+          "video_id": "MAGmaB_4BE4",
+          "title": "شرح الأدب المفرد (141)",
+          "posted_on": "2025-11-09"
+        },
+        {
+          "n": 142,
+          "message_id": 2706,
+          "audio_message_id": 2707,
+          "audio_file": "142.mp3",
+          "video_id": "0Pur4ATXWSc",
+          "title": "شرح الأدب المفرد (142)",
+          "posted_on": "2025-11-10"
+        },
+        {
+          "n": 143,
+          "message_id": 2709,
+          "audio_message_id": 2710,
+          "audio_file": "143.mp3",
+          "video_id": "pDH1ghJrcQA",
+          "title": "شرح الأدب المفرد (143)",
+          "posted_on": "2025-11-11"
+        },
+        {
+          "n": 144,
+          "message_id": 2714,
+          "audio_message_id": 2715,
+          "audio_file": "144.mp3",
+          "video_id": "vfrxsvW7ZIQ",
+          "title": "شرح الأدب المفرد (144)",
+          "posted_on": "2025-11-15"
+        },
+        {
+          "n": 145,
+          "message_id": 2717,
+          "audio_message_id": 2718,
+          "audio_file": "145.mp3",
+          "video_id": "5sneNkRJXDY",
+          "title": "شرح الأدب المفرد (145)",
+          "posted_on": "2025-11-16"
+        },
+        {
+          "n": 146,
+          "message_id": 2720,
+          "audio_message_id": 2721,
+          "audio_file": "146.mp3",
+          "video_id": "wOcS3X1zGfM",
+          "title": "شرح الأدب المفرد (146)",
+          "posted_on": "2025-11-17"
+        },
+        {
+          "n": 147,
+          "message_id": 2723,
+          "audio_message_id": 2724,
+          "audio_file": "147.mp3",
+          "video_id": "X9XloBeEVdQ",
+          "title": "شرح الأدب المفرد (147)",
+          "posted_on": "2025-11-18"
+        },
+        {
+          "n": 148,
+          "message_id": 2727,
+          "audio_message_id": 2728,
+          "audio_file": "148.mp3",
+          "video_id": "ZZZUwiHJEXU",
+          "title": "شرح الأدب المفرد (148)",
+          "posted_on": "2025-11-22"
+        },
+        {
+          "n": 149,
+          "message_id": 2730,
+          "audio_message_id": 2731,
+          "audio_file": "149.mp3",
+          "video_id": "b694P8by784",
+          "title": "شرح الأدب المفرد (149)",
+          "posted_on": "2025-11-23"
+        },
+        {
+          "n": 150,
+          "message_id": 2733,
+          "audio_message_id": 2734,
+          "audio_file": "150.mp3",
+          "video_id": "ym-ZdJzgPKk",
+          "title": "شرح الأدب المفرد (150)",
+          "posted_on": "2025-11-24"
+        },
+        {
+          "n": 151,
+          "message_id": 2736,
+          "audio_message_id": 2737,
+          "audio_file": "151.mp3",
+          "video_id": "7yU6MT5mgio",
+          "title": "شرح الأدب المفرد (151)",
+          "posted_on": "2025-11-25"
+        },
+        {
+          "n": 152,
+          "message_id": 2740,
+          "audio_message_id": 2741,
+          "audio_file": "152.mp3",
+          "video_id": "g-dBMX4wABc",
+          "title": "شرح الأدب المفرد (152)",
+          "posted_on": "2025-11-29"
+        },
+        {
+          "n": 153,
+          "message_id": 2743,
+          "audio_message_id": 2744,
+          "audio_file": "153.mp3",
+          "video_id": "U0ZuToAbVxA",
+          "title": "شرح الأدب المفرد (153)",
+          "posted_on": "2025-11-30"
+        },
+        {
+          "n": 154,
+          "message_id": 2746,
+          "audio_message_id": 2747,
+          "audio_file": "154.mp3",
+          "video_id": "zuTVXLJ50_E",
+          "title": "شرح الأدب المفرد (154)",
+          "posted_on": "2025-12-01"
+        },
+        {
+          "n": 155,
+          "message_id": 2749,
+          "audio_message_id": 2750,
+          "audio_file": "155.mp3",
+          "video_id": "YLWt2yfRneU",
+          "title": "شرح الأدب المفرد (155)",
+          "posted_on": "2025-12-02"
+        },
+        {
+          "n": 156,
+          "message_id": 2753,
+          "audio_message_id": 2754,
+          "audio_file": "156.mp3",
+          "video_id": "sIBm1pOdXR8",
+          "title": "شرح الأدب المفرد (156)",
+          "posted_on": "2025-12-06"
+        },
+        {
+          "n": 157,
+          "message_id": 2756,
+          "audio_message_id": 2757,
+          "audio_file": "157.mp3",
+          "video_id": "yhWAUXm5Jec",
+          "title": "شرح الأدب المفرد (157)",
+          "posted_on": "2025-12-07"
+        },
+        {
+          "n": 158,
+          "message_id": 2759,
+          "audio_message_id": 2760,
+          "audio_file": "158.mp3",
+          "video_id": "GxcRpi5tGrw",
+          "title": "شرح الأدب المفرد (158)",
+          "posted_on": "2025-12-08"
+        },
+        {
+          "n": 159,
+          "message_id": 2762,
+          "audio_message_id": 2763,
+          "audio_file": "159.mp3",
+          "video_id": "zbv547O6TDo",
+          "title": "شرح الأدب المفرد (159)",
+          "posted_on": "2025-12-09"
+        },
+        {
+          "n": 160,
+          "message_id": 2766,
+          "audio_message_id": 2767,
+          "audio_file": "160.mp3",
+          "video_id": "xMygGPipp7g",
+          "title": "شرح الأدب المفرد (160)",
+          "posted_on": "2025-12-13"
+        },
+        {
+          "n": 161,
+          "message_id": 2769,
+          "audio_message_id": 2770,
+          "audio_file": "161.mp3",
+          "video_id": "yTTkZ0OfNeA",
+          "title": "شرح الأدب المفرد (161)",
+          "posted_on": "2025-12-14"
+        },
+        {
+          "n": 162,
+          "message_id": 2772,
+          "audio_message_id": 2773,
+          "audio_file": "162.mp3",
+          "video_id": "4h74C6tEUok",
+          "title": "شرح الأدب المفرد (162)",
+          "posted_on": "2025-12-15"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 2243,
+          "file": "_تفريغ_شرح_الأدب_المفرد_من_الدرس_1_إلى_3.pdf",
+          "title": "تفريغ شرح الأدب المفرد من الدرس 1 إلى 3",
+          "from": 1,
+          "to": 3
+        },
+        {
+          "message_id": 2256,
+          "file": "_تفريغ_شرح_الأدب_المفرد_من_الدرس_4_إلى_7.pdf",
+          "title": "تفريغ شرح الأدب المفرد من الدرس 4 إلى 7",
+          "from": 4,
+          "to": 7
+        },
+        {
+          "message_id": 2270,
+          "file": "_تفريغ_شرح_الأدب_المفرد_من_الدرس_8_إلى_11.pdf",
+          "title": "تفريغ شرح الأدب المفرد من الدرس 8 إلى 11",
+          "from": 8,
+          "to": 11
+        },
+        {
+          "message_id": 2283,
+          "file": "_تفريغ_شرح_الأدب_المفرد_من_الدرس_12_إلى_15.pdf",
+          "title": "تفريغ شرح الأدب المفرد من الدرس 12 إلى 15",
+          "from": 12,
+          "to": 15
+        },
+        {
+          "message_id": 2296,
+          "file": "_تفريغ_شرح_الأدب_المفرد_من_الدرس_16_إلى_19.pdf",
+          "title": "تفريغ شرح الأدب المفرد من الدرس 16 إلى 19",
+          "from": 16,
+          "to": 19
+        },
+        {
+          "message_id": 2309,
+          "file": "_تفريغ_شرح_الأدب_المفرد_من_الدرس_20_إلى_23.pdf",
+          "title": "تفريغ شرح الأدب المفرد من الدرس 20 إلى 23",
+          "from": 20,
+          "to": 23
+        },
+        {
+          "message_id": 2323,
+          "file": "_تفريغ_شرح_الأدب_المفرد_من_الدرس_24_إلى_27.pdf",
+          "title": "تفريغ شرح الأدب المفرد من الدرس 24 إلى 27",
+          "from": 24,
+          "to": 27
+        },
+        {
+          "message_id": 2336,
+          "file": "_تفريغ_شرح_الأدب_المفرد_من_الدرس_28_إلى_31.pdf",
+          "title": "تفريغ شرح الأدب المفرد من الدرس 28 إلى 31",
+          "from": 28,
+          "to": 31
+        },
+        {
+          "message_id": 2350,
+          "file": "_تفريغ_شرح_الأدب_المفرد_من_الدرس_32_إلى_35.pdf",
+          "title": "تفريغ شرح الأدب المفرد من الدرس 32 إلى 35",
+          "from": 32,
+          "to": 35
+        },
+        {
+          "message_id": 2363,
+          "file": "_تفريغ_شرح_الأدب_المفرد_من_الدرس_36_إلى_39.pdf",
+          "title": "تفريغ شرح الأدب المفرد من الدرس 36 إلى 39",
+          "from": 36,
+          "to": 39
+        },
+        {
+          "message_id": 2377,
+          "file": "_تفريغ_شرح_الأدب_المفرد_من_الدرس_40_إلى_43.pdf",
+          "title": "تفريغ شرح الأدب المفرد من الدرس 40 إلى 43",
+          "from": 40,
+          "to": 43
+        },
+        {
+          "message_id": 2391,
+          "file": "_تفريغ_شرح_الأدب_المفرد_من_الدرس_44_إلى_47.pdf",
+          "title": "تفريغ شرح الأدب المفرد من الدرس 44 إلى 47",
+          "from": 44,
+          "to": 47
+        },
+        {
+          "message_id": 2404,
+          "file": "تفريغ_شرح_الأدب_المفرد_من_الدرس_48_إلى_51.pdf",
+          "title": "تفريغ شرح الأدب المفرد من الدرس 48 إلى 51",
+          "from": 48,
+          "to": 51
+        },
+        {
+          "message_id": 2417,
+          "file": "_تفريغ_شرح_الأدب_المفرد_من_الدرس_52_إلى_55.pdf",
+          "title": "تفريغ شرح الأدب المفرد من الدرس 52 إلى 55",
+          "from": 52,
+          "to": 55
+        },
+        {
+          "message_id": 2430,
+          "file": "_تفريغ_شرح_الأدب_المفرد_من_الدرس_56_إلى_59.pdf",
+          "title": "تفريغ شرح الأدب المفرد من الدرس 56 إلى 59",
+          "from": 56,
+          "to": 59
+        },
+        {
+          "message_id": 2445,
+          "file": "تفريغ_شرح_الأدب_المفرد_من_الدرس_60_إلى_63.pdf",
+          "title": "تفريغ شرح الأدب المفرد من الدرس 60 إلى 63",
+          "from": 60,
+          "to": 63
+        },
+        {
+          "message_id": 2458,
+          "file": "_تفريغ_شرح_الأدب_المفرد_من_الدرس_64_إلى_67.pdf",
+          "title": "تفريغ شرح الأدب المفرد من الدرس 64 إلى 67",
+          "from": 64,
+          "to": 67
+        },
+        {
+          "message_id": 2471,
+          "file": "_تفريغ_شرح_الأدب_المفرد_من_الدرس_68_إلى_71.pdf",
+          "title": "تفريغ شرح الأدب المفرد من الدرس 68 إلى 71",
+          "from": 68,
+          "to": 71
+        },
+        {
+          "message_id": 2484,
+          "file": "_تفريغ_شرح_الأدب_المفرد_من_الدرس_72_إلى_75.pdf",
+          "title": "تفريغ شرح الأدب المفرد من الدرس 72 إلى 75",
+          "from": 72,
+          "to": 75
+        },
+        {
+          "message_id": 2500,
+          "file": "_تفريغ_شرح_الأدب_المفرد_من_الدرس_76_إلى_79.pdf",
+          "title": "تفريغ شرح الأدب المفرد من الدرس 76 إلى 79",
+          "from": 76,
+          "to": 79
+        },
+        {
+          "message_id": 2513,
+          "file": "_تفريغ_شرح_الأدب_المفرد_من_الدرس_80_إلى_83.pdf",
+          "title": "تفريغ شرح الأدب المفرد من الدرس 80 إلى 83",
+          "from": 80,
+          "to": 83
+        },
+        {
+          "message_id": 2527,
+          "file": "_تفريغ_شرح_الأدب_المفرد_من_الدرس_84_إلى_87.pdf",
+          "title": "تفريغ شرح الأدب المفرد من الدرس 84 إلى 87",
+          "from": 84,
+          "to": 87
+        },
+        {
+          "message_id": 2540,
+          "file": "_تفريغ_شرح_الأدب_المفرد_من_الدرس_88_إلى_91.pdf",
+          "title": "تفريغ شرح الأدب المفرد من الدرس 88 إلى 91",
+          "from": 88,
+          "to": 91
+        },
+        {
+          "message_id": 2553,
+          "file": "_تفريغ_شرح_الأدب_المفرد_من_الدرس_92_إلى_95.pdf",
+          "title": "تفريغ شرح الأدب المفرد من الدرس 92 إلى 95",
+          "from": 92,
+          "to": 95
+        },
+        {
+          "message_id": 2566,
+          "file": "_تفريغ_شرح_الأدب_المفرد_من_الدرس_96_إلى_99.pdf",
+          "title": "تفريغ شرح الأدب المفرد من الدرس 96 إلى 99",
+          "from": 96,
+          "to": 99
+        },
+        {
+          "message_id": 2579,
+          "file": "_تفريغ_شرح_الأدب_المفرد_من_الدرس_100_إلى_103.pdf",
+          "title": "تفريغ شرح الأدب المفرد من الدرس 100 إلى 103",
+          "from": 100,
+          "to": 103
+        },
+        {
+          "message_id": 2593,
+          "file": "_تفريغ_شرح_الأدب_المفرد_من_الدرس_104_إلى_107.pdf",
+          "title": "تفريغ شرح الأدب المفرد من الدرس 104 إلى 107",
+          "from": 104,
+          "to": 107
+        },
+        {
+          "message_id": 2606,
+          "file": "_تفريغ_شرح_الأدب_المفرد_من_الدرس_108_إلى_111.pdf",
+          "title": "تفريغ شرح الأدب المفرد من الدرس 108 إلى 111",
+          "from": 108,
+          "to": 111
+        },
+        {
+          "message_id": 2619,
+          "file": "تفريغ_شرح_الأدب_المفرد_من_الدرس_112_إلى_115.pdf",
+          "title": "تفريغ شرح الأدب المفرد من الدرس ١١٢ إلى ١١٥",
+          "from": 112,
+          "to": 115
+        },
+        {
+          "message_id": 2632,
+          "file": "تفريغ_شرح_الأدب_المفرد_من_الدرس_116_إلى_119.pdf",
+          "title": "تفريغ شرح الأدب المفرد من الدرس 116 إلى 119",
+          "from": 116,
+          "to": 119
+        },
+        {
+          "message_id": 2645,
+          "file": "تفريغ_شرح_الأدب_المفرد_من_الدرس_120_إلى_123.pdf",
+          "title": "تفريغ شرح الأدب المفرد من الدرس 120 إلى 123",
+          "from": 120,
+          "to": 123
+        },
+        {
+          "message_id": 2659,
+          "file": "تفريغ_شرح_الأدب_المفرد_من_الدرس_124_إلى_127.pdf",
+          "title": "تفريغ شرح الأدب المفرد من الدرس 124 إلى 127",
+          "from": 124,
+          "to": 127
+        },
+        {
+          "message_id": 2672,
+          "file": "تفريغ_شرح_الأدب_المفرد_من_الدرس_128_إلى_131.pdf",
+          "title": "تفريغ شرح الأدب المفرد من الدرس 128 إلى 131",
+          "from": 128,
+          "to": 131
+        },
+        {
+          "message_id": 2685,
+          "file": "تفريغ_شرح_الأدب_المفرد_من_الدرس_132_إلى_135.pdf",
+          "title": "تفريغ شرح الأدب المفرد من الدرس ١٣٢ إلى ١٣٥",
+          "from": 132,
+          "to": 135
+        },
+        {
+          "message_id": 2699,
+          "file": "_تفريغ_شرح_الأدب_المفرد_من_الدرس_136_إلى_139.pdf",
+          "title": "تفريغ شرح الأدب المفرد من الدرس 136 إلى 139",
+          "from": 136,
+          "to": 139
+        },
+        {
+          "message_id": 2712,
+          "file": "_تفريغ_شرح_الأدب_المفرد_من_الدرس_140_إلى_143.pdf",
+          "title": "تفريغ شرح الأدب المفرد من الدرس 140 إلى 143",
+          "from": 140,
+          "to": 143
+        },
+        {
+          "message_id": 2726,
+          "file": "_تفريغ_شرح_الأدب_المفرد_من_الدرس_144_إلى_147.pdf",
+          "title": "تفريغ شرح الأدب المفرد من الدرس 144 إلى 147",
+          "from": 144,
+          "to": 147
+        },
+        {
+          "message_id": 2739,
+          "file": "_تفريغ_شرح_الأدب_المفرد_من_الدرس_148_إلى_151.pdf",
+          "title": "تفريغ شرح الأدب المفرد من الدرس 148 إلى 151",
+          "from": 148,
+          "to": 151
+        },
+        {
+          "message_id": 2752,
+          "file": "_تفريغ_شرح_الأدب_المفرد_من_الدرس_152_إلى_155.pdf",
+          "title": "تفريغ شرح الأدب المفرد من الدرس 152 إلى 155",
+          "from": 152,
+          "to": 155
+        },
+        {
+          "message_id": 2765,
+          "file": "_تفريغ_شرح_الأدب_المفرد_من_الدرس_156_إلى_159.pdf",
+          "title": "تفريغ شرح الأدب المفرد من الدرس 156 إلى 159",
+          "from": 156,
+          "to": 159
+        },
+        {
+          "message_id": 2776,
+          "file": "_تفريغ_شرح_الأدب_المفرد_من_الدرس_160_إلى_162.pdf",
+          "title": "تفريغ شرح الأدب المفرد من الدرس 160 إلى 162",
+          "from": 160,
+          "to": 162
+        }
+      ]
+    }
+  ],
+  "schedule": [
+    {
+      "kind": "lesson",
+      "text_key": "husn",
+      "n": 1,
+      "date": "2024-11-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hikam",
+      "n": 1,
+      "date": "2024-11-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hikam",
+      "n": 2,
+      "date": "2024-11-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hikam",
+      "n": 3,
+      "date": "2024-11-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ilbiri",
+      "n": 1,
+      "date": "2024-11-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ilbiri",
+      "n": 2,
+      "date": "2024-12-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ilbiri",
+      "n": 3,
+      "date": "2024-12-02"
+    },
+    {
+      "kind": "exam",
+      "index": 1,
+      "title": "اختبار رسالة حسن الخلق، قصيدة عنوان الحكم، منظومة أبي إسحاق الإلبيري",
+      "text_keys": [
+        "husn",
+        "hikam",
+        "ilbiri"
+      ],
+      "range": null,
+      "after": {
+        "text_key": "ilbiri",
+        "n": 3
+      },
+      "pdf_opens_on": "2024-12-04",
+      "pdf_closes_on": "2024-12-06",
+      "opens_at": "2024-12-04T12:15:23+03:00",
+      "closes_at": "2024-12-09T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 2134
+    },
+    {
+      "kind": "lesson",
+      "text_key": "mimiya",
+      "n": 1,
+      "date": "2024-12-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "mimiya",
+      "n": 2,
+      "date": "2024-12-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "mimiya",
+      "n": 3,
+      "date": "2024-12-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "mimiya",
+      "n": 4,
+      "date": "2024-12-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "mimiya",
+      "n": 5,
+      "date": "2024-12-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "mimiya",
+      "n": 6,
+      "date": "2024-12-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "mimiya",
+      "n": 7,
+      "date": "2024-12-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "mimiya",
+      "n": 8,
+      "date": "2024-12-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "mimiya",
+      "n": 9,
+      "date": "2024-12-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "mimiya",
+      "n": 10,
+      "date": "2024-12-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "mimiya",
+      "n": 11,
+      "date": "2024-12-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamalat",
+      "n": 1,
+      "date": "2024-12-24"
+    },
+    {
+      "kind": "exam",
+      "index": 2,
+      "title": "اختبار المنظومة الميمية في الوصايا والآداب العلمية",
+      "text_keys": [
+        "mimiya"
+      ],
+      "range": null,
+      "after": {
+        "text_key": "hamalat",
+        "n": 1
+      },
+      "pdf_opens_on": "2024-12-25",
+      "pdf_closes_on": "2024-12-27",
+      "opens_at": "2024-12-25T10:00:30+03:00",
+      "closes_at": "2024-12-30T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 2177
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamalat",
+      "n": 2,
+      "date": "2024-12-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamalat",
+      "n": 3,
+      "date": "2024-12-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamalat",
+      "n": 4,
+      "date": "2024-12-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamalat",
+      "n": 5,
+      "date": "2024-12-31"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamalat",
+      "n": 6,
+      "date": "2025-01-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamalat",
+      "n": 7,
+      "date": "2025-01-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamalat",
+      "n": 8,
+      "date": "2025-01-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamalat",
+      "n": 9,
+      "date": "2025-01-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamalat",
+      "n": 10,
+      "date": "2025-01-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamalat",
+      "n": 11,
+      "date": "2025-01-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamalat",
+      "n": 12,
+      "date": "2025-01-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamalat",
+      "n": 13,
+      "date": "2025-01-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamalat",
+      "n": 14,
+      "date": "2025-01-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamalat",
+      "n": 15,
+      "date": "2025-01-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamalat",
+      "n": 16,
+      "date": "2025-01-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamalat",
+      "n": 17,
+      "date": "2025-01-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "hamalat",
+      "n": 18,
+      "date": "2025-01-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 1,
+      "date": "2025-01-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 2,
+      "date": "2025-01-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 3,
+      "date": "2025-01-28"
+    },
+    {
+      "kind": "exam",
+      "index": 3,
+      "title": "اختبار أخلاق حملة القرآن",
+      "text_keys": [
+        "hamalat"
+      ],
+      "range": null,
+      "after": {
+        "text_key": "adab",
+        "n": 3
+      },
+      "pdf_opens_on": "2025-01-29",
+      "pdf_closes_on": "2025-01-31",
+      "opens_at": "2025-01-29T10:36:08+03:00",
+      "closes_at": "2025-02-04T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 2242
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 4,
+      "date": "2025-02-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 5,
+      "date": "2025-02-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 6,
+      "date": "2025-02-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 7,
+      "date": "2025-02-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 8,
+      "date": "2025-02-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 9,
+      "date": "2025-02-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 10,
+      "date": "2025-02-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 11,
+      "date": "2025-02-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 12,
+      "date": "2025-02-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 13,
+      "date": "2025-02-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 14,
+      "date": "2025-02-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 15,
+      "date": "2025-02-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 16,
+      "date": "2025-02-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 17,
+      "date": "2025-02-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 18,
+      "date": "2025-02-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 19,
+      "date": "2025-02-25"
+    },
+    {
+      "kind": "break",
+      "title": "إجازة رمضان وعيد الفطر"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 20,
+      "date": "2025-04-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 21,
+      "date": "2025-04-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 22,
+      "date": "2025-04-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 23,
+      "date": "2025-04-08"
+    },
+    {
+      "kind": "exam",
+      "index": 4,
+      "title": "اختبار الأدب المفرد: من الدرس 1 إلى 20",
+      "text_keys": [
+        "adab"
+      ],
+      "range": [
+        1,
+        20
+      ],
+      "after": {
+        "text_key": "adab",
+        "n": 23
+      },
+      "pdf_opens_on": "2025-04-09",
+      "pdf_closes_on": "2025-04-11",
+      "opens_at": "2025-04-09T12:32:43+03:00",
+      "closes_at": "2025-04-15T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 2310
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 24,
+      "date": "2025-04-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 25,
+      "date": "2025-04-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 26,
+      "date": "2025-04-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 27,
+      "date": "2025-04-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 28,
+      "date": "2025-04-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 29,
+      "date": "2025-04-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 30,
+      "date": "2025-04-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 31,
+      "date": "2025-04-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 32,
+      "date": "2025-04-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 33,
+      "date": "2025-04-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 34,
+      "date": "2025-04-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 35,
+      "date": "2025-04-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 36,
+      "date": "2025-05-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 37,
+      "date": "2025-05-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 38,
+      "date": "2025-05-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 39,
+      "date": "2025-05-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 40,
+      "date": "2025-05-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 41,
+      "date": "2025-05-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 42,
+      "date": "2025-05-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 43,
+      "date": "2025-05-13"
+    },
+    {
+      "kind": "exam",
+      "index": 5,
+      "title": "اختبار الأدب المفرد: من الدرس 21 إلى 40",
+      "text_keys": [
+        "adab"
+      ],
+      "range": [
+        21,
+        40
+      ],
+      "after": {
+        "text_key": "adab",
+        "n": 43
+      },
+      "pdf_opens_on": "2025-05-14",
+      "pdf_closes_on": "2025-05-16",
+      "opens_at": "2025-05-14T00:00:00+03:00",
+      "closes_at": "2025-05-16T22:00:00+03:00",
+      "window_source": "pdf",
+      "announcement_message_id": null
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 44,
+      "date": "2025-05-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 45,
+      "date": "2025-05-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 46,
+      "date": "2025-05-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 47,
+      "date": "2025-05-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 48,
+      "date": "2025-05-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 49,
+      "date": "2025-05-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 50,
+      "date": "2025-05-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 51,
+      "date": "2025-05-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 52,
+      "date": "2025-05-31"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 53,
+      "date": "2025-06-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 54,
+      "date": "2025-06-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 55,
+      "date": "2025-06-03"
+    },
+    {
+      "kind": "break",
+      "title": "إجازة الحج وعيد األضحى"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 56,
+      "date": "2025-06-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 57,
+      "date": "2025-06-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 58,
+      "date": "2025-06-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 59,
+      "date": "2025-06-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 60,
+      "date": "2025-06-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 61,
+      "date": "2025-06-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 62,
+      "date": "2025-06-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 63,
+      "date": "2025-06-24"
+    },
+    {
+      "kind": "exam",
+      "index": 6,
+      "title": "اختبار الأدب المفرد: من الدرس 41 إلى 60",
+      "text_keys": [
+        "adab"
+      ],
+      "range": [
+        41,
+        60
+      ],
+      "after": {
+        "text_key": "adab",
+        "n": 63
+      },
+      "pdf_opens_on": "2025-06-25",
+      "pdf_closes_on": "2025-06-27",
+      "opens_at": "2025-06-25T12:30:13+03:00",
+      "closes_at": "2025-07-01T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 2444
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 64,
+      "date": "2025-06-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 65,
+      "date": "2025-06-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 66,
+      "date": "2025-06-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 67,
+      "date": "2025-07-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 68,
+      "date": "2025-07-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 69,
+      "date": "2025-07-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 70,
+      "date": "2025-07-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 71,
+      "date": "2025-07-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 72,
+      "date": "2025-07-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 73,
+      "date": "2025-07-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 74,
+      "date": "2025-07-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 75,
+      "date": "2025-07-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 76,
+      "date": "2025-07-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 77,
+      "date": "2025-07-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 78,
+      "date": "2025-07-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 79,
+      "date": "2025-07-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 80,
+      "date": "2025-07-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 81,
+      "date": "2025-07-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 82,
+      "date": "2025-07-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 83,
+      "date": "2025-07-29"
+    },
+    {
+      "kind": "exam",
+      "index": 7,
+      "title": "اختبار الأدب المفرد: من الدرس 61 إلى 80",
+      "text_keys": [
+        "adab"
+      ],
+      "range": [
+        61,
+        80
+      ],
+      "after": {
+        "text_key": "adab",
+        "n": 83
+      },
+      "pdf_opens_on": "2025-07-30",
+      "pdf_closes_on": "2025-08-01",
+      "opens_at": "2025-07-30T12:01:18+03:00",
+      "closes_at": "2025-08-05T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 2514
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 84,
+      "date": "2025-08-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 85,
+      "date": "2025-08-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 86,
+      "date": "2025-08-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 87,
+      "date": "2025-08-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 88,
+      "date": "2025-08-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 89,
+      "date": "2025-08-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 90,
+      "date": "2025-08-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 91,
+      "date": "2025-08-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 92,
+      "date": "2025-08-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 93,
+      "date": "2025-08-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 94,
+      "date": "2025-08-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 95,
+      "date": "2025-08-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 96,
+      "date": "2025-08-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 97,
+      "date": "2025-08-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 98,
+      "date": "2025-08-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 99,
+      "date": "2025-08-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 100,
+      "date": "2025-08-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 101,
+      "date": "2025-08-31"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 102,
+      "date": "2025-09-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 103,
+      "date": "2025-09-02"
+    },
+    {
+      "kind": "exam",
+      "index": 8,
+      "title": "اختبار الأدب المفرد: من الدرس 81 إلى 100",
+      "text_keys": [
+        "adab"
+      ],
+      "range": [
+        81,
+        100
+      ],
+      "after": {
+        "text_key": "adab",
+        "n": 103
+      },
+      "pdf_opens_on": "2025-09-03",
+      "pdf_closes_on": "2025-09-05",
+      "opens_at": "2025-09-03T12:20:18+03:00",
+      "closes_at": "2025-09-09T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 2580
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 104,
+      "date": "2025-09-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 105,
+      "date": "2025-09-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 106,
+      "date": "2025-09-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 107,
+      "date": "2025-09-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 108,
+      "date": "2025-09-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 109,
+      "date": "2025-09-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 110,
+      "date": "2025-09-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 111,
+      "date": "2025-09-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 112,
+      "date": "2025-09-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 113,
+      "date": "2025-09-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 114,
+      "date": "2025-09-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 115,
+      "date": "2025-09-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 116,
+      "date": "2025-09-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 117,
+      "date": "2025-09-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 118,
+      "date": "2025-09-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 119,
+      "date": "2025-09-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 120,
+      "date": "2025-10-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 121,
+      "date": "2025-10-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 122,
+      "date": "2025-10-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 123,
+      "date": "2025-10-07"
+    },
+    {
+      "kind": "exam",
+      "index": 9,
+      "title": "اختبار الأدب المفرد: من الدرس 101 إلى 120",
+      "text_keys": [
+        "adab"
+      ],
+      "range": [
+        101,
+        120
+      ],
+      "after": {
+        "text_key": "adab",
+        "n": 123
+      },
+      "pdf_opens_on": "2025-10-08",
+      "pdf_closes_on": "2025-10-10",
+      "opens_at": "2025-10-08T12:02:26+03:00",
+      "closes_at": "2025-10-14T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 2646
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 124,
+      "date": "2025-10-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 125,
+      "date": "2025-10-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 126,
+      "date": "2025-10-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 127,
+      "date": "2025-10-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 128,
+      "date": "2025-10-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 129,
+      "date": "2025-10-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 130,
+      "date": "2025-10-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 131,
+      "date": "2025-10-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 132,
+      "date": "2025-10-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 133,
+      "date": "2025-10-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 134,
+      "date": "2025-10-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 135,
+      "date": "2025-10-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 136,
+      "date": "2025-11-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 137,
+      "date": "2025-11-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 138,
+      "date": "2025-11-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 139,
+      "date": "2025-11-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 140,
+      "date": "2025-11-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 141,
+      "date": "2025-11-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 142,
+      "date": "2025-11-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 143,
+      "date": "2025-11-11"
+    },
+    {
+      "kind": "exam",
+      "index": 10,
+      "title": "اختبار الأدب المفرد: من الدرس 121 إلى 140",
+      "text_keys": [
+        "adab"
+      ],
+      "range": [
+        121,
+        140
+      ],
+      "after": {
+        "text_key": "adab",
+        "n": 143
+      },
+      "pdf_opens_on": "2025-11-12",
+      "pdf_closes_on": "2025-11-14",
+      "opens_at": "2025-11-12T12:33:08+03:00",
+      "closes_at": "2025-11-18T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 2713
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 144,
+      "date": "2025-11-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 145,
+      "date": "2025-11-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 146,
+      "date": "2025-11-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 147,
+      "date": "2025-11-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 148,
+      "date": "2025-11-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 149,
+      "date": "2025-11-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 150,
+      "date": "2025-11-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 151,
+      "date": "2025-11-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 152,
+      "date": "2025-11-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 153,
+      "date": "2025-11-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 154,
+      "date": "2025-12-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 155,
+      "date": "2025-12-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 156,
+      "date": "2025-12-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 157,
+      "date": "2025-12-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 158,
+      "date": "2025-12-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 159,
+      "date": "2025-12-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 160,
+      "date": "2025-12-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 161,
+      "date": "2025-12-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "adab",
+      "n": 162,
+      "date": "2025-12-15"
+    },
+    {
+      "kind": "exam",
+      "index": 11,
+      "title": "اختبار الأدب المفرد: من الدرس 141 إلى 162",
+      "text_keys": [
+        "adab"
+      ],
+      "range": [
+        141,
+        162
+      ],
+      "after": {
+        "text_key": "adab",
+        "n": 162
+      },
+      "pdf_opens_on": "2025-12-16",
+      "pdf_closes_on": "2025-12-19",
+      "opens_at": "2025-12-16T12:01:01+03:00",
+      "closes_at": "2025-12-22T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 2775
+    }
+  ],
+  "warnings": []
+}

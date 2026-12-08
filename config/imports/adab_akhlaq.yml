@@ -1,0 +1,89 @@
+# Text definitions for the الآداب والأخلاق program in t.me/adab_akhlaq.
+# The channel re-broadcasts the program yearly. The newest cycle is 1446–1447:
+# it opens at 2102 (the حسن الخلق matn PDFs and lesson 2104, posted before the schedule
+# 2111 and the «آلية» post 2113) and ends with the certificate announcement 2779.
+# The cycle before it starts at the 1444 welcome post 1402.
+# `caption` is a regex matched against channel captions and PDF names;
+# `schedule` is matched against schedule PDF rows after TelegramImport::ArabicFold.
+# Its schedule PDF (2111) wraps the «قصيدة عنوان الحكم» cells, and the first
+# exam's title, onto a dateless line above their row: the schedule text was
+# normalised by joining each back into its row, and its «---» placeholder row
+# written as «-».
+source: t.me/adab_akhlaq
+scholar_id: 4
+cycle_start_message_id: 2102
+cycle_end_message_id: 2779
+previous_cycle_start_message_id: 1402
+schedule_start_year: 2024
+tight_lesson_numbers: true
+# حسن الخلق's only lesson is captioned «تعليق على رسالة حسن الخلق للسعدي».
+lesson_caption: \A(شرح|تعليق على)
+# al-Badr's printed «التبيان في شرح أخلاق حملة القرآن» (2190) is that text's
+# transcript, like the printed «شرح المنظومة الميمية» (2149).
+transcript_caption: تفريغ|التبيان في شرح
+# 2102 is the pocket edition of حسن الخلق, 2136 of the ميمية; 2777 is a
+# 3-page index of links to the الأدب المفرد lessons.
+skip_messages: [2102, 2136, 2777]
+# The channel never posted the schedule's 5th exam (الأدب المفرد 21–40).
+missing_exam_posts: [5]
+# The MP3 of the ميمية lesson 2 (2140) was posted just before its caption (2141).
+lesson_overrides:
+  2141: { audio_message_id: 2140 }
+# 2121 is named «… 1439» (the recording's year), which would read as a lesson
+# range; the matn PDFs 2122 and 2135 are captioned without «متن».
+title_overrides:
+  2121: تفريغ التعليق على رسالة حسن الخلق للسعدي
+  2122: متن منظومة أبي إسحاق الإلبيري
+  2135: متن المنظومة الميمية في الوصايا والآداب العلمية
+program:
+  title: برنامج الآداب والأخلاق
+  description: |-
+    برنامج علمي في الآداب والأخلاق، يدرس فيه الطالب: رسالة حسن الخلق للسعدي، وقصيدة عنوان الحكم للبستي، ومنظومة أبي إسحاق الإلبيري، والمنظومة الميمية في الوصايا والآداب العلمية، وأخلاق حملة القرآن للآجري، والأدب المفرد للبخاري، من خلال شروح الشيخ عبد الرزاق بن عبد المحسن البدر.
+  cohort_key: "1448"
+  cohort_name: ١٤٤٨
+  time_zone: Asia/Riyadh
+texts:
+  - key: husn
+    title: رسالة حسن الخلق
+    caption: حسن الخلق
+    schedule: حسن الخلق
+    expected_lessons: 1
+    matn_author_id: 117
+    series_title: التعليق على رسالة حسن الخلق — برنامج الآداب والأخلاق
+  - key: hikam
+    title: قصيدة عنوان الحكم
+    caption: عنوان الحِ?كم
+    schedule: عنوان الحكم
+    expected_lessons: 3
+    matn_author_name: علي بن محمد البستي
+    series_title: شرح قصيدة عنوان الحكم — برنامج الآداب والأخلاق
+  - key: ilbiri
+    title: منظومة أبي إسحاق الإلبيري
+    caption: الألبيري
+    schedule: الألبيري
+    expected_lessons: 3
+    matn_message_id: 2122
+    matn_author_name: إبراهيم بن مسعود الإلبيري
+    series_title: شرح منظومة أبي إسحاق الإلبيري — برنامج الآداب والأخلاق
+  - key: mimiya
+    title: المنظومة الميمية في الوصايا والآداب العلمية
+    caption: الميمية
+    schedule: الميمية
+    expected_lessons: 11
+    matn_message_id: 2135
+    matn_author_id: 258
+    series_title: شرح المنظومة الميمية في الوصايا والآداب العلمية — برنامج الآداب والأخلاق
+  - key: hamalat
+    title: أخلاق حملة القرآن
+    caption: حملة القرآن
+    schedule: حملة القرآن
+    expected_lessons: 18
+    matn_author_id: 263
+    series_title: شرح أخلاق حملة القرآن — برنامج الآداب والأخلاق
+  - key: adab
+    title: الأدب المفرد
+    caption: الأدب المفرد
+    schedule: الأدب المفرد
+    expected_lessons: 162
+    matn_author_name: محمد بن إسماعيل البخاري
+    series_title: شرح الأدب المفرد — برنامج الآداب والأخلاق
