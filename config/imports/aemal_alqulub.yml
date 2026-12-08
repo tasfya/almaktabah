@@ -1,0 +1,89 @@
+# Text definitions for the أعمال القلوب program in t.me/aemal_alqulub.
+# The channel has run the program three times: 1444–1445 (messages 2–560), 1445–1446
+# (562–1120: «هنا بداية» post to the certificate announcement) and 1447–1448
+# (from 1124, still running). The 1445–1446 cycle is the newest complete one.
+# `caption` is a regex matched against channel captions and PDF names;
+# `schedule` is matched against schedule PDF rows after TelegramImport::ArabicFold.
+source: t.me/aemal_alqulub
+scholar_id: 4
+cycle_start_message_id: 562
+cycle_end_message_id: 1120
+previous_cycle_start_message_id: 2
+schedule_start_year: 2023
+# The schedule's أحاديث أعمال القلوب is captioned «أحاديث إصلاح القلوب (1)»,
+# with no «شرح».
+lesson_caption: \A(شرح|أحاديث إصلاح القلوب)
+# Some أحاديث إصلاح القلوب transcripts are captioned (or, for 816, only named)
+# «أحاديث إصلاح القلوب 10-12», with no «تفريغ».
+transcript_caption: تفريغ|\Aأحاديث إصلاح القلوب
+# The second exam was posted a day after its PDF window opens.
+exam_date_tolerance_days: 1
+# The MP3 of القصيدة الهائية 1 (627) was posted after the two exam posts that
+# follow its caption (621) and link (622).
+lesson_overrides:
+  621: { audio_message_id: 627 }
+# 601, 620 and 821 are captioned «كتاب "…"» or end with the author's name;
+# 709's caption writes its range backwards, «9-7».
+title_overrides:
+  601: أدب النفوس
+  620: القصيدة الهائية في الزهد والترغيب والترهيب
+  709: تفريغ أحاديث إصلاح القلوب 7-9
+  821: الداء والدواء = الجواب الكافي لمن سأل عن الدواء الشافي
+program:
+  title: برنامج أعمال القلوب
+  description: |-
+    برنامج علمي في أعمال القلوب، يدرس فيه الطالب: منظومة السير إلى الله والدار الآخرة، وأدب النفوس للآجري، والقصيدة الهائية في الزهد، ورسالة ابن القيم إلى أحد إخوانه، وأحاديث إصلاح القلوب، والداء والدواء لابن القيم، من خلال شروح الشيخ عبد الرزاق بن عبد المحسن البدر.
+  cohort_key: "1448"
+  cohort_name: ١٤٤٨
+  time_zone: Asia/Riyadh
+texts:
+  - key: sayr
+    title: منظومة السير إلى الله والدار الآخرة
+    caption: منظومة السير
+    schedule: منظومة السير
+    expected_lessons: 10
+    matn_author_id: 117
+    series_title: شرح منظومة السير إلى الله والدار الآخرة — برنامج أعمال القلوب
+  - key: adab
+    title: أدب النفوس
+    caption: أدب النفوس
+    schedule: أدب النفوس
+    expected_lessons: 4
+    matn_message_id: 601
+    # Created unpublished by the mton_aqeda4 import.
+    matn_author_id: 263
+    series_title: شرح أدب النفوس للآجري — برنامج أعمال القلوب
+  - key: haiya
+    title: القصيدة الهائية في الزهد والترغيب والترهيب
+    caption: الهائية
+    schedule: الهائية
+    expected_lessons: 3
+    matn_message_id: 620
+    # Created unpublished by the aqeedaa5 import.
+    matn_author_id: 258
+    series_title: شرح القصيدة الهائية في الزهد — برنامج أعمال القلوب
+  - key: risala
+    title: رسالة ابن القيم إلى أحد إخوانه
+    caption: إخوانه
+    schedule: إخوانه
+    expected_lessons: 13
+    # Created unpublished by the mton_aqeda3 import.
+    matn_author_id: 264
+    series_title: شرح رسالة ابن القيم إلى أحد إخوانه — برنامج أعمال القلوب
+  - key: ahadith
+    title: أحاديث إصلاح القلوب
+    caption: إصلاح القلوب
+    schedule: أحاديث أعمال القلوب
+    expected_lessons: 38
+    # The channel never posted a matn PDF for these hadiths, in any cycle.
+    matn: false
+    series_title: أحاديث إصلاح القلوب — برنامج أعمال القلوب
+  - key: daa
+    title: الداء والدواء
+    caption: الداء والدواء
+    schedule: الداء والدواء
+    expected_lessons: 83
+    matn_message_id: 821
+    # Created unpublished by the mton_aqeda3 import.
+    matn_author_id: 264
+    series_title: شرح الداء والدواء لابن القيم — برنامج أعمال القلوب
