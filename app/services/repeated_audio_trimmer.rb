@@ -11,8 +11,8 @@ require "open3"
 # the record as doubled_final_audio, so swapping back restores it.
 #
 # Modes: :dry_run cuts and checks only; :stage also uploads the cut, without
-# serving it, so it can be listened to first; :apply serves it, reusing a
-# staged copy as is when there is one.
+# serving it, so it can be listened to first; :apply serves the staged copy
+# as is, and refuses a record that has none.
 class RepeatedAudioTrimmer
   class Refused < StandardError; end
 
@@ -43,14 +43,16 @@ class RepeatedAudioTrimmer
 
     blob = current_blob!
     old_duration = blob.metadata["duration"].to_f
+    staged = staged_copy(blob)
 
-    if (staged = staged_copy(blob)) && @mode != :dry_run
-      return outcome(:skipped, "already staged", old_blob_id: blob.id, new_blob_id: staged.id) if @mode == :stage
+    if @mode == :apply
+      raise Refused, "nothing staged" unless staged
 
       new_duration = staged.metadata["duration"].to_f
       swap(blob, staged, new_duration)
-      return outcome(:trimmed, "trimmed (staged copy)", old_blob_id: blob.id, new_blob_id: staged.id, old_duration:, new_duration:)
+      return outcome(:trimmed, "trimmed", old_blob_id: blob.id, new_blob_id: staged.id, old_duration:, new_duration:)
     end
+    return outcome(:skipped, "already staged", old_blob_id: blob.id, new_blob_id: staged.id) if staged && @mode == :stage
 
     blob.open(tmpdir: Rails.root.join("tmp")) do |source|
       Dir.mktmpdir("trim", Rails.root.join("tmp")) do |dir|
@@ -60,17 +62,7 @@ class RepeatedAudioTrimmer
         return outcome(:planned, "would trim", old_blob_id: blob.id, old_duration:, new_duration:) if @mode == :dry_run
 
         new_blob = upload(blob, trimmed, new_duration)
-        if @mode == :stage
-          return outcome(:staged, "staged #{new_blob.key}", old_blob_id: blob.id, new_blob_id: new_blob.id, old_duration:, new_duration:)
-        end
-
-        begin
-          swap(blob, new_blob, new_duration)
-        rescue StandardError
-          new_blob.purge
-          raise
-        end
-        outcome(:trimmed, "trimmed", old_blob_id: blob.id, new_blob_id: new_blob.id, old_duration:, new_duration:)
+        outcome(:staged, "staged #{new_blob.key}", old_blob_id: blob.id, new_blob_id: new_blob.id, old_duration:, new_duration:)
       end
     end
   rescue Refused => e
@@ -140,8 +132,7 @@ class RepeatedAudioTrimmer
     end
   end
 
-  # A cut uploaded earlier for this blob, by :stage or by a run that stopped
-  # before the swap, and still not served.
+  # A cut uploaded earlier for this blob by :stage, and still not served.
   def staged_copy(blob)
     copy = ActiveStorage::Blob.find_by(key: self.class.new_key(blob.key))
     copy if copy && own_copy?(copy, blob) && copy.service.exist?(copy.key)
