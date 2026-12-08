@@ -71,7 +71,7 @@ RSpec.describe "Learner watch mode", type: :system, js: true do
     travel_to riyadh.local(2025, 11, 9, 10)
     page.driver.with_playwright_page do |pw|
       pw.viewport_size = { width: 360, height: 760 }
-      pw.route(/youtube|ytimg/, lambda do |route, request|
+      pw.route(%r{^https?://[^/]*(youtube|ytimg)}, lambda do |route, request|
         next route.abort unless request.url.start_with?("https://www.youtube-nocookie.com/embed/")
 
         route.fulfill(status: 200, contentType: "text/html", body: FAKE_EMBED)

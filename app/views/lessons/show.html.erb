@@ -6,7 +6,8 @@
       <% elsif @lesson.respond_to?(:youtube_url) && @lesson.youtube_url.present? %>
         <div class="w-full bg-black">
           <div class="aspect-video max-h-[500px] mx-auto">
-            <iframe src="<%= youtube_embed_url(@lesson.youtube_url) %>"
+            <iframe src="<%= youtube_embed_url(@lesson.youtube_url, js_api: true) %>"
+                    data-controller="youtube-embed"
                     frameborder="0"
                     allowfullscreen
                     class="w-full h-full"></iframe>

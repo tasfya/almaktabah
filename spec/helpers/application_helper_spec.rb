@@ -208,6 +208,13 @@ RSpec.describe ApplicationHelper, type: :helper do
       end
     end
 
+    context "with js_api" do
+      it "asks the embed to talk to this page" do
+        result = helper.youtube_embed_url("https://youtu.be/dQw4w9WgXcQ", js_api: true)
+        expect(result).to eq("https://www.youtube.com/embed/dQw4w9WgXcQ?enablejsapi=1&origin=http%3A%2F%2Ftest.host")
+      end
+    end
+
     context "with invalid URLs" do
       it "returns nil for non-YouTube URLs" do
         url = "https://www.google.com"
