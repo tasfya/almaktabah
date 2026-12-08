@@ -28,6 +28,8 @@ class PurgeOriginalAudioBatchJob < ApplicationJob
     records = klass
       .joins(:audio_attachment)
       .joins(:final_audio_attachment)
+      # A trimmed final matches a doubled original's header duration.
+      .where.missing(:doubled_final_audio_attachment)
       .limit(BATCH_LIMIT)
 
     records.find_each do |record|

@@ -9,6 +9,9 @@ class PurgeOriginalAudioJob < ApplicationJob
 
     return unless record.audio.attached?
     return unless record.final_audio.attached?
+    # Trimmed finals match a doubled original's header duration, which says
+    # nothing about the original being a copy of the final.
+    return if record.doubled_final_audio.attached?
 
     original_duration = extract_duration_from_attachment(record.audio)
     return log_error(record, "Could not extract original audio duration") unless original_duration

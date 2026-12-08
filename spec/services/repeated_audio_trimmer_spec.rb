@@ -1,0 +1,72 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe RepeatedAudioTrimmer do
+  let(:dir) { Pathname(Dir.mktmpdir("repeated_audio")) }
+  let(:lesson) { create(:lesson, duration: 24) }
+  let(:original) { lesson.final_audio.blob }
+  let(:split) { RepeatedAudioDetector.call(dir.join("twice.mp3")).split }
+
+  before do
+    make_recording(dir.join("twice.mp3"), seeds: [ 1, 1 ])
+    lesson.final_audio.attach(io: File.open(dir.join("twice.mp3")), filename: "12.mp3", content_type: "audio/mpeg")
+    original.analyze
+  end
+
+  after { FileUtils.rm_rf(dir) }
+
+  def trim(dry_run: false, **overrides)
+    described_class.new(lesson.reload, blob_id: original.id, checksum: original.checksum, split:, dry_run:, **overrides).call
+  end
+
+  it "serves the first copy from a new blob and keeps the original attached" do
+    result = trim
+
+    expect(result.status).to eq(:trimmed)
+    lesson.reload
+    expect(lesson.final_audio.blob).not_to eq(original)
+    expect(lesson.final_audio.blob.key).to eq(described_class.new_key(original.key))
+    expect(lesson.final_audio.blob.metadata).to include("duration" => be_within(0.2).of(12), "trimmed_from_blob_id" => original.id)
+    expect(lesson.doubled_final_audio.blob).to eq(original)
+    expect(original.service.exist?(original.key)).to be(true)
+    expect(lesson.duration).to eq(12)
+    expect(RepeatedAudioDetector.call(ActiveStorage::Blob.service.path_for(lesson.final_audio.blob.key)).verdict).to eq(:single)
+  end
+
+  it "keeps a fatwa's original too (fatwas have no duration column)" do
+    fatwa = create(:fatwa)
+    fatwa.final_audio.attach(io: File.open(dir.join("twice.mp3")), filename: "f.mp3", content_type: "audio/mpeg")
+    blob = fatwa.final_audio.blob.tap(&:analyze)
+
+    result = described_class.new(fatwa, blob_id: blob.id, checksum: blob.checksum, split:, dry_run: false).call
+
+    expect(result.status).to eq(:trimmed)
+    expect(fatwa.reload.doubled_final_audio.blob).to eq(blob)
+  end
+
+  it "writes and uploads nothing on a dry run" do
+    expect { expect(trim(dry_run: true).status).to eq(:planned) }
+      .not_to change { [ ActiveStorage::Blob.count, ActiveStorage::Attachment.count, lesson.reload.duration ] }
+  end
+
+  it "skips a record that was already trimmed" do
+    trim
+
+    expect(trim.status).to eq(:skipped)
+  end
+
+  it "refuses when the final_audio is no longer the scanned blob" do
+    result = trim(checksum: "something-else==")
+
+    expect(result.status).to eq(:refused)
+    expect(lesson.reload.final_audio.blob).to eq(original)
+  end
+
+  it "refuses a split that does not give one copy's length" do
+    result = trim(split: 20.0)
+
+    expect(result.status).to eq(:refused)
+    expect(lesson.reload.final_audio.blob).to eq(original)
+  end
+end

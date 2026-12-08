@@ -135,6 +135,8 @@ namespace :audio do
     records = model_class
       .joins(:audio_attachment)
       .joins(:final_audio_attachment)
+      # A trimmed final matches a doubled original's header duration.
+      .where.missing(:doubled_final_audio_attachment)
 
     total = records.count
 
