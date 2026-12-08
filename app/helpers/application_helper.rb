@@ -101,9 +101,14 @@ module ApplicationHelper
     format("%d:%02d", minutes, remaining_seconds)
   end
 
-  def youtube_embed_url(url)
+  # js_api lets the page pause the embed when the audio starts, and hear when
+  # it plays (youtube_embed.js); origin is the page those messages go to.
+  def youtube_embed_url(url, js_api: false)
     video_id = youtube_video_id(url)
-    "https://www.youtube.com/embed/#{video_id}" if video_id
+    return unless video_id
+
+    embed = "https://www.youtube.com/embed/#{video_id}"
+    js_api ? "#{embed}?#{{ enablejsapi: 1, origin: request.base_url }.to_query}" : embed
   end
 
   def youtube_video_id(url)
