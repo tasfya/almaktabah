@@ -46,7 +46,7 @@ RSpec.describe RepeatedAudioTrimmer do
   end
 
   it "keeps the cover art" do
-    system("ffmpeg", "-v", "error", "-y", "-i", dir.join("twice.mp3").to_s, "-f", "lavfi", "-i", "color=c=red:s=64x64:d=1",
+    system("ffmpeg", "-v", "error", "-y", "-i", dir.join("twice.mp3").to_s, "-f", "lavfi", "-i", "nullsrc=s=256x256:d=1,geq=random(1)*255:128:128",
            "-map", "0:a", "-map", "1:v", "-c:a", "copy", "-c:v", "png", "-disposition:v", "attached_pic",
            dir.join("cover.mp3").to_s, exception: true)
     lesson.final_audio.attach(io: File.open(dir.join("cover.mp3")), filename: "12.mp3", content_type: "audio/mpeg")
@@ -57,6 +57,15 @@ RSpec.describe RepeatedAudioTrimmer do
     expect(result).to have_attributes(status: :trimmed)
     streams = `ffprobe -v error -show_entries stream=codec_type -of csv=p=0 #{ActiveStorage::Blob.service.path_for(lesson.reload.final_audio.blob.key).shellescape}`
     expect(streams.split).to eq(%w[audio video])
+  end
+
+  it "refuses a cut that holds less than one copy of audio" do
+    original.update!(metadata: original.metadata.merge("bit_rate" => original.metadata["bit_rate"] * 2))
+
+    result = trim
+
+    expect(result).to have_attributes(status: :refused, message: /less than one copy/)
+    expect(lesson.reload.final_audio.blob).to eq(original)
   end
 
   it "writes and uploads nothing on a dry run" do
