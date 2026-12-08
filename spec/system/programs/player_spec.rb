@@ -79,6 +79,20 @@ RSpec.describe "Learner player", type: :system, js: true do
     wait_until("did not resume") { audio_property("currentTime") >= 21 }
   end
 
+  it "keeps its place across a Turbo visit, resuming only when the lesson is first loaded" do
+    LessonPosition.create!(enrollment: enrollment, program_item: lesson_item, seconds: 21)
+    open_player
+    wait_until("did not resume") { audio_property("currentTime") >= 21 }
+    page.execute_script("const a = document.querySelector('#audio-player audio'); a.currentTime = 40; a.pause()")
+    wait_until("position not saved") { LessonPosition.find_by(enrollment: enrollment)&.seconds == 40 }
+
+    click_link I18n.t("programs.dashboard.open_cohort")
+    expect(page).to have_no_css("#today_lesson")
+    expect(page).to have_css("#lesson_player_controls")
+    sleep 0.3
+    expect(audio_property("currentTime")).to be_within(1).of(40)
+  end
+
   it "resumes from this browser's copy when the last save could not reach the server" do
     visit learner_cohort_lesson_path(cohort, lesson_item)
     page.execute_script("localStorage.setItem('lesson-pos:#{cohort.id}:#{lesson_item.id}', JSON.stringify({ seconds: 17, at: Date.now() }))")
