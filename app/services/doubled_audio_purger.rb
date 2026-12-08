@@ -12,6 +12,7 @@ class DoubledAudioPurger
   class Refused < StandardError; end
 
   GRACE = 8.days
+  MIN_GRACE = 7.days
 
   Outcome = Data.define(:status, :message, :keys)
 
@@ -26,7 +27,7 @@ class DoubledAudioPurger
     @record = record
     @doubled_blob_id = doubled_blob_id.to_i
     @audio_blob_id = audio_blob_id.presence&.to_i
-    @grace = grace
+    @grace = [ grace, MIN_GRACE ].max
     @dry_run = dry_run
   end
 
@@ -38,13 +39,22 @@ class DoubledAudioPurger
     keys = doomed.map { |b| "#{b.service_name}:#{b.key}" }
     return outcome(:planned, "would delete #{doomed.size}", keys) if @dry_run
 
+    reindex!
     served.update!(metadata: served.metadata.merge(
       "doubled_key" => doubled.blob.key, "doubled_checksum" => doubled.blob.checksum,
       "original_audio_key" => audio&.blob&.key, "original_audio_checksum" => audio&.blob&.checksum
     ).compact)
-    # Rows go first, without callbacks: Attachment#purge would touch the record.
-    [ doubled, audio ].compact.each { |attachment| ActiveStorage::Attachment.where(id: attachment.id).delete_all }
-    doomed.each(&:purge)
+    # Files first: deleting a missing file is a no-op, so a failed run can be
+    # repeated until the rows go too. Rows go without callbacks, since
+    # Attachment#purge would touch the record.
+    doomed.each { |blob| blob.service.delete(blob.key) }
+    ActiveRecord::Base.transaction do
+      ActiveStorage::Attachment.where(id: [ doubled.id, audio&.id ].compact).delete_all
+      ActiveStorage::Blob.where(id: doomed.map(&:id)).delete_all
+    end
+    left = doomed.select { |blob| blob.service.exist?(blob.key) }
+    raise Refused, "still in storage: #{left.map(&:key).join(', ')}" if left.any?
+
     outcome(:purged, "deleted #{doomed.size}", keys)
   rescue Refused => e
     outcome(:refused, e.message, [])
@@ -58,7 +68,7 @@ class DoubledAudioPurger
     raise Refused, "doubled_final_audio is blob #{attachment.blob_id}, not #{@doubled_blob_id}" unless attachment.blob_id == @doubled_blob_id
     raise Refused, "served for less than #{@grace.inspect}" if attachment.created_at > @grace.ago
 
-    attachment
+    unshared!(attachment)
   end
 
   def served_blob!(doubled)
@@ -76,7 +86,21 @@ class DoubledAudioPurger
     return if attachment.nil? && @audio_blob_id.nil?
     raise Refused, "audio is blob #{attachment&.blob_id.inspect}, not #{@audio_blob_id.inspect}" unless attachment&.blob_id == @audio_blob_id
 
+    unshared!(attachment)
+  end
+
+  def unshared!(attachment)
+    raise Refused, "blob #{attachment.blob_id} is also attached elsewhere" if attachment.blob.attachments.where.not(id: attachment.id).exists?
+
     attachment
+  end
+
+  # Search results carry the audio URL: they must point at the served file
+  # before the doubled one disappears.
+  def reindex!
+    @record.typesense_index! if @record.respond_to?(:typesense_index!)
+  rescue StandardError => e
+    raise Refused, "reindex failed: #{e.message.lines.first}"
   end
 
   def outcome(status, message, keys) = Outcome.new(status:, message:, keys:)
