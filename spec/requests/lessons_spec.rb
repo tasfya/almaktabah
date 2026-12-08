@@ -133,6 +133,29 @@ RSpec.describe "Lessons", type: :request do
         expect(response).to be_not_found_page(I18n.t("messages.lesson_not_found"), back_to: series_index_path)
       end
 
+      it "sends an unpublished copy of another lesson's recording to that lesson with 301" do
+        unpublished_lesson.update!(duplicate_of: published_lesson)
+
+        get series_lesson_path(scholar.to_param, series.to_param, unpublished_lesson.id)
+        expect(response).to have_http_status(:moved_permanently)
+        expect(response).to redirect_to(series_lesson_path(scholar, series, published_lesson))
+      end
+
+      it "keeps the not-found page for a copy whose original is no longer published" do
+        unpublished_lesson.update!(duplicate_of: published_lesson)
+        published_lesson.update!(published: false)
+
+        get series_lesson_path(scholar.to_param, series.to_param, unpublished_lesson.id)
+        expect(response).to be_not_found_page(I18n.t("messages.lesson_not_found"), back_to: series_index_path)
+      end
+
+      it "shows a published lesson even if it records an original" do
+        published_lesson.update!(duplicate_of: create(:lesson, series: series, published: true, published_at: 1.day.ago))
+
+        get series_lesson_path(scholar, series, published_lesson)
+        expect(response).to have_http_status(:ok)
+      end
+
       it "redirects for missing lesson" do
         get series_lesson_path(scholar.to_param, series.to_param, 999999)
         expect(response).to be_not_found_page(I18n.t("messages.lesson_not_found"), back_to: series_index_path)

@@ -123,6 +123,39 @@ RSpec.describe Lessons::Reattribution do
     expect(moved_one.reload.series).to eq(merged)
   end
 
+  it "merges rows marked merge into the scholar's existing series" do
+    existing = create(:series, scholar: other, title: "شرح العقيدة التدمرية", published: true, published_at: 1.day.ago)
+    create(:lesson, series: existing, position: 1)
+    row = move_row(moved_one, position: 2)
+    row[8] = "merge"
+    write_csv([ row ])
+
+    described_class.new(csv_path, dry_run: false, out: out).call
+
+    expect(moved_one.reload.series).to eq(existing)
+    expect(moved_one.position).to eq(2)
+  end
+
+  it "refuses to merge lessons of an unpublished source series" do
+    create(:series, scholar: other, title: "شرح العقيدة التدمرية", published: true, published_at: 1.day.ago)
+    merged.update!(published: false)
+    row = move_row(moved_one, position: 2)
+    row[8] = "merge"
+    write_csv([ row ])
+
+    expect { described_class.new(csv_path, dry_run: false, out: out).call }.to raise_error(described_class::Invalid, /is unpublished/)
+    expect(moved_one.reload.series).to eq(merged)
+  end
+
+  it "refuses a group that mixes move and merge" do
+    create(:series, scholar: other, title: "شرح العقيدة التدمرية", published: true, published_at: 1.day.ago)
+    row = move_row(moved_one, position: 2)
+    row[8] = "merge"
+    write_csv([ row, move_row(moved_two, position: 3) ])
+
+    expect { described_class.new(csv_path, dry_run: false, out: out).call }.to raise_error(described_class::Invalid, /all move or all merge/)
+  end
+
   it "reports a source series left without lessons" do
     write_csv([ move_row(own_lesson, position: 1), move_row(moved_one, position: 2), move_row(moved_two, position: 3) ])
 

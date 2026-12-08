@@ -66,11 +66,14 @@ class LessonsController < ApplicationController
   # A lesson moved to another series (and possibly another scholar) keeps its
   # id, so its old URL points to its new home instead of a 404: on this site
   # if it is still served here, otherwise on its canonical site (a lesson
-  # moved to another scholar leaves the old scholar's site).
+  # moved to another scholar leaves the old scholar's site). An unpublished
+  # copy of another lesson's recording points to that lesson.
   def moved_lesson
     return @moved_lesson if defined?(@moved_lesson)
 
-    lesson = Lesson.published.find_by(id: params[:id])
+    lesson = Lesson.find_by(id: params[:id])
+    lesson = lesson.duplicate_of if lesson && !lesson.published? && lesson.duplicate_of_id
+    lesson = nil unless lesson&.published?
     @moved_lesson = lesson if lesson && (lesson.served_on?(@domain) || moved_lesson_domain(lesson) != @domain)
   end
 
