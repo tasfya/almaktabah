@@ -7,10 +7,12 @@ module Lessons
   # it is now, or nothing is written. Lesson ids, positions and audio stay; the
   # old URLs 301 to the new ones (LessonsController#moved_lesson).
   #
-  # Target series are found or created by (scholar, title), published and on
-  # the same sites as the series the lesson leaves. Rows marked needs_decision
-  # are listed and skipped. Every lesson must be served on the same sites after
-  # the move as before, or the whole run is refused.
+  # Target series are found or created by (scholar, title) and published.
+  # Series and lessons follow the scholar-site rule (ScholarSite): they go on
+  # 3ilm.org and on the target scholar's own site if he has one, and leave any
+  # other scholar's site. Rows marked needs_decision are listed and skipped.
+  # Every published lesson must end up served on exactly those sites, or the
+  # whole run is refused.
   class Reattribution
     class Invalid < StandardError; end
 
@@ -30,11 +32,12 @@ module Lessons
       touched = []
       ActiveRecord::Base.transaction do
         lessons = Lesson.unscoped.includes(:series).where(id: moves.map { _1["lesson_id"] }).index_by(&:id)
-        served_before = served_sites(lessons.values)
+        served = lessons.values.select { _1.published? && _1.series.published? }.map(&:id)
         moves.group_by { [ _1["target_scholar_id"].to_i, _1["target_series_title"] ] }.each do |(scholar_id, title), group|
           touched.concat(move_group(scholar_id, title, group, lessons))
         end
-        check_served(lessons.values, served_before)
+        check_served(served, moves)
+        report_sites
         report_emptied(touched.uniq)
         raise ActiveRecord::Rollback if @dry_run
       end
@@ -54,9 +57,12 @@ module Lessons
 
       sources = pending.map { lesson_for(_1, lessons).series }.uniq
       refuse_foreign_lessons(target, group) if target
+      raise Invalid, "series #{target.id} «#{target.title}» is unpublished" if target && !target.published?
+      raise Invalid, "«#{title}»: source series #{sources.map(&:id).join(', ')} differ in published" if sources.map(&:published?).uniq.size > 1
       @out.puts "#{target ? "series #{target.id} (existing)" : 'new series'} «#{title}» under #{Scholar.find(scholar_id).name}: " \
         "#{pending.size} lessons from series #{sources.map(&:id).join(', ')}"
       target ||= create_series(scholar_id, title, sources.first)
+      place(target, scholar_id)
       pending.each do |row|
         lesson = lessons.fetch(row["lesson_id"].to_i)
         position = target_position(row)
@@ -64,6 +70,7 @@ module Lessons
           raise Invalid, "lesson #{lesson.id}: position #{position} is taken in series #{target.id}"
         end
         lesson.update_columns(series_id: target.id, position: position, updated_at: Time.current)
+        place(lesson, scholar_id)
         @out.puts "  lesson #{lesson.id}: series #{row['current_series_id']} position #{row['current_position']} → series #{target.id} position #{position}"
       end
       [ *sources, target ]
@@ -97,14 +104,55 @@ module Lessons
       lesson
     end
 
-    # Series.create! also assigns the scholar's own sites; the moved lessons
-    # are not on those, so the series keeps exactly the source's sites.
+    # create! assigns the scholar's default sites itself; count them so the
+    # report lists every site the series lands on.
     def create_series(scholar_id, title, source)
       series = Series.create!(scholar_id: scholar_id, title: title, category: source.category,
         published: source.published, published_at: source.published_at)
-      series.domain_assignments.where.not(domain_id: source.domain_ids).delete_all
-      source.domains.each { series.assign_to(_1) unless series.assigned_to?(_1) }
+      series.domain_ids.each { count_site_change(series, :on, _1) }
       series
+    end
+
+    # On the hub and the scholar's own site; off every other scholar's site.
+    # Sites that belong to no scholar are left as they are.
+    def place(record, scholar_id)
+      wanted = target_site_ids(scholar_id)
+      removed = record.domain_assignments.where(domain_id: scholar_site_ids - wanted)
+      removed.pluck(:domain_id).each { count_site_change(record, :off, _1) }
+      removed.delete_all
+      (wanted - record.domain_assignments.pluck(:domain_id)).each do |domain_id|
+        count_site_change(record, :on, domain_id)
+        record.domain_assignments.create!(domain_id: domain_id)
+      end
+    end
+
+    def count_site_change(record, way, domain_id)
+      @site_changes ||= Hash.new(0)
+      @site_changes[[ record.class.name, way, domain_id ]] += 1
+    end
+
+    def target_site_ids(scholar_id)
+      @target_site_ids ||= {}
+      @target_site_ids[scholar_id] ||= begin
+        scholar = Scholar.find(scholar_id)
+        own = [ scholar.site_domain_id, scholar.default_domain_id ].compact & scholar_site_ids
+        [ hub.id, *own ].uniq.sort
+      end
+    end
+
+    def scholar_site_ids
+      @scholar_site_ids ||= ScholarSite.all.map { _1.domain.id }
+    end
+
+    def hub
+      @hub ||= Domain.find_by!(name: Domain::ILM_NAME)
+    end
+
+    def report_sites
+      hosts = Domain.pluck(:id, :host).to_h
+      @site_changes.to_h.sort_by { |(type, way, id), _| [ type, id, way ] }.each do |(type, way, domain_id), count|
+        @out.puts "sites: #{count} #{type == 'Lesson' ? 'lessons' : 'series'} #{way == :on ? 'added to' : 'removed from'} #{hosts[domain_id]}"
+      end
     end
 
     def report_emptied(series)
@@ -115,8 +163,7 @@ module Lessons
 
     # Lesson#served_on? for every site at once: the lesson and its published
     # series must both be assigned to the site.
-    def served_sites(lessons)
-      ids = lessons.map(&:id)
+    def served_sites(ids)
       series_ids = Lesson.unscoped.where(id: ids).pluck(:id, :series_id).to_h
       published = Series.published.where(id: series_ids.values.uniq).pluck(:id).to_set
       series_sites = assignments("Series", series_ids.values.uniq)
@@ -132,10 +179,15 @@ module Lessons
         .group_by(&:first).transform_values { _1.map(&:last) }.tap { _1.default = [] }
     end
 
-    def check_served(lessons, before)
-      after = served_sites(lessons)
-      lost = before.filter_map { |id, sites| "lesson #{id}: #{sites - after[id]}" if (sites - after[id]).any? }
-      raise Invalid, "lessons no longer served on a site:\n#{lost.first(20).join("\n")}" if lost.any?
+    # Lessons served before the move must be served on exactly their target
+    # scholar's sites after it.
+    def check_served(ids, moves)
+      targets = moves.to_h { [ _1["lesson_id"].to_i, target_site_ids(_1["target_scholar_id"].to_i) ] }
+      after = served_sites(ids)
+      wrong = ids.filter_map do |id|
+        "lesson #{id}: served on #{after[id].sort}, expected #{targets[id]}" if after[id].sort != targets[id]
+      end
+      raise Invalid, "lessons not served on their scholar's sites:\n#{wrong.first(20).join("\n")}" if wrong.any?
     end
 
     def report_skipped(rows)
