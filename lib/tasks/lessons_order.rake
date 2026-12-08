@@ -50,4 +50,12 @@ namespace :lessons do
   rescue Lessons::Reattribution::Invalid, ActiveRecord::ActiveRecordError => e
     abort "refused, nothing written:\n#{e.message}"
   end
+
+  desc "Unpublish lessons that copy another lesson's recording, from a CSV (lesson_id,current_series_id,duplicate_of_id,how); their URLs 301 to the original. Dry run unless DRY_RUN=0"
+  task :mark_duplicates, [ :csv_path ] => :environment do |_, args|
+    path = args[:csv_path].presence || abort("usage: bin/rails 'lessons:mark_duplicates[data/fixes/843_duplicates.csv]'")
+    Lessons::DuplicateMarking.new(path, dry_run: ENV.fetch("DRY_RUN", "1") != "0").call
+  rescue Lessons::DuplicateMarking::Invalid, ActiveRecord::ActiveRecordError => e
+    abort "refused, nothing written:\n#{e.message}"
+  end
 end

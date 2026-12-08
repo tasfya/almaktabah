@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_07_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_08_120000) do
   create_table "action_logs", force: :cascade do |t|
     t.string "action"
     t.integer "actionable_id", null: false
@@ -356,8 +356,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_120000) do
     t.string "video_url"
     t.string "youtube_url"
     t.integer "audio_sync_status"
+    t.integer "duplicate_of_id"
     t.index ["audio_sync_status"], name: "index_lessons_on_audio_sync_status"
     t.index ["audio_verified_at"], name: "index_lessons_on_audio_verified_at"
+    t.index ["duplicate_of_id"], name: "index_lessons_on_duplicate_of_id"
     t.index ["old_id"], name: "index_lessons_on_old_id"
     t.index ["position"], name: "index_lessons_on_position"
     t.index ["published"], name: "index_lessons_on_published"
@@ -672,6 +674,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_120000) do
   add_foreign_key "lesson_completions", "program_items"
   add_foreign_key "lesson_positions", "enrollments", on_delete: :cascade
   add_foreign_key "lesson_positions", "program_items", on_delete: :cascade
+  add_foreign_key "lessons", "lessons", column: "duplicate_of_id"
   add_foreign_key "lessons", "series"
   add_foreign_key "news", "scholars"
   add_foreign_key "program_items", "books"

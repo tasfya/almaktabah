@@ -8,6 +8,8 @@ module Lessons
   # old URLs 301 to the new ones (LessonsController#moved_lesson).
   #
   # Target series are found or created by (scholar, title) and published.
+  # Rows marked merge join an existing series of that scholar (which keeps its
+  # sites); rows marked move must not land in a series holding other lessons.
   # Series and lessons follow the scholar-site rule (ScholarSite): they go on
   # 3ilm.org and on the target scholar's own site if he has one, and leave any
   # other scholar's site. Rows marked needs_decision are listed and skipped.
@@ -26,7 +28,7 @@ module Lessons
     def call
       rows = CSV.read(@csv_path, headers: true)
       rows = rows.select { @series_ids.include?(_1["current_series_id"].to_i) } if @series_ids
-      moves, skipped = rows.partition { _1["decision"] == "move" }
+      moves, skipped = rows.partition { %w[move merge].include?(_1["decision"]) }
       report_skipped(skipped)
 
       touched = []
@@ -56,13 +58,23 @@ module Lessons
       return [] if pending.empty?
 
       sources = pending.map { lesson_for(_1, lessons).series }.uniq
-      refuse_foreign_lessons(target, group) if target
+      merge = group.map { _1["decision"] }.uniq == [ "merge" ]
+      raise Invalid, "«#{title}»: a group must be all move or all merge" if !merge && group.any? { _1["decision"] == "merge" }
+      raise Invalid, "«#{title}»: no series of scholar #{scholar_id} to merge into" if merge && !target
+      if merge
+        similar = group.flat_map { _1["similar_series_ids"].to_s.split(/[ ;|,]+/).map(&:to_i) }
+        raise Invalid, "«#{title}»: series #{target.id} is not the reviewed one (#{similar.join(', ')})" if similar.any? && !similar.include?(target.id)
+        raise Invalid, "«#{title}»: source series #{sources.reject(&:published?).map(&:id).join(', ')} is unpublished" unless sources.all?(&:published?)
+      end
+      refuse_foreign_lessons(target, group) if target && !merge
       raise Invalid, "series #{target.id} «#{target.title}» is unpublished" if target && !target.published?
       raise Invalid, "«#{title}»: source series #{sources.map(&:id).join(', ')} differ in published" if sources.map(&:published?).uniq.size > 1
       @out.puts "#{target ? "series #{target.id} (existing)" : 'new series'} «#{title}» under #{Scholar.find(scholar_id).name}: " \
         "#{pending.size} lessons from series #{sources.map(&:id).join(', ')}"
-      target ||= create_series(scholar_id, title, sources.first)
-      place(target, scholar_id)
+      unless target
+        target = create_series(scholar_id, title, sources.first)
+        place(target, scholar_id)
+      end
       pending.each do |row|
         lesson = lessons.fetch(row["lesson_id"].to_i)
         position = target_position(row)

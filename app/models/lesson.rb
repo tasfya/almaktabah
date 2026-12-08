@@ -15,6 +15,8 @@ class Lesson < ApplicationRecord
   }, prefix: :sync
 
   belongs_to :series
+  # An unpublished copy of another lesson's recording; its URL 301s there.
+  belongs_to :duplicate_of, class_name: "Lesson", optional: true
   has_many :program_items, dependent: :restrict_with_error
   delegate :scholar, to: :series
 
