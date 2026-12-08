@@ -24,8 +24,8 @@ RSpec.describe "audio:fix_durations", type: :task do
     end
   end
 
-  def run(apply: false)
-    vars = { "OUT" => report.to_s, "MODELS" => "Lesson", "THREADS" => "2", "APPLY" => (apply ? "1" : nil) }
+  def run(apply: false, models: "Lesson")
+    vars = { "OUT" => report.to_s, "MODELS" => models, "THREADS" => "2", "APPLY" => (apply ? "1" : nil) }
     previous = vars.keys.index_with { ENV[_1] }
     vars.each { ENV[_1] = _2 }
     expect { task.invoke }.to output.to_stdout
@@ -64,5 +64,29 @@ RSpec.describe "audio:fix_durations", type: :task do
     expect(broken.reload.duration).to eq(100)
     expect(CSV.read(report, headers: true).find { _1["id"].to_i == estimated.id }.to_h)
       .to include("blob_id" => estimated.final_audio.blob.id.to_s, "new" => "30")
+  end
+
+  it "leaves the record alone when the decode fails" do
+    allow(AudioDuration).to receive(:decoded).and_raise(AudioDuration::Error, "stream ended")
+
+    expect { run(apply: true) }.not_to(change { estimated.reload.duration })
+    expect(CSV.read(report, headers: true).find { _1["id"].to_i == estimated.id }["status"]).to eq("error")
+  end
+
+  it "reindexes a corrected lecture, whose duration is searchable" do
+    lecture = create(:lecture, duration: nil)
+    lecture.final_audio.attach(io: File.open(Rails.root.join("spec/files/audio.mp3")), filename: "f.mp3",
+                               content_type: "audio/mpeg")
+
+    expect { run(apply: true, models: "Lecture") }
+      .to have_enqueued_job(Typesense::TypesenseJob).with(lecture, "typesense_index!")
+    expect(lecture.reload.duration).to be_positive
+  end
+
+  it "refuses to overwrite an earlier report" do
+    File.write(report, "earlier")
+
+    expect { run }.to raise_error(SystemExit)
+    expect(File.read(report)).to eq("earlier")
   end
 end

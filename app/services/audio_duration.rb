@@ -21,14 +21,16 @@ module AudioDuration
   end
 
   def header(source)
-    out, err, status = Open3.capture3("ffprobe", "-v", "warning", "-show_entries", "format=duration",
-                                      "-of", "csv=p=0", source.to_s)
+    out, err, status = Open3.capture3("ffprobe", "-v", "warning", *network_options(source),
+                                      "-show_entries", "format=duration", "-of", "csv=p=0", source.to_s)
     raise Error, "Could not probe #{source}: #{err.strip}" unless status.success?
 
     seconds = Float(out.strip, exception: false)
     Header.new(seconds:, estimated: err.include?("Estimating duration from bitrate"))
   end
 
+  # A local file, not a URL: over HTTP a dropped connection ends the decode
+  # early with a success status and a short duration.
   def decoded(source)
     out, err, status = Open3.capture3("ffmpeg", "-nostdin", "-v", "error", "-i", source.to_s,
                                       "-map", "0:a:0", "-f", "null", "-progress", "pipe:1", "-")
@@ -36,5 +38,9 @@ module AudioDuration
     raise Error, "Could not measure the duration of #{source}: #{err.strip}" unless status.success? && micros
 
     micros.to_i / 1_000_000.0
+  end
+
+  def network_options(source)
+    source.to_s.match?(%r{\Ahttps?://}) ? [ "-rw_timeout", "30000000" ] : []
   end
 end
