@@ -49,7 +49,22 @@ RSpec.describe "audio:trim_repeated", type: :task do
     end
   end
 
-  it "trims with APPLY=1 and reports unknown records" do
+  it "uploads without serving with STAGE=1" do
+    with_env("ROWS" => row, "STAGE" => "1", "APPLY" => nil) do
+      expect { task.invoke }.to output(/STAGE.*staged .*\.single\.mp3.*staged 1/m).to_stdout
+    end
+    expect(lesson.reload.final_audio.blob).to eq(blob)
+  end
+
+  it "refuses STAGE and APPLY together" do
+    with_env("ROWS" => row, "STAGE" => "1", "APPLY" => "1") do
+      expect { task.invoke }.to raise_error(SystemExit).and output(/separate steps/).to_stderr
+    end
+  end
+
+  it "serves staged copies with APPLY=1 and reports unknown records" do
+    with_env("ROWS" => row, "STAGE" => "1") { expect { task.invoke }.to output.to_stdout }
+    task.reenable
     with_env("ROWS" => "#{row}\nLesson,0,1,x,1", "APPLY" => "1") do
       expect { task.invoke }.to output(/Lesson 0: refused, no such record.*refused 1, trimmed 1/m).to_stdout
     end
