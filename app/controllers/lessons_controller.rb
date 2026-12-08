@@ -64,13 +64,27 @@ class LessonsController < ApplicationController
   end
 
   # A lesson moved to another series (and possibly another scholar) keeps its
-  # id, so its old URL points to its new home instead of a 404.
+  # id, so its old URL points to its new home instead of a 404: on this site
+  # if it is still served here, otherwise on its canonical site (a lesson
+  # moved to another scholar leaves the old scholar's site).
   def moved_lesson
-    @moved_lesson ||= Lesson.published.find_by(id: params[:id])&.then { _1 if _1.served_on?(@domain) }
+    return @moved_lesson if defined?(@moved_lesson)
+
+    lesson = Lesson.published.find_by(id: params[:id])
+    @moved_lesson = lesson if lesson && (lesson.served_on?(@domain) || moved_lesson_domain(lesson) != @domain)
+  end
+
+  def moved_lesson_domain(lesson)
+    @moved_lesson_domain ||= lesson.served_on?(@domain) ? @domain : canonical_domain_for(lesson)
   end
 
   def redirect_to_moved_lesson
     series = moved_lesson.series
-    redirect_to series_lesson_path(series.scholar, series, moved_lesson), status: :moved_permanently
+    path = series_lesson_path(series.scholar, series, moved_lesson)
+    domain = moved_lesson_domain(moved_lesson)
+    return redirect_to(path, status: :moved_permanently) if domain == @domain || domain.host.blank?
+
+    redirect_to "#{request.protocol}#{domain.host}#{":#{request.port}" unless request.standard_port?}#{path}",
+      status: :moved_permanently, allow_other_host: true
   end
 end
