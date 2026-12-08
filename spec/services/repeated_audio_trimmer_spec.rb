@@ -56,6 +56,40 @@ RSpec.describe RepeatedAudioTrimmer do
     expect(trim.status).to eq(:skipped)
   end
 
+  it "removes its own copy when the swap fails, and a re-run then succeeds" do
+    allow(ActiveStorage::Attachment).to receive(:create!).and_raise(ActiveRecord::RecordInvalid)
+
+    expect { trim }.to raise_error(ActiveRecord::RecordInvalid)
+    expect(lesson.reload.final_audio.blob).to eq(original)
+    expect(ActiveStorage::Blob.exists?(key: described_class.new_key(original.key))).to be(false)
+
+    allow(ActiveStorage::Attachment).to receive(:create!).and_call_original
+    expect(trim.status).to eq(:trimmed)
+  end
+
+  it "replaces a copy left by a run that stopped between upload and swap" do
+    leftover = ActiveStorage::Blob.create_and_upload!(io: StringIO.new("x"), filename: "12.mp3",
+                                                      key: described_class.new_key(original.key),
+                                                      metadata: { "trimmed_from_blob_id" => original.id })
+
+    expect(trim.status).to eq(:trimmed)
+    expect(ActiveStorage::Blob.exists?(leftover.id)).to be(false)
+  end
+
+  it "refuses when the new key belongs to something else" do
+    ActiveStorage::Blob.create_and_upload!(io: StringIO.new("x"), filename: "x.mp3", key: described_class.new_key(original.key))
+
+    expect(trim.status).to eq(:refused)
+    expect(lesson.reload.final_audio.blob).to eq(original)
+  end
+
+  it "keeps the original when the record is destroyed" do
+    trim
+    lesson.reload.destroy!
+
+    expect(ActiveStorage::Blob.exists?(original.id)).to be(true)
+  end
+
   it "refuses when the final_audio is no longer the scanned blob" do
     result = trim(checksum: "something-else==")
 

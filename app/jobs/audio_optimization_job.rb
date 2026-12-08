@@ -72,7 +72,7 @@ class AudioOptimizationJob < ApplicationJob
 
   def attach_final_audio(item, output_tempfile)
     output_tempfile.rewind
-    key = item.generate_final_audio_bucket_key
+    key = final_audio_key(item)
 
     # Skip if this key already exists to prevent duplicates
     if ActiveStorage::Blob.exists?(key: key)
@@ -87,6 +87,16 @@ class AudioOptimizationJob < ApplicationJob
       content_type: "audio/mpeg"
     )
     true
+  end
+
+  # After a doubled final was trimmed, the doubled original keeps the usual
+  # key; a new final for the same record must not collide with it.
+  def final_audio_key(item)
+    key = item.generate_final_audio_bucket_key
+    return key unless item.respond_to?(:doubled_final_audio) && item.doubled_final_audio.attached? &&
+      item.doubled_final_audio.blob.key == key
+
+    "#{key.delete_suffix(File.extname(key))}.reencoded#{File.extname(key).presence || '.mp3'}"
   end
 
   def extract_duration(file_path)

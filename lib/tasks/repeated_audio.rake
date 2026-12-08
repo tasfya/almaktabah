@@ -4,6 +4,7 @@ namespace :audio do
   desc "Trim final_audio files that play the recording twice (dry run unless APPLY=1)"
   # ROWS: one "Model,id,blob_id,checksum,split" per line (or space separated),
   # from a RepeatedAudioDetector scan of the same blobs. FILE: a CSV of the same.
+  # LIMIT: stop after this many rows were planned or trimmed (skips don't count).
   task trim_repeated: :environment do
     require "csv"
 
@@ -16,7 +17,10 @@ namespace :audio do
     puts "#{rows.size} rows (#{apply ? 'APPLY' : 'dry run, nothing written'})"
     counts = Hash.new(0)
     saved = 0
+    limit = ENV["LIMIT"]&.to_i
     rows.each do |model, id, blob_id, checksum, split|
+      break if limit && counts[:planned] + counts[:trimmed] >= limit
+
       klass = models[model]
       record = klass&.find_by(id:)
       unless record

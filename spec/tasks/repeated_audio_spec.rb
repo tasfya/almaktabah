@@ -39,6 +39,16 @@ RSpec.describe "audio:trim_repeated", type: :task do
     expect(lesson.reload.final_audio.blob).to eq(blob)
   end
 
+  it "stops after LIMIT rows" do
+    other = create(:lesson)
+    other.final_audio.attach(io: File.open(dir.join("twice.mp3")), filename: "2.mp3", content_type: "audio/mpeg")
+    other_row = "Lesson,#{other.id},#{other.final_audio.blob.id},#{other.final_audio.blob.checksum},12"
+
+    with_env("ROWS" => "#{row}\n#{other_row}", "APPLY" => nil, "LIMIT" => "1") do
+      expect { task.invoke }.to output(/Done: planned 1;/).to_stdout
+    end
+  end
+
   it "trims with APPLY=1 and reports unknown records" do
     with_env("ROWS" => "#{row}\nLesson,0,1,x,1", "APPLY" => "1") do
       expect { task.invoke }.to output(/Lesson 0: refused, no such record.*refused 1, trimmed 1/m).to_stdout

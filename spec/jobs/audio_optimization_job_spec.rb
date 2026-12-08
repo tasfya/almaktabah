@@ -31,6 +31,26 @@ RSpec.describe AudioOptimizationJob, type: :job do
       end
     end
 
+    # A trimmed record keeps its doubled original on the usual final key.
+    context 'when the usual final key holds a kept doubled original' do
+      before do
+        lecture.audio.attach(fixture_file_upload('spec/files/audio.mp3', 'audio/mpeg'))
+        lecture.doubled_final_audio.attach(io: File.open(Rails.root.join('spec/files/audio.mp3')), filename: 'd.mp3',
+                                           key: lecture.generate_final_audio_bucket_key, content_type: 'audio/mpeg')
+      end
+
+      it 'optimizes to another key and keeps the original' do
+        original = lecture.doubled_final_audio.blob
+
+        described_class.perform_now(lecture)
+
+        lecture.reload
+        expect(lecture.final_audio).to be_attached
+        expect(lecture.final_audio.blob.key).not_to eq(original.key)
+        expect(lecture.doubled_final_audio.blob).to eq(original)
+      end
+    end
+
     context 'when item has no audio' do
       let(:lecture_without_audio) { create(:lecture, :without_audio) }
 

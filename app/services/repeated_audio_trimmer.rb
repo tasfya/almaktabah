@@ -43,7 +43,12 @@ class RepeatedAudioTrimmer
         return outcome(:planned, "would trim", old_blob_id: blob.id, old_duration:, new_duration:) if @dry_run
 
         new_blob = upload(blob, trimmed, new_duration)
-        swap(blob, new_blob, new_duration)
+        begin
+          swap(blob, new_blob, new_duration)
+        rescue StandardError
+          new_blob.purge
+          raise
+        end
         outcome(:trimmed, "trimmed", old_blob_id: blob.id, new_blob_id: new_blob.id, old_duration:, new_duration:)
       end
     end
@@ -90,7 +95,13 @@ class RepeatedAudioTrimmer
 
   def upload(blob, path, duration)
     key = self.class.new_key(blob.key)
-    raise Refused, "key #{key} is already taken" if ActiveStorage::Blob.exists?(key: key)
+    if (taken = ActiveStorage::Blob.find_by(key:))
+      # A run that stopped between upload and swap leaves its own copy behind.
+      leftover = taken.metadata["trimmed_from_blob_id"] == blob.id && taken.attachments.none?
+      raise Refused, "key #{key} is already taken" unless leftover
+
+      taken.purge
+    end
 
     File.open(path, "rb") do |io|
       ActiveStorage::Blob.create_and_upload!(
@@ -107,7 +118,10 @@ class RepeatedAudioTrimmer
   # run its callbacks, and replacing a has_one_attached purges the old blob.
   def swap(old_blob, new_blob, duration)
     ActiveRecord::Base.transaction do
-      @record.final_audio_attachment.update!(blob: new_blob)
+      attachment = @record.final_audio_attachment.lock!
+      raise Refused, "final_audio changed during the trim" unless attachment.blob_id == old_blob.id
+
+      attachment.update!(blob: new_blob)
       ActiveStorage::Attachment.create!(record: @record, name: "doubled_final_audio", blob: old_blob)
       changes = { updated_at: Time.current }
       changes[:duration] = duration.round if @record.has_attribute?(:duration)
