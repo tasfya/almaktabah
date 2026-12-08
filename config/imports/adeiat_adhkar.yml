@@ -1,0 +1,75 @@
+# Text definitions for the الأدعية والأذكار program in t.me/adeiat_adhkar.
+# The channel re-broadcasts the program yearly (1442, 1443, 1445, 1447–1448).
+# The 1447–1448 cycle (from message 1805) is still running, so this imports the
+# 1445 cycle, messages 1211–1796: «آلية» post to the certificate announcement.
+# `caption` is a regex matched against channel captions and PDF names;
+# `schedule` is matched against schedule PDF rows after TelegramImport::ArabicFold.
+source: t.me/adeiat_adhkar
+scholar_id: 4
+cycle_start_message_id: 1211
+cycle_end_message_id: 1796
+previous_cycle_start_message_id: 621
+schedule_start_year: 2023
+# Exam posts 1412 (الوابل الصيب 19–36) and 1636 (الكلم الطيب 34–48) went out
+# a day after their PDF rows.
+exam_date_tolerance_days: 1
+# The program opens with a single «مجلس في فوائد الذكر» lesson; الذكر والدعاء
+# lessons are captioned «التعليق على كتاب الذكر والدعاء …» on two lines (1657
+# drops its first letter: «لتعليق», a lesson title to correct after import).
+lesson_caption: \A(شرح|مجلس في فوائد الذكر|ا?لتعليق على)
+# Matn captions «كتاب: …», «كتاب …» and «متن "الكلم الطيب" لشيخ الإسلام …»;
+# transcript 1704 ends with a channel note «(كاملا)».
+title_overrides:
+  1289: الوابل الصيب ورافع الكلم الطيب
+  1464: متن الكلم الطيب
+  1637: الذكر والدعاء في ضوء الكتاب والسنة
+  1704: تفريغ التعليق على الذكر والدعاء في ضوء الكتاب والسنة 16 - 18
+program:
+  title: برنامج الأدعية والأذكار
+  description: |-
+    برنامج علمي في الأدعية والأذكار، يدرس فيه الطالب: مجلسا في فوائد الذكر، وتحفة الأخيار ببيان جملة نافعة مما ورد في الكتاب والسنة من الأدعية والأذكار، والوابل الصيب ورافع الكلم الطيب، والكلم الطيب، والذكر والدعاء في ضوء الكتاب والسنة، من خلال شروح الشيخ عبد الرزاق بن عبد المحسن البدر.
+  cohort_key: "1448"
+  cohort_name: ١٤٤٨
+  time_zone: Asia/Riyadh
+texts:
+  # A single lecture, not a book: there is no matn to post.
+  - key: majlis
+    title: مجلس في فوائد الذكر
+    caption: فوائد الذكر
+    schedule: فوائد الذكر
+    expected_lessons: 1
+    matn: false
+    series_title: مجلس في فوائد الذكر — برنامج الأدعية والأذكار
+  - key: tuhfa
+    title: تحفة الأخيار ببيان جملة نافعة مما ورد في الكتاب والسنة من الأدعية والأذكار
+    caption: تحفة الأخيار
+    schedule: تحفة الأخيار
+    expected_lessons: 20
+    matn_author_id: 61
+    series_title: شرح تحفة الأخيار — برنامج الأدعية والأذكار
+  # 1289 is captioned «كتاب: الوابل الصيب ورافع الكلم الطيب», hence the
+  # lookbehind in الكلم الطيب's caption and the explicit matn id.
+  - key: wabil
+    title: الوابل الصيب ورافع الكلم الطيب
+    caption: الوابل الصيب
+    schedule: الوابل الصيب
+    expected_lessons: 51
+    matn_message_id: 1289
+    matn_author_id: 264
+    series_title: شرح الوابل الصيب — برنامج الأدعية والأذكار
+  - key: kalim
+    title: الكلم الطيب
+    caption: (?<!ورافع )الكلم الطيب
+    schedule: الكلم الطيب
+    expected_lessons: 48
+    matn_author_id: 269
+    series_title: شرح الكلم الطيب — برنامج الأدعية والأذكار
+  # al-Badr's own book (1431 هـ).
+  - key: dhikr
+    title: الذكر والدعاء في ضوء الكتاب والسنة
+    caption: الذكر والدعاء
+    schedule: الذكر والدعاء
+    expected_lessons: 44
+    matn_message_id: 1637
+    matn_author_id: 4
+    series_title: التعليق على الذكر والدعاء في ضوء الكتاب والسنة — برنامج الأدعية والأذكار
