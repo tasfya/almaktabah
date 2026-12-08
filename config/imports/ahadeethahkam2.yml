@@ -78,7 +78,7 @@ texts:
     caption: تحريم القتل
     schedule: تحريم
     expected_lessons: 10
-    matn_author_name: عبد الغني بن عبد الواحد المقدسي
+    matn_author_id: 265
     series_title: شرح تحريم القتل وتعظيمه — برنامج أحاديث الأحكام المستوى الثاني
   - key: arbaun
     title: الأربعون الصغرى
