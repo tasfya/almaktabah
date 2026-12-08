@@ -111,6 +111,20 @@ RSpec.describe "Lessons", type: :request do
         expect(response).to redirect_to(series_lesson_path(other_scholar, new_series, published_lesson))
       end
 
+      it "sends a moved lesson that left this site to its new URL on its canonical site with 301" do
+        hub = create(:domain, host: "hub.example.test", name: Domain::ILM_NAME)
+        other_scholar = create(:scholar)
+        new_series = create(:series, :without_domain, scholar: other_scholar, published: true, published_at: 1.day.ago)
+        create(:domain_assignment, domain: hub, assignable: new_series)
+        published_lesson.update!(series: new_series)
+        published_lesson.domain_assignments.destroy_all
+        create(:domain_assignment, domain: hub, assignable: published_lesson)
+
+        get series_lesson_path(scholar.to_param, series.to_param, published_lesson.id)
+        expect(response).to have_http_status(:moved_permanently)
+        expect(response).to redirect_to("http://hub.example.test#{series_lesson_path(other_scholar, new_series, published_lesson)}")
+      end
+
       it "keeps the not-found page when the moved lesson's new series is not on this site" do
         new_series = create(:series, :without_domain, published: true, published_at: 1.day.ago)
         published_lesson.update!(series: new_series)
