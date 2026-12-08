@@ -128,6 +128,50 @@ RSpec.describe RepeatedAudioTrimmer do
     expect(lesson.duration).to eq(12)
   end
 
+  it "restages an unserved copy at a new split" do
+    first = trim(split: split + 0.3)
+    expect(trim.status).to eq(:skipped)
+
+    again = trim(restage: true)
+
+    expect(again).to have_attributes(status: :staged, new_duration: be < first.new_duration - 0.2)
+    expect(ActiveStorage::Blob.exists?(first.new_blob_id)).to be(false)
+    expect(trim(mode: :apply)).to have_attributes(status: :trimmed, new_blob_id: again.new_blob_id)
+  end
+
+  describe ".revert" do
+    def revert(**options) = described_class.revert(lesson.reload, blob_id: original.id, **options)
+
+    it "serves the doubled original again, keeps the cut in storage, and lets it be cut again" do
+      cut = serve.new_blob_id
+
+      expect(revert).to have_attributes(status: :planned, old_blob_id: cut)
+      expect(lesson.reload.final_audio.blob.id).to eq(cut)
+
+      expect(revert(dry_run: false).status).to eq(:reverted)
+      lesson.reload
+      expect(lesson.final_audio.blob).to eq(original)
+      expect(lesson.doubled_final_audio).not_to be_attached
+      expect(lesson.duration).to eq(24)
+      expect(ActiveStorage::Blob.find(cut).service.exist?(described_class.new_key(original.key))).to be(true)
+
+      expect(trim(mode: :apply)).to have_attributes(status: :refused, message: "nothing staged")
+      expect(trim.status).to eq(:staged)
+      expect(trim(mode: :apply).status).to eq(:trimmed)
+      expect(lesson.reload.final_audio.blob.key).to eq(described_class.new_key(original.key))
+    end
+
+    it "refuses a record that was not trimmed, or from another blob" do
+      expect(revert).to have_attributes(status: :refused, message: "not trimmed")
+
+      serve
+      result = described_class.revert(lesson.reload, blob_id: original.id + 1, dry_run: false)
+
+      expect(result.status).to eq(:refused)
+      expect(lesson.reload.doubled_final_audio.blob).to eq(original)
+    end
+  end
+
   it "stages again over a copy whose upload never reached storage" do
     broken = ActiveStorage::Blob.create_and_upload!(io: StringIO.new("x"), filename: "12.mp3",
                                                     key: described_class.new_key(original.key),

@@ -12,7 +12,10 @@ require "open3"
 #
 # Modes: :dry_run cuts and checks only; :stage also uploads the cut, without
 # serving it, so it can be listened to first; :apply serves the staged copy
-# as is, and refuses a record that has none.
+# as is, and refuses a record that has none. restage: true makes :stage cut
+# again, at a new split, over a copy that was staged but not served. A served
+# cut is redone by reverting the record first (.revert), then staging again:
+# a reverted cut never counts as staged, so it is never served again as is.
 class RepeatedAudioTrimmer
   class Refused < StandardError; end
 
@@ -28,7 +31,7 @@ class RepeatedAudioTrimmer
 
   MODES = %i[dry_run stage apply].freeze
 
-  def initialize(record, blob_id:, checksum:, split:, mode: :dry_run)
+  def initialize(record, blob_id:, checksum:, split:, mode: :dry_run, restage: false)
     raise ArgumentError, "unknown mode #{mode}" unless MODES.include?(mode)
 
     @record = record
@@ -36,6 +39,7 @@ class RepeatedAudioTrimmer
     @checksum = checksum
     @split = split.to_f
     @mode = mode
+    @restage = restage
   end
 
   def call
@@ -52,7 +56,7 @@ class RepeatedAudioTrimmer
       swap(blob, staged, new_duration)
       return outcome(:trimmed, "trimmed", old_blob_id: blob.id, new_blob_id: staged.id, old_duration:, new_duration:)
     end
-    return outcome(:skipped, "already staged", old_blob_id: blob.id, new_blob_id: staged.id) if staged && @mode == :stage
+    return outcome(:skipped, "already staged", old_blob_id: blob.id, new_blob_id: staged.id) if staged && @mode == :stage && !@restage
 
     blob.open(tmpdir: Rails.root.join("tmp")) do |source|
       Dir.mktmpdir("trim", Rails.root.join("tmp")) do |dir|
@@ -68,6 +72,42 @@ class RepeatedAudioTrimmer
   rescue Refused => e
     outcome(:refused, e.message)
   end
+
+  # Serves the doubled original again. The cut stays in storage, unattached:
+  # its URL keeps working until a restage replaces it under the same key.
+  def self.revert(record, blob_id:, dry_run: true)
+    reverted = ActiveRecord::Base.transaction do
+      doubled = record.doubled_final_audio_attachment or raise Refused, "not trimmed"
+      raise Refused, "doubled_final_audio is blob #{doubled.blob_id}, not #{blob_id}" unless doubled.blob_id == blob_id.to_i
+
+      served = (record.final_audio_attachment or raise Refused, "no final_audio").lock!
+      unless served.blob.metadata["trimmed_from_blob_id"] == doubled.blob_id
+        raise Refused, "final_audio blob #{served.blob_id} was not trimmed from #{doubled.blob_id}"
+      end
+      next served.blob_id if dry_run
+
+      cut = served.blob
+      cut.update!(metadata: cut.metadata.merge("reverted" => true))
+      served.update!(blob_id: doubled.blob_id)
+      doubled.delete
+      changes = { updated_at: Time.current }
+      changes[:duration] = doubled.blob.metadata["duration"].to_f.round if record.has_attribute?(:duration)
+      record.update_columns(changes)
+      cut.id
+    end
+    return revert_outcome(:planned, "would revert", reverted, blob_id) if dry_run
+
+    record.reload
+    Typesense::TypesenseJob.perform_later(record, "typesense_index!") if record.respond_to?(:typesense_index!)
+    revert_outcome(:reverted, "reverted", reverted, blob_id)
+  rescue Refused => e
+    revert_outcome(:refused, e.message, nil, nil)
+  end
+
+  def self.revert_outcome(status, message, from, to)
+    Outcome.new(status:, message:, old_blob_id: from, new_blob_id: to&.to_i, old_duration: nil, new_duration: nil)
+  end
+  private_class_method :revert_outcome
 
   def self.new_key(key) = "#{key.delete_suffix(File.extname(key))}.single#{File.extname(key).presence || '.mp3'}"
 
@@ -135,7 +175,7 @@ class RepeatedAudioTrimmer
   # A cut uploaded earlier for this blob by :stage, and still not served.
   def staged_copy(blob)
     copy = ActiveStorage::Blob.find_by(key: self.class.new_key(blob.key))
-    copy if copy && own_copy?(copy, blob) && copy.service.exist?(copy.key)
+    copy if copy && own_copy?(copy, blob) && !copy.metadata["reverted"] && copy.service.exist?(copy.key)
   end
 
   def own_copy?(copy, blob) = copy.metadata["trimmed_from_blob_id"] == blob.id && copy.attachments.none?
