@@ -1,0 +1,198 @@
+# Text definitions for the العقيدة - المستوى الثاني program in t.me/mtoon_aqeeda.
+# The channel has run the program three times. The 1446 cycle (messages
+# 1458–2125, from its «آلية» post to the certificate announcement) is the
+# newest and is complete; the 1443–1444 cycle before it starts at 761.
+# `caption` is a regex matched against channel captions and PDF names;
+# `schedule` is matched against schedule PDF rows after TelegramImport::ArabicFold.
+source: t.me/mtoon_aqeeda
+scholar_id: 4
+cycle_start_message_id: 1458
+cycle_end_message_id: 2125
+previous_cycle_start_message_id: 761
+schedule_start_year: 2024
+# The المزني lessons are captioned «التعليق على شرح السنة للمزني (n)».
+lesson_caption: \A(شرح|التعليق على)
+# 2004 is the same file as 2005 (the القواعد المثلى matn).
+skip_messages: [2004]
+# Two full printed «شرح» books by the Shaykh have no «تفريغ» or leading «شرح» in
+# their names: 1475 «التحفة السنية شرح منظومة ابن أبي داود الحائية» and 1645
+# «تعليقة على شرح السنة للمزني». Each covers its whole text.
+transcript_caption: تفريغ|\Aالتحفة السنية|\Aتعليقة
+# The منهج الحق matn (1660) and printed شرح (1671) are the same files the
+# الأشبال import brought in as Books 92 and 93: they are linked, not duplicated.
+existing_books:
+  1660: 92
+  1671: 93
+# The channel never posted the second الواسطية exam (lessons 17–32).
+missing_exam_posts: [8]
+# The last exam (التائية and الأدلة القواطع) was posted a day after the schedule's date.
+exam_date_tolerance_days: 1
+# Titles from captions with a stray space, a wrong word or «متن:» punctuation;
+# 1951 has no caption, so its title would come from the file name.
+title_overrides:
+  1951: منهج ودراسات لآيات الأسماء والصفات
+  1970: متن فائدة جليلة في قواعد الأسماء الحسنى
+  1986: تفريغ شرح فائدة جليلة في قواعد الأسماء الحسنى 1 - 6
+  1990: متن صريح السنة للطبري
+  2060: متن القصيدة التائية في القدر
+  2079: متن الأدلة القواطع والبراهين في إبطال أصول الملحدين
+program:
+  title: برنامج العقيدة - المستوى الثاني
+  description: |-
+    برنامج علمي في العقيدة، يدرس فيه الطالب: المنظومة الحائية، وسؤال وجواب في أهم المهمات، وقصيدة الخزاعي، ومنظومة في الاعتقاد، ورائية الزنجاني، ومقدمة رسالة ابن أبي زيد القيرواني، وأصول العقائد الدينية، والجوهرة الفريدة، وشرح السنة للمزني، ومنظومة منهج الحق، وأنواع التوحيد وأنواع الشرك، ومنظومة في علامات صحة القلب، والتوضيح والبيان لشجرة الإيمان، والعقيدة الواسطية، ومنهج ودراسات لآيات الأسماء والصفات، وفائدة جليلة في قواعد الأسماء الحسنى، وصريح السنة، والقواعد المثلى، والقصيدة التائية في القدر، والأدلة القواطع والبراهين في إبطال أصول الملحدين، من خلال شروح الشيخ عبد الرزاق بن عبد المحسن البدر.
+  # The import dates this cohort from the 1446 schedule; it is then moved to
+  # its real start and regenerated with Programs::ScheduleGenerator.
+  cohort_key: "1448"
+  cohort_name: ١٤٤٨
+  time_zone: Asia/Riyadh
+texts:
+  - key: haiya
+    title: المنظومة الحائية
+    caption: الحائية|ابن أبي داود
+    schedule: الحائية
+    expected_lessons: 6
+    matn_message_id: 1462
+    matn_author_name: عبد الله بن سليمان بن الأشعث السجستاني
+    series_title: شرح المنظومة الحائية لابن أبي داود — برنامج العقيدة المستوى الثاني
+  - key: muhimmat
+    title: سؤال وجواب في أهم المهمات
+    caption: سؤال وجواب
+    schedule: سؤال وجواب
+    expected_lessons: 8
+    matn_author_id: 117
+    series_title: شرح سؤال وجواب في أهم المهمات — برنامج العقيدة المستوى الثاني
+  - key: khuzai
+    title: قصيدة الحكم بن معبد الخزاعي في التمسك بالسنة
+    caption: الخزاعي
+    schedule: قصيدة الحكم
+    expected_lessons: 1
+    matn_message_id: 1508
+    matn_author_name: الحكم بن معبد الخزاعي
+    series_title: شرح قصيدة الحكم بن معبد الخزاعي في التمسك بالسنة — برنامج العقيدة المستوى الثاني
+  - key: itiqad
+    title: منظومة في الاعتقاد
+    caption: منظومة في الاعتقاد|الكاتب المصري
+    schedule: الاعتقاد
+    expected_lessons: 1
+    matn_message_id: 1513
+    matn_author_name: مجد الدين يوسف بن محمد الكاتب المصري
+    series_title: شرح منظومة في الاعتقاد لمجد الدين الكاتب المصري — برنامج العقيدة المستوى الثاني
+  - key: raiya
+    title: المنظومة الرائية في السنة
+    caption: الرائية|الزنجاني
+    schedule: رائية
+    expected_lessons: 7
+    matn_message_id: 1521
+    matn_author_name: سعد بن علي الزنجاني
+    series_title: شرح المنظومة الرائية في السنة للزنجاني — برنامج العقيدة المستوى الثاني
+  - key: qayrawani
+    title: مقدمة رسالة ابن أبي زيد القيرواني
+    caption: ابن أبي زيد|القيرواني
+    schedule: ابن أبي زيد
+    expected_lessons: 5
+    matn_author_name: عبد الله بن أبي زيد القيرواني
+    series_title: شرح مقدمة رسالة ابن أبي زيد القيرواني — برنامج العقيدة المستوى الثاني
+  - key: usul
+    title: أصول العقائد الدينية
+    caption: أصول العقائد|أصول_العقائد
+    schedule: أصول العقائد
+    expected_lessons: 14
+    matn_author_id: 117
+    series_title: شرح رسالة أصول العقائد الدينية — برنامج العقيدة المستوى الثاني
+  - key: jawhara
+    title: الجوهرة الفريدة في تحقيق العقيدة
+    caption: الجوهرة الفريدة
+    schedule: الجوهرة الفريدة
+    expected_lessons: 6
+    matn_author_id: 258
+    series_title: شرح الجوهرة الفريدة في تحقيق العقيدة — برنامج العقيدة المستوى الثاني
+  - key: muzani
+    title: شرح السنة للمزني
+    caption: للمزني
+    schedule: السنة للمز
+    expected_lessons: 8
+    matn_author_name: إسماعيل بن يحيى المزني
+    series_title: التعليق على شرح السنة للمزني — برنامج العقيدة المستوى الثاني
+  - key: manhaj
+    title: منظومة منهج الحق
+    caption: منهج الحق
+    schedule: منهج الحق
+    # Every cycle has 3 lessons; the schedule's 4th row is the day the printed
+    # شرح (1671) was posted.
+    expected_lessons: 3
+    matn_message_id: 1660
+    matn_author_id: 117
+    series_title: شرح منظومة منهج الحق — برنامج العقيدة المستوى الثاني
+  - key: anwa
+    title: أنواع التوحيد وأنواع الشرك
+    caption: أنواع التوحيد
+    schedule: أنواع التوحيد
+    expected_lessons: 8
+    matn_author_id: 150
+    series_title: شرح رسالة أنواع التوحيد وأنواع الشرك — برنامج العقيدة المستوى الثاني
+  - key: qalb
+    title: منظومة في علامات صحة القلب
+    caption: صحة القلب
+    schedule: صحة القلب
+    expected_lessons: 4
+    matn_message_id: 1703
+    matn_author_name: سليمان بن سحمان
+    series_title: شرح منظومة في علامات صحة القلب — برنامج العقيدة المستوى الثاني
+  - key: shajara
+    title: التوضيح والبيان لشجرة الإيمان
+    caption: شجرة الإيمان
+    schedule: لشجرة
+    expected_lessons: 19
+    matn_message_id: 1721
+    matn_author_id: 117
+    series_title: شرح التوضيح والبيان لشجرة الإيمان — برنامج العقيدة المستوى الثاني
+  - key: wasitiya
+    title: العقيدة الواسطية
+    caption: الواسطية
+    schedule: الواسطية
+    expected_lessons: 50
+    matn_author_id: 269
+    series_title: شرح العقيدة الواسطية — برنامج العقيدة المستوى الثاني
+  - key: shinqiti
+    title: منهج ودراسات لآيات الأسماء والصفات
+    caption: منهج ?و ?دراسات
+    schedule: منهج ودراسات
+    expected_lessons: 5
+    matn_message_id: 1951
+    matn_author_id: 111
+    series_title: شرح منهج ودراسات لآيات الأسماء والصفات — برنامج العقيدة المستوى الثاني
+  - key: faida
+    title: فائدة جليلة في قواعد الأسماء الحسنى
+    caption: فائدة جليلة
+    schedule: فائدة جليلة
+    expected_lessons: 6
+    matn_author_id: 264
+    series_title: شرح فائدة جليلة في قواعد الأسماء الحسنى — برنامج العقيدة المستوى الثاني
+  - key: sarih
+    title: صريح السنة
+    caption: صريح السنة
+    schedule: صريح السنة
+    expected_lessons: 4
+    matn_author_name: محمد بن جرير الطبري
+    series_title: شرح صريح السنة للطبري — برنامج العقيدة المستوى الثاني
+  - key: muthla
+    title: القواعد المثلى في صفات الله وأسمائه الحسنى
+    caption: القواعد المثلى
+    schedule: القواعد المثلى
+    expected_lessons: 16
+    matn_author_id: 15
+    series_title: شرح القواعد المثلى في صفات الله وأسمائه الحسنى — برنامج العقيدة المستوى الثاني
+  - key: taiya
+    title: القصيدة التائية في القدر
+    caption: التائية
+    schedule: التائية
+    expected_lessons: 5
+    matn_author_id: 269
+    series_title: شرح القصيدة التائية في القدر — برنامج العقيدة المستوى الثاني
+  - key: adilla
+    title: الأدلة القواطع والبراهين في إبطال أصول الملحدين
+    caption: الأدلة القواطع
+    schedule: الأدلة القواطع
+    expected_lessons: 12
+    matn_author_id: 117
+    series_title: شرح الأدلة القواطع والبراهين في إبطال أصول الملحدين — برنامج العقيدة المستوى الثاني
