@@ -45,6 +45,20 @@ RSpec.describe RepeatedAudioTrimmer do
     expect(fatwa.reload.doubled_final_audio.blob).to eq(blob)
   end
 
+  it "keeps the cover art" do
+    system("ffmpeg", "-v", "error", "-y", "-i", dir.join("twice.mp3").to_s, "-f", "lavfi", "-i", "color=c=red:s=64x64:d=1",
+           "-map", "0:a", "-map", "1:v", "-c:a", "copy", "-c:v", "png", "-disposition:v", "attached_pic",
+           dir.join("cover.mp3").to_s, exception: true)
+    lesson.final_audio.attach(io: File.open(dir.join("cover.mp3")), filename: "12.mp3", content_type: "audio/mpeg")
+    blob = lesson.reload.final_audio.blob.tap(&:analyze)
+
+    result = described_class.new(lesson, blob_id: blob.id, checksum: blob.checksum, split:, dry_run: false).call
+
+    expect(result).to have_attributes(status: :trimmed)
+    streams = `ffprobe -v error -show_entries stream=codec_type -of csv=p=0 #{ActiveStorage::Blob.service.path_for(lesson.reload.final_audio.blob.key).shellescape}`
+    expect(streams.split).to eq(%w[audio video])
+  end
+
   it "writes and uploads nothing on a dry run" do
     expect { expect(trim(dry_run: true).status).to eq(:planned) }
       .not_to change { [ ActiveStorage::Blob.count, ActiveStorage::Attachment.count, lesson.reload.duration ] }

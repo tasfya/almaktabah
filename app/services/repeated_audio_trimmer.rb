@@ -14,6 +14,8 @@ class RepeatedAudioTrimmer
 
   # A stream copy cuts on MP3 frame boundaries (up to ~0.1 s at these rates).
   DURATION_TOLERANCE = 0.5
+  # Audio bytes are bitrate x duration within this margin; cover art and tags
+  # come on top, so they are not part of the estimate.
   SIZE_TOLERANCE = 0.05
   # The detector only reports a repeat whose copies are within 3 % of each other.
   HALF = [ 0.47, 0.53 ].freeze
@@ -33,13 +35,12 @@ class RepeatedAudioTrimmer
 
     blob = current_blob!
     old_duration = blob.metadata["duration"].to_f
-    expected_bytes = blob.byte_size * @split / old_duration if old_duration.positive?
 
     blob.open(tmpdir: Rails.root.join("tmp")) do |source|
       Dir.mktmpdir("trim", Rails.root.join("tmp")) do |dir|
         trimmed = File.join(dir, "trimmed.mp3")
         cut(source.path, trimmed)
-        new_duration = check!(trimmed, expected_bytes)
+        new_duration = check!(trimmed, blob)
         return outcome(:planned, "would trim", old_blob_id: blob.id, old_duration:, new_duration:) if @dry_run
 
         new_blob = upload(blob, trimmed, new_duration)
@@ -76,18 +77,24 @@ class RepeatedAudioTrimmer
 
   def cut(source, target)
     _out, err, status = Open3.capture3("ffmpeg", "-v", "error", "-nostdin", "-y", "-i", source,
-                                       "-map", "0:a", "-t", format("%.3f", @split), "-c", "copy", target)
+                                       "-map", "0", "-t", format("%.3f", @split), "-c", "copy", target)
     raise Refused, "ffmpeg failed: #{err.lines.first}" unless status.success?
   end
 
-  # The cut must be one copy long, both by its header and by its size.
-  def check!(path, expected_bytes)
+  # The cut must be one copy long, by its header and by its size: it holds at
+  # least one copy of audio, and the original holds one more.
+  def check!(path, blob)
     duration = FFMPEG::Movie.new(path).duration.to_f
     unless (duration - @split).abs <= DURATION_TOLERANCE
       raise Refused, "trimmed file is #{duration.round(2)} s, expected #{@split.round(2)} s"
     end
-    if expected_bytes && (File.size(path) - expected_bytes).abs > expected_bytes * SIZE_TOLERANCE
-      raise Refused, "trimmed file is #{File.size(path)} bytes, expected about #{expected_bytes.round}"
+
+    bit_rate = blob.metadata["bit_rate"].to_i
+    if bit_rate.positive?
+      copy = bit_rate / 8.0 * @split * (1 - SIZE_TOLERANCE)
+      size = File.size(path)
+      raise Refused, "trimmed file is #{size} bytes, less than one copy (#{copy.round})" if size < copy
+      raise Refused, "trimmed file is #{size} bytes, more than the original minus one copy" if size > blob.byte_size - copy
     end
 
     duration
