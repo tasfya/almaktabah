@@ -1,0 +1,3645 @@
+{
+  "source": "t.me/tafser7",
+  "scholar_id": 4,
+  "matn_author_name": null,
+  "program": {
+    "title": "برنامج التفسير وعلوم القرآن",
+    "description": "برنامج علمي في التفسير وعلوم القرآن، يدرس فيه الطالب: فضائل القرآن، وذخيرة الإخوان في اختصار الاستغناء بالقرآن في تحصيل العلم والإيمان، وأصول وكليات من أصول التفسير وكلياته، والقواعد الحسان المتعلقة بتفسير القرآن، ومن هدايات سورة الفاتحة، ودروس وفوائد من آية الكرسي، وتفسير آيات من القرآن الكريم، من خلال شروح الشيخ عبد الرزاق بن عبد المحسن البدر.",
+    "cohort_key": "1448",
+    "cohort_name": "١٤٤٨",
+    "time_zone": "Asia/Riyadh"
+  },
+  "export_last_message_id": 2769,
+  "texts": [
+    {
+      "key": "fadail",
+      "title": "فضائل القرآن",
+      "series_title": "شرح فضائل القرآن — برنامج التفسير وعلوم القرآن",
+      "matn_author_id": 255,
+      "matn": {
+        "message_id": 2095,
+        "file": "متن فضائل القرآن.pdf",
+        "title": "متن فضائل القرآن لشيخ الإسلام محمد بن عبد الوهاب رحمه الله"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 2096,
+          "audio_message_id": 2097,
+          "audio_file": "01.mp3",
+          "video_id": "kNg1kWmE1R8",
+          "title": "شرح فضائل القرآن (1)",
+          "posted_on": "2024-11-23"
+        },
+        {
+          "n": 2,
+          "message_id": 2099,
+          "audio_message_id": 2100,
+          "audio_file": "02.mp3",
+          "video_id": "chzaCYgtYO4",
+          "title": "شرح فضائل القرآن (2)",
+          "posted_on": "2024-11-24"
+        },
+        {
+          "n": 3,
+          "message_id": 2105,
+          "audio_message_id": 2106,
+          "audio_file": "03.mp3",
+          "video_id": "fbaJ1RGW_2k",
+          "title": "شرح فضائل القرآن (3)",
+          "posted_on": "2024-11-25"
+        },
+        {
+          "n": 4,
+          "message_id": 2108,
+          "audio_message_id": 2109,
+          "audio_file": "04.mp3",
+          "video_id": "VXQNMpKSrxk",
+          "title": "شرح فضائل القرآن (4)",
+          "posted_on": "2024-11-26"
+        },
+        {
+          "n": 5,
+          "message_id": 2112,
+          "audio_message_id": 2113,
+          "audio_file": "05.mp3",
+          "video_id": "z28Ix_-l3vQ",
+          "title": "شرح فضائل القرآن (5)",
+          "posted_on": "2024-11-30"
+        },
+        {
+          "n": 6,
+          "message_id": 2115,
+          "audio_message_id": 2116,
+          "audio_file": "06.mp3",
+          "video_id": "knltvn9k1wg",
+          "title": "شرح فضائل القرآن (6)",
+          "posted_on": "2024-12-01"
+        },
+        {
+          "n": 7,
+          "message_id": 2118,
+          "audio_message_id": 2119,
+          "audio_file": "07.mp3",
+          "video_id": "J7BynwEQEWI",
+          "title": "شرح فضائل القرآن (7)",
+          "posted_on": "2024-12-02"
+        },
+        {
+          "n": 8,
+          "message_id": 2121,
+          "audio_message_id": 2122,
+          "audio_file": "08.mp3",
+          "video_id": "hQdAjangOXs",
+          "title": "شرح فضائل القرآن (8)",
+          "posted_on": "2024-12-03"
+        },
+        {
+          "n": 9,
+          "message_id": 2125,
+          "audio_message_id": 2126,
+          "audio_file": "09.mp3",
+          "video_id": "41TyHwntxiQ",
+          "title": "شرح فضائل القرآن (9)",
+          "posted_on": "2024-12-07"
+        },
+        {
+          "n": 10,
+          "message_id": 2129,
+          "audio_message_id": 2128,
+          "audio_file": "10.mp3",
+          "video_id": "BoOWfu1qpmc",
+          "title": "شرح فضائل القرآن (10)",
+          "posted_on": "2024-12-08"
+        },
+        {
+          "n": 11,
+          "message_id": 2131,
+          "audio_message_id": 2132,
+          "audio_file": "11.mp3",
+          "video_id": "RSftlE4G1G0",
+          "title": "شرح فضائل القرآن (11)",
+          "posted_on": "2024-12-09"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 2111,
+          "file": "_تفريغ_فضائل_القرآن_من_الدرس_01_إلى_04.pdf",
+          "title": "تفريغ فضائل القرآن من الدرس 01 إلى 04",
+          "from": 1,
+          "to": 4
+        },
+        {
+          "message_id": 2124,
+          "file": "_تفريغ_فضائل_القرآن_من_الدرس_05_إلى_08.pdf",
+          "title": "تفريغ فضائل القرآن من الدرس 05 إلى 08",
+          "from": 5,
+          "to": 8
+        },
+        {
+          "message_id": 2134,
+          "file": "_تفريغ_فضائل_القرآن_من_الدرس_09_إلى_11.pdf",
+          "title": "تفريغ فضائل القرآن من الدرس 09 إلى 11",
+          "from": 9,
+          "to": 11
+        }
+      ]
+    },
+    {
+      "key": "dhakhira",
+      "title": "ذخيرة الإخوان في اختصار الاستغناء بالقرآن في تحصيل العلم والإيمان",
+      "series_title": "شرح ذخيرة الإخوان في اختصار الاستغناء بالقرآن — برنامج التفسير وعلوم القرآن",
+      "matn_author_name": "محمد بن عمر بحرق الحضرمي",
+      "matn": {
+        "message_id": 2136,
+        "file": "ذخيرة_الإخوان_في_اختصار_الاستغناء_بالقران_في_تحصيل_العلم_والإيمان.pdf",
+        "title": "متن ذخيرة الإخوان في اختصار الاستغناء بالقران في تحصيل العلم والإيمان"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 2137,
+          "audio_message_id": 2138,
+          "audio_file": "01.mp3",
+          "video_id": "3eHCIK8ZZwg",
+          "title": "شرح ذخيرة الإخوان في اختصار الاستغناء بالقران (1)",
+          "posted_on": "2024-12-10"
+        },
+        {
+          "n": 2,
+          "message_id": 2142,
+          "audio_message_id": 2143,
+          "audio_file": "02.mp3",
+          "video_id": "2h-RRfS4ZxQ",
+          "title": "شرح ذخيرة الإخوان في اختصار الاستغناء بالقران (2)",
+          "posted_on": "2024-12-14"
+        },
+        {
+          "n": 3,
+          "message_id": 2145,
+          "audio_message_id": 2146,
+          "audio_file": "03.mp3",
+          "video_id": "5fgFm0f50-c",
+          "title": "شرح ذخيرة الإخوان في اختصار الاستغناء بالقران (3)",
+          "posted_on": "2024-12-15"
+        },
+        {
+          "n": 4,
+          "message_id": 2148,
+          "audio_message_id": 2149,
+          "audio_file": "04.mp3",
+          "video_id": "sdjmpy2O8eI",
+          "title": "شرح ذخيرة الإخوان في اختصار الاستغناء بالقران (4)",
+          "posted_on": "2024-12-16"
+        },
+        {
+          "n": 5,
+          "message_id": 2151,
+          "audio_message_id": 2152,
+          "audio_file": "05.mp3",
+          "video_id": "ewCwi6RYN4Q",
+          "title": "شرح ذخيرة الإخوان في اختصار الاستغناء بالقران (5)",
+          "posted_on": "2024-12-17"
+        },
+        {
+          "n": 6,
+          "message_id": 2155,
+          "audio_message_id": 2156,
+          "audio_file": "06.mp3",
+          "video_id": "3wIDqbWMT9Q",
+          "title": "شرح ذخيرة الإخوان في اختصار الاستغناء بالقران (6)",
+          "posted_on": "2024-12-21"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 2154,
+          "file": "_تفريغ_شرح_ذخيرة_الإخوان_في_اختصار_الاستغناء_بالقران_1_إلى_5.pdf",
+          "title": "تفريغ شرح ذخيرة الإخوان في اختصار الاستغناء بالقران 1 إلى 5",
+          "from": 1,
+          "to": 5
+        },
+        {
+          "message_id": 2168,
+          "file": "_تفريغ_شرح_ذخيرة_الإخوان_في_اختصار_الاستغناء_بالقران_6.pdf",
+          "title": "تفريغ شرح ذخيرة الإخوان في اختصار الاستغناء بالقران 6",
+          "from": 6,
+          "to": 6
+        }
+      ]
+    },
+    {
+      "key": "usul",
+      "title": "أصول وكليات من أصول التفسير وكلياته",
+      "series_title": "شرح أصول وكليات من أصول التفسير وكلياته — برنامج التفسير وعلوم القرآن",
+      "matn_author_id": 117,
+      "matn": {
+        "message_id": 2158,
+        "file": "أصول_وكليات_من_أصول_التفسير_وكلياته.pdf",
+        "title": "متن أصول وكليات من أصول التفسير وكلياته"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 2159,
+          "audio_message_id": 2160,
+          "audio_file": "01.mp3",
+          "video_id": "FFwj6W3CU7c",
+          "title": "شرح أصول وكليات من أصول التفسير وكلياته (1)",
+          "posted_on": "2024-12-22"
+        },
+        {
+          "n": 2,
+          "message_id": 2162,
+          "audio_message_id": 2163,
+          "audio_file": "02.mp3",
+          "video_id": "BeVtSGDZXx4",
+          "title": "شرح أصول وكليات من أصول التفسير وكلياته (2)",
+          "posted_on": "2024-12-23"
+        },
+        {
+          "n": 3,
+          "message_id": 2165,
+          "audio_message_id": 2166,
+          "audio_file": "03.mp3",
+          "video_id": "PveC_1Ktsjw",
+          "title": "شرح أصول وكليات من أصول التفسير وكلياته (3)",
+          "posted_on": "2024-12-24"
+        },
+        {
+          "n": 4,
+          "message_id": 2170,
+          "audio_message_id": 2171,
+          "audio_file": "04.mp3",
+          "video_id": "F2gPdV5JGCA",
+          "title": "شرح أصول وكليات من أصول التفسير وكلياته (4)",
+          "posted_on": "2024-12-28"
+        },
+        {
+          "n": 5,
+          "message_id": 2173,
+          "audio_message_id": 2174,
+          "audio_file": "05.mp3",
+          "video_id": "FamO-So9ieg",
+          "title": "شرح أصول وكليات من أصول التفسير وكلياته (5)",
+          "posted_on": "2024-12-29"
+        },
+        {
+          "n": 6,
+          "message_id": 2176,
+          "audio_message_id": 2177,
+          "audio_file": "06.mp3",
+          "video_id": "TTufiWMt3aM",
+          "title": "شرح أصول وكليات من أصول التفسير وكلياته (6)",
+          "posted_on": "2024-12-30"
+        },
+        {
+          "n": 7,
+          "message_id": 2179,
+          "audio_message_id": 2180,
+          "audio_file": "07.mp3",
+          "video_id": "suvpW0GyXDs",
+          "title": "شرح أصول وكليات من أصول التفسير وكلياته (7)",
+          "posted_on": "2024-12-31"
+        },
+        {
+          "n": 8,
+          "message_id": 2183,
+          "audio_message_id": 2184,
+          "audio_file": "08.mp3",
+          "video_id": "bmwo5QodVC4",
+          "title": "شرح أصول وكليات من أصول التفسير وكلياته (8)",
+          "posted_on": "2025-01-04"
+        },
+        {
+          "n": 9,
+          "message_id": 2186,
+          "audio_message_id": 2187,
+          "audio_file": "09.mp3",
+          "video_id": "58wQ5ZsF2xo",
+          "title": "شرح أصول وكليات من أصول التفسير وكلياته (9)",
+          "posted_on": "2025-01-05"
+        },
+        {
+          "n": 10,
+          "message_id": 2189,
+          "audio_message_id": 2190,
+          "audio_file": "10.mp3",
+          "video_id": "UpOmk5SSdcY",
+          "title": "شرح أصول وكليات من أصول التفسير وكلياته (10)",
+          "posted_on": "2025-01-06"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 2182,
+          "file": "تفريغ_شرح_أصول_وكليات_من_أصول_التفسير_وكلياته_1_7.pdf",
+          "title": "تفريغ شرح أصول وكليات من أصول التفسير وكلياته 1 - 7",
+          "from": 1,
+          "to": 7
+        },
+        {
+          "message_id": 2192,
+          "file": "تفريغ_شرح_أصول_وكليات_من_أصول_التفسير_وكلياته_8_10.pdf",
+          "title": "تفريغ شرح أصول وكليات من أصول التفسير وكلياته 8 - 10",
+          "from": 8,
+          "to": 10
+        }
+      ]
+    },
+    {
+      "key": "qawaid",
+      "title": "القواعد الحسان المتعلقة بتفسير القرآن",
+      "series_title": "شرح القواعد الحسان المتعلقة بتفسير القرآن — برنامج التفسير وعلوم القرآن",
+      "matn_author_id": 117,
+      "matn": {
+        "message_id": 2193,
+        "file": "القواعد_الحسان_المتعلقة_بتفسير_القرآن.pdf",
+        "title": "متن القواعد الحسان المتعلقة بتفسير القرآن"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 2194,
+          "audio_message_id": 2195,
+          "audio_file": "001مقدمة الكتاب 11-9-1429.mp3",
+          "video_id": "L5n2s5z4_Xs",
+          "title": "شرح القواعد الحسان المتعلقة بتفسير القرآن (1)",
+          "posted_on": "2025-01-07"
+        },
+        {
+          "n": 2,
+          "message_id": 2198,
+          "audio_message_id": 2199,
+          "audio_file": "002القاعدة الثالثة 12-9-1429.mp3",
+          "video_id": "lmj2pBX_QZM",
+          "title": "شرح القواعد الحسان المتعلقة بتفسير القرآن (2)",
+          "posted_on": "2025-01-11"
+        },
+        {
+          "n": 3,
+          "message_id": 2201,
+          "audio_message_id": 2202,
+          "audio_file": "003القاعدة السادسة 13-9-1429.mp3",
+          "video_id": "bjiDJFhTLUU",
+          "title": "شرح القواعد الحسان المتعلقة بتفسير القرآن (3)",
+          "posted_on": "2025-01-12"
+        },
+        {
+          "n": 4,
+          "message_id": 2204,
+          "audio_message_id": 2205,
+          "audio_file": "004القاعدة السابعة 14-9-1429.mp3",
+          "video_id": "wVL205_zcb8",
+          "title": "شرح القواعد الحسان المتعلقة بتفسير القرآن (4)",
+          "posted_on": "2025-01-13"
+        },
+        {
+          "n": 5,
+          "message_id": 2207,
+          "audio_message_id": 2208,
+          "audio_file": "005القاعدة الثامنة 15-9-1429.mp3",
+          "video_id": "YCUKDYOmpP4",
+          "title": "شرح القواعد الحسان المتعلقة بتفسير القرآن (5)",
+          "posted_on": "2025-01-14"
+        },
+        {
+          "n": 6,
+          "message_id": 2211,
+          "audio_message_id": 2212,
+          "audio_file": "006القاعدة التاسعة 16-9-1429.mp3",
+          "video_id": "fnhAZzmcNME",
+          "title": "شرح القواعد الحسان المتعلقة بتفسير القرآن (6)",
+          "posted_on": "2025-01-18"
+        },
+        {
+          "n": 7,
+          "message_id": 2214,
+          "audio_message_id": 2215,
+          "audio_file": "007القاعدة العاشرة 17-9-1429.mp3",
+          "video_id": "I0hZ4v0Yq-s",
+          "title": "شرح القواعد الحسان المتعلقة بتفسير القرآن (7)",
+          "posted_on": "2025-01-19"
+        },
+        {
+          "n": 8,
+          "message_id": 2217,
+          "audio_message_id": 2218,
+          "audio_file": "008القاعدة الحادي عشر  18-9-1429.mp3",
+          "video_id": "sW4z5_0HS18",
+          "title": "شرح القواعد الحسان المتعلقة بتفسير القرآن (8)",
+          "posted_on": "2025-01-20"
+        },
+        {
+          "n": 9,
+          "message_id": 2220,
+          "audio_message_id": 2221,
+          "audio_file": "009القاعدة الثاني عشر  19-9-1429.mp3",
+          "video_id": "Fu-G0DTAbk0",
+          "title": "شرح القواعد الحسان المتعلقة بتفسير القرآن (9)",
+          "posted_on": "2025-01-21"
+        },
+        {
+          "n": 10,
+          "message_id": 2224,
+          "audio_message_id": 2225,
+          "audio_file": "010القاعدة الثالثة عشر  20-9-1429.mp3",
+          "video_id": "o_llSs5Lzjw",
+          "title": "شرح القواعد الحسان المتعلقة بتفسير القرآن (10)",
+          "posted_on": "2025-01-25"
+        },
+        {
+          "n": 11,
+          "message_id": 2227,
+          "audio_message_id": 2228,
+          "audio_file": "011القاعدة الخامسة عشر  21-9-1429.mp3",
+          "video_id": "qVzltr2TpOY",
+          "title": "شرح القواعد الحسان المتعلقة بتفسير القرآن (11)",
+          "posted_on": "2025-01-26"
+        },
+        {
+          "n": 12,
+          "message_id": 2230,
+          "audio_message_id": 2231,
+          "audio_file": "012القاعدة الثامنة عشر  22-9-1429.mp3",
+          "video_id": "Avz78Oj8Hcs",
+          "title": "شرح القواعد الحسان المتعلقة بتفسير القرآن (12)",
+          "posted_on": "2025-01-27"
+        },
+        {
+          "n": 13,
+          "message_id": 2233,
+          "audio_message_id": 2234,
+          "audio_file": "013القاعدة التاسعة عشر  23-9-1429.mp3",
+          "video_id": "6OuERKVcoOk",
+          "title": "شرح القواعد الحسان المتعلقة بتفسير القرآن (13)",
+          "posted_on": "2025-01-28"
+        },
+        {
+          "n": 14,
+          "message_id": 2237,
+          "audio_message_id": 2238,
+          "audio_file": "014القاعدة التاسعة عشر  24-9-1429.mp3",
+          "video_id": "WGm2FX_C4bw",
+          "title": "شرح القواعد الحسان المتعلقة بتفسير القرآن (14)",
+          "posted_on": "2025-02-01"
+        },
+        {
+          "n": 15,
+          "message_id": 2240,
+          "audio_message_id": 2241,
+          "audio_file": "015القاعدة العشرون 25-9-1429.mp3",
+          "video_id": "STdpbou3D9E",
+          "title": "شرح القواعد الحسان المتعلقة بتفسير القرآن (15)",
+          "posted_on": "2025-02-02"
+        },
+        {
+          "n": 16,
+          "message_id": 2243,
+          "audio_message_id": 2244,
+          "audio_file": "016القاعدة الحادية و العشرون 26-9-1429.mp3",
+          "video_id": "AqpNZA9Mt9I",
+          "title": "شرح القواعد الحسان المتعلقة بتفسير القرآن (16)",
+          "posted_on": "2025-02-03"
+        },
+        {
+          "n": 17,
+          "message_id": 2246,
+          "audio_message_id": 2247,
+          "audio_file": "017القاعدة الثانية و العشرون 27-9-1429.mp3",
+          "video_id": "zl072RH6HoU",
+          "title": "شرح القواعد الحسان المتعلقة بتفسير القرآن (17)",
+          "posted_on": "2025-02-04"
+        },
+        {
+          "n": 18,
+          "message_id": 2251,
+          "audio_message_id": 2252,
+          "audio_file": "018القاعدة الثانية و العشرون 28-9-1429.mp3",
+          "video_id": "aHpLMjOj8Rk",
+          "title": "شرح القواعد الحسان المتعلقة بتفسير القرآن (18)",
+          "posted_on": "2025-02-08"
+        },
+        {
+          "n": 19,
+          "message_id": 2254,
+          "audio_message_id": 2255,
+          "audio_file": "019القاعدة الثانية و العشرون 29-9-1429.mp3",
+          "video_id": "W_yZKVStKkc",
+          "title": "شرح القواعد الحسان المتعلقة بتفسير القرآن (19)",
+          "posted_on": "2025-02-09"
+        },
+        {
+          "n": 20,
+          "message_id": 2257,
+          "audio_message_id": 2258,
+          "audio_file": "020القاعدة_الثالثة_و_العشرون_18_09_1430.mp3",
+          "video_id": "xzgg6ItAAmA",
+          "title": "شرح القواعد الحسان المتعلقة بتفسير القرآن (20)",
+          "posted_on": "2025-02-10"
+        },
+        {
+          "n": 21,
+          "message_id": 2260,
+          "audio_message_id": 2261,
+          "audio_file": "021القاعدة_الخامسة_و_العشرون_19_09_1430.mp3",
+          "video_id": "WQ590EpnZag",
+          "title": "شرح القواعد الحسان المتعلقة بتفسير القرآن (21)",
+          "posted_on": "2025-02-11"
+        },
+        {
+          "n": 22,
+          "message_id": 2265,
+          "audio_message_id": 2266,
+          "audio_file": "022القاعدة_السابعة_و_العشرون_20_09_1430.mp3",
+          "video_id": "HraE4DQEbHA",
+          "title": "شرح القواعد الحسان المتعلقة بتفسير القرآن (22)",
+          "posted_on": "2025-02-15"
+        },
+        {
+          "n": 23,
+          "message_id": 2268,
+          "audio_message_id": 2269,
+          "audio_file": "023القاعدة الثلاثون 21-09-1430.mp3",
+          "video_id": "5M1MHcMMsFM",
+          "title": "شرح القواعد الحسان المتعلقة بتفسير القرآن (23)",
+          "posted_on": "2025-02-16"
+        },
+        {
+          "n": 24,
+          "message_id": 2271,
+          "audio_message_id": 2272,
+          "audio_file": "024القاعدة_الرابعة_و_الثلاثون_22_09_1430.mp3",
+          "video_id": "jO3z3NVTyXc",
+          "title": "شرح القواعد الحسان المتعلقة بتفسير القرآن (24)",
+          "posted_on": "2025-02-17"
+        },
+        {
+          "n": 25,
+          "message_id": 2274,
+          "audio_message_id": 2275,
+          "audio_file": "025القاعدة_الثامنة_و_الثلاثون_23_09_1430.mp3",
+          "video_id": "lVV47KC4WqQ",
+          "title": "شرح القواعد الحسان المتعلقة بتفسير القرآن (25)",
+          "posted_on": "2025-02-18"
+        },
+        {
+          "n": 26,
+          "message_id": 2278,
+          "audio_message_id": 2279,
+          "audio_file": "026القاعدة_الثانية_والأربعون_24_09_1430.mp3",
+          "video_id": "wQCe-oHlFf4",
+          "title": "شرح القواعد الحسان المتعلقة بتفسير القرآن (26)",
+          "posted_on": "2025-02-22"
+        },
+        {
+          "n": 27,
+          "message_id": 2281,
+          "audio_message_id": 2282,
+          "audio_file": "027القاعدة_السادسة_والأربعون_25_09_1430.mp3",
+          "video_id": "NeooinPutsw",
+          "title": "شرح القواعد الحسان المتعلقة بتفسير القرآن (27)",
+          "posted_on": "2025-02-23"
+        },
+        {
+          "n": 28,
+          "message_id": 2284,
+          "audio_message_id": 2285,
+          "audio_file": "028القاعدة_الحادية_و_الخمسون_26.mp3",
+          "video_id": "pJrQ7nABJ64",
+          "title": "شرح القواعد الحسان المتعلقة بتفسير القرآن (28)",
+          "posted_on": "2025-02-24"
+        },
+        {
+          "n": 29,
+          "message_id": 2287,
+          "audio_message_id": 2288,
+          "audio_file": "029القاعدة_السادسة_و_الخمسون_27_09_1430.mp3",
+          "video_id": "DEonzqYZ_dk",
+          "title": "شرح القواعد الحسان المتعلقة بتفسير القرآن (29)",
+          "posted_on": "2025-02-25"
+        },
+        {
+          "n": 30,
+          "message_id": 2291,
+          "audio_message_id": 2292,
+          "audio_file": "30القاعدة الحادية و الستون 28-09-1430.mp3",
+          "video_id": "LpKps00GBLY",
+          "title": "شرح القواعد الحسان المتعلقة بتفسير القرآن (30)",
+          "posted_on": "2025-04-05"
+        },
+        {
+          "n": 31,
+          "message_id": 2294,
+          "audio_message_id": 2295,
+          "audio_file": "31القاعدة الثامنة و الستون 29-09-1430.mp3",
+          "video_id": "j4wGvX3n6Js",
+          "title": "شرح القواعد الحسان المتعلقة بتفسير القرآن (31)",
+          "posted_on": "2025-04-06"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 2210,
+          "file": "تفريغ_شرح_القواعد_الحسان_المتعلقة_بتفسير_القرآن_1_5.pdf",
+          "title": "تفريغ شرح القواعد الحسان المتعلقة بتفسير القرآن 1 - 5",
+          "from": 1,
+          "to": 5
+        },
+        {
+          "message_id": 2223,
+          "file": "_تفريغ_شرح_القواعد_الحسان_المتعلقة_بتفسير_القرآن_6_9.pdf",
+          "title": "تفريغ شرح القواعد الحسان المتعلقة بتفسير القرآن 6 - 9",
+          "from": 6,
+          "to": 9
+        },
+        {
+          "message_id": 2236,
+          "file": "_تفريغ_شرح_القواعد_الحسان_المتعلقة_بتفسير_القرآن_10_13.pdf",
+          "title": "تفريغ شرح القواعد الحسان المتعلقة بتفسير القرآن 10 - 13",
+          "from": 10,
+          "to": 13
+        },
+        {
+          "message_id": 2249,
+          "file": "_تفريغ_شرح_القواعد_الحسان_المتعلقة_بتفسير_القرآن_14_17.pdf",
+          "title": "تفريغ شرح القواعد الحسان المتعلقة بتفسير القرآن 14 - 17",
+          "from": 14,
+          "to": 17
+        },
+        {
+          "message_id": 2264,
+          "file": "_تفريغ_شرح_القواعد_الحسان_المتعلقة_بتفسير_القرآن_18_21.pdf",
+          "title": "تفريغ شرح القواعد الحسان المتعلقة بتفسير القرآن 18 - 21",
+          "from": 18,
+          "to": 21
+        },
+        {
+          "message_id": 2277,
+          "file": "_تفريغ_شرح_القواعد_الحسان_المتعلقة_بتفسير_القرآن_22_25.pdf",
+          "title": "تفريغ شرح القواعد الحسان المتعلقة بتفسير القرآن 22 - 25",
+          "from": 22,
+          "to": 25
+        },
+        {
+          "message_id": 2290,
+          "file": "_تفريغ_شرح_القواعد_الحسان_المتعلقة_بتفسير_القرآن_26_29.pdf",
+          "title": "تفريغ شرح القواعد الحسان المتعلقة بتفسير القرآن 26 - 29",
+          "from": 26,
+          "to": 29
+        },
+        {
+          "message_id": 2303,
+          "file": "_تفريغ_شرح_القواعد_الحسان_المتعلقة_بتفسير_القرآن_30_31.pdf",
+          "title": "تفريغ شرح القواعد الحسان المتعلقة بتفسير القرآن 30 - 31",
+          "from": 30,
+          "to": 31
+        }
+      ]
+    },
+    {
+      "key": "fatiha",
+      "title": "من هدايات سورة الفاتحة",
+      "series_title": "من هدايات سورة الفاتحة — برنامج التفسير وعلوم القرآن",
+      "matn_author_id": 4,
+      "matn": {
+        "message_id": 2304,
+        "file": "من هدايات سورة الفاتحة.pdf",
+        "title": "من هدايات سورة الفاتحة"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 2297,
+          "audio_message_id": 2298,
+          "audio_file": "01.mp3",
+          "video_id": "egYOVRXTZmc",
+          "title": "من هدايات سورة الفاتحة (1)",
+          "posted_on": "2025-04-07"
+        },
+        {
+          "n": 2,
+          "message_id": 2300,
+          "audio_message_id": 2301,
+          "audio_file": "02.mp3",
+          "video_id": "yuzxbg4QGhM",
+          "title": "من هدايات سورة الفاتحة (2)",
+          "posted_on": "2025-04-08"
+        },
+        {
+          "n": 3,
+          "message_id": 2306,
+          "audio_message_id": 2307,
+          "audio_file": "03.mp3",
+          "video_id": "xeWZcdd3f70",
+          "title": "من هدايات سورة الفاتحة (3)",
+          "posted_on": "2025-04-12"
+        },
+        {
+          "n": 4,
+          "message_id": 2309,
+          "audio_message_id": 2310,
+          "audio_file": "04.mp3",
+          "video_id": "XGqxUJgQwRc",
+          "title": "من هدايات سورة الفاتحة (4)",
+          "posted_on": "2025-04-13"
+        },
+        {
+          "n": 5,
+          "message_id": 2312,
+          "audio_message_id": 2313,
+          "audio_file": "05.mp3",
+          "video_id": "IO--fPyFRy8",
+          "title": "من هدايات سورة الفاتحة (5)",
+          "posted_on": "2025-04-14"
+        },
+        {
+          "n": 6,
+          "message_id": 2315,
+          "audio_message_id": 2316,
+          "audio_file": "06.mp3",
+          "video_id": "nrOxJv6sO1c",
+          "title": "من هدايات سورة الفاتحة (6)",
+          "posted_on": "2025-04-15"
+        },
+        {
+          "n": 7,
+          "message_id": 2319,
+          "audio_message_id": 2320,
+          "audio_file": "07.mp3",
+          "video_id": "UijXfMbdakE",
+          "title": "من هدايات سورة الفاتحة (7)",
+          "posted_on": "2025-04-19"
+        },
+        {
+          "n": 8,
+          "message_id": 2322,
+          "audio_message_id": 2323,
+          "audio_file": "08.mp3",
+          "video_id": "K09K1mKURcY",
+          "title": "من هدايات سورة الفاتحة (8)",
+          "posted_on": "2025-04-20"
+        },
+        {
+          "n": 9,
+          "message_id": 2325,
+          "audio_message_id": 2326,
+          "audio_file": "09.mp3",
+          "video_id": "YnbmU2DY4C0",
+          "title": "من هدايات سورة الفاتحة (9)",
+          "posted_on": "2025-04-21"
+        },
+        {
+          "n": 10,
+          "message_id": 2328,
+          "audio_message_id": 2329,
+          "audio_file": "10.mp3",
+          "video_id": "k8RerfWl4Tc",
+          "title": "من هدايات سورة الفاتحة (10)",
+          "posted_on": "2025-04-22"
+        },
+        {
+          "n": 11,
+          "message_id": 2333,
+          "audio_message_id": 2334,
+          "audio_file": "11.mp3",
+          "video_id": "mbR5x2xinTk",
+          "title": "من هدايات سورة الفاتحة (11)",
+          "posted_on": "2025-04-26"
+        },
+        {
+          "n": 12,
+          "message_id": 2336,
+          "audio_message_id": 2337,
+          "audio_file": "12.mp3",
+          "video_id": "z0UGuDv08Vs",
+          "title": "من هدايات سورة الفاتحة (12)",
+          "posted_on": "2025-04-27"
+        }
+      ],
+      "transcripts": []
+    },
+    {
+      "key": "kursi",
+      "title": "دروس وفوائد من آية الكرسي",
+      "series_title": "دروس وفوائد من آية الكرسي — برنامج التفسير وعلوم القرآن",
+      "matn": null,
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 2340,
+          "audio_message_id": 2341,
+          "audio_file": "001-23-5-1427.mp3",
+          "video_id": "e7Ih3PDcP8w",
+          "title": "دروس وفوائد من آية الكرسي (1)",
+          "posted_on": "2025-04-28"
+        },
+        {
+          "n": 2,
+          "message_id": 2343,
+          "audio_message_id": 2344,
+          "audio_file": "002-24-5-1427.mp3",
+          "video_id": "rkTeMxMn9Wc",
+          "title": "دروس وفوائد من آية الكرسي (2)",
+          "posted_on": "2025-04-30"
+        },
+        {
+          "n": 3,
+          "message_id": 2347,
+          "audio_message_id": 2348,
+          "audio_file": "003-25-5-1427.mp3",
+          "video_id": "8_LQbczLkb0",
+          "title": "دروس وفوائد من آية الكرسي (3)",
+          "posted_on": "2025-05-03"
+        },
+        {
+          "n": 4,
+          "message_id": 2350,
+          "audio_message_id": 2351,
+          "audio_file": "004-26-5-1427.mp3",
+          "video_id": "7VJ0pUbTCWA",
+          "title": "دروس وفوائد من آية الكرسي (4)",
+          "posted_on": "2025-05-04"
+        },
+        {
+          "n": 5,
+          "message_id": 2353,
+          "audio_message_id": 2354,
+          "audio_file": "005-27-5-1427.mp3",
+          "video_id": "UJsjAilwGT0",
+          "title": "دروس وفوائد من آية الكرسي (5)",
+          "posted_on": "2025-05-05"
+        },
+        {
+          "n": 6,
+          "message_id": 2356,
+          "audio_message_id": 2357,
+          "audio_file": "006-09-6-1427.mp3",
+          "video_id": "V0rRLI-xPIg",
+          "title": "دروس وفوائد من آية الكرسي (6)",
+          "posted_on": "2025-05-06"
+        },
+        {
+          "n": 7,
+          "message_id": 2360,
+          "audio_message_id": 2361,
+          "audio_file": "007-10-6-1427.mp3",
+          "video_id": "OgL3mB0K7Ho",
+          "title": "دروس وفوائد من آية الكرسي (7)",
+          "posted_on": "2025-05-10"
+        },
+        {
+          "n": 8,
+          "message_id": 2364,
+          "audio_message_id": 2365,
+          "audio_file": "008-11-6-1427.mp3",
+          "video_id": "pr6vt_tz1bQ",
+          "title": "دروس وفوائد من آية الكرسي (8)",
+          "posted_on": "2025-05-11"
+        },
+        {
+          "n": 9,
+          "message_id": 2367,
+          "audio_message_id": 2368,
+          "audio_file": "009-12-6-1427.mp3",
+          "video_id": "FHhxbmbHB64",
+          "title": "دروس وفوائد من آية الكرسي (9)",
+          "posted_on": "2025-05-12"
+        },
+        {
+          "n": 10,
+          "message_id": 2370,
+          "audio_message_id": 2371,
+          "audio_file": "010-13-6-1427.mp3",
+          "video_id": "6URBMBuxWmc",
+          "title": "دروس وفوائد من آية الكرسي (10)",
+          "posted_on": "2025-05-13"
+        },
+        {
+          "n": 11,
+          "message_id": 2373,
+          "audio_message_id": 2374,
+          "audio_file": "011-14-6-1427.mp3",
+          "video_id": "HS-wqgY1QlY",
+          "title": "دروس وفوائد من آية الكرسي (11)",
+          "posted_on": "2025-05-17"
+        },
+        {
+          "n": 12,
+          "message_id": 2376,
+          "audio_message_id": 2377,
+          "audio_file": "012-15-6-1427.mp3",
+          "video_id": "9oyUEewweQs",
+          "title": "دروس وفوائد من آية الكرسي (12)",
+          "posted_on": "2025-05-18"
+        },
+        {
+          "n": 13,
+          "message_id": 2379,
+          "audio_message_id": 2380,
+          "audio_file": "013-16-6-1427.mp3",
+          "video_id": "a-Jqomztc0M",
+          "title": "دروس وفوائد من آية الكرسي (13)",
+          "posted_on": "2025-05-19"
+        },
+        {
+          "n": 14,
+          "message_id": 2382,
+          "audio_message_id": 2383,
+          "audio_file": "014-17-6-1427.mp3",
+          "video_id": "r_cZYfO6V60",
+          "title": "دروس وفوائد من آية الكرسي (14)",
+          "posted_on": "2025-05-20"
+        },
+        {
+          "n": 15,
+          "message_id": 2387,
+          "audio_message_id": 2388,
+          "audio_file": "015-18-6-1427.mp3",
+          "video_id": "H65J5J6d-gI",
+          "title": "دروس وفوائد من آية الكرسي (15)",
+          "posted_on": "2025-05-24"
+        },
+        {
+          "n": 16,
+          "message_id": 2390,
+          "audio_message_id": 2391,
+          "audio_file": "016-19-6-1427.mp3",
+          "video_id": "NWPBGSX15IA",
+          "title": "دروس وفوائد من آية الكرسي (16)",
+          "posted_on": "2025-05-25"
+        },
+        {
+          "n": 17,
+          "message_id": 2393,
+          "audio_message_id": 2394,
+          "audio_file": "017-20-6-1427.mp3",
+          "video_id": "R57kaSDDk6c",
+          "title": "دروس وفوائد من آية الكرسي (17)",
+          "posted_on": "2025-05-26"
+        },
+        {
+          "n": 18,
+          "message_id": 2396,
+          "audio_message_id": 2397,
+          "audio_file": "018-21-6-1427.mp3",
+          "video_id": "iTsfiWS3Ih8",
+          "title": "دروس وفوائد من آية الكرسي (18)",
+          "posted_on": "2025-05-27"
+        },
+        {
+          "n": 19,
+          "message_id": 2399,
+          "audio_message_id": 2400,
+          "audio_file": "019-22-6-1427.mp3",
+          "video_id": "y7PJh7KRj_c",
+          "title": "دروس وفوائد من آية الكرسي (19)",
+          "posted_on": "2025-05-31"
+        },
+        {
+          "n": 20,
+          "message_id": 2402,
+          "audio_message_id": 2403,
+          "audio_file": "020-23-6-1427.mp3",
+          "video_id": "yuDyRQrpNgQ",
+          "title": "دروس وفوائد من آية الكرسي (20)",
+          "posted_on": "2025-06-01"
+        },
+        {
+          "n": 21,
+          "message_id": 2405,
+          "audio_message_id": 2406,
+          "audio_file": "021-24-6-1427.mp3",
+          "video_id": "XwduHej80Fs",
+          "title": "دروس وفوائد من آية الكرسي (21)",
+          "posted_on": "2025-06-02"
+        },
+        {
+          "n": 22,
+          "message_id": 2408,
+          "audio_message_id": 2409,
+          "audio_file": "022-25-6-1427.mp3",
+          "video_id": "GGPE3WOsn18",
+          "title": "دروس وفوائد من آية الكرسي (22)",
+          "posted_on": "2025-06-03"
+        },
+        {
+          "n": 23,
+          "message_id": 2411,
+          "audio_message_id": 2412,
+          "audio_file": "023-26-6-1427.mp3",
+          "video_id": "3zThlwZEt50",
+          "title": "دروس وفوائد من آية الكرسي (23)",
+          "posted_on": "2025-06-14"
+        },
+        {
+          "n": 24,
+          "message_id": 2414,
+          "audio_message_id": 2415,
+          "audio_file": "024-27-6-1427.mp3",
+          "video_id": "RUYl02cn4o0",
+          "title": "دروس وفوائد من آية الكرسي (24)",
+          "posted_on": "2025-06-15"
+        },
+        {
+          "n": 25,
+          "message_id": 2417,
+          "audio_message_id": 2418,
+          "audio_file": "025-28-6-1427.mp3",
+          "video_id": "lmAJzM54i1s",
+          "title": "دروس وفوائد من آية الكرسي (25)",
+          "posted_on": "2025-06-16"
+        },
+        {
+          "n": 26,
+          "message_id": 2420,
+          "audio_message_id": 2421,
+          "audio_file": "026-29-6-1427.mp3",
+          "video_id": "uqSb5rCsPhk",
+          "title": "دروس وفوائد من آية الكرسي (26)",
+          "posted_on": "2025-06-17"
+        },
+        {
+          "n": 27,
+          "message_id": 2424,
+          "audio_message_id": 2425,
+          "audio_file": "027-01-7-1427.mp3",
+          "video_id": "7Y288tsJwDI",
+          "title": "دروس وفوائد من آية الكرسي (27)",
+          "posted_on": "2025-06-21"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 2359,
+          "file": "_تفريغ_دروس_وفوائد_من_آية_الكرسي_1_14.pdf",
+          "title": "تفريغ دروس وفوائد من آية الكرسي 1 - 14",
+          "from": 1,
+          "to": 14
+        },
+        {
+          "message_id": 2423,
+          "file": "_تفريغ_دروس_وفوائد_من_آية_الكرسي_15_27.pdf",
+          "title": "تفريغ دروس وفوائد من آية الكرسي 15 - 27",
+          "from": 15,
+          "to": 27
+        }
+      ]
+    },
+    {
+      "key": "ayat",
+      "title": "تفسير آيات من القرآن الكريم",
+      "series_title": "شرح تفسير آيات من القرآن الكريم — برنامج التفسير وعلوم القرآن",
+      "matn_author_id": 255,
+      "matn": {
+        "message_id": 2428,
+        "file": "تفسير آيات من القرآن الكريم.pdf",
+        "title": "متن تفسير آيات من القرآن الكريم لشيخ الإسلام محمد بن عبد الوهاب"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 2429,
+          "audio_message_id": 2430,
+          "audio_file": "01.mp3",
+          "video_id": "qY9U4U757bY",
+          "title": "شرح تفسير آيات من القرآن الكريم (1)",
+          "posted_on": "2025-06-22"
+        },
+        {
+          "n": 2,
+          "message_id": 2432,
+          "audio_message_id": 2433,
+          "audio_file": "02.mp3",
+          "video_id": "zm77hVHSsyU",
+          "title": "شرح تفسير آيات من القرآن الكريم (2)",
+          "posted_on": "2025-06-23"
+        },
+        {
+          "n": 3,
+          "message_id": 2435,
+          "audio_message_id": 2436,
+          "audio_file": "03.mp3",
+          "video_id": "co7q0Wk2Mv0",
+          "title": "شرح تفسير آيات من القرآن الكريم (3)",
+          "posted_on": "2025-06-24"
+        },
+        {
+          "n": 4,
+          "message_id": 2439,
+          "audio_message_id": 2440,
+          "audio_file": "04.mp3",
+          "video_id": "lRKi0GvS4tA",
+          "title": "شرح تفسير آيات من القرآن الكريم (4)",
+          "posted_on": "2025-06-28"
+        },
+        {
+          "n": 5,
+          "message_id": 2442,
+          "audio_message_id": 2443,
+          "audio_file": "05.mp3",
+          "video_id": "GQfAmqN8los",
+          "title": "شرح تفسير آيات من القرآن الكريم (5)",
+          "posted_on": "2025-06-29"
+        },
+        {
+          "n": 6,
+          "message_id": 2445,
+          "audio_message_id": 2446,
+          "audio_file": "06.mp3",
+          "video_id": "zDhxvCWki3s",
+          "title": "شرح تفسير آيات من القرآن الكريم (6)",
+          "posted_on": "2025-06-30"
+        },
+        {
+          "n": 7,
+          "message_id": 2448,
+          "audio_message_id": 2449,
+          "audio_file": "07.mp3",
+          "video_id": "4mlA2cfsvMI",
+          "title": "شرح تفسير آيات من القرآن الكريم (7)",
+          "posted_on": "2025-07-01"
+        },
+        {
+          "n": 8,
+          "message_id": 2452,
+          "audio_message_id": 2453,
+          "audio_file": "08.mp3",
+          "video_id": "DAxbU7SjR8Q",
+          "title": "شرح تفسير آيات من القرآن الكريم (8)",
+          "posted_on": "2025-07-05"
+        },
+        {
+          "n": 9,
+          "message_id": 2455,
+          "audio_message_id": 2456,
+          "audio_file": "09.mp3",
+          "video_id": "zosNTSXQqFY",
+          "title": "شرح تفسير آيات من القرآن الكريم (9)",
+          "posted_on": "2025-07-06"
+        },
+        {
+          "n": 10,
+          "message_id": 2458,
+          "audio_message_id": 2459,
+          "audio_file": "10.mp3",
+          "video_id": "P2IISbblla8",
+          "title": "شرح تفسير آيات من القرآن الكريم (10)",
+          "posted_on": "2025-07-07"
+        },
+        {
+          "n": 11,
+          "message_id": 2461,
+          "audio_message_id": 2462,
+          "audio_file": "11.mp3",
+          "video_id": "8iYjH1qvw4Y",
+          "title": "شرح تفسير آيات من القرآن الكريم (11)",
+          "posted_on": "2025-07-08"
+        },
+        {
+          "n": 12,
+          "message_id": 2464,
+          "audio_message_id": 2465,
+          "audio_file": "12.mp3",
+          "video_id": "W__27fbdP4Q",
+          "title": "شرح تفسير آيات من القرآن الكريم (12)",
+          "posted_on": "2025-07-12"
+        },
+        {
+          "n": 13,
+          "message_id": 2467,
+          "audio_message_id": 2468,
+          "audio_file": "13.mp3",
+          "video_id": "_xazxAGYgt4",
+          "title": "شرح تفسير آيات من القرآن الكريم (13)",
+          "posted_on": "2025-07-13"
+        },
+        {
+          "n": 14,
+          "message_id": 2470,
+          "audio_message_id": 2471,
+          "audio_file": "14.mp3",
+          "video_id": "LfzuWAXRjDw",
+          "title": "شرح تفسير آيات من القرآن الكريم (14)",
+          "posted_on": "2025-07-14"
+        },
+        {
+          "n": 15,
+          "message_id": 2473,
+          "audio_message_id": 2474,
+          "audio_file": "15.mp3",
+          "video_id": "qiSLv8YtNbo",
+          "title": "شرح تفسير آيات من القرآن الكريم (15)",
+          "posted_on": "2025-07-15"
+        },
+        {
+          "n": 16,
+          "message_id": 2477,
+          "audio_message_id": 2478,
+          "audio_file": "16.mp3",
+          "video_id": "twSvmlciz1o",
+          "title": "شرح تفسير آيات من القرآن الكريم (16)",
+          "posted_on": "2025-07-19"
+        },
+        {
+          "n": 17,
+          "message_id": 2480,
+          "audio_message_id": 2481,
+          "audio_file": "17.mp3",
+          "video_id": "6fpsg5Ws3-o",
+          "title": "شرح تفسير آيات من القرآن الكريم (17)",
+          "posted_on": "2025-07-20"
+        },
+        {
+          "n": 18,
+          "message_id": 2483,
+          "audio_message_id": 2484,
+          "audio_file": "18.mp3",
+          "video_id": "qxn6XFpC4V0",
+          "title": "شرح تفسير آيات من القرآن الكريم (18)",
+          "posted_on": "2025-07-21"
+        },
+        {
+          "n": 19,
+          "message_id": 2486,
+          "audio_message_id": 2487,
+          "audio_file": "19.mp3",
+          "video_id": "qmA4nVLTU_k",
+          "title": "شرح تفسير آيات من القرآن الكريم (19)",
+          "posted_on": "2025-07-22"
+        },
+        {
+          "n": 20,
+          "message_id": 2490,
+          "audio_message_id": 2491,
+          "audio_file": "20.mp3",
+          "video_id": "XYfAke8jsIM",
+          "title": "شرح تفسير آيات من القرآن الكريم (20)",
+          "posted_on": "2025-07-26"
+        },
+        {
+          "n": 21,
+          "message_id": 2493,
+          "audio_message_id": 2494,
+          "audio_file": "21.mp3",
+          "video_id": "FMMHrpaKoDE",
+          "title": "شرح تفسير آيات من القرآن الكريم (21)",
+          "posted_on": "2025-07-27"
+        },
+        {
+          "n": 22,
+          "message_id": 2496,
+          "audio_message_id": 2497,
+          "audio_file": "22.mp3",
+          "video_id": "3DuZA0eB2do",
+          "title": "شرح تفسير آيات من القرآن الكريم (22)",
+          "posted_on": "2025-07-29"
+        },
+        {
+          "n": 23,
+          "message_id": 2499,
+          "audio_message_id": 2500,
+          "audio_file": "23.mp3",
+          "video_id": "K0ujtXLe5Dg",
+          "title": "شرح تفسير آيات من القرآن الكريم (23)",
+          "posted_on": "2025-07-29"
+        },
+        {
+          "n": 24,
+          "message_id": 2504,
+          "audio_message_id": 2505,
+          "audio_file": "24.mp3",
+          "video_id": "uTtgZt-_91k",
+          "title": "شرح تفسير آيات من القرآن الكريم (24)",
+          "posted_on": "2025-08-02"
+        },
+        {
+          "n": 25,
+          "message_id": 2507,
+          "audio_message_id": 2508,
+          "audio_file": "25.mp3",
+          "video_id": "noo2I2Xyc8g",
+          "title": "شرح تفسير آيات من القرآن الكريم (25)",
+          "posted_on": "2025-08-03"
+        },
+        {
+          "n": 26,
+          "message_id": 2510,
+          "audio_message_id": 2511,
+          "audio_file": "26.mp3",
+          "video_id": "TLJlr-D2W44",
+          "title": "شرح تفسير آيات من القرآن الكريم (26)",
+          "posted_on": "2025-08-04"
+        },
+        {
+          "n": 27,
+          "message_id": 2513,
+          "audio_message_id": 2514,
+          "audio_file": "27.mp3",
+          "video_id": "7f7iPjghkbw",
+          "title": "شرح تفسير آيات من القرآن الكريم (27)",
+          "posted_on": "2025-08-05"
+        },
+        {
+          "n": 28,
+          "message_id": 2517,
+          "audio_message_id": 2518,
+          "audio_file": "28.mp3",
+          "video_id": "bWlOVkh7tCc",
+          "title": "شرح تفسير آيات من القرآن الكريم (28)",
+          "posted_on": "2025-08-09"
+        },
+        {
+          "n": 29,
+          "message_id": 2520,
+          "audio_message_id": 2521,
+          "audio_file": "29.mp3",
+          "video_id": "aqmxlJUF6uY",
+          "title": "شرح تفسير آيات من القرآن الكريم (29)",
+          "posted_on": "2025-08-10"
+        },
+        {
+          "n": 30,
+          "message_id": 2523,
+          "audio_message_id": 2524,
+          "audio_file": "30.mp3",
+          "video_id": "_Iph_ZipRCA",
+          "title": "شرح تفسير آيات من القرآن الكريم (30)",
+          "posted_on": "2025-08-11"
+        },
+        {
+          "n": 31,
+          "message_id": 2526,
+          "audio_message_id": 2527,
+          "audio_file": "31.mp3",
+          "video_id": "4oguWtqckAo",
+          "title": "شرح تفسير آيات من القرآن الكريم (31)",
+          "posted_on": "2025-08-12"
+        },
+        {
+          "n": 32,
+          "message_id": 2531,
+          "audio_message_id": 2532,
+          "audio_file": "32.mp3",
+          "video_id": "-7J2z7DH78c",
+          "title": "شرح تفسير آيات من القرآن الكريم (32)",
+          "posted_on": "2025-08-16"
+        },
+        {
+          "n": 33,
+          "message_id": 2534,
+          "audio_message_id": 2535,
+          "audio_file": "33.mp3",
+          "video_id": "pno_AjQY97k",
+          "title": "شرح تفسير آيات من القرآن الكريم (33)",
+          "posted_on": "2025-08-17"
+        },
+        {
+          "n": 34,
+          "message_id": 2537,
+          "audio_message_id": 2538,
+          "audio_file": "34.mp3",
+          "video_id": "CtS6ee9DW5k",
+          "title": "شرح تفسير آيات من القرآن الكريم (34)",
+          "posted_on": "2025-08-18"
+        },
+        {
+          "n": 35,
+          "message_id": 2540,
+          "audio_message_id": 2541,
+          "audio_file": "35.mp3",
+          "video_id": "9GvtYRPBMEM",
+          "title": "شرح تفسير آيات من القرآن الكريم (35)",
+          "posted_on": "2025-08-19"
+        },
+        {
+          "n": 36,
+          "message_id": 2544,
+          "audio_message_id": 2545,
+          "audio_file": "36.mp3",
+          "video_id": "-XM7MmWj2iE",
+          "title": "شرح تفسير آيات من القرآن الكريم (36)",
+          "posted_on": "2025-08-23"
+        },
+        {
+          "n": 37,
+          "message_id": 2547,
+          "audio_message_id": 2548,
+          "audio_file": "37.mp3",
+          "video_id": "XA2cZ6P-sro",
+          "title": "شرح تفسير آيات من القرآن الكريم (37)",
+          "posted_on": "2025-08-24"
+        },
+        {
+          "n": 38,
+          "message_id": 2550,
+          "audio_message_id": 2551,
+          "audio_file": "38.mp3",
+          "video_id": "_KoEfItbPoA",
+          "title": "شرح تفسير آيات من القرآن الكريم (38)",
+          "posted_on": "2025-08-25"
+        },
+        {
+          "n": 39,
+          "message_id": 2553,
+          "audio_message_id": 2554,
+          "audio_file": "39.mp3",
+          "video_id": "zlklDRmrYBE",
+          "title": "شرح تفسير آيات من القرآن الكريم (39)",
+          "posted_on": "2025-08-26"
+        },
+        {
+          "n": 40,
+          "message_id": 2557,
+          "audio_message_id": 2558,
+          "audio_file": "40.mp3",
+          "video_id": "0G7LCoYCxRs",
+          "title": "شرح تفسير آيات من القرآن الكريم (40)",
+          "posted_on": "2025-08-30"
+        },
+        {
+          "n": 41,
+          "message_id": 2560,
+          "audio_message_id": 2561,
+          "audio_file": "41.mp3",
+          "video_id": "TH5U9LpUqFw",
+          "title": "شرح تفسير آيات من القرآن الكريم (41)",
+          "posted_on": "2025-08-31"
+        },
+        {
+          "n": 42,
+          "message_id": 2563,
+          "audio_message_id": 2564,
+          "audio_file": "42.mp3",
+          "video_id": "McBoggLW-Ag",
+          "title": "شرح تفسير آيات من القرآن الكريم (42)",
+          "posted_on": "2025-09-01"
+        },
+        {
+          "n": 43,
+          "message_id": 2566,
+          "audio_message_id": 2567,
+          "audio_file": "43.mp3",
+          "video_id": "uEed5SOK7cY",
+          "title": "شرح تفسير آيات من القرآن الكريم (43)",
+          "posted_on": "2025-09-02"
+        },
+        {
+          "n": 44,
+          "message_id": 2571,
+          "audio_message_id": 2572,
+          "audio_file": "44.mp3",
+          "video_id": "1yQyTJQ75SY",
+          "title": "شرح تفسير آيات من القرآن الكريم (44)",
+          "posted_on": "2025-09-06"
+        },
+        {
+          "n": 45,
+          "message_id": 2574,
+          "audio_message_id": 2575,
+          "audio_file": "45.mp3",
+          "video_id": "seQ2BokJb1Y",
+          "title": "شرح تفسير آيات من القرآن الكريم (45)",
+          "posted_on": "2025-09-07"
+        },
+        {
+          "n": 46,
+          "message_id": 2577,
+          "audio_message_id": 2578,
+          "audio_file": "46.mp3",
+          "video_id": "shaltMsmixM",
+          "title": "شرح تفسير آيات من القرآن الكريم (46)",
+          "posted_on": "2025-09-08"
+        },
+        {
+          "n": 47,
+          "message_id": 2580,
+          "audio_message_id": 2581,
+          "audio_file": "47.mp3",
+          "video_id": "06gCiGd_jkQ",
+          "title": "شرح تفسير آيات من القرآن الكريم (47)",
+          "posted_on": "2025-09-09"
+        },
+        {
+          "n": 48,
+          "message_id": 2584,
+          "audio_message_id": 2585,
+          "audio_file": "48.mp3",
+          "video_id": "03gcrySSID8",
+          "title": "شرح تفسير آيات من القرآن الكريم (48)",
+          "posted_on": "2025-09-13"
+        },
+        {
+          "n": 49,
+          "message_id": 2587,
+          "audio_message_id": 2588,
+          "audio_file": "49.mp3",
+          "video_id": "gUEFRhmjMPs",
+          "title": "شرح تفسير آيات من القرآن الكريم (49)",
+          "posted_on": "2025-09-14"
+        },
+        {
+          "n": 50,
+          "message_id": 2590,
+          "audio_message_id": 2591,
+          "audio_file": "50.mp3",
+          "video_id": "fegZaPNl_qY",
+          "title": "شرح تفسير آيات من القرآن الكريم (50)",
+          "posted_on": "2025-09-15"
+        },
+        {
+          "n": 51,
+          "message_id": 2593,
+          "audio_message_id": 2594,
+          "audio_file": "51.mp3",
+          "video_id": "CZ4MJ08ByyU",
+          "title": "شرح تفسير آيات من القرآن الكريم (51)",
+          "posted_on": "2025-09-16"
+        },
+        {
+          "n": 52,
+          "message_id": 2597,
+          "audio_message_id": 2598,
+          "audio_file": "52.mp3",
+          "video_id": "eyqUsjaZ8B4",
+          "title": "شرح تفسير آيات من القرآن الكريم (52)",
+          "posted_on": "2025-09-20"
+        },
+        {
+          "n": 53,
+          "message_id": 2600,
+          "audio_message_id": 2601,
+          "audio_file": "53.mp3",
+          "video_id": "jWYDQ4bY63I",
+          "title": "شرح تفسير آيات من القرآن الكريم (53)",
+          "posted_on": "2025-09-21"
+        },
+        {
+          "n": 54,
+          "message_id": 2603,
+          "audio_message_id": 2604,
+          "audio_file": "54.mp3",
+          "video_id": "k7bhngYFefI",
+          "title": "شرح تفسير آيات من القرآن الكريم (54)",
+          "posted_on": "2025-09-22"
+        },
+        {
+          "n": 55,
+          "message_id": 2606,
+          "audio_message_id": 2607,
+          "audio_file": "55.mp3",
+          "video_id": "7O3IA6yXvU0",
+          "title": "شرح تفسير آيات من القرآن الكريم (55)",
+          "posted_on": "2025-09-23"
+        },
+        {
+          "n": 56,
+          "message_id": 2610,
+          "audio_message_id": 2611,
+          "audio_file": "56.mp3",
+          "video_id": "7j62QDlRaP4",
+          "title": "شرح تفسير آيات من القرآن الكريم (56)",
+          "posted_on": "2025-09-27"
+        },
+        {
+          "n": 57,
+          "message_id": 2613,
+          "audio_message_id": 2614,
+          "audio_file": "57.mp3",
+          "video_id": "usTnG3-WC50",
+          "title": "شرح تفسير آيات من القرآن الكريم (57)",
+          "posted_on": "2025-09-28"
+        },
+        {
+          "n": 58,
+          "message_id": 2616,
+          "audio_message_id": 2617,
+          "audio_file": "58.mp3",
+          "video_id": "9Cu1IchJwqY",
+          "title": "شرح تفسير آيات من القرآن الكريم (58)",
+          "posted_on": "2025-09-29"
+        },
+        {
+          "n": 59,
+          "message_id": 2619,
+          "audio_message_id": 2620,
+          "audio_file": "59.mp3",
+          "video_id": "21WRDWpG54c",
+          "title": "شرح تفسير آيات من القرآن الكريم (59)",
+          "posted_on": "2025-09-30"
+        },
+        {
+          "n": 60,
+          "message_id": 2624,
+          "audio_message_id": 2625,
+          "audio_file": "60.mp3",
+          "video_id": "GjyZQz8Y04c",
+          "title": "شرح تفسير آيات من القرآن الكريم (60)",
+          "posted_on": "2025-10-04"
+        },
+        {
+          "n": 61,
+          "message_id": 2627,
+          "audio_message_id": 2628,
+          "audio_file": "61.mp3",
+          "video_id": "mpYoIaewdsA",
+          "title": "شرح تفسير آيات من القرآن الكريم (61)",
+          "posted_on": "2025-10-05"
+        },
+        {
+          "n": 62,
+          "message_id": 2630,
+          "audio_message_id": 2631,
+          "audio_file": "62.mp3",
+          "video_id": "4aUFwVNY5fQ",
+          "title": "شرح تفسير آيات من القرآن الكريم (62)",
+          "posted_on": "2025-10-06"
+        },
+        {
+          "n": 63,
+          "message_id": 2633,
+          "audio_message_id": 2634,
+          "audio_file": "63.mp3",
+          "video_id": "kMKPGqm5h9A",
+          "title": "شرح تفسير آيات من القرآن الكريم (63)",
+          "posted_on": "2025-10-07"
+        },
+        {
+          "n": 64,
+          "message_id": 2638,
+          "audio_message_id": 2639,
+          "audio_file": "64.mp3",
+          "video_id": "_InhU5d2qtA",
+          "title": "شرح تفسير آيات من القرآن الكريم (64)",
+          "posted_on": "2025-10-11"
+        },
+        {
+          "n": 65,
+          "message_id": 2641,
+          "audio_message_id": 2642,
+          "audio_file": "65.mp3",
+          "video_id": "ddhCwiNQY6M",
+          "title": "شرح تفسير آيات من القرآن الكريم (65)",
+          "posted_on": "2025-10-12"
+        },
+        {
+          "n": 66,
+          "message_id": 2644,
+          "audio_message_id": 2645,
+          "audio_file": "66.mp3",
+          "video_id": "sh2Fmi06N9Y",
+          "title": "شرح تفسير آيات من القرآن الكريم (66)",
+          "posted_on": "2025-10-13"
+        },
+        {
+          "n": 67,
+          "message_id": 2647,
+          "audio_message_id": 2648,
+          "audio_file": "67.mp3",
+          "video_id": "y03LlgU6EQs",
+          "title": "شرح تفسير آيات من القرآن الكريم (67)",
+          "posted_on": "2025-10-14"
+        },
+        {
+          "n": 68,
+          "message_id": 2651,
+          "audio_message_id": 2652,
+          "audio_file": "68.mp3",
+          "video_id": "tA8Unz2PxH8",
+          "title": "شرح تفسير آيات من القرآن الكريم (68)",
+          "posted_on": "2025-10-18"
+        },
+        {
+          "n": 69,
+          "message_id": 2654,
+          "audio_message_id": 2655,
+          "audio_file": "69.mp3",
+          "video_id": "gGT2qbvM_pY",
+          "title": "شرح تفسير آيات من القرآن الكريم (69)",
+          "posted_on": "2025-10-19"
+        },
+        {
+          "n": 70,
+          "message_id": 2657,
+          "audio_message_id": 2658,
+          "audio_file": "70.mp3",
+          "video_id": "LhzqJeSYG7k",
+          "title": "شرح تفسير آيات من القرآن الكريم (70)",
+          "posted_on": "2025-10-20"
+        },
+        {
+          "n": 71,
+          "message_id": 2660,
+          "audio_message_id": 2661,
+          "audio_file": "71.mp3",
+          "video_id": "oQ7yo5H3_98",
+          "title": "شرح تفسير آيات من القرآن الكريم (71)",
+          "posted_on": "2025-10-21"
+        },
+        {
+          "n": 72,
+          "message_id": 2664,
+          "audio_message_id": 2665,
+          "audio_file": "72.mp3",
+          "video_id": "4hw7yJskzv8",
+          "title": "شرح تفسير آيات من القرآن الكريم (72)",
+          "posted_on": "2025-10-25"
+        },
+        {
+          "n": 73,
+          "message_id": 2667,
+          "audio_message_id": 2668,
+          "audio_file": "73.mp3",
+          "video_id": "AYpDz4FxWY0",
+          "title": "شرح تفسير آيات من القرآن الكريم (73)",
+          "posted_on": "2025-10-26"
+        },
+        {
+          "n": 74,
+          "message_id": 2670,
+          "audio_message_id": 2671,
+          "audio_file": "74.mp3",
+          "video_id": "PBaZGALcp7Y",
+          "title": "شرح تفسير آيات من القرآن الكريم (74)",
+          "posted_on": "2025-10-27"
+        },
+        {
+          "n": 75,
+          "message_id": 2673,
+          "audio_message_id": 2674,
+          "audio_file": "75.mp3",
+          "video_id": "5lXT-EkXTHI",
+          "title": "شرح تفسير آيات من القرآن الكريم (75)",
+          "posted_on": "2025-10-28"
+        },
+        {
+          "n": 76,
+          "message_id": 2677,
+          "audio_message_id": 2678,
+          "audio_file": "76.mp3",
+          "video_id": "YRqhAJN3oJE",
+          "title": "شرح تفسير آيات من القرآن الكريم (76)",
+          "posted_on": "2025-11-01"
+        },
+        {
+          "n": 77,
+          "message_id": 2680,
+          "audio_message_id": 2681,
+          "audio_file": "77.mp3",
+          "video_id": "2zF_NCtAmzA",
+          "title": "شرح تفسير آيات من القرآن الكريم (77)",
+          "posted_on": "2025-11-02"
+        },
+        {
+          "n": 78,
+          "message_id": 2684,
+          "audio_message_id": 2685,
+          "audio_file": "78.mp3",
+          "video_id": "O9pttM-X8Vg",
+          "title": "شرح تفسير آيات من القرآن الكريم (78)",
+          "posted_on": "2025-11-03"
+        },
+        {
+          "n": 79,
+          "message_id": 2687,
+          "audio_message_id": 2688,
+          "audio_file": "79.mp3",
+          "video_id": "ifHE07W9J4c",
+          "title": "شرح تفسير آيات من القرآن الكريم (79)",
+          "posted_on": "2025-11-04"
+        },
+        {
+          "n": 80,
+          "message_id": 2691,
+          "audio_message_id": 2692,
+          "audio_file": "80.mp3",
+          "video_id": "-BiDjYitVqg",
+          "title": "شرح تفسير آيات من القرآن الكريم (80)",
+          "posted_on": "2025-11-08"
+        },
+        {
+          "n": 81,
+          "message_id": 2694,
+          "audio_message_id": 2695,
+          "audio_file": "81.mp3",
+          "video_id": "xoPGzxbWp5A",
+          "title": "شرح تفسير آيات من القرآن الكريم (81)",
+          "posted_on": "2025-11-09"
+        },
+        {
+          "n": 82,
+          "message_id": 2697,
+          "audio_message_id": 2698,
+          "audio_file": "82.mp3",
+          "video_id": "dWqIHJQ3f5k",
+          "title": "شرح تفسير آيات من القرآن الكريم (82)",
+          "posted_on": "2025-11-10"
+        },
+        {
+          "n": 83,
+          "message_id": 2700,
+          "audio_message_id": 2701,
+          "audio_file": "83.mp3",
+          "video_id": "EYfVEId2g1U",
+          "title": "شرح تفسير آيات من القرآن الكريم (83)",
+          "posted_on": "2025-11-11"
+        },
+        {
+          "n": 84,
+          "message_id": 2705,
+          "audio_message_id": 2706,
+          "audio_file": "84.mp3",
+          "video_id": "0y3-68Y25e8",
+          "title": "شرح تفسير آيات من القرآن الكريم (84)",
+          "posted_on": "2025-11-15"
+        },
+        {
+          "n": 85,
+          "message_id": 2708,
+          "audio_message_id": 2709,
+          "audio_file": "85.mp3",
+          "video_id": "e4TQaUpjNfM",
+          "title": "شرح تفسير آيات من القرآن الكريم (85)",
+          "posted_on": "2025-11-16"
+        },
+        {
+          "n": 86,
+          "message_id": 2711,
+          "audio_message_id": 2712,
+          "audio_file": "86.mp3",
+          "video_id": "Zb-dAhodVzk",
+          "title": "شرح تفسير آيات من القرآن الكريم (86)",
+          "posted_on": "2025-11-17"
+        },
+        {
+          "n": 87,
+          "message_id": 2714,
+          "audio_message_id": 2715,
+          "audio_file": "87.mp3",
+          "video_id": "DqQDQqTOrSM",
+          "title": "شرح تفسير آيات من القرآن الكريم (87)",
+          "posted_on": "2025-11-18"
+        },
+        {
+          "n": 88,
+          "message_id": 2719,
+          "audio_message_id": 2720,
+          "audio_file": "88.mp3",
+          "video_id": "jAA1-SluBsA",
+          "title": "شرح تفسير آيات من القرآن الكريم (88)",
+          "posted_on": "2025-11-22"
+        },
+        {
+          "n": 89,
+          "message_id": 2722,
+          "audio_message_id": 2723,
+          "audio_file": "89.mp3",
+          "video_id": "anUpgMnbI8M",
+          "title": "شرح تفسير آيات من القرآن الكريم (89)",
+          "posted_on": "2025-11-23"
+        },
+        {
+          "n": 90,
+          "message_id": 2725,
+          "audio_message_id": 2726,
+          "audio_file": "90.mp3",
+          "video_id": "MJEg4QxwsUQ",
+          "title": "شرح تفسير آيات من القرآن الكريم (90)",
+          "posted_on": "2025-11-24"
+        },
+        {
+          "n": 91,
+          "message_id": 2728,
+          "audio_message_id": 2729,
+          "audio_file": "91.mp3",
+          "video_id": "_VaUyHGFmnc",
+          "title": "شرح تفسير آيات من القرآن الكريم (91)",
+          "posted_on": "2025-11-25"
+        },
+        {
+          "n": 92,
+          "message_id": 2732,
+          "audio_message_id": 2733,
+          "audio_file": "92.mp3",
+          "video_id": "xZ5at0jkCGE",
+          "title": "شرح تفسير آيات من القرآن الكريم (92)",
+          "posted_on": "2025-11-29"
+        },
+        {
+          "n": 93,
+          "message_id": 2735,
+          "audio_message_id": 2736,
+          "audio_file": "93.mp3",
+          "video_id": "x-NQjtAN5po",
+          "title": "شرح تفسير آيات من القرآن الكريم (93)",
+          "posted_on": "2025-11-30"
+        },
+        {
+          "n": 94,
+          "message_id": 2738,
+          "audio_message_id": 2739,
+          "audio_file": "94.mp3",
+          "video_id": "FvLxT-WNdB0",
+          "title": "شرح تفسير آيات من القرآن الكريم (94)",
+          "posted_on": "2025-12-01"
+        },
+        {
+          "n": 95,
+          "message_id": 2741,
+          "audio_message_id": 2742,
+          "audio_file": "95.mp3",
+          "video_id": "-cHZ7jlzj_o",
+          "title": "شرح تفسير آيات من القرآن الكريم (95)",
+          "posted_on": "2025-12-02"
+        },
+        {
+          "n": 96,
+          "message_id": 2745,
+          "audio_message_id": 2746,
+          "audio_file": "96.mp3",
+          "video_id": "f_oriWkm-dE",
+          "title": "شرح تفسير آيات من القرآن الكريم (96)",
+          "posted_on": "2025-12-06"
+        },
+        {
+          "n": 97,
+          "message_id": 2748,
+          "audio_message_id": 2749,
+          "audio_file": "97.mp3",
+          "video_id": "LNT99fSibls",
+          "title": "شرح تفسير آيات من القرآن الكريم (97)",
+          "posted_on": "2025-12-07"
+        },
+        {
+          "n": 98,
+          "message_id": 2751,
+          "audio_message_id": 2752,
+          "audio_file": "98.mp3",
+          "video_id": "JmitYUZ5oKw",
+          "title": "شرح تفسير آيات من القرآن الكريم (98)",
+          "posted_on": "2025-12-08"
+        },
+        {
+          "n": 99,
+          "message_id": 2754,
+          "audio_message_id": 2755,
+          "audio_file": "99.mp3",
+          "video_id": "lJqdMym1z5Y",
+          "title": "شرح تفسير آيات من القرآن الكريم (99)",
+          "posted_on": "2025-12-09"
+        },
+        {
+          "n": 100,
+          "message_id": 2758,
+          "audio_message_id": 2759,
+          "audio_file": "100.mp3",
+          "video_id": "kmVon9aXX68",
+          "title": "شرح تفسير آيات من القرآن الكريم (100)",
+          "posted_on": "2025-12-13"
+        },
+        {
+          "n": 101,
+          "message_id": 2761,
+          "audio_message_id": 2762,
+          "audio_file": "101.mp3",
+          "video_id": "jURt44Hkl0s",
+          "title": "شرح تفسير آيات من القرآن الكريم (101)",
+          "posted_on": "2025-12-14"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 2451,
+          "file": "تفريغ_شرح_تفسير_آيات_من_القرآن_الكريم_1_7.pdf",
+          "title": "تفريغ شرح تفسير آيات من القرآن الكريم 1 - 7",
+          "from": 1,
+          "to": 7
+        },
+        {
+          "message_id": 2476,
+          "file": "تفريغ_شرح_تفسير_آيات_من_القرآن_الكريم_8_15.pdf",
+          "title": "تفريغ شرح تفسير آيات من القرآن الكريم 8 - 15",
+          "from": 8,
+          "to": 15
+        },
+        {
+          "message_id": 2489,
+          "file": "تفريغ_شرح_تفسير_آيات_من_القرآن_الكريم_16_19.pdf",
+          "title": "تفريغ شرح تفسير آيات من القرآن الكريم 16 - 19",
+          "from": 16,
+          "to": 19
+        },
+        {
+          "message_id": 2502,
+          "file": "تفريغ_شرح_تفسير_آيات_من_القرآن_الكريم_20_23.pdf",
+          "title": "تفريغ شرح تفسير آيات من القرآن الكريم 20 - 23",
+          "from": 20,
+          "to": 23
+        },
+        {
+          "message_id": 2516,
+          "file": "تفريغ_شرح_تفسير_آيات_من_القرآن_الكريم_24_27.pdf",
+          "title": "تفريغ شرح تفسير آيات من القرآن الكريم 24 - 27",
+          "from": 24,
+          "to": 27
+        },
+        {
+          "message_id": 2529,
+          "file": "تفريغ_شرح_تفسير_آيات_من_القرآن_الكريم_28_30.pdf",
+          "title": "تفريغ شرح تفسير آيات من القرآن الكريم 28- 30",
+          "from": 28,
+          "to": 30
+        },
+        {
+          "message_id": 2530,
+          "file": "تفريغ_شرح_تفسير_آيات_من_القرآن_الكريم_31.pdf",
+          "title": "تفريغ شرح تفسير آيات من القرآن الكريم 31",
+          "from": 31,
+          "to": 31
+        },
+        {
+          "message_id": 2543,
+          "file": "تفريغ_شرح_تفسير_آيات_من_القرآن_الكريم_32_35.pdf",
+          "title": "تفريغ شرح تفسير آيات من القرآن الكريم 32 - 35",
+          "from": 32,
+          "to": 35
+        },
+        {
+          "message_id": 2556,
+          "file": "تفريغ_شرح_تفسير_آيات_من_القرآن_الكريم_36_39.pdf",
+          "title": "تفريغ شرح تفسير آيات من القرآن الكريم 36 - 39",
+          "from": 36,
+          "to": 39
+        },
+        {
+          "message_id": 2569,
+          "file": "تفريغ_شرح_تفسير_آيات_من_القرآن_الكريم_40_43.pdf",
+          "title": "تفريغ شرح تفسير آيات من القرآن الكريم 40 - 43",
+          "from": 40,
+          "to": 43
+        },
+        {
+          "message_id": 2583,
+          "file": "تفريغ_شرح_تفسير_آيات_من_القرآن_الكريم_44_47.pdf",
+          "title": "تفريغ شرح تفسير آيات من القرآن الكريم 44 - 47",
+          "from": 44,
+          "to": 47
+        },
+        {
+          "message_id": 2596,
+          "file": "تفريغ_شرح_تفسير_آيات_من_القرآن_الكريم_48_51.pdf",
+          "title": "تفريغ شرح تفسير آيات من القرآن الكريم 48 - 51",
+          "from": 48,
+          "to": 51
+        },
+        {
+          "message_id": 2609,
+          "file": "تفريغ_شرح_تفسير_آيات_من_القرآن_الكريم_52_55.pdf",
+          "title": "تفريغ شرح تفسير آيات من القرآن الكريم ٥٢ - ٥٥",
+          "from": 52,
+          "to": 55
+        },
+        {
+          "message_id": 2623,
+          "file": "تفريغ_شرح_تفسير_آيات_من_القرآن_الكريم_56_59.pdf",
+          "title": "تفريغ شرح تفسير آيات من القرآن الكريم 56- 59",
+          "from": 56,
+          "to": 59
+        },
+        {
+          "message_id": 2636,
+          "file": "تفريغ_شرح_تفسير_آيات_من_القرآن_الكريم_60_63.pdf",
+          "title": "تفريغ شرح تفسير آيات من القرآن الكريم ٦٠ - ٦٣",
+          "from": 60,
+          "to": 63
+        },
+        {
+          "message_id": 2650,
+          "file": "تفريغ_شرح_تفسير_آيات_من_القرآن_الكريم_64_67.pdf",
+          "title": "تفريغ شرح تفسير آيات من القرآن الكريم 64 - 67",
+          "from": 64,
+          "to": 67
+        },
+        {
+          "message_id": 2663,
+          "file": "تفريغ_شرح_تفسير_آيات_من_القرآن_الكريم_68_71.pdf",
+          "title": "تفريغ شرح تفسير آيات من القرآن الكريم 68 - 71",
+          "from": 68,
+          "to": 71
+        },
+        {
+          "message_id": 2676,
+          "file": "تفريغ_شرح_تفسير_آيات_من_القرآن_الكريم_72_75.pdf",
+          "title": "تفريغ شرح تفسير آيات من القرآن الكريم ٧٢ - ٧٥",
+          "from": 72,
+          "to": 75
+        },
+        {
+          "message_id": 2690,
+          "file": "تفريغ_شرح_تفسير_آيات_من_القرآن_الكريم_76_79.pdf",
+          "title": "تفريغ شرح تفسير آيات من القرآن الكريم 76 - 79",
+          "from": 76,
+          "to": 79
+        },
+        {
+          "message_id": 2703,
+          "file": "تفريغ_شرح_تفسير_آيات_من_القرآن_الكريم_80_83.pdf",
+          "title": "تفريغ شرح تفسير آيات من القرآن الكريم 80- 83",
+          "from": 80,
+          "to": 83
+        },
+        {
+          "message_id": 2718,
+          "file": "تفريغ_شرح_تفسير_آيات_من_القرآن_الكريم_84_87.pdf",
+          "title": "تفريغ شرح تفسير آيات من القرآن الكريم 84- 87",
+          "from": 84,
+          "to": 87
+        },
+        {
+          "message_id": 2731,
+          "file": "تفريغ_شرح_تفسير_آيات_من_القرآن_الكريم_88_91.pdf",
+          "title": "تفريغ شرح تفسير آيات من القرآن الكريم 88- 91",
+          "from": 88,
+          "to": 91
+        },
+        {
+          "message_id": 2744,
+          "file": "تفريغ_شرح_تفسير_آيات_من_القرآن_الكريم_92_95.pdf",
+          "title": "تفريغ شرح تفسير آيات من القرآن الكريم 92- 95",
+          "from": 92,
+          "to": 95
+        },
+        {
+          "message_id": 2757,
+          "file": "تفريغ_شرح_تفسير_آيات_من_القرآن_الكريم_96_99.pdf",
+          "title": "تفريغ شرح تفسير آيات من القرآن الكريم 96- 99",
+          "from": 96,
+          "to": 99
+        },
+        {
+          "message_id": 2764,
+          "file": "تفريغ_شرح_تفسير_آيات_من_القرآن_الكريم_100_101.pdf",
+          "title": "تفريغ شرح تفسير آيات من القرآن الكريم 100 - 101",
+          "from": 100,
+          "to": 101
+        }
+      ]
+    }
+  ],
+  "schedule": [
+    {
+      "kind": "lesson",
+      "text_key": "fadail",
+      "n": 1,
+      "date": "2024-11-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fadail",
+      "n": 2,
+      "date": "2024-11-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fadail",
+      "n": 3,
+      "date": "2024-11-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fadail",
+      "n": 4,
+      "date": "2024-11-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fadail",
+      "n": 5,
+      "date": "2024-11-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fadail",
+      "n": 6,
+      "date": "2024-12-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fadail",
+      "n": 7,
+      "date": "2024-12-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fadail",
+      "n": 8,
+      "date": "2024-12-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fadail",
+      "n": 9,
+      "date": "2024-12-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fadail",
+      "n": 10,
+      "date": "2024-12-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fadail",
+      "n": 11,
+      "date": "2024-12-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "dhakhira",
+      "n": 1,
+      "date": "2024-12-10"
+    },
+    {
+      "kind": "exam",
+      "index": 1,
+      "title": "اختبار فضائل القرآن",
+      "text_keys": [
+        "fadail"
+      ],
+      "range": null,
+      "after": {
+        "text_key": "dhakhira",
+        "n": 1
+      },
+      "pdf_opens_on": "2024-12-11",
+      "pdf_closes_on": "2024-12-13",
+      "opens_at": "2024-12-11T12:18:01+03:00",
+      "closes_at": "2024-12-17T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 2141
+    },
+    {
+      "kind": "lesson",
+      "text_key": "dhakhira",
+      "n": 2,
+      "date": "2024-12-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "dhakhira",
+      "n": 3,
+      "date": "2024-12-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "dhakhira",
+      "n": 4,
+      "date": "2024-12-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "dhakhira",
+      "n": 5,
+      "date": "2024-12-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "dhakhira",
+      "n": 6,
+      "date": "2024-12-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 1,
+      "date": "2024-12-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 2,
+      "date": "2024-12-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 3,
+      "date": "2024-12-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 4,
+      "date": "2024-12-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 5,
+      "date": "2024-12-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 6,
+      "date": "2024-12-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 7,
+      "date": "2024-12-31"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 8,
+      "date": "2025-01-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 9,
+      "date": "2025-01-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "usul",
+      "n": 10,
+      "date": "2025-01-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "qawaid",
+      "n": 1,
+      "date": "2025-01-07"
+    },
+    {
+      "kind": "exam",
+      "index": 2,
+      "title": "اختبار ذخيرة الإخوان في اختصار الاستغناء بالقرآن في تحصيل العلم والإيمان، أصول وكليات من أصول التفسير وكلياته",
+      "text_keys": [
+        "dhakhira",
+        "usul"
+      ],
+      "range": null,
+      "after": {
+        "text_key": "qawaid",
+        "n": 1
+      },
+      "pdf_opens_on": "2025-01-08",
+      "pdf_closes_on": "2025-01-10",
+      "opens_at": "2025-01-08T14:20:00+03:00",
+      "closes_at": "2025-01-14T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 2197
+    },
+    {
+      "kind": "lesson",
+      "text_key": "qawaid",
+      "n": 2,
+      "date": "2025-01-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "qawaid",
+      "n": 3,
+      "date": "2025-01-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "qawaid",
+      "n": 4,
+      "date": "2025-01-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "qawaid",
+      "n": 5,
+      "date": "2025-01-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "qawaid",
+      "n": 6,
+      "date": "2025-01-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "qawaid",
+      "n": 7,
+      "date": "2025-01-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "qawaid",
+      "n": 8,
+      "date": "2025-01-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "qawaid",
+      "n": 9,
+      "date": "2025-01-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "qawaid",
+      "n": 10,
+      "date": "2025-01-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "qawaid",
+      "n": 11,
+      "date": "2025-01-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "qawaid",
+      "n": 12,
+      "date": "2025-01-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "qawaid",
+      "n": 13,
+      "date": "2025-01-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "qawaid",
+      "n": 14,
+      "date": "2025-02-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "qawaid",
+      "n": 15,
+      "date": "2025-02-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "qawaid",
+      "n": 16,
+      "date": "2025-02-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "qawaid",
+      "n": 17,
+      "date": "2025-02-04"
+    },
+    {
+      "kind": "exam",
+      "index": 3,
+      "title": "اختبار القواعد الحسان المتعلقة بتفسير القرآن: من الدرس 1 إلى 17",
+      "text_keys": [
+        "qawaid"
+      ],
+      "range": [
+        1,
+        17
+      ],
+      "after": {
+        "text_key": "qawaid",
+        "n": 17
+      },
+      "pdf_opens_on": "2025-02-05",
+      "pdf_closes_on": "2025-02-07",
+      "opens_at": "2025-02-05T10:38:01+03:00",
+      "closes_at": "2025-02-11T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 2250
+    },
+    {
+      "kind": "lesson",
+      "text_key": "qawaid",
+      "n": 18,
+      "date": "2025-02-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "qawaid",
+      "n": 19,
+      "date": "2025-02-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "qawaid",
+      "n": 20,
+      "date": "2025-02-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "qawaid",
+      "n": 21,
+      "date": "2025-02-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "qawaid",
+      "n": 22,
+      "date": "2025-02-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "qawaid",
+      "n": 23,
+      "date": "2025-02-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "qawaid",
+      "n": 24,
+      "date": "2025-02-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "qawaid",
+      "n": 25,
+      "date": "2025-02-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "qawaid",
+      "n": 26,
+      "date": "2025-02-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "qawaid",
+      "n": 27,
+      "date": "2025-02-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "qawaid",
+      "n": 28,
+      "date": "2025-02-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "qawaid",
+      "n": 29,
+      "date": "2025-02-25"
+    },
+    {
+      "kind": "break",
+      "title": "إجازة رمضان وعيد الفطر"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "qawaid",
+      "n": 30,
+      "date": "2025-04-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "qawaid",
+      "n": 31,
+      "date": "2025-04-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fatiha",
+      "n": 1,
+      "date": "2025-04-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fatiha",
+      "n": 2,
+      "date": "2025-04-08"
+    },
+    {
+      "kind": "exam",
+      "index": 4,
+      "title": "اختبار القواعد الحسان المتعلقة بتفسير القرآن: من الدرس 18 إلى 31",
+      "text_keys": [
+        "qawaid"
+      ],
+      "range": [
+        18,
+        31
+      ],
+      "after": {
+        "text_key": "fatiha",
+        "n": 2
+      },
+      "pdf_opens_on": "2025-04-09",
+      "pdf_closes_on": "2025-04-11",
+      "opens_at": "2025-04-09T00:00:00+03:00",
+      "closes_at": "2025-04-11T22:00:00+03:00",
+      "window_source": "pdf",
+      "announcement_message_id": null
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fatiha",
+      "n": 3,
+      "date": "2025-04-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fatiha",
+      "n": 4,
+      "date": "2025-04-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fatiha",
+      "n": 5,
+      "date": "2025-04-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fatiha",
+      "n": 6,
+      "date": "2025-04-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fatiha",
+      "n": 7,
+      "date": "2025-04-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fatiha",
+      "n": 8,
+      "date": "2025-04-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fatiha",
+      "n": 9,
+      "date": "2025-04-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fatiha",
+      "n": 10,
+      "date": "2025-04-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fatiha",
+      "n": 11,
+      "date": "2025-04-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "fatiha",
+      "n": 12,
+      "date": "2025-04-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kursi",
+      "n": 1,
+      "date": "2025-04-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kursi",
+      "n": 2,
+      "date": "2025-04-29"
+    },
+    {
+      "kind": "exam",
+      "index": 5,
+      "title": "اختبار من هدايات سورة الفاتحة",
+      "text_keys": [
+        "fatiha"
+      ],
+      "range": null,
+      "after": {
+        "text_key": "kursi",
+        "n": 2
+      },
+      "pdf_opens_on": "2025-04-30",
+      "pdf_closes_on": "2025-05-02",
+      "opens_at": "2025-04-30T00:00:00+03:00",
+      "closes_at": "2025-05-02T22:00:00+03:00",
+      "window_source": "pdf",
+      "announcement_message_id": null
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kursi",
+      "n": 3,
+      "date": "2025-05-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kursi",
+      "n": 4,
+      "date": "2025-05-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kursi",
+      "n": 5,
+      "date": "2025-05-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kursi",
+      "n": 6,
+      "date": "2025-05-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kursi",
+      "n": 7,
+      "date": "2025-05-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kursi",
+      "n": 8,
+      "date": "2025-05-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kursi",
+      "n": 9,
+      "date": "2025-05-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kursi",
+      "n": 10,
+      "date": "2025-05-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kursi",
+      "n": 11,
+      "date": "2025-05-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kursi",
+      "n": 12,
+      "date": "2025-05-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kursi",
+      "n": 13,
+      "date": "2025-05-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kursi",
+      "n": 14,
+      "date": "2025-05-20"
+    },
+    {
+      "kind": "exam",
+      "index": 6,
+      "title": "اختبار دروس وفوائد من آية الكرسي: من الدرس 1 إلى 14",
+      "text_keys": [
+        "kursi"
+      ],
+      "range": [
+        1,
+        14
+      ],
+      "after": {
+        "text_key": "kursi",
+        "n": 14
+      },
+      "pdf_opens_on": "2025-05-21",
+      "pdf_closes_on": "2025-05-23",
+      "opens_at": "2025-05-21T15:08:41+03:00",
+      "closes_at": "2025-05-27T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 2386
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kursi",
+      "n": 15,
+      "date": "2025-05-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kursi",
+      "n": 16,
+      "date": "2025-05-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kursi",
+      "n": 17,
+      "date": "2025-05-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kursi",
+      "n": 18,
+      "date": "2025-05-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kursi",
+      "n": 19,
+      "date": "2025-05-31"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kursi",
+      "n": 20,
+      "date": "2025-06-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kursi",
+      "n": 21,
+      "date": "2025-06-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kursi",
+      "n": 22,
+      "date": "2025-06-03"
+    },
+    {
+      "kind": "break",
+      "title": "إجازة الحج وعيد األضحى"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kursi",
+      "n": 23,
+      "date": "2025-06-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kursi",
+      "n": 24,
+      "date": "2025-06-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kursi",
+      "n": 25,
+      "date": "2025-06-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kursi",
+      "n": 26,
+      "date": "2025-06-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "kursi",
+      "n": 27,
+      "date": "2025-06-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 1,
+      "date": "2025-06-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 2,
+      "date": "2025-06-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 3,
+      "date": "2025-06-24"
+    },
+    {
+      "kind": "exam",
+      "index": 7,
+      "title": "اختبار دروس وفوائد من آية الكرسي: من الدرس 15 إلى 27",
+      "text_keys": [
+        "kursi"
+      ],
+      "range": [
+        15,
+        27
+      ],
+      "after": {
+        "text_key": "ayat",
+        "n": 3
+      },
+      "pdf_opens_on": "2025-06-25",
+      "pdf_closes_on": "2025-06-27",
+      "opens_at": "2025-06-25T12:33:53+03:00",
+      "closes_at": "2025-07-01T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 2438
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 4,
+      "date": "2025-06-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 5,
+      "date": "2025-06-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 6,
+      "date": "2025-06-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 7,
+      "date": "2025-07-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 8,
+      "date": "2025-07-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 9,
+      "date": "2025-07-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 10,
+      "date": "2025-07-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 11,
+      "date": "2025-07-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 12,
+      "date": "2025-07-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 13,
+      "date": "2025-07-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 14,
+      "date": "2025-07-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 15,
+      "date": "2025-07-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 16,
+      "date": "2025-07-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 17,
+      "date": "2025-07-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 18,
+      "date": "2025-07-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 19,
+      "date": "2025-07-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 20,
+      "date": "2025-07-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 21,
+      "date": "2025-07-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 22,
+      "date": "2025-07-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 23,
+      "date": "2025-07-29"
+    },
+    {
+      "kind": "exam",
+      "index": 8,
+      "title": "اختبار تفسير آيات من القرآن الكريم: من الدرس 1 إلى 20",
+      "text_keys": [
+        "ayat"
+      ],
+      "range": [
+        1,
+        20
+      ],
+      "after": {
+        "text_key": "ayat",
+        "n": 23
+      },
+      "pdf_opens_on": "2025-07-30",
+      "pdf_closes_on": "2025-08-01",
+      "opens_at": "2025-07-30T12:04:39+03:00",
+      "closes_at": "2025-08-05T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 2503
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 24,
+      "date": "2025-08-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 25,
+      "date": "2025-08-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 26,
+      "date": "2025-08-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 27,
+      "date": "2025-08-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 28,
+      "date": "2025-08-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 29,
+      "date": "2025-08-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 30,
+      "date": "2025-08-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 31,
+      "date": "2025-08-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 32,
+      "date": "2025-08-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 33,
+      "date": "2025-08-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 34,
+      "date": "2025-08-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 35,
+      "date": "2025-08-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 36,
+      "date": "2025-08-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 37,
+      "date": "2025-08-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 38,
+      "date": "2025-08-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 39,
+      "date": "2025-08-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 40,
+      "date": "2025-08-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 41,
+      "date": "2025-08-31"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 42,
+      "date": "2025-09-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 43,
+      "date": "2025-09-02"
+    },
+    {
+      "kind": "exam",
+      "index": 9,
+      "title": "اختبار تفسير آيات من القرآن الكريم: من الدرس 21 إلى 40",
+      "text_keys": [
+        "ayat"
+      ],
+      "range": [
+        21,
+        40
+      ],
+      "after": {
+        "text_key": "ayat",
+        "n": 43
+      },
+      "pdf_opens_on": "2025-09-03",
+      "pdf_closes_on": "2025-09-05",
+      "opens_at": "2025-09-03T12:18:01+03:00",
+      "closes_at": "2025-09-09T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 2570
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 44,
+      "date": "2025-09-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 45,
+      "date": "2025-09-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 46,
+      "date": "2025-09-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 47,
+      "date": "2025-09-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 48,
+      "date": "2025-09-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 49,
+      "date": "2025-09-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 50,
+      "date": "2025-09-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 51,
+      "date": "2025-09-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 52,
+      "date": "2025-09-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 53,
+      "date": "2025-09-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 54,
+      "date": "2025-09-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 55,
+      "date": "2025-09-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 56,
+      "date": "2025-09-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 57,
+      "date": "2025-09-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 58,
+      "date": "2025-09-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 59,
+      "date": "2025-09-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 60,
+      "date": "2025-10-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 61,
+      "date": "2025-10-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 62,
+      "date": "2025-10-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 63,
+      "date": "2025-10-07"
+    },
+    {
+      "kind": "exam",
+      "index": 10,
+      "title": "اختبار تفسير آيات من القرآن الكريم: من الدرس 41 إلى 60",
+      "text_keys": [
+        "ayat"
+      ],
+      "range": [
+        41,
+        60
+      ],
+      "after": {
+        "text_key": "ayat",
+        "n": 63
+      },
+      "pdf_opens_on": "2025-10-08",
+      "pdf_closes_on": "2025-10-10",
+      "opens_at": "2025-10-08T12:03:00+03:00",
+      "closes_at": "2025-10-14T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 2637
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 64,
+      "date": "2025-10-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 65,
+      "date": "2025-10-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 66,
+      "date": "2025-10-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 67,
+      "date": "2025-10-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 68,
+      "date": "2025-10-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 69,
+      "date": "2025-10-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 70,
+      "date": "2025-10-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 71,
+      "date": "2025-10-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 72,
+      "date": "2025-10-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 73,
+      "date": "2025-10-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 74,
+      "date": "2025-10-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 75,
+      "date": "2025-10-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 76,
+      "date": "2025-11-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 77,
+      "date": "2025-11-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 78,
+      "date": "2025-11-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 79,
+      "date": "2025-11-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 80,
+      "date": "2025-11-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 81,
+      "date": "2025-11-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 82,
+      "date": "2025-11-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 83,
+      "date": "2025-11-11"
+    },
+    {
+      "kind": "exam",
+      "index": 11,
+      "title": "اختبار تفسير آيات من القرآن الكريم: من الدرس 61 إلى 80",
+      "text_keys": [
+        "ayat"
+      ],
+      "range": [
+        61,
+        80
+      ],
+      "after": {
+        "text_key": "ayat",
+        "n": 83
+      },
+      "pdf_opens_on": "2025-11-12",
+      "pdf_closes_on": "2025-11-14",
+      "opens_at": "2025-11-12T12:19:01+03:00",
+      "closes_at": "2025-11-18T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 2704
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 84,
+      "date": "2025-11-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 85,
+      "date": "2025-11-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 86,
+      "date": "2025-11-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 87,
+      "date": "2025-11-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 88,
+      "date": "2025-11-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 89,
+      "date": "2025-11-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 90,
+      "date": "2025-11-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 91,
+      "date": "2025-11-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 92,
+      "date": "2025-11-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 93,
+      "date": "2025-11-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 94,
+      "date": "2025-12-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 95,
+      "date": "2025-12-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 96,
+      "date": "2025-12-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 97,
+      "date": "2025-12-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 98,
+      "date": "2025-12-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 99,
+      "date": "2025-12-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 100,
+      "date": "2025-12-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "ayat",
+      "n": 101,
+      "date": "2025-12-14"
+    },
+    {
+      "kind": "exam",
+      "index": 12,
+      "title": "اختبار تفسير آيات من القرآن الكريم: من الدرس 81 إلى 101",
+      "text_keys": [
+        "ayat"
+      ],
+      "range": [
+        81,
+        101
+      ],
+      "after": {
+        "text_key": "ayat",
+        "n": 101
+      },
+      "pdf_opens_on": "2025-12-15",
+      "pdf_closes_on": "2025-12-18",
+      "opens_at": "2025-12-15T14:54:46+03:00",
+      "closes_at": "2025-12-21T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 2765
+    }
+  ],
+  "warnings": []
+}
