@@ -19,14 +19,16 @@ class AudioDurationBatchJob < ApplicationJob
   private
 
   def process_model(klass)
-    # Find records with audio but no duration
+    # Random order: records whose audio can't be measured would otherwise
+    # come first on every run and keep the rest waiting forever.
     records = klass
       .where(duration: [ nil, 0 ])
       .joins(:final_audio_attachment)
+      .order(Arel.sql("RANDOM()"))
       .limit(BATCH_LIMIT)
 
     count = 0
-    records.find_each do |record|
+    records.each do |record|
       extract_duration(record)
       count += 1
     end
@@ -39,10 +41,10 @@ class AudioDurationBatchJob < ApplicationJob
     audio = record.final_audio
 
     audio.open do |file|
-      movie = FFMPEG::Movie.new(file.path)
-      if movie.duration && movie.duration > 0
-        record.update_column(:duration, movie.duration.to_i)
-        Rails.logger.info "Duration set for #{record.class.name}##{record.id}: #{movie.duration.to_i}s"
+      duration = AudioDuration.measure(file.path)
+      if duration.positive?
+        record.update_column(:duration, duration.to_i)
+        Rails.logger.info "Duration set for #{record.class.name}##{record.id}: #{duration.to_i}s"
       end
     end
   rescue => e
