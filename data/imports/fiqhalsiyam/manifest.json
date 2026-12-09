@@ -1,0 +1,555 @@
+{
+  "source": "t.me/fiqhalhajj#fiqhalsiyam",
+  "channel": "t.me/fiqhalhajj",
+  "scholar_id": 4,
+  "matn_author_name": null,
+  "program": {
+    "title": "برنامج فقه الصيام",
+    "description": "برنامج علمي موسمي في فقه الصيام قبيل شهر رمضان، يدرس فيه الطالب: محاضرة استقبال شهر رمضان، ورسالة شهر رمضان موسم أخروي فليغتنمه المسلمون، وتفسير آيات الصيام من تفسير السعدي، وكتاب الصيام من منهج السالكين ومن عمدة الأحكام ومن مختصر صحيح مسلم للمنذري، من خلال شروح الشيخ عبد الرزاق بن عبد المحسن البدر.",
+    "cohort_key": "1448",
+    "cohort_name": "١٤٤٨",
+    "time_zone": "Asia/Riyadh"
+  },
+  "export_last_message_id": 742,
+  "texts": [
+    {
+      "key": "istiqbal",
+      "title": "استقبال شهر رمضان",
+      "series_title": "محاضرة استقبال شهر رمضان — برنامج فقه الصيام",
+      "matn": null,
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 128,
+          "audio_message_id": 129,
+          "audio_file": "istiqbal-syahr-ramadhon.mp3",
+          "video_id": "0t9vuwmfeOE",
+          "title": "استقبال شهر رمضان",
+          "posted_on": "2025-02-15"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 147,
+          "file": "محاضرة استقبال شهر رمضان.pdf",
+          "title": "تفريغ محاضرة استقبال شهر رمضان",
+          "from": 1,
+          "to": 1
+        }
+      ]
+    },
+    {
+      "key": "risala",
+      "title": "رسالة شهر رمضان موسم أخروي فليغتنمه المسلمون",
+      "series_title": "التعليق على رسالة شهر رمضان موسم أخروي فليغتنمه المسلمون — برنامج فقه الصيام",
+      "matn_author_id": 31,
+      "matn": {
+        "message_id": 137,
+        "file": "شهر رمضان - موسم اخرى .pdf",
+        "title": "رسالة: شهر رمضان موسم أخروي فليغتنمه المسلمون"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 131,
+          "audio_message_id": 132,
+          "audio_file": "01.mp3",
+          "video_id": "dWCVGfM8Qpk",
+          "title": "تعليق على رسالة شهر رمضان موسم أخروي فليغتنمه المسلمون (1)",
+          "posted_on": "2025-02-16"
+        },
+        {
+          "n": 2,
+          "message_id": 138,
+          "audio_message_id": 139,
+          "audio_file": "02.mp3",
+          "video_id": "-sUUisQLLog",
+          "title": "تعليق على رسالة شهر رمضان موسم أخروي فليغتنمه المسلمون (2)",
+          "posted_on": "2025-02-17"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 148,
+          "file": "تعليق_على_رسالة_شهر_رمضان_موسم_أخروي_فليغتنمه_المسلمون_1_2.pdf",
+          "title": "تفريغ تعليق على رسالة شهر رمضان موسم أخروي فليغتنمه المسلمون 1-2",
+          "from": 1,
+          "to": 2
+        }
+      ]
+    },
+    {
+      "key": "tafsir",
+      "title": "تفسير آيات الصيام من تفسير السعدي",
+      "series_title": "التعليق على تفسير آيات الصيام من تفسير السعدي — برنامج فقه الصيام",
+      "matn": null,
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 141,
+          "audio_message_id": 142,
+          "audio_file": "097n.mp3",
+          "video_id": "DJhGZPa2IlU",
+          "title": "التعليق على تفسير آيات الصيام من تفسير السعدي (1) تفسير سورة البقرة: من الآية (١٨٣) يَا أَيُّهَا الَّذِينَ آمَنُوا كُتِبَ عَلَيْكُمُ الصِّيَامُ...",
+          "posted_on": "2025-02-18"
+        },
+        {
+          "n": 2,
+          "message_id": 144,
+          "audio_message_id": 145,
+          "audio_file": "098.mp3",
+          "video_id": "dna-uCM1KT4",
+          "title": "التعليق على تفسير آيات الصيام من تفسير السعدي (2) تفسير سورة البقرة: من الآية (١٨٤) أَيَّامًا مَّعْدُودَاتٍ فَمَن كَانَ مِنكُم مَّرِيضًا أَوْ عَلَىٰ سَفَرٍ فَعِدَّةٌ مِّنْ أَيَّامٍ أُخَرَ...",
+          "posted_on": "2025-02-19"
+        },
+        {
+          "n": 3,
+          "message_id": 149,
+          "audio_message_id": 150,
+          "audio_file": "099.mp3",
+          "video_id": "eoITzVZ2qL8",
+          "title": "التعليق على تفسير آيات الصيام من تفسير السعدي (3) تفسير سورة البقرة: من الآية (١٨٧) أُحِلَّ لَكُمْ لَيْلَةَ الصِّيَامِ الرَّفَثُ إِلَى نِسَائِكُمْ...",
+          "posted_on": "2025-02-22"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 164,
+          "file": "التعليق_على_تفسير_آيات_الصيام_من_تفسير_السعدي.pdf",
+          "title": "تفريغ التعليق على تفسير آيات الصيام من تفسير السعدي (1-3)",
+          "from": 1,
+          "to": 3
+        }
+      ]
+    },
+    {
+      "key": "manhaj",
+      "title": "كتاب الصيام من منهج السالكين",
+      "series_title": "شرح كتاب الصيام من منهج السالكين — برنامج فقه الصيام",
+      "matn_author_id": 117,
+      "matn": {
+        "message_id": 371,
+        "file": "منهج_السالكين_وتوضيح_الفقه_في_الدين.pdf",
+        "title": "متن منهج السالكين وتوضيح الفقه في الدين",
+        "book_id": 121
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 152,
+          "audio_message_id": 153,
+          "audio_file": "024.mp3",
+          "video_id": "PamujWgfBrw",
+          "title": "شرح كتاب الصيام من منهج السالكين (1)",
+          "posted_on": "2025-02-23"
+        },
+        {
+          "n": 2,
+          "message_id": 155,
+          "audio_message_id": 156,
+          "audio_file": "025.mp3",
+          "video_id": "pCRwoO3WBU0",
+          "title": "شرح كتاب الصيام من منهج السالكين (2)",
+          "posted_on": "2025-02-24"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 165,
+          "file": "شرح كتاب الصيام من منهج السالكين.pdf",
+          "title": "تفريغ شرح كتاب الصيام من منهج السالكين (1-2)",
+          "from": 1,
+          "to": 2
+        }
+      ]
+    },
+    {
+      "key": "umda",
+      "title": "كتاب الصيام من عمدة الأحكام",
+      "series_title": "شرح كتاب الصيام من عمدة الأحكام — برنامج فقه الصيام",
+      "matn": null,
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 158,
+          "audio_message_id": 159,
+          "audio_file": "043.mp3",
+          "video_id": "sz35rqCD0Ig",
+          "title": "شرح كتاب الصيام من عمدة الأحكام (1)",
+          "posted_on": "2025-02-25"
+        },
+        {
+          "n": 2,
+          "message_id": 161,
+          "audio_message_id": 162,
+          "audio_file": "044r.mp3",
+          "video_id": "rxs9YgwVANc",
+          "title": "شرح كتاب الصيام من عمدة الأحكام (2)",
+          "posted_on": "2025-02-26"
+        },
+        {
+          "n": 3,
+          "message_id": 167,
+          "audio_message_id": 168,
+          "audio_file": "045.mp3",
+          "video_id": "iLmXREM_BSA",
+          "title": "شرح كتاب الصيام من عمدة الأحكام (3)",
+          "posted_on": "2025-03-01"
+        },
+        {
+          "n": 4,
+          "message_id": 170,
+          "audio_message_id": 171,
+          "audio_file": "046.mp3",
+          "video_id": "eJMuOesW6tM",
+          "title": "شرح كتاب الصيام من عمدة الأحكام (4)",
+          "posted_on": "2025-03-02"
+        },
+        {
+          "n": 5,
+          "message_id": 173,
+          "audio_message_id": 174,
+          "audio_file": "047.mp3",
+          "video_id": "q7nN4IyFp54",
+          "title": "شرح كتاب الصيام من عمدة الأحكام (5)",
+          "posted_on": "2025-03-03"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 183,
+          "file": "شرح_كتاب_الصيام_من_شرح_عمدة_الأحكام_عام_1444.pdf",
+          "title": "تفريغ شرح كتاب الصيام من شرح عمدة الأحكام",
+          "from": 1,
+          "to": 5
+        }
+      ]
+    },
+    {
+      "key": "muslim",
+      "title": "كتاب الصيام من مختصر صحيح مسلم للمنذري",
+      "series_title": "شرح كتاب الصيام من مختصر صحيح مسلم للمنذري — برنامج فقه الصيام",
+      "matn": null,
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 176,
+          "audio_message_id": 177,
+          "audio_file": "126.mp3",
+          "video_id": "x9xT2fFPtNQ",
+          "title": "شرح كتاب الصيام من مختصر صحيح مسلم للمنذري (1)",
+          "posted_on": "2025-03-04"
+        },
+        {
+          "n": 2,
+          "message_id": 179,
+          "audio_message_id": 180,
+          "audio_file": "127.mp3",
+          "video_id": "aJEosz51sRE",
+          "title": "شرح كتاب الصيام من مختصر صحيح مسلم للمنذري (2)",
+          "posted_on": "2025-03-05"
+        },
+        {
+          "n": 3,
+          "message_id": 186,
+          "audio_message_id": 187,
+          "audio_file": "128.mp3",
+          "video_id": "K9efRd8MUwc",
+          "title": "شرح كتاب الصيام من مختصر صحيح مسلم للمنذري (3)",
+          "posted_on": "2025-03-09"
+        },
+        {
+          "n": 4,
+          "message_id": 189,
+          "audio_message_id": 190,
+          "audio_file": "129.mp3",
+          "video_id": "fO8muTNYeC4",
+          "title": "شرح كتاب الصيام من مختصر صحيح مسلم للمنذري (4)",
+          "posted_on": "2025-03-09"
+        },
+        {
+          "n": 5,
+          "message_id": 192,
+          "audio_message_id": 193,
+          "audio_file": "130.mp3",
+          "video_id": "iEYULHzXkBQ",
+          "title": "شرح كتاب الصيام من مختصر صحيح مسلم للمنذري (5)",
+          "posted_on": "2025-03-11"
+        },
+        {
+          "n": 6,
+          "message_id": 196,
+          "audio_message_id": 196,
+          "audio_file": "131.mp3",
+          "video_id": "XOseYCcBTx4",
+          "title": "شرح كتاب الصيام من مختصر صحيح مسلم للمنذري (6)",
+          "posted_on": "2025-03-11"
+        },
+        {
+          "n": 7,
+          "message_id": 200,
+          "audio_message_id": 201,
+          "audio_file": "132.mp3",
+          "video_id": "ErwtUMbEFwQ",
+          "title": "شرح كتاب الصيام من مختصر صحيح مسلم للمنذري (7)",
+          "posted_on": "2025-03-12"
+        },
+        {
+          "n": 8,
+          "message_id": 206,
+          "audio_message_id": 207,
+          "audio_file": "133.mp3",
+          "video_id": "VIhtxGC-iWA",
+          "title": "شرح كتاب الصيام من مختصر صحيح مسلم للمنذري (8)",
+          "posted_on": "2025-03-15"
+        },
+        {
+          "n": 9,
+          "message_id": 211,
+          "audio_message_id": 212,
+          "audio_file": "134.mp3",
+          "video_id": "kmH2mgd4HNo",
+          "title": "شرح كتاب الصيام من مختصر صحيح مسلم للمنذري (9)",
+          "posted_on": "2025-03-16"
+        },
+        {
+          "n": 10,
+          "message_id": 215,
+          "audio_message_id": 216,
+          "audio_file": "135.mp3",
+          "video_id": "EJmQjaR96A8",
+          "title": "شرح كتاب الصيام من مختصر صحيح مسلم للمنذري (10)",
+          "posted_on": "2025-03-17"
+        },
+        {
+          "n": 11,
+          "message_id": 219,
+          "audio_message_id": 220,
+          "audio_file": "136.mp3",
+          "video_id": "nPwheKA2VwU",
+          "title": "شرح كتاب الصيام من مختصر صحيح مسلم للمنذري (11)",
+          "posted_on": "2025-03-18"
+        },
+        {
+          "n": 12,
+          "message_id": 222,
+          "audio_message_id": 223,
+          "audio_file": "137.mp3",
+          "video_id": "-93gplPP4J8",
+          "title": "شرح كتاب الصيام من مختصر صحيح مسلم للمنذري (12)",
+          "posted_on": "2025-03-19"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 203,
+          "file": "شرح_كتاب_الصيام_من_مختصر_صحيح_مسلم_للمنذري_1_7.pdf",
+          "title": "تفريغ شرح كتاب الصيام من شرح مختصر صحيح مسلم للمنذري 1-7",
+          "from": 1,
+          "to": 7
+        },
+        {
+          "message_id": 225,
+          "file": "شرح_كتاب_الصيام_من_مختصر_صحيح_مسلم_للمنذري_8_12.pdf",
+          "title": "تفريغ شرح كتاب الصيام من مختصر صحيح مسلم للمنذري 8-12",
+          "from": 8,
+          "to": 12
+        }
+      ]
+    }
+  ],
+  "schedule": [
+    {
+      "kind": "lesson",
+      "text_key": "istiqbal",
+      "n": 1,
+      "date": "2025-02-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "risala",
+      "n": 1,
+      "date": "2025-02-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "risala",
+      "n": 2,
+      "date": "2025-02-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tafsir",
+      "n": 1,
+      "date": "2025-02-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tafsir",
+      "n": 2,
+      "date": "2025-02-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tafsir",
+      "n": 3,
+      "date": "2025-02-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 1,
+      "date": "2025-02-23"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "manhaj",
+      "n": 2,
+      "date": "2025-02-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 1,
+      "date": "2025-02-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 2,
+      "date": "2025-02-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 3,
+      "date": "2025-03-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 4,
+      "date": "2025-03-02"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "umda",
+      "n": 5,
+      "date": "2025-03-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "muslim",
+      "n": 1,
+      "date": "2025-03-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "muslim",
+      "n": 2,
+      "date": "2025-03-05"
+    },
+    {
+      "kind": "exam",
+      "index": 1,
+      "title": "اختبار رسالة شهر رمضان موسم أخروي فليغتنمه المسلمون، تفسير آيات الصيام من تفسير السعدي، كتاب الصيام من منهج السالكين، كتاب الصيام من عمدة الأحكام",
+      "text_keys": [
+        "risala",
+        "tafsir",
+        "manhaj",
+        "umda"
+      ],
+      "range": null,
+      "after": {
+        "text_key": "muslim",
+        "n": 2
+      },
+      "pdf_opens_on": "2025-03-06",
+      "pdf_closes_on": "2025-03-07",
+      "opens_at": "2025-03-06T14:48:53+03:00",
+      "closes_at": "2025-03-12T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 185
+    },
+    {
+      "kind": "lesson",
+      "text_key": "muslim",
+      "n": 3,
+      "date": "2025-03-08"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "muslim",
+      "n": 4,
+      "date": "2025-03-09"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "muslim",
+      "n": 5,
+      "date": "2025-03-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "muslim",
+      "n": 6,
+      "date": "2025-03-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "muslim",
+      "n": 7,
+      "date": "2025-03-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "muslim",
+      "n": 8,
+      "date": "2025-03-15"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "muslim",
+      "n": 9,
+      "date": "2025-03-16"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "muslim",
+      "n": 10,
+      "date": "2025-03-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "muslim",
+      "n": 11,
+      "date": "2025-03-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "muslim",
+      "n": 12,
+      "date": "2025-03-19"
+    },
+    {
+      "kind": "exam",
+      "index": 2,
+      "title": "اختبار كتاب الصيام من مختصر صحيح مسلم للمنذري",
+      "text_keys": [
+        "muslim"
+      ],
+      "range": null,
+      "after": {
+        "text_key": "muslim",
+        "n": 12
+      },
+      "pdf_opens_on": "2025-03-20",
+      "pdf_closes_on": "2025-03-21",
+      "opens_at": "2025-03-20T14:05:12+03:00",
+      "closes_at": "2025-03-26T22:00:00+03:00",
+      "window_source": "announced",
+      "announcement_message_id": 226
+    }
+  ],
+  "warnings": []
+}

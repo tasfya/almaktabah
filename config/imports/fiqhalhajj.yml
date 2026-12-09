@@ -1,0 +1,79 @@
+# Text definitions for the فقه الحج program, a seasonal course of
+# t.me/fiqhalhajj broadcast in 1445 (messages 4–120) and 1446 (232–347), in
+# the channel that also carries فقه الصيام and the فقه الصلاة program
+# (fiqhalsalah.yml, which owns the channel's own `source`): this program keys
+# its records by its own `source`. The 1446 run is used; 1445 is the previous
+# cycle. Its schedule is message 233. Its last exam row covers التحقيق
+# والإيضاح 9–18 and فضائل يوم عرفة: drop «(18-9)» from that row before building
+# the manifest, or the range is clamped to عرفة's single lesson.
+source: t.me/fiqhalhajj#fiqhalhajj
+channel: t.me/fiqhalhajj
+scholar_id: 4
+cycle_start_message_id: 232
+cycle_end_message_id: 347
+previous_cycle_start_message_id: 4
+schedule_start_year: 2025
+lesson_caption: \A(شرح|تعليق|مقاصد الحج|فضائل يوم عرفة)
+# التحقيق والإيضاح (1) has its caption on the MP3 itself.
+lesson_overrides:
+  277: { audio_message_id: 277 }
+# 257 «تعليقات على أبيات الحج» is the shaykh's written commentary on the
+# ميمية lessons: a transcript, kept hidden.
+transcript_caption: تفريغ|تعليقات على أبيات
+# 1446 posted only the last exam (344), and it names التحقيق alone while the
+# PDF row adds فضائل يوم عرفة: every window comes from the PDF.
+missing_exam_posts: [1, 2, 3]
+# No matn caption starts with «متن». 258's «5 ذو الحجة 1444» would read as a
+# lesson range.
+title_overrides:
+  244: مقالة وأتموا الحج والعمرة لله للسعدي
+  258: تفريغ التعليق على مقالة وأتموا الحج والعمرة لله للسعدي
+  276: التحقيق والإيضاح لكثير من مسائل الحج والعمرة والزيارة على ضوء الكتاب والسنة
+program:
+  title: برنامج فقه الحج
+  description: |-
+    برنامج علمي موسمي في فقه الحج قبيل موسم الحج، يدرس فيه الطالب: أبيات من ميمية ابن القيم في وصف الحجيج، ومقالة وأتموا الحج والعمرة لله للسعدي، ومقاصد الحج، والتحقيق والإيضاح لكثير من مسائل الحج والعمرة والزيارة لابن باز، وفضائل يوم عرفة، من خلال شروح الشيخ عبد الرزاق بن عبد المحسن البدر.
+  cohort_key: "1448"
+  cohort_name: ١٤٤٨
+  time_zone: Asia/Riyadh
+texts:
+  - key: maymiya
+    title: أبيات من ميمية ابن القيم في وصف الحجيج
+    caption: ميمية ابن القيم|ميمية_ابن_القيم
+    schedule: وصف الحجيج
+    expected_lessons: 2
+    matn_message_id: 237
+    matn_author_id: 264
+    series_title: شرح أبيات من ميمية ابن القيم في وصف الحجيج — برنامج فقه الحج
+  - key: maqala
+    title: مقالة وأتموا الحج والعمرة لله للسعدي
+    caption: مقالة|وأتموا الحج
+    schedule: مقالة
+    expected_lessons: 1
+    matn_message_id: 244
+    matn_author_id: 117
+    series_title: التعليق على مقالة وأتموا الحج والعمرة لله للسعدي — برنامج فقه الحج
+  - key: maqasid
+    title: مقاصد الحج
+    caption: مقاصد الحج
+    schedule: مقاصد الحج
+    expected_lessons: 7
+    matn_message_id: 275
+    matn_author_id: 4
+    series_title: مقاصد الحج — برنامج فقه الحج
+  - key: tahqiq
+    title: التحقيق والإيضاح لكثير من مسائل الحج والعمرة والزيارة
+    caption: التحقيق والإيضاح|التحقيق_والإيضاح
+    schedule: التحقيق
+    expected_lessons: 18
+    matn_message_id: 276
+    matn_author_id: 61
+    series_title: شرح التحقيق والإيضاح لكثير من مسائل الحج والعمرة والزيارة — برنامج فقه الحج
+  - key: arafa
+    title: فضائل يوم عرفة
+    caption: فضائل يوم عرفة
+    schedule: فضائل يوم عرفة
+    expected_lessons: 1
+    matn_message_id: 343
+    matn_author_id: 4
+    series_title: فضائل يوم عرفة — برنامج فقه الحج

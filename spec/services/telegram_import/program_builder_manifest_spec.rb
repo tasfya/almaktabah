@@ -414,3 +414,54 @@ RSpec.describe TelegramImport::ProgramBuilder, "with the committed السيرة 
     expect(after).to eq([ "urjuza 5", "fusul 12", "fusul 24", "fusul 36", "fusul 50", "shamail 15", "shamail 30", "shamail 45" ])
   end
 end
+
+RSpec.describe TelegramImport::ProgramBuilder, "with the committed فقه الصيام manifest" do
+  include_context "a committed manifest built into a program", "data/imports/fiqhalsiyam/manifest.json"
+
+  it "creates 25 lessons, 2 matn, 7 hidden transcripts and 2 exams, one slot per item" do
+    report = build
+
+    expect(report.created).to eq("Program" => 1, "Cohort" => 1, "Exam" => 2, "ProgramItem" => 36, "CohortSlot" => 36)
+    expect(program.program_items.group(:kind).count).to eq("lesson" => 25, "book" => 9, "exam" => 2)
+    expect(program.program_items.where(hidden: true).count).to eq(7)
+  end
+
+  it "keys its records apart from the فقه الصلاة program of the same channel" do
+    build
+
+    expect(source).to eq("t.me/fiqhalhajj#fiqhalsiyam")
+    expect(TelegramImportRecord.lookup("t.me/fiqhalhajj", "program")).to be_nil
+  end
+
+  it "places each exam right after the last lesson it covers" do
+    build
+
+    items = program.program_items.to_a
+    after = items.each_with_index.select { |item, _| item.exam? }.map do |_, index|
+      items[0...index].reverse.find(&:lesson?).then { lesson_keys[_1.lesson_id] }
+    end
+    expect(after).to eq([ "umda 5", "muslim 12" ])
+  end
+end
+
+RSpec.describe TelegramImport::ProgramBuilder, "with the committed فقه الحج manifest" do
+  include_context "a committed manifest built into a program", "data/imports/fiqhalhajj/manifest.json"
+
+  it "creates 29 lessons, 5 matn, 4 hidden transcripts and 3 exams, one slot per item" do
+    report = build
+
+    expect(report.created).to eq("Program" => 1, "Cohort" => 1, "Exam" => 3, "ProgramItem" => 41, "CohortSlot" => 41)
+    expect(program.program_items.group(:kind).count).to eq("lesson" => 29, "book" => 9, "exam" => 3)
+    expect(program.program_items.where(hidden: true).count).to eq(4)
+  end
+
+  it "places each exam right after the last lesson it covers, the last one after فضائل يوم عرفة" do
+    build
+
+    items = program.program_items.to_a
+    after = items.each_with_index.select { |item, _| item.exam? }.map do |_, index|
+      items[0...index].reverse.find(&:lesson?).then { lesson_keys[_1.lesson_id] }
+    end
+    expect(after).to eq([ "maqasid 7", "tahqiq 8", "arafa 1" ])
+  end
+end

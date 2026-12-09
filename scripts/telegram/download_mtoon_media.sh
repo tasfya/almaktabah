@@ -11,7 +11,7 @@ set -euo pipefail
 manifest=${1:?manifest path}
 out_dir=${2:?output directory}
 shift 2
-channel=$(jq -r '.source | sub("^t.me/"; "")' "$manifest")
+channel=$(jq -r '(.channel // .source) | sub("^t.me/"; "")' "$manifest")
 keys_json=$(printf '%s\n' "$@" | jq -R . | jq -s 'map(select(length > 0))')
 
 files=$(jq -r --argjson keys "$keys_json" '
