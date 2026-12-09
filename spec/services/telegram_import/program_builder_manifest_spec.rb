@@ -426,11 +426,13 @@ RSpec.describe TelegramImport::ProgramBuilder, "with the committed فقه الص
     expect(program.program_items.where(hidden: true).count).to eq(7)
   end
 
-  it "keys its records apart from the فقه الصلاة program of the same channel" do
-    build
+  it "builds its own program beside the فقه الصلاة program of the same channel" do
+    salah = Program.create!(title: "برنامج فقه الصلاة", published: false)
+    TelegramImportRecord.create!(source: "t.me/fiqhalhajj", external_id: "program", record: salah, outcome: "created")
 
-    expect(source).to eq("t.me/fiqhalhajj#fiqhalsiyam")
-    expect(TelegramImportRecord.lookup("t.me/fiqhalhajj", "program")).to be_nil
+    expect(build.created).to include("Program" => 1)
+    expect(program).not_to eq(salah)
+    expect(salah.reload.program_items).to be_empty
   end
 
   it "places each exam right after the last lesson it covers" do
