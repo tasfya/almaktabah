@@ -10,6 +10,10 @@ module TelegramImport
   # not posted yet is taken from the previous cycle, which re-broadcasts the
   # same recordings. Exam posts are read only for their announced window;
   # their links and contents never enter the manifest.
+  #
+  # `source` keys every TelegramImportRecord of the import. A channel that
+  # carries several programs gives each its own `source` and names the
+  # channel, which lesson source URLs point at, in `channel`.
   class ManifestBuilder
     class Error < StandardError; end
 
@@ -32,6 +36,7 @@ module TelegramImport
 
       {
         "source" => @config.fetch("source"),
+        **@config.slice("channel"),
         "scholar_id" => @config.fetch("scholar_id"),
         "matn_author_name" => @config["matn_author_name"],
         "program" => @config["program"],
@@ -112,7 +117,8 @@ module TelegramImport
     def lesson_triplets
       triplets = @messages.each_with_index.filter_map do |message, index|
         caption = TextCleaner.clean(message["text"])
-        next unless message["file"].to_s.empty? && caption.match?(lesson_caption) && caption.length < 150
+        next unless (message["file"].to_s.empty? || self_captioned_audio?(message)) &&
+                    caption.match?(lesson_caption) && (caption.length < 150 || lesson_overrides.key?(message["id"]))
 
         key = text_key_for(caption) or next
         following = @messages[index + 1, 3].select { _1["id"] - message["id"] <= 4 }
@@ -142,8 +148,14 @@ module TelegramImport
 
     # `lesson_overrides: {<caption message id>: {audio_message_id:, video_id:}}`
     # names a lesson's MP3 or YouTube id when the channel posted it out of the
-    # caption → MP3 → link order.
+    # caption → MP3 → link order. An MP3 posted with the lesson caption on
+    # itself names its own message: `{<MP3 message id>: {audio_message_id: <same id>}}`.
+    # A caption of 150 characters or more is read only when named here (`{<id>: {}}`).
     def lesson_overrides = @config["lesson_overrides"] || {}
+
+    def self_captioned_audio?(message)
+      lesson_overrides.dig(message["id"], "audio_message_id") == message["id"]
+    end
 
     def override_audio(message_id)
       return unless message_id

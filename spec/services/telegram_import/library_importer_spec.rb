@@ -40,6 +40,15 @@ RSpec.describe TelegramImport::LibraryImporter do
     expect(lesson.series.title).to eq("شرح القواعد الأربع — برنامج")
   end
 
+  it "keys records by source and links lessons to the channel when the manifest names one" do
+    manifest.merge!("source" => "t.me/fixture_channel#seasonal", "channel" => "t.me/fixture_channel")
+    import
+
+    lesson = TelegramImportRecord.lookup("t.me/fixture_channel#seasonal", "message:110")
+    expect(lesson.source_url).to eq("https://t.me/fixture_channel/110")
+    expect(TelegramImportRecord.where(source: "t.me/fixture_channel")).to be_empty
+  end
+
   it "attaches audio and the PDFs and enqueues the audio optimization" do
     expect { import }.to have_enqueued_job(AudioOptimizationJob).exactly(7).times
 

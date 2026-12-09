@@ -1,0 +1,76 @@
+# Text definitions for the فقه الصيام program, a seasonal course broadcast once
+# (Ramadan 1446, messages 126–227) in t.me/fiqhalhajj, the channel that also
+# carries فقه الحج and the فقه الصلاة program (fiqhalsalah.yml, which owns the
+# channel's own `source`): this program keys its records by its own `source`.
+# Its schedule is message 134. It names one lesson a day; the channel doubled
+# up مختصر صحيح مسلم 3+4 and 5+6, but the schedule is followed.
+source: t.me/fiqhalhajj#fiqhalsiyam
+channel: t.me/fiqhalhajj
+scholar_id: 4
+cycle_start_message_id: 126
+cycle_end_message_id: 227
+previous_cycle_start_message_id: 126
+schedule_start_year: 2025
+lesson_caption: \A(شرح|تعليق|التعليق|استقبال شهر رمضان)
+lesson_overrides:
+  # The caption of تفسير آيات الصيام (2) quotes the verse and runs past 150 characters.
+  144: {}
+  # مختصر صحيح مسلم (6) has its caption on the MP3 itself.
+  196: { audio_message_id: 196 }
+# 137 (the رسالة) has no «متن» caption. منهج السالكين's matn is the full
+# text 371 that program 7 already links to Book 121. The channel posted no matn
+# of the other texts.
+existing_books:
+  371: 121
+program:
+  title: برنامج فقه الصيام
+  description: |-
+    برنامج علمي موسمي في فقه الصيام قبيل شهر رمضان، يدرس فيه الطالب: محاضرة استقبال شهر رمضان، ورسالة شهر رمضان موسم أخروي فليغتنمه المسلمون، وتفسير آيات الصيام من تفسير السعدي، وكتاب الصيام من منهج السالكين ومن عمدة الأحكام ومن مختصر صحيح مسلم للمنذري، من خلال شروح الشيخ عبد الرزاق بن عبد المحسن البدر.
+  cohort_key: "1448"
+  cohort_name: ١٤٤٨
+  time_zone: Asia/Riyadh
+texts:
+  - key: istiqbal
+    title: استقبال شهر رمضان
+    caption: استقبال شهر رمضان
+    schedule: استقبال شهر رمضان
+    expected_lessons: 1
+    matn: false
+    series_title: محاضرة استقبال شهر رمضان — برنامج فقه الصيام
+  - key: risala
+    title: رسالة شهر رمضان موسم أخروي فليغتنمه المسلمون
+    caption: شهر رمضان موسم|شهر رمضان - موسم
+    schedule: شهر رمضان موسم
+    expected_lessons: 2
+    matn_message_id: 137
+    matn_author_id: 31
+    series_title: التعليق على رسالة شهر رمضان موسم أخروي فليغتنمه المسلمون — برنامج فقه الصيام
+  - key: tafsir
+    title: تفسير آيات الصيام من تفسير السعدي
+    caption: آيات الصيام
+    schedule: آيات الصيام
+    expected_lessons: 3
+    matn: false
+    series_title: التعليق على تفسير آيات الصيام من تفسير السعدي — برنامج فقه الصيام
+  - key: manhaj
+    title: كتاب الصيام من منهج السالكين
+    caption: منهج السالكين|منهج_السالكين
+    schedule: منهج السالكين
+    expected_lessons: 2
+    matn_message_id: 371
+    matn_author_id: 117
+    series_title: شرح كتاب الصيام من منهج السالكين — برنامج فقه الصيام
+  - key: umda
+    title: كتاب الصيام من عمدة الأحكام
+    caption: عمدة الأحكام|عمدة_الأحكام
+    schedule: عمدة
+    expected_lessons: 5
+    matn: false
+    series_title: شرح كتاب الصيام من عمدة الأحكام — برنامج فقه الصيام
+  - key: muslim
+    title: كتاب الصيام من مختصر صحيح مسلم للمنذري
+    caption: مختصر صحيح مسلم|مختصر_صحيح_مسلم
+    schedule: مختصر صحيح مسلم
+    expected_lessons: 12
+    matn: false
+    series_title: شرح كتاب الصيام من مختصر صحيح مسلم للمنذري — برنامج فقه الصيام

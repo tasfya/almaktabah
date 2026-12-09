@@ -181,7 +181,7 @@ module TelegramImport
       created = create_mapped(external_id) do
         Lesson.create!(series: series, title: lesson["title"], position: lesson["n"],
                        youtube_url: VideoId.watch_url(lesson["video_id"]),
-                       source_url: "https://#{@source}/#{lesson['message_id']}",
+                       source_url: "https://#{@manifest['channel'] || @source}/#{lesson['message_id']}",
                        content_type: "audio", published: false)
       end
       attach(created.audio, lesson["audio_message_id"], lesson["audio_file"], "audio/mpeg")

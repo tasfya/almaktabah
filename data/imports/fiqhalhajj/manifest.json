@@ -1,0 +1,618 @@
+{
+  "source": "t.me/fiqhalhajj#fiqhalhajj",
+  "channel": "t.me/fiqhalhajj",
+  "scholar_id": 4,
+  "matn_author_name": null,
+  "program": {
+    "title": "برنامج فقه الحج",
+    "description": "برنامج علمي موسمي في فقه الحج قبيل موسم الحج، يدرس فيه الطالب: أبيات من ميمية ابن القيم في وصف الحجيج، ومقالة وأتموا الحج والعمرة لله للسعدي، ومقاصد الحج، والتحقيق والإيضاح لكثير من مسائل الحج والعمرة والزيارة لابن باز، وفضائل يوم عرفة، من خلال شروح الشيخ عبد الرزاق بن عبد المحسن البدر.",
+    "cohort_key": "1448",
+    "cohort_name": "١٤٤٨",
+    "time_zone": "Asia/Riyadh"
+  },
+  "export_last_message_id": 742,
+  "texts": [
+    {
+      "key": "maymiya",
+      "title": "أبيات من ميمية ابن القيم في وصف الحجيج",
+      "series_title": "شرح أبيات من ميمية ابن القيم في وصف الحجيج — برنامج فقه الحج",
+      "matn_author_id": 264,
+      "matn": {
+        "message_id": 237,
+        "file": "أبيات_من_ميمية_ابن_القيم_في_وصف_الحجيج.pdf",
+        "title": "أبيات من ميمية ابن القيم في وصف الحجيج"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 238,
+          "audio_message_id": 239,
+          "audio_file": "01.mp3",
+          "video_id": "Mb36s9zdQpY",
+          "title": "شرح أبيات من ميمية ابن القيم في وصف الحجيج (1)",
+          "posted_on": "2025-04-26"
+        },
+        {
+          "n": 2,
+          "message_id": 241,
+          "audio_message_id": 242,
+          "audio_file": "02.mp3",
+          "video_id": "AJfqukB3Xf8",
+          "title": "شرح أبيات من ميمية ابن القيم في وصف الحجيج (2)",
+          "posted_on": "2025-04-27"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 257,
+          "file": "تعليقات_على_أبيات_الحج_من_ميمية_ابن_القيم.pdf",
+          "title": "تفريغ تعليقات على أبيات الحج من ميمية ابن القيم",
+          "from": 1,
+          "to": 2
+        }
+      ]
+    },
+    {
+      "key": "maqala",
+      "title": "مقالة وأتموا الحج والعمرة لله للسعدي",
+      "series_title": "التعليق على مقالة وأتموا الحج والعمرة لله للسعدي — برنامج فقه الحج",
+      "matn_author_id": 117,
+      "matn": {
+        "message_id": 244,
+        "file": "وأتموا الحج والعمرة لله.pdf",
+        "title": "مقالة وأتموا الحج والعمرة لله للسعدي"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 245,
+          "audio_message_id": 246,
+          "audio_file": "01.mp3",
+          "video_id": "Restylo6cTY",
+          "title": "تعليق على مقالة وَأَتِمُّوْا الْحَجَّ وَالْعُمْرَةَ لِلَّهِ للسعدي",
+          "posted_on": "2025-04-28"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 258,
+          "file": "التعليق_على_مقالة_«وَأَتِمُّوْا_الْحَجَّ_وَالْعُمْرَةَ_لِلَّهِ».pdf",
+          "title": "تفريغ التعليق على مقالة وأتموا الحج والعمرة لله للسعدي",
+          "from": 1,
+          "to": 1
+        }
+      ]
+    },
+    {
+      "key": "maqasid",
+      "title": "مقاصد الحج",
+      "series_title": "مقاصد الحج — برنامج فقه الحج",
+      "matn_author_id": 4,
+      "matn": {
+        "message_id": 275,
+        "file": "مقاصد الحج.pdf",
+        "title": "مقاصد الحج"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 248,
+          "audio_message_id": 249,
+          "audio_file": "1 (1-2).mp3",
+          "video_id": "_Kq9fYM_NeM",
+          "title": "مقاصد الحج (1)",
+          "posted_on": "2025-04-29"
+        },
+        {
+          "n": 2,
+          "message_id": 251,
+          "audio_message_id": 252,
+          "audio_file": "2 (3-4).mp3",
+          "video_id": "VTKJoC_YM8o",
+          "title": "مقاصد الحج (2)",
+          "posted_on": "2025-04-30"
+        },
+        {
+          "n": 3,
+          "message_id": 254,
+          "audio_message_id": 255,
+          "audio_file": "3 (5-6).mp3",
+          "video_id": "6xochM7EeiI",
+          "title": "مقاصد الحج (3)",
+          "posted_on": "2025-05-01"
+        },
+        {
+          "n": 4,
+          "message_id": 262,
+          "audio_message_id": 263,
+          "audio_file": "4 (7-8).mp3",
+          "video_id": "laY_kFNmFLE",
+          "title": "مقاصد الحج (4)",
+          "posted_on": "2025-05-03"
+        },
+        {
+          "n": 5,
+          "message_id": 265,
+          "audio_message_id": 266,
+          "audio_file": "5 (9-10).mp3",
+          "video_id": "kDo0UavHKHA",
+          "title": "مقاصد الحج (5)",
+          "posted_on": "2025-05-04"
+        },
+        {
+          "n": 6,
+          "message_id": 269,
+          "audio_message_id": 270,
+          "audio_file": "6 (11-12).mp3",
+          "video_id": "JxdrTA00n7o",
+          "title": "مقاصد الحج (6)",
+          "posted_on": "2025-05-05"
+        },
+        {
+          "n": 7,
+          "message_id": 272,
+          "audio_message_id": 273,
+          "audio_file": "7 (13).mp3",
+          "video_id": "-K7mdeFKS9E",
+          "title": "مقاصد الحج (7)",
+          "posted_on": "2025-05-06"
+        }
+      ],
+      "transcripts": []
+    },
+    {
+      "key": "tahqiq",
+      "title": "التحقيق والإيضاح لكثير من مسائل الحج والعمرة والزيارة",
+      "series_title": "شرح التحقيق والإيضاح لكثير من مسائل الحج والعمرة والزيارة — برنامج فقه الحج",
+      "matn_author_id": 61,
+      "matn": {
+        "message_id": 276,
+        "file": "التحقيق_والإيضاح_لكثير_من_مسائل_الحج_والعمرة_والزيارة_على_ضوء.pdf",
+        "title": "التحقيق والإيضاح لكثير من مسائل الحج والعمرة والزيارة على ضوء الكتاب والسنة"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 277,
+          "audio_message_id": 277,
+          "audio_file": "001.mp3",
+          "video_id": "lUoBzY23Zlk",
+          "title": "شرح التحقيق والإيضاح (١)",
+          "posted_on": "2025-05-07"
+        },
+        {
+          "n": 2,
+          "message_id": 279,
+          "audio_message_id": 280,
+          "audio_file": "002.mp3",
+          "video_id": "xKco7EOnOdA",
+          "title": "شرح التحقيق والإيضاح (٢)",
+          "posted_on": "2025-05-08"
+        },
+        {
+          "n": 3,
+          "message_id": 283,
+          "audio_message_id": 284,
+          "audio_file": "003.mp3",
+          "video_id": "UdFiVBDHgVc",
+          "title": "شرح التحقيق والإيضاح (٣)",
+          "posted_on": "2025-05-10"
+        },
+        {
+          "n": 4,
+          "message_id": 287,
+          "audio_message_id": 288,
+          "audio_file": "004.mp3",
+          "video_id": "kyQvFfsKM6o",
+          "title": "شرح التحقيق والإيضاح (٤)",
+          "posted_on": "2025-05-11"
+        },
+        {
+          "n": 5,
+          "message_id": 290,
+          "audio_message_id": 291,
+          "audio_file": "005.mp3",
+          "video_id": "y1C-ugHJ9dk",
+          "title": "شرح التحقيق والإيضاح (٥)",
+          "posted_on": "2025-05-12"
+        },
+        {
+          "n": 6,
+          "message_id": 294,
+          "audio_message_id": 295,
+          "audio_file": "006.mp3",
+          "video_id": "0CgtkL47cBI",
+          "title": "شرح التحقيق والإيضاح (٦)",
+          "posted_on": "2025-05-13"
+        },
+        {
+          "n": 7,
+          "message_id": 298,
+          "audio_message_id": 299,
+          "audio_file": "007.mp3",
+          "video_id": "b4hzyUEOUVw",
+          "title": "شرح التحقيق والإيضاح (٧)",
+          "posted_on": "2025-05-14"
+        },
+        {
+          "n": 8,
+          "message_id": 302,
+          "audio_message_id": 303,
+          "audio_file": "008.mp3",
+          "video_id": "KgCv2V4axgw",
+          "title": "شرح التحقيق والإيضاح (٨)",
+          "posted_on": "2025-05-15"
+        },
+        {
+          "n": 9,
+          "message_id": 309,
+          "audio_message_id": 310,
+          "audio_file": "009.mp3",
+          "video_id": "y-i5UT7S4rA",
+          "title": "شرح التحقيق والإيضاح (٩)",
+          "posted_on": "2025-05-17"
+        },
+        {
+          "n": 10,
+          "message_id": 312,
+          "audio_message_id": 313,
+          "audio_file": "010m.mp3",
+          "video_id": "veobkwMRvL8",
+          "title": "شرح التحقيق والإيضاح (١٠)",
+          "posted_on": "2025-05-18"
+        },
+        {
+          "n": 11,
+          "message_id": 315,
+          "audio_message_id": 316,
+          "audio_file": "011.mp3",
+          "video_id": "x-lUfUWgNRw",
+          "title": "شرح التحقيق والإيضاح (١١)",
+          "posted_on": "2025-05-19"
+        },
+        {
+          "n": 12,
+          "message_id": 318,
+          "audio_message_id": 319,
+          "audio_file": "012.mp3",
+          "video_id": "SxXQU1ig4q4",
+          "title": "شرح التحقيق والإيضاح (١٢)",
+          "posted_on": "2025-05-20"
+        },
+        {
+          "n": 13,
+          "message_id": 321,
+          "audio_message_id": 322,
+          "audio_file": "013.mp3",
+          "video_id": "OaS-QRGxBEw",
+          "title": "شرح التحقيق والإيضاح (١٣)",
+          "posted_on": "2025-05-21"
+        },
+        {
+          "n": 14,
+          "message_id": 324,
+          "audio_message_id": 325,
+          "audio_file": "014.mp3",
+          "video_id": "I33rwDWVZvU",
+          "title": "شرح التحقيق والإيضاح (١٤)",
+          "posted_on": "2025-05-23"
+        },
+        {
+          "n": 15,
+          "message_id": 327,
+          "audio_message_id": 328,
+          "audio_file": "015.mp3",
+          "video_id": "HM8pkMxBlBo",
+          "title": "شرح التحقيق والإيضاح (١٥)",
+          "posted_on": "2025-05-24"
+        },
+        {
+          "n": 16,
+          "message_id": 330,
+          "audio_message_id": 331,
+          "audio_file": "016.mp3",
+          "video_id": "jyNbOALLGEA",
+          "title": "شرح التحقيق والإيضاح (١٦)",
+          "posted_on": "2025-05-25"
+        },
+        {
+          "n": 17,
+          "message_id": 333,
+          "audio_message_id": 334,
+          "audio_file": "017.mp3",
+          "video_id": "dkUH8DWo31k",
+          "title": "شرح التحقيق والإيضاح (١٧)",
+          "posted_on": "2025-05-26"
+        },
+        {
+          "n": 18,
+          "message_id": 336,
+          "audio_message_id": 337,
+          "audio_file": "018.mp3",
+          "video_id": "JVo3pelDHHg",
+          "title": "شرح التحقيق والإيضاح (١٨)",
+          "posted_on": "2025-05-27"
+        }
+      ],
+      "transcripts": [
+        {
+          "message_id": 306,
+          "file": "تفريغ_شرح_التحقيق_والإيضاح_من_الدرس_1_إلى_الدرس_8.pdf",
+          "title": "تفريغ شرح التحقيق والإيضاح من الدرس 1 إلى الدرس 8",
+          "from": 1,
+          "to": 8
+        },
+        {
+          "message_id": 339,
+          "file": "تفريغ_شرح_التحقيق_والإيضاح_من_الدرس_9_إلى_الدرس_18.pdf",
+          "title": "تفريغ شرح التحقيق والإيضاح من الدرس 9 إلى الدرس 18",
+          "from": 9,
+          "to": 18
+        }
+      ]
+    },
+    {
+      "key": "arafa",
+      "title": "فضائل يوم عرفة",
+      "series_title": "فضائل يوم عرفة — برنامج فقه الحج",
+      "matn_author_id": 4,
+      "matn": {
+        "message_id": 343,
+        "file": "فضائل يوم عرفة.pdf",
+        "title": "فضائل يوم عرفة"
+      },
+      "lessons": [
+        {
+          "n": 1,
+          "message_id": 340,
+          "audio_message_id": 341,
+          "audio_file": "فضائل يوم عرفة.mp3",
+          "video_id": "gLH3ej34lnY",
+          "title": "فضائل يوم عرفة",
+          "posted_on": "2025-05-28"
+        }
+      ],
+      "transcripts": []
+    }
+  ],
+  "schedule": [
+    {
+      "kind": "lesson",
+      "text_key": "maymiya",
+      "n": 1,
+      "date": "2025-04-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maymiya",
+      "n": 2,
+      "date": "2025-04-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maqala",
+      "n": 1,
+      "date": "2025-04-28"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maqasid",
+      "n": 1,
+      "date": "2025-04-29"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maqasid",
+      "n": 2,
+      "date": "2025-04-30"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maqasid",
+      "n": 3,
+      "date": "2025-05-01"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maqasid",
+      "n": 4,
+      "date": "2025-05-03"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maqasid",
+      "n": 5,
+      "date": "2025-05-04"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maqasid",
+      "n": 6,
+      "date": "2025-05-05"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "maqasid",
+      "n": 7,
+      "date": "2025-05-06"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tahqiq",
+      "n": 1,
+      "date": "2025-05-07"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tahqiq",
+      "n": 2,
+      "date": "2025-05-08"
+    },
+    {
+      "kind": "exam",
+      "index": 1,
+      "title": "اختبار أبيات من ميمية ابن القيم في وصف الحجيج، مقالة وأتموا الحج والعمرة لله للسعدي، مقاصد الحج",
+      "text_keys": [
+        "maymiya",
+        "maqala",
+        "maqasid"
+      ],
+      "range": null,
+      "after": {
+        "text_key": "tahqiq",
+        "n": 2
+      },
+      "pdf_opens_on": "2025-05-09",
+      "pdf_closes_on": "2025-05-09",
+      "opens_at": "2025-05-09T00:00:00+03:00",
+      "closes_at": "2025-05-09T22:00:00+03:00",
+      "window_source": "pdf",
+      "announcement_message_id": null
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tahqiq",
+      "n": 3,
+      "date": "2025-05-10"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tahqiq",
+      "n": 4,
+      "date": "2025-05-11"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tahqiq",
+      "n": 5,
+      "date": "2025-05-12"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tahqiq",
+      "n": 6,
+      "date": "2025-05-13"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tahqiq",
+      "n": 7,
+      "date": "2025-05-14"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tahqiq",
+      "n": 8,
+      "date": "2025-05-15"
+    },
+    {
+      "kind": "exam",
+      "index": 2,
+      "title": "اختبار التحقيق والإيضاح لكثير من مسائل الحج والعمرة والزيارة: من الدرس 1 إلى 8",
+      "text_keys": [
+        "tahqiq"
+      ],
+      "range": [
+        1,
+        8
+      ],
+      "after": {
+        "text_key": "tahqiq",
+        "n": 8
+      },
+      "pdf_opens_on": "2025-05-16",
+      "pdf_closes_on": "2025-05-16",
+      "opens_at": "2025-05-16T00:00:00+03:00",
+      "closes_at": "2025-05-16T22:00:00+03:00",
+      "window_source": "pdf",
+      "announcement_message_id": null
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tahqiq",
+      "n": 9,
+      "date": "2025-05-17"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tahqiq",
+      "n": 10,
+      "date": "2025-05-18"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tahqiq",
+      "n": 11,
+      "date": "2025-05-19"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tahqiq",
+      "n": 12,
+      "date": "2025-05-20"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tahqiq",
+      "n": 13,
+      "date": "2025-05-21"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tahqiq",
+      "n": 14,
+      "date": "2025-05-22"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tahqiq",
+      "n": 15,
+      "date": "2025-05-24"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tahqiq",
+      "n": 16,
+      "date": "2025-05-25"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tahqiq",
+      "n": 17,
+      "date": "2025-05-26"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "tahqiq",
+      "n": 18,
+      "date": "2025-05-27"
+    },
+    {
+      "kind": "lesson",
+      "text_key": "arafa",
+      "n": 1,
+      "date": "2025-05-28"
+    },
+    {
+      "kind": "exam",
+      "index": 3,
+      "title": "اختبار التحقيق والإيضاح لكثير من مسائل الحج والعمرة والزيارة، فضائل يوم عرفة",
+      "text_keys": [
+        "tahqiq",
+        "arafa"
+      ],
+      "range": null,
+      "after": {
+        "text_key": "arafa",
+        "n": 1
+      },
+      "pdf_opens_on": "2025-05-29",
+      "pdf_closes_on": "2025-05-29",
+      "opens_at": "2025-05-29T00:00:00+03:00",
+      "closes_at": "2025-05-29T22:00:00+03:00",
+      "window_source": "pdf",
+      "announcement_message_id": null
+    }
+  ],
+  "warnings": []
+}

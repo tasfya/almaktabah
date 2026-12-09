@@ -151,6 +151,34 @@ RSpec.describe TelegramImport::ManifestBuilder do
       )
     end
 
+    it "reads an MP3 that carries its own lesson caption when lesson_overrides names it as its own audio" do
+      message(110).merge!("text" => "شرح القواعد الأربع (2)", "file" => "002.mp3")
+      message(111).merge!("text" => "", "file" => "")
+      expect { manifest }.to raise_error(described_class::Error, "no complete recording for: qawaid 2")
+
+      config["lesson_overrides"] = { 110 => { "audio_message_id" => 110 } }
+      expect(texts["qawaid"]["lessons"].second).to include(
+        "n" => 2, "message_id" => 110, "audio_message_id" => 110, "audio_file" => "002.mp3", "video_id" => "AAAAAAAAAA2"
+      )
+    end
+
+    it "reads a caption of 150 characters or more only when lesson_overrides names it" do
+      message(110)["text"] = "شرح القواعد الأربع (2)\n#{'من قوله ' * 20}"
+      expect { manifest }.to raise_error(described_class::Error, "no complete recording for: qawaid 2")
+
+      config["lesson_overrides"] = { 110 => {} }
+      expect(texts["qawaid"]["lessons"].second).to include("n" => 2, "message_id" => 110, "audio_message_id" => 111)
+    end
+
+    it "leaves the channel out of the manifest when the config names none" do
+      expect(manifest).not_to have_key("channel")
+    end
+
+    it "carries the channel into the manifest beside its own source" do
+      config.merge!("source" => "t.me/fixture_channel#seasonal", "channel" => "t.me/fixture_channel")
+      expect(manifest).to include("source" => "t.me/fixture_channel#seasonal", "channel" => "t.me/fixture_channel")
+    end
+
     it "raises when a lesson_overrides key is not a lesson caption" do
       config["lesson_overrides"] = { 108 => { "video_id" => "AAAAAAAAAA9" } }
 
