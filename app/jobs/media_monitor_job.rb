@@ -3,7 +3,7 @@
 # monitor's GitHub issue. See MediaMonitor::Run.
 class MediaMonitorJob < ApplicationJob
   queue_as :low
-  limits_concurrency to: 1, key: "media_monitor", duration: 1.hour
+  limits_concurrency to: 1, key: "media_monitor", duration: 3.hours
 
   def perform
     summary = MediaMonitor::Run.new.call

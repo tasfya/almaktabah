@@ -36,6 +36,8 @@ module MediaMonitor
         return if empty
 
         issue = request(:post, "/repos/#{REPO}/issues", title: TITLE, body:, labels: [ LABEL ])
+        # The issue is found again by its label; without it each run would open another.
+        raise Error, "Issue ##{issue["number"]} was created without the #{LABEL} label" unless issue["labels"].to_a.any? { _1["name"] == LABEL }
       else
         changes = {}
         changes[:body] = body if issue["body"] != body
@@ -61,9 +63,16 @@ module MediaMonitor
       lines.join("\n").presence
     end
 
+    # By label, or by title if someone removed the label.
     def find_issue
       issues = request(:get, "/repos/#{REPO}/issues?#{{ labels: LABEL, state: "all", per_page: 1, sort: "created", direction: "desc" }.to_query}")
-      issues.find { _1["pull_request"].nil? }
+      issues.find { _1["pull_request"].nil? } || find_by_title
+    end
+
+    def find_by_title
+      query = %(repo:#{REPO} is:issue in:title "#{TITLE}")
+      found = request(:get, "/search/issues?#{{ q: query, sort: "created", order: "desc", per_page: 5 }.to_query}")
+      found["items"].to_a.find { _1["title"] == TITLE }
     end
 
     def request(verb, path, **payload)

@@ -24,6 +24,10 @@ module MediaMonitor
     CHANGED_MAX = 75
     RECHECK_FAILING_AFTER = 1.hour
     OUTAGE_THRESHOLD = 50
+    # Also an outage when a fair share of the batch gets worse at once, as when
+    # only one of the two storage hosts fails.
+    OUTAGE_MIN = 10
+    OUTAGE_SHARE = 0.25
 
     Summary = Data.define(:checked, :newly_failing, :outage_count, :hidden, :republished, :inconclusive) do
       def outage = outage_count.present?
@@ -45,18 +49,19 @@ module MediaMonitor
       checks = MediaCheck.where(record: records).index_by { [ _1.record_type, _1.record_id ] }
       results = records.map do |record|
         check = checks[[ record.class.name, record.id ]] || MediaCheck.new(record:)
-        [ record, check, Check.call(record, decoded_blob_id: check.decoded_blob_id) ]
+        [ record, check, check_record(record, check) ]
       end
 
-      regressed = results.count { |_, check, result| check.status == "ok" && result.status.in?(%w[partial broken]) }
-      outage = regressed > OUTAGE_THRESHOLD
-      Rails.logger.warn("[MediaMonitor] #{regressed} records that worked fail now: suspected outage, nothing recorded or hidden") if outage
+      regressed = results.count { |_, check, result| regressed?(check, result) }
+      known = results.count { |_, check, _| check.last_checked_at }
+      outage = regressed > OUTAGE_THRESHOLD || (regressed >= OUTAGE_MIN && regressed > known * OUTAGE_SHARE)
+      Rails.logger.warn("[MediaMonitor] #{regressed} of #{known} known records got worse: suspected outage, nothing recorded or hidden") if outage
 
       summary = { checked: results.size, newly_failing: [], outage_count: (regressed if outage), hidden: [], republished: [], inconclusive: 0 }
       now = Time.current
       results.each do |record, check, result|
         summary[:inconclusive] += 1 if result.status.nil?
-        next if outage && check.status == "ok" && result.status.in?(%w[partial broken])
+        next if outage && regressed?(check, result)
 
         previous = { status: check.status, youtube_broken: check.problems.any? { _1["media"] == "youtube" } }
         summary[:newly_failing] << check if record_result(check, result, now)
@@ -68,6 +73,26 @@ module MediaMonitor
     end
 
     private
+
+    def check_record(record, check)
+      Check.call(record, decoded_blob_id: check.decoded_blob_id)
+    rescue StandardError => e
+      Rails.logger.error("[MediaMonitor] #{record.class.name}##{record.id}: #{e.class}: #{e.message}")
+      Check::Result.new(items: [ Check::Item.new(media: "check", outcome: :inconclusive, reason: e.class.name) ], decoded_blob_id: check.decoded_blob_id)
+    end
+
+    # Checked before, and worse now: newly failing, or partly broken turned
+    # into nothing playing. Never-checked records don't count, or the first
+    # sweep through the backlog would look like an outage.
+    def regressed?(check, result)
+      return false unless check.last_checked_at
+
+      case result.status
+      when "broken" then check.status != "broken"
+      when "partial" then !check.failing?
+      else false
+      end
+    end
 
     # Returns true when the record starts failing with this check.
     def record_result(check, result, now)
@@ -91,11 +116,9 @@ module MediaMonitor
     # Two checks in a row: the previous one and this one.
     def act(record, check, result, previous, summary, now)
       if result.status == "broken" && previous[:status] == "broken" && record.published?
-        hide(record, check, now)
-        summary[:hidden] << check
+        summary[:hidden] << check if hide(record, check, now)
       elsif result.playable? && check.hidden_at && !record.published?
-        republish(record, check)
-        summary[:republished] << check
+        summary[:republished] << check if republish(record, check)
       end
 
       return unless record.has_attribute?(:youtube_hidden_at)
@@ -111,15 +134,26 @@ module MediaMonitor
     # follow the published flag in callbacks. Validations are skipped because
     # only the flag changes, and an old record failing a newer rule must still
     # be hidden.
+    # The record was loaded before the batch was probed: re-read it, and the
+    # check, under a lock, so a change a human made meanwhile wins.
     def hide(record, check, now)
       MediaCheck.transaction do
+        record.lock!
+        check.reload
+        next false unless record.published? && check.hidden_at.nil?
+
         check.update!(hidden_at: now, original_published_at: record.published_at)
         toggle(record, published: false)
       end
     end
 
+    # A lesson marked as another's copy stays unpublished: its URL redirects.
     def republish(record, check)
       MediaCheck.transaction do
+        record.lock!
+        check.reload
+        next false if record.published? || check.hidden_at.nil? || record.try(:duplicate_of_id)
+
         toggle(record, published: true, published_at: check.original_published_at)
         check.update!(hidden_at: nil, original_published_at: nil)
       end
@@ -140,10 +174,12 @@ module MediaMonitor
     end
 
     def due
-      MediaCheck.where("status IN ('partial', 'broken') OR hidden_at IS NOT NULL")
-                .where(last_checked_at: ...RECHECK_FAILING_AFTER.ago)
-                .order(:last_checked_at).limit(DUE_MAX).includes(:record)
-                .filter_map(&:record).select { in_scope?(_1) }
+      MODELS.flat_map do |model|
+        in_scope(model).eager_load(:media_check)
+                       .where("media_checks.status IN ('partial', 'broken') OR media_checks.hidden_at IS NOT NULL")
+                       .where(media_checks: { last_checked_at: ...RECHECK_FAILING_AFTER.ago })
+                       .order("media_checks.last_checked_at").limit(DUE_MAX).to_a
+      end.sort_by { _1.media_check.last_checked_at }.first(DUE_MAX)
     end
 
     # Attaching or replacing a file touches the record.
@@ -171,10 +207,6 @@ module MediaMonitor
     def in_scope(model)
       hidden = MediaCheck.where(record_type: model.name).where.not(hidden_at: nil).select(:record_id)
       model.unscoped.where(published: true).or(model.unscoped.where(id: hidden))
-    end
-
-    def in_scope?(record)
-      record.published? || record.media_check&.hidden_at.present?
     end
   end
 end

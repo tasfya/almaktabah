@@ -31,6 +31,7 @@ module MediaHandler
   private
 
   def process_media_files
+    return if try(:media_monitor_toggling)
     return unless audio.attached?
     return if final_audio.attached?
 

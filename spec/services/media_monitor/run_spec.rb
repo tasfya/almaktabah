@@ -8,7 +8,7 @@ RSpec.describe MediaMonitor::Run do
   let(:published_at) { Time.zone.parse("2025-03-01 10:00") }
 
   def lesson_with_final_audio(**attributes)
-    create(:lesson, :without_audio, published_at:, **attributes).tap do |lesson|
+    create(:lesson, :without_audio, content: nil, published_at:, **attributes).tap do |lesson|
       lesson.final_audio.attach(io: StringIO.new(mp3), filename: "a.mp3", content_type: "audio/mpeg")
     end
   end
@@ -85,6 +85,38 @@ RSpec.describe MediaMonitor::Run do
       expect(lesson.reload.media_check).to be_nil
     end
 
+    it "calls a lecture whose audio is gone but whose text can be read partly broken, never broken" do
+      lecture = create(:lecture, video: nil, audio: nil)
+      lecture.final_audio.attach(io: StringIO.new(mp3), filename: "a.mp3", content_type: "audio/mpeg")
+      storage_answers(404)
+
+      described_class.new.call
+      expect(lecture.reload.media_check.status).to eq("partial")
+    end
+
+    it "treats a check that raises as inconclusive and goes on with the batch" do
+      broken = lesson_with_final_audio
+      other = create(:lesson, :without_audio, content: nil)
+      allow(MediaMonitor::Check).to receive(:call).and_call_original
+      allow(MediaMonitor::Check).to receive(:call).with(having_attributes(id: broken.id, class: Lesson), anything).and_raise(Errno::ECONNRESET)
+
+      described_class.new.call
+      expect(broken.reload.media_check.status).to be_nil
+      expect(other.reload.media_check.status).to eq("broken")
+    end
+
+    it "keeps rechecking failing records first when many failing records were unpublished by hand" do
+      stub_const("#{described_class}::DUE_MAX", 1)
+      unpublished = create(:lesson, :without_audio, content: nil)
+      failing = create(:lesson, :without_audio, content: nil)
+      described_class.new.call
+      unpublished.update!(published: false)
+      MediaCheck.find_by(record: unpublished).update!(status: "broken", last_checked_at: 1.day.ago)
+
+      travel(2.hours) { described_class.new(batch: 1).call }
+      expect(failing.reload.media_check.failures).to eq(2)
+    end
+
     it "keeps the state when the answer is inconclusive" do
       lesson = lesson_with_final_audio
       storage_answers(404)
@@ -104,6 +136,16 @@ RSpec.describe MediaMonitor::Run do
       run_twice
       expect(lesson.reload).to be_published
       expect(lesson.media_check).to have_attributes(failures: 2, hidden_at: nil)
+    end
+
+    it "never hides a dead YouTube embed" do
+      lesson = lesson_with_final_audio(youtube_url: "https://www.youtube.com/watch?v=clHd_J_1pbQ")
+      storage_answers(206)
+      oembed_answers(403)
+
+      run_twice
+      expect(lesson.reload.youtube_hidden_at).to be_nil
+      expect(lesson.media_check.status).to eq("partial")
     end
   end
 
@@ -151,6 +193,29 @@ RSpec.describe MediaMonitor::Run do
       expect(lesson.reload).not_to be_published
     end
 
+    it "needs two new failed checks before hiding again a record a human republished" do
+      lesson = lesson_with_final_audio
+      storage_answers(404)
+      run_twice(auto_hide: true)
+      lesson.reload.update!(published: true)
+
+      travel(3.hours) { described_class.new(auto_hide: true).call }
+      expect(lesson.reload).to be_published
+      travel(5.hours) { described_class.new(auto_hide: true).call }
+      expect(lesson.reload).not_to be_published
+    end
+
+    it "never republishes a lesson marked as a copy of another" do
+      lesson = lesson_with_final_audio
+      storage_answers(404)
+      run_twice(auto_hide: true)
+      lesson.reload.update!(duplicate_of: create(:lesson))
+
+      storage_answers(206)
+      travel(4.hours) { described_class.new(auto_hide: true).call }
+      expect(lesson.reload).not_to be_published
+    end
+
     it "hides a dead YouTube embed after 2 checks and shows it again when the video is back, keeping the record published" do
       lesson = lesson_with_final_audio(youtube_url: "https://www.youtube.com/watch?v=clHd_J_1pbQ")
       storage_answers(206)
@@ -179,6 +244,18 @@ RSpec.describe MediaMonitor::Run do
       expect(summary.outage_count).to eq(3)
       expect(lessons.map { _1.reload.published? }).to all(be(true))
       expect(lessons.map { _1.media_check.status }).to all(eq("ok"))
+    end
+
+    it "also stops when a quarter of the known records in a batch get worse at once" do
+      stub_const("#{described_class}::OUTAGE_MIN", 3)
+      lessons = Array.new(4) { lesson_with_final_audio }
+      storage_answers(206)
+      described_class.new(auto_hide: true).call
+
+      storage_answers(404)
+      summary = travel(2.hours) { described_class.new(auto_hide: true).call }
+      expect(summary.outage_count).to eq(4)
+      expect(lessons.map { _1.reload.media_check.status }).to all(eq("ok"))
     end
   end
 end

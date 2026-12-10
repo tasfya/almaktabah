@@ -13,8 +13,9 @@ RSpec.describe MediaMonitor::GithubIssue do
     end
   end
 
-  def find_returns(issues)
-    stub_request(:get, %r{\A#{api}/issues\?}).to_return(status: 200, body: issues.to_json, headers: { "Content-Type" => "application/json" })
+  def find_returns(issues, by_title: [])
+    stub_request(:get, %r{\A#{api}/issues\?}).to_return(status: 200, body: issues.to_json)
+    stub_request(:get, %r{\Ahttps://api\.github\.com/search/issues\?}).to_return(status: 200, body: { items: by_title }.to_json)
   end
 
   before { allow(described_class).to receive(:token).and_return("test-token") }
@@ -31,10 +32,26 @@ RSpec.describe MediaMonitor::GithubIssue do
     find_returns([])
     create_issue = stub_request(:post, "#{api}/issues")
       .with { |req| JSON.parse(req.body).then { _1["labels"] == [ "media-monitor" ] && _1["body"].include?("Lesson #{lesson.id}") } }
-      .to_return(status: 201, body: { number: 900 }.to_json)
+      .to_return(status: 201, body: { number: 900, labels: [ { name: "media-monitor" } ] }.to_json)
 
     described_class.new(report).sync
     expect(create_issue).to have_been_requested
+  end
+
+  it "finds its issue by title when the label was removed, instead of opening another" do
+    failing_lesson
+    find_returns([], by_title: [ { "number" => 900, "title" => described_class::TITLE, "state" => "open", "body" => report.body } ])
+
+    described_class.new(report).sync
+    expect(a_request(:post, "#{api}/issues")).not_to have_been_made
+  end
+
+  it "fails loudly when GitHub drops the label, so the next run doesn't open another issue unnoticed" do
+    failing_lesson
+    find_returns([])
+    stub_request(:post, "#{api}/issues").to_return(status: 201, body: { number: 900, labels: [] }.to_json)
+
+    expect { described_class.new(report).sync }.to raise_error(described_class::Error, /without the media-monitor label/)
   end
 
   it "updates the body only when the list changed, and comments on records that started failing" do

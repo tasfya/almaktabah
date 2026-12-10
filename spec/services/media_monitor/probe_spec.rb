@@ -56,6 +56,19 @@ RSpec.describe MediaMonitor::Probe do
       expect(described_class.decodable(mp3.byteslice(0, 64 * 1024), url: "https://x/a.mp3", content_type: "audio/mpeg")).to be_ok
     end
 
+    it "accepts an mp3 whose cover image fills the whole sample, by probing the file itself" do
+      Dir.mktmpdir do |dir|
+        cover, covered = File.join(dir, "cover.png"), File.join(dir, "covered.mp3")
+        system("ffmpeg", "-v", "error", "-f", "lavfi", "-i", "nullsrc=s=600x600,geq=random(1)*255:random(1)*255:random(1)*255",
+               "-frames:v", "1", cover, exception: true)
+        system("ffmpeg", "-v", "error", "-i", Rails.root.join("spec/files/audio.mp3").to_s, "-i", cover,
+               "-map", "0:a", "-map", "1", "-c", "copy", "-id3v2_version", "3", covered, exception: true)
+        sample = File.binread(covered, described_class::SAMPLE_BYTES)
+
+        expect(described_class.decodable(sample, url: covered, content_type: "audio/mpeg")).to be_ok
+      end
+    end
+
     it "rejects an HTML page stored as audio" do
       answer = described_class.decodable("<html><body>Not Found</body></html>", url: "https://x/a.mp3", content_type: "text/html")
       expect(answer).to have_attributes(outcome: :broken, reason: "not decodable audio (text/html)")

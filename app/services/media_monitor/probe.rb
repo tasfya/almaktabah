@@ -23,8 +23,6 @@ module MediaMonitor
     TIMEOUT = 15
     # Enough of the file for ffprobe to find the audio stream.
     SAMPLE_BYTES = 256 * 1024
-    # Containers whose index may sit at the end of the file.
-    TAIL_INDEXED = %w[audio/mp4 audio/x-m4a audio/aac video/mp4 video/quicktime].freeze
 
     module_function
 
@@ -54,7 +52,9 @@ module MediaMonitor
         file.flush
         return OK if audio_stream?(file.path)
       end
-      return OK if content_type.in?(TAIL_INDEXED) && audio_stream?(browser_uri(url).to_s, network: true)
+      # The stream may start past the sample: a large ID3 cover image, or an
+      # index at the end. ffprobe on the URL seeks there with range requests.
+      return OK if audio_stream?(browser_uri(url).to_s, network: true)
 
       Answer.new(outcome: :broken, reason: "not decodable audio (#{content_type})")
     end

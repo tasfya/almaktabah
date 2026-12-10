@@ -7,7 +7,7 @@ module MediaMonitored
 
     attr_accessor :media_monitor_toggling
 
-    after_update :forget_monitor_hiding, if: -> { saved_change_to_published? && !media_monitor_toggling }
+    after_update :hand_back_to_human, if: :human_visibility_change?
   end
 
   # The YouTube link the page shows: none while the monitor finds the video
@@ -27,9 +27,15 @@ module MediaMonitored
 
   private
 
-  # Someone published or unpublished the record by hand: the monitor no
-  # longer owns its visibility.
-  def forget_monitor_hiding
-    MediaCheck.where(record: self).where.not(hidden_at: nil).update_all(hidden_at: nil, original_published_at: nil)
+  def human_visibility_change?
+    !media_monitor_toggling && (saved_change_to_published? || (respond_to?(:duplicate_of_id) && saved_change_to_duplicate_of_id?))
+  end
+
+  # Someone published or unpublished the record by hand (or marked it a
+  # copy): the monitor no longer owns its visibility, and it starts counting
+  # failures afresh, so a record republished by hand needs two new failed
+  # checks before the monitor hides it again.
+  def hand_back_to_human
+    MediaCheck.where(record: self).update_all(hidden_at: nil, original_published_at: nil, status: nil, failures: 0)
   end
 end

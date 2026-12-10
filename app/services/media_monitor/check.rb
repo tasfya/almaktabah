@@ -4,13 +4,14 @@ module MediaMonitor
   # Checks what a record's page plays: its audio (final_audio, else audio), its
   # video attachment, and its YouTube embed when no video is attached, which is
   # what the show pages render. A page with none of these and no text to read
-  # is broken too.
+  # is broken too; a page with text is at worst partly broken.
   class Check
     Item = Data.define(:media, :outcome, :reason)
 
     Result = Data.define(:items, :decoded_blob_id) do
       def broken_items = items.select { _1.outcome == :broken }
-      def playable? = items.any? { _1.outcome == :ok }
+      # Media that plays; readable text doesn't count.
+      def playable? = items.any? { _1.outcome == :ok && _1.media != "text" }
 
       # ok: nothing is broken. broken: nothing on the page plays.
       # partial: something is broken next to something that plays or that
@@ -41,13 +42,11 @@ module MediaMonitor
       items << audio if @record.has_any_audio?
       items << video if @record.video.attached?
       items << youtube if !@record.video.attached? && @record.try(:youtube_url).present?
-      if items.empty?
-        items << if @record.readable_text?
-          Item.new(media: "text", outcome: :ok, reason: nil)
-        else
-          Item.new(media: "page", outcome: :broken, reason: "nothing to play: no audio, video or YouTube link")
-        end
+      if items.empty? && !@record.readable_text?
+        items << Item.new(media: "page", outcome: :broken, reason: "nothing to play: no audio, video or YouTube link")
       end
+      # A page whose text can still be read is never "nothing works".
+      items << Item.new(media: "text", outcome: :ok, reason: nil) if @record.readable_text?
       Result.new(items:, decoded_blob_id: @decoded_blob_id)
     end
 
