@@ -5,10 +5,12 @@
 # point (the trimmed blob's duration) so the text matches what plays.
 #
 # Segments have no word timings. A segment ending before the split is kept,
-# one starting after it is dropped. One that straddles it is usually the
-# second copy's opening, timed a little early: it is dropped when most of it
-# lies after the split or it opens with the recording's first words, and kept
-# with its end clipped otherwise.
+# one starting after it is dropped. One that straddles it is often the second
+# copy's opening, timed a little early, or the first copy's last words run
+# together with it: the words from the opening on are dropped. A straddler
+# without the opening is dropped when it starts within OPENING_LEAD of the
+# split, and otherwise kept with its end clipped: it holds the first copy's
+# last words, whose end the transcriber stretched into the silence after them.
 class TranscriptCutter
   Outcome = Data.define(:status, :message, :json)
 
@@ -21,6 +23,12 @@ class TranscriptCutter
   # transcriber that skipped most of the second copy leaves little to drop,
   # which is fine; a short kept part means the timeline may not match.
   MIN_KEPT = 0.5
+  OPENING_LEAD = 0.5
+  OPENING_LETTERS = 12
+  MIN_OPENING = 8
+  # A straddler that opens with the opening is the second copy's only when it
+  # starts this close to the split; earlier, it is a closing formula alike.
+  OPENING_WINDOW = 3.0
 
   def self.call(record, dry_run: true)
     new(record).call(dry_run:)
@@ -76,15 +84,18 @@ class TranscriptCutter
   private
 
   def cut(segments, split)
-    opening = words(segments.first["text"]).first(3)
+    opening = letters(segments.first(3).map { _1["text"] }.join(" "))[0, OPENING_LETTERS]
     kept = []
     dropped = []
     segments.each do |segment|
       start = segment["start"].to_f
-      finish = segment["end"].to_f
-      if finish <= split
+      if segment["end"].to_f <= split
         kept << segment
-      elsif start >= split || (start + finish) / 2 >= split || (opening.any? && words(segment["text"]).first(opening.size) == opening)
+      elsif start >= split
+        dropped << segment
+      elsif (before = words_before_opening(segment["text"], opening)) && (before.any? || start >= split - OPENING_WINDOW)
+        before.empty? ? dropped << segment : kept << segment.merge("end" => split.round(3), "text" => before.join(" "))
+      elsif start >= split - OPENING_LEAD
         dropped << segment
       else
         kept << segment.merge("end" => split.round(3))
@@ -93,8 +104,39 @@ class TranscriptCutter
     [ kept, dropped ]
   end
 
-  def words(text)
-    text.to_s.gsub(/[^\p{L}\p{N}\s]/, "").split
+  # The words of a straddling segment that come before the second copy's
+  # opening, or nil when the opening is not in it. Transcribers spell the two
+  # copies a little differently, so the match allows a quarter of the letters
+  # to differ, or an eighth when the segment ends before the opening does. The
+  # first letter must agree, so a closing «والسلام عليكم» is not taken for an
+  # opening «السلام عليكم».
+  def words_before_opening(text, opening)
+    return if opening.length < MIN_OPENING
+
+    words = text.to_s.split
+    words.each_index do |i|
+      rest = letters(words[i..].join(" "))[0, opening.length]
+      next unless rest[0] == opening[0]
+
+      allowed = rest.length == opening.length ? rest.length / 4 : (rest.length / 8 if rest.length >= MIN_OPENING)
+      return words[0...i] if allowed && distance(rest, opening[0, rest.length]) <= allowed
+    end
+    nil
+  end
+
+  def letters(text)
+    text.to_s.gsub(/[ً-ْٰ]/, "").tr("أإآٱ", "اااا").tr("ةى", "هي").gsub(/[^\p{L}\p{N}]/, "")
+  end
+
+  def distance(a, b)
+    row = (0..b.length).to_a
+    a.each_char.with_index(1) do |char, i|
+      previous, row[0] = row[0], i
+      b.each_char.with_index(1) do |other, j|
+        previous, row[j] = row[j], [ row[j] + 1, row[j - 1] + 1, previous + (char == other ? 0 : 1) ].min
+      end
+    end
+    row.last
   end
 
   def outcome(status, message, json = nil)
