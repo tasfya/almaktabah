@@ -198,6 +198,18 @@ RSpec.describe "Lectures", type: :request do
       end
     end
 
+    it "embeds YouTube only while the media monitor doesn't find the video unavailable" do
+      published_lecture.video.purge
+      published_lecture.update!(youtube_url: "https://www.youtube.com/watch?v=clHd_J_1pbQ")
+      get lecture_url_for(published_lecture)
+      expect(response.body).to include("youtube.com/embed/clHd_J_1pbQ")
+
+      published_lecture.update!(youtube_hidden_at: 1.hour.ago)
+      get lecture_url_for(published_lecture)
+      expect(response).to have_http_status(:ok)
+      expect(response.body).not_to include("clHd_J_1pbQ")
+    end
+
     context "when accessed via old scholar slug" do
       it "redirects to canonical URL with 301" do
         old_slug = scholar.slug

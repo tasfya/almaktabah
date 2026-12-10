@@ -66,8 +66,8 @@
             <%= icon "play", class: "size-4" %> <%= t("programs.cohort.listen") %>
           <% end %>
         <% end %>
-        <% if lesson.youtube_url.present? %>
-          <%= link_to lesson.youtube_url, target: "_blank", rel: "noopener", class: "btn btn-ghost btn-sm min-h-11",
+        <% if lesson.shown_youtube_url %>
+          <%= link_to lesson.shown_youtube_url, target: "_blank", rel: "noopener", class: "btn btn-ghost btn-sm min-h-11",
                 aria: { label: t("programs.cohort.youtube_label", title: item.display_title) } do %>
             <%= icon "youtube", library: "lucide", class: "size-4" %> <%= t("programs.cohort.youtube") %>
           <% end %>

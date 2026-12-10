@@ -6,10 +6,10 @@
     <article class="bg-base-100 rounded-2xl shadow-xl overflow-hidden">
       <% if @lecture.video? %>
         <%= render "shared/video_player", video: @lecture.video, alternative: @lecture.has_any_audio? && stored_file_available?(@lecture.best_audio) %>
-      <% elsif @lecture.youtube_url.present? %>
+      <% elsif @lecture.shown_youtube_url %>
         <div class="w-full bg-black">
           <div class="aspect-video max-h-[500px] mx-auto">
-            <iframe src="<%= youtube_embed_url(@lecture.youtube_url, js_api: true) %>"
+            <iframe src="<%= youtube_embed_url(@lecture.shown_youtube_url, js_api: true) %>"
                     data-controller="youtube-embed"
                     frameborder="0"
                     allowfullscreen

@@ -3,10 +3,10 @@
     <article class="bg-base-100 sm:rounded-2xl sm:shadow-xl overflow-hidden">
       <% if @lesson.video? %>
         <%= render "shared/video_player", video: @lesson.video, alternative: @lesson.has_any_audio? && stored_file_available?(@lesson.best_audio) %>
-      <% elsif @lesson.respond_to?(:youtube_url) && @lesson.youtube_url.present? %>
+      <% elsif @lesson.shown_youtube_url %>
         <div class="w-full bg-black">
           <div class="aspect-video max-h-[500px] mx-auto">
-            <iframe src="<%= youtube_embed_url(@lesson.youtube_url, js_api: true) %>"
+            <iframe src="<%= youtube_embed_url(@lesson.shown_youtube_url, js_api: true) %>"
                     data-controller="youtube-embed"
                     frameborder="0"
                     allowfullscreen

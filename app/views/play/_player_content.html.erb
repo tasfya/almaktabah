@@ -68,8 +68,8 @@
           <% end %>
         <% end %>
 
-        <% if resource.respond_to?(:youtube_url) && resource.youtube_url.present? %>
-          <%= link_to youtube_embed_url(resource.youtube_url),
+        <% if resource.try(:shown_youtube_url) %>
+          <%= link_to youtube_embed_url(resource.shown_youtube_url),
               class: "btn btn-secondary btn-sm",
               target: "_blank" do %>
             <%= icon "youtube", library: "lucide", class: "w-4 h-4" %>

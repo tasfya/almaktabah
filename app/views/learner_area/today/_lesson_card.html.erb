@@ -7,7 +7,7 @@
 <% ticked = progress.ticked?(item) %>
 <% resume_at = progress.enrollment.lesson_positions.find_by(program_item: item)&.seconds.to_i %>
 <% following = progress.lesson_items.find { |lesson_item| lesson_item.position > item.position } %>
-<% video_id = youtube_video_id(lesson.youtube_url) %>
+<% video_id = youtube_video_id(lesson.shown_youtube_url) %>
 <% heading_title = matn ? item.matn_item.display_title : item.display_title %>
 <%= tag.article id: "today_lesson", class: "card min-w-0 bg-base-100 border border-base-300 shadow-sm",
       data: (video_id ? { controller: "lesson-mode" } : {}) do %>
