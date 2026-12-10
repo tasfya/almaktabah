@@ -255,6 +255,14 @@ RSpec.describe "API", type: :request do
       )
     end
 
+    it "escapes the audio key once" do
+      lecture.final_audio.blob.update!(key: "lectures/سؤال ?#.mp3")
+
+      get "/api/transcriptions/pending", params: { type: "lecture" }, headers: auth_headers
+
+      expect(json["pending"].first["audio_url"]).to eq("https://bucket.3ilm.org/lectures/%D8%B3%D8%A4%D8%A7%D9%84%20%3F%23.mp3")
+    end
+
     it "filters by type" do
       get "/api/transcriptions/pending", params: { type: "fatwa" }, headers: auth_headers
 

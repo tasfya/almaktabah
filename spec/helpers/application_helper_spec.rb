@@ -443,4 +443,15 @@ RSpec.describe ApplicationHelper, type: :helper do
       expect(helper.plain_excerpt(nil, length: 10)).to eq("")
     end
   end
+
+  describe "#direct_download_url" do
+    it "links a public media file under its escaped key" do
+      lesson = create(:lesson)
+      lesson.final_audio.attach(io: Rails.root.join("spec/files/audio.mp3").open, filename: "audio.mp3",
+                                content_type: "audio/mpeg", key: "lessons/الدرس #3?.mp3")
+
+      expect(helper.direct_download_url(lesson.final_audio))
+        .to eq("https://bucket.3ilm.org/lessons/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%20%233%3F.mp3")
+    end
+  end
 end

@@ -123,10 +123,8 @@ class ElevenLabsCreditSpendJob < ApplicationJob
       (seconds.to_f * CREDITS_PER_AUDIO_SECOND).ceil
     end
 
-    # Blob keys hold Arabic names and spaces; ElevenLabs needs them escaped.
     def audio_url(record)
-      host, path = record.attachment_url(record.final_audio).match(%r{\A(https://[^/]+)/(.*)\z}).captures
-      "#{host}/#{path.split('/').map { |segment| ERB::Util.url_encode(segment) }.join('/')}"
+      record.attachment_url(record.final_audio)
     end
   end
 end

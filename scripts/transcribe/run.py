@@ -46,9 +46,10 @@ def log(message):
 def encode(url):
     # Blob keys hold Arabic names, spaces and sometimes "?" or "#" (a question
     # as the file name): everything after the host is the key, never a query.
+    # The pending API sends it escaped; unquoting first also accepts a raw key.
     scheme, rest = url.split("://", 1)
     host, _, key = rest.partition("/")
-    return f"{scheme}://{host}/{urllib.parse.quote(key)}"
+    return f"{scheme}://{host}/{urllib.parse.quote(urllib.parse.unquote(key))}"
 
 
 class Run:
@@ -219,7 +220,7 @@ class Run:
 
 
 def replace_records(path):
-    """Reads 'id audio_url' lines; the URL as the pending API gives it (not percent-encoded)."""
+    """Reads 'id audio_url' lines; the URL escaped or not."""
     records = []
     for number, line in enumerate(pathlib.Path(path).read_text().splitlines(), 1):
         if not line.strip():
@@ -240,7 +241,7 @@ def main():
     parser.add_argument("--hours", type=float, default=12, help="stop sending after this long")
     parser.add_argument("--ids", help="file of record ids to send instead of paging from the cursor")
     parser.add_argument("--replace", metavar="FILE",
-                        help="file of 'id audio_url' lines (URL not percent-encoded): transcribe these and "
+                        help="file of 'id audio_url' lines (URL escaped or not): transcribe these and "
                              "overwrite their existing transcripts")
     parser.add_argument("--check", action="store_true", help="only validate the arguments (run.sh does, before renting a pod)")
     parser.add_argument("--dry-run", action="store_true",

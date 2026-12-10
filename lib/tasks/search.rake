@@ -38,4 +38,21 @@ namespace :search do
       puts "#{model.name}: #{TypesenseSearch::Schema::MULTI_WAY_SYNONYMS.flat_map(&:keys).join(', ')}"
     end
   end
+
+  # Search documents hold file URLs. Before keys were escaped, a key with "?",
+  # "#" or "%" gave a URL that pointed at another file; reindex those records.
+  desc "Reindex records whose file keys hold ?, # or % (dry run unless APPLY=1)"
+  task reindex_escaped_urls: :environment do
+    apply = ENV["APPLY"] == "1"
+    rows = ActiveStorage::Attachment.joins(:blob).where("active_storage_blobs.key GLOB '*[?#%]*'")
+      .distinct.pluck(:record_type, :record_id)
+      .select { |type, _| type.safe_constantize&.method_defined?(:typesense_index!) }
+
+    rows.group_by(&:first).sort.each do |type, pairs|
+      ids = pairs.map(&:last).sort
+      puts "#{type}: #{ids.size} (#{ids.join(',')})"
+      type.constantize.where(id: ids).find_each { Typesense::TypesenseJob.perform_later(_1, "typesense_index!") } if apply
+    end
+    puts apply ? "Done: #{rows.size} reindex jobs queued" : "Dry run: #{rows.size} records; APPLY=1 queues their reindex"
+  end
 end
