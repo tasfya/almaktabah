@@ -253,4 +253,43 @@ RSpec.describe RepeatedAudioTrimmer do
     expect(result.status).to eq(:refused)
     expect(lesson.reload.final_audio.blob).to eq(original)
   end
+
+  it "keeps the second copy, and the cover, when the first is cut short" do
+    make_recording(dir.join("once.mp3"), seeds: [ 1 ])
+    system("ffmpeg", "-v", "error", "-y", "-i", dir.join("once.mp3").to_s, "-i", dir.join("once.mp3").to_s,
+           "-f", "lavfi", "-i", "nullsrc=s=64x64:d=1,geq=random(1)*255:128:128",
+           "-filter_complex", "[0:a]atrim=0:11.5[a];[a][1:a]concat=n=2:v=0:a=1[out]", "-map", "[out]", "-map", "2:v",
+           "-c:a", "libmp3lame", "-b:a", "32k", "-c:v", "png", "-disposition:v", "attached_pic",
+           dir.join("short_first.mp3").to_s, exception: true)
+    fatwa = create(:fatwa)
+    fatwa.final_audio.attach(io: File.open(dir.join("short_first.mp3")), filename: "f.mp3", content_type: "audio/mpeg")
+    blob = fatwa.final_audio.blob.tap(&:analyze)
+    options = { blob_id: blob.id, checksum: blob.checksum, split: 11.5, keep: :second }
+
+    expect(described_class.new(fatwa, mode: :stage, **options).call.status).to eq(:staged)
+    expect(described_class.new(fatwa.reload, mode: :apply, **options).call.status).to eq(:trimmed)
+    served = fatwa.reload.final_audio.blob
+    expect(served.metadata).to include("duration" => be_within(0.2).of(12), "trimmed_from_blob_id" => blob.id)
+    expect(fatwa.doubled_final_audio.blob).to eq(blob)
+    streams = `ffprobe -v error -show_entries stream=codec_type -of csv=p=0 #{ActiveStorage::Blob.service.path_for(served.key).shellescape}`
+    expect(streams.split).to eq(%w[audio video])
+  end
+
+  it "refuses to keep anything but the first or second copy" do
+    expect { trim(keep: :both) }.to raise_error(ArgumentError, /keep/)
+  end
+
+  it "refuses to keep the second copy of a VBR file, whose length players could not tell" do
+    # A burst of noise opens the second copy: its first frame's bitrate is far above the rest.
+    system("ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "sine=f=440:d=12:r=22050",
+           "-f", "lavfi", "-i", "anoisesrc=d=0.4:c=white:r=22050:a=0.5", "-f", "lavfi", "-i", "sine=f=440:d=11.6:r=22050",
+           "-filter_complex", "[0:a][1:a][2:a]concat=n=3:v=0:a=1[out]",
+           "-map", "[out]", "-c:a", "libmp3lame", "-q:a", "6", dir.join("vbr.mp3").to_s, exception: true)
+    fatwa = create(:fatwa)
+    fatwa.final_audio.attach(io: File.open(dir.join("vbr.mp3")), filename: "v.mp3", content_type: "audio/mpeg")
+    blob = fatwa.final_audio.blob.tap(&:analyze)
+
+    result = described_class.new(fatwa, blob_id: blob.id, checksum: blob.checksum, split: 12, keep: :second).call
+    expect(result).to have_attributes(status: :refused, message: /header says/)
+  end
 end

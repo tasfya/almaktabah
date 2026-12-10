@@ -2,7 +2,8 @@
 
 require "open3"
 
-# Replaces a final_audio that plays the recording twice with its first copy.
+# Replaces a final_audio that plays the recording twice with its first copy,
+# or with its second one (keep: :second) when the first is cut short.
 #
 # The split comes from RepeatedAudioDetector, run beforehand on the same bytes:
 # the record's final_audio must still be that blob, with that checksum. The
@@ -31,8 +32,9 @@ class RepeatedAudioTrimmer
 
   MODES = %i[dry_run stage apply].freeze
 
-  def initialize(record, blob_id:, checksum:, split:, mode: :dry_run, restage: false)
+  def initialize(record, blob_id:, checksum:, split:, mode: :dry_run, restage: false, keep: :first)
     raise ArgumentError, "unknown mode #{mode}" unless MODES.include?(mode)
+    raise ArgumentError, "keep :first or :second, not #{keep}" unless %i[first second].include?(keep)
 
     @record = record
     @blob_id = blob_id.to_i
@@ -40,6 +42,7 @@ class RepeatedAudioTrimmer
     @split = split.to_f
     @mode = mode
     @restage = restage
+    @keep = keep
   end
 
   def call
@@ -47,6 +50,7 @@ class RepeatedAudioTrimmer
 
     blob = current_blob!
     old_duration = blob.metadata["duration"].to_f
+    @total = old_duration
     staged = staged_copy(blob)
 
     if @mode == :apply
@@ -129,7 +133,8 @@ class RepeatedAudioTrimmer
     # A VBR file without a Xing header, or one never analyzed, has a wrong or
     # missing header duration: the stage step then measures it by decoding.
     duration = blob.metadata["duration"].to_f
-    @decode = !(duration.positive? && half?(duration))
+    # A second copy is always measured by decoding: only that shows its opening is all there.
+    @decode = @keep == :second || !(duration.positive? && half?(duration))
 
     blob
   end
@@ -160,21 +165,35 @@ class RepeatedAudioTrimmer
   end
 
   def copy_cut(source, target, *input_options)
-    Open3.capture3("ffmpeg", "-v", "error", "-nostdin", "-y", *input_options, "-i", source,
-                   "-map", "0", "-t", format("%.3f", @split), "-c", "copy", target)
+    at = format("%.3f", @split)
+    # The second copy is sought on the input: a seek on the output would drop
+    # the cover, whose only packet comes before the split. Its Xing header is
+    # left out: ffmpeg writes one declaring a start skip of 4096 samples, which
+    # decoders honour by dropping the opening half second.
+    seek, output = @keep == :first ? [ [], [ "-t", at ] ] : [ [ "-ss", at ], [ "-write_xing", "0" ] ]
+    Open3.capture3("ffmpeg", "-v", "error", "-nostdin", "-y", *input_options, *seek, "-i", source,
+                   "-map", "0", *output, "-c", "copy", target)
   end
 
   # The cut must be one copy long, by its header and by its size: it holds at
   # least one copy of audio, and the original holds one more.
   def check!(path, blob)
+    expected = @keep == :first ? @split : @total - @split
     duration = @decode ? decoded_duration(path) : FFMPEG::Movie.new(path).duration.to_f
-    unless (duration - @split).abs <= DURATION_TOLERANCE
-      raise Refused, "trimmed file is #{duration.round(2)} s, expected #{@split.round(2)} s"
+    # A second copy ends where the original does, so its decoded length shows
+    # where it starts: on the split, or up to two frames before it.
+    allowed = @keep == :first ? (-DURATION_TOLERANCE..DURATION_TOLERANCE) : (-0.05..0.15)
+    unless allowed.cover?(duration - expected)
+      raise Refused, "trimmed file is #{duration.round(2)} s, expected #{expected.round(2)} s"
+    end
+    # Without a Xing header, players estimate a VBR file's length from its first frame.
+    if @keep == :second && ((header = FFMPEG::Movie.new(path).duration.to_f) - duration).abs > DURATION_TOLERANCE
+      raise Refused, "trimmed file plays #{duration.round(2)} s but its header says #{header.round(2)} s (VBR)"
     end
 
     bit_rate = @decode ? (@audio_bytes * 8 / @total) : blob.metadata["bit_rate"].to_i
     if bit_rate.positive?
-      copy = bit_rate / 8.0 * @split * (1 - SIZE_TOLERANCE)
+      copy = bit_rate / 8.0 * [ expected, @split ].min * (1 - SIZE_TOLERANCE)
       size = File.size(path)
       raise Refused, "trimmed file is #{size} bytes, less than one copy (#{copy.round})" if size < copy
       raise Refused, "trimmed file is #{size} bytes, more than the original minus one copy" if size > blob.byte_size - copy
