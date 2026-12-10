@@ -94,10 +94,18 @@ module MediaMonitor
       url ? "[page](#{url})" : ""
     end
 
+    # Same paths as ApplicationHelper#resource_path_for, whose helper proxy
+    # has no routes outside a request.
     def page_url(record)
-      path = ApplicationController.helpers.resource_path_for(record)
+      routes = Rails.application.routes.url_helpers
+      path = case record
+      when Lesson then routes.series_lesson_path(record.scholar, record.series, record)
+      when Lecture then routes.lecture_path(record.scholar, record, kind: record.kind_for_url)
+      when Fatwa then routes.fatwa_path(record.scholar, record)
+      end
       host ? "https://#{host}#{path}" : path
-    rescue StandardError
+    rescue StandardError => e
+      Rails.logger.warn("[MediaMonitor] no page URL for #{record.class.name}##{record.id}: #{e.class}")
       nil
     end
 
