@@ -44,9 +44,11 @@ def log(message):
 
 
 def encode(url):
-    # Blob keys hold Arabic names and spaces.
-    parts = urllib.parse.urlsplit(url)
-    return urllib.parse.urlunsplit(parts._replace(path=urllib.parse.quote(parts.path)))
+    # Blob keys hold Arabic names, spaces and sometimes "?" or "#" (a question
+    # as the file name): everything after the host is the key, never a query.
+    scheme, rest = url.split("://", 1)
+    host, _, key = rest.partition("/")
+    return f"{scheme}://{host}/{urllib.parse.quote(key)}"
 
 
 class Run:
