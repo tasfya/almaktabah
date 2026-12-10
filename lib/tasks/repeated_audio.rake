@@ -46,6 +46,62 @@ namespace :audio do
     puts "Done: #{counts.sort.map { |status, n| "#{status} #{n}" }.join(', ')}; #{(saved / 3600).round(1)} h of repeated audio"
   end
 
+  desc "Cut the transcripts of trimmed records at the split, so they match the audio that plays (dry run; APPLY=1 with BACKUP=path writes)"
+  # MODELS: comma separated, default Lecture,Lesson. IDS: only these ids.
+  # BACKUP: a JSON lines file that gets each transcript before it is cut; in
+  # production put it on the storage volume, the container's own files go
+  # with it. audio:restore_transcripts puts them back.
+  task cut_transcripts: :environment do
+    models = { "Lesson" => Lesson, "Lecture" => Lecture, "Fatwa" => Fatwa }
+    dry_run = ENV["APPLY"] != "1"
+    abort "APPLY needs BACKUP=path for the transcripts before the cut" if !dry_run && ENV["BACKUP"].blank?
+    backup = File.open(ENV["BACKUP"], "a") unless dry_run
+
+    puts dry_run ? "dry run, nothing written" : "APPLY, backup in #{ENV['BACKUP']}"
+    counts = Hash.new(0)
+    ENV.fetch("MODELS", "Lecture,Lesson").split(",").each do |name|
+      model = models.fetch(name)
+      scope = model.joins(:final_audio_attachment).where.not(transcription_json: [ nil, "" ])
+      scope = scope.where(id: ENV["IDS"].split(/[\s,]+/)) if ENV["IDS"].present?
+      scope.find_each do |record|
+        result = TranscriptCutter.call(record, dry_run: true)
+        if result.status == :planned && !dry_run
+          backup.puts({ model: name, id: record.id, transcription_json: record.transcription_json }.to_json)
+          backup.flush
+          result = TranscriptCutter.call(record, dry_run: false)
+        end
+        counts[result.status] += 1
+        puts "#{name} #{record.id}: #{result.status} #{result.message}" unless result.status == :skipped
+      rescue StandardError => e
+        counts[:error] += 1
+        puts "#{name} #{record.id}: error #{e.class}: #{e.message.lines.first}"
+      end
+    end
+    backup&.close
+    puts "Done: #{counts.sort.map { |status, n| "#{status} #{n}" }.join(', ')}"
+  end
+
+  desc "Put back transcripts saved by audio:cut_transcripts (dry run; APPLY=1 writes). FILE: the BACKUP file; IDS: only these ids"
+  task restore_transcripts: :environment do
+    models = { "Lesson" => Lesson, "Lecture" => Lecture, "Fatwa" => Fatwa }
+    dry_run = ENV["APPLY"] != "1"
+    ids = ENV["IDS"].to_s.split(/[\s,]+/).map(&:to_i)
+    counts = Hash.new(0)
+    File.foreach(ENV.fetch("FILE")) do |line|
+      row = JSON.parse(line)
+      next if ids.any? && !ids.include?(row["id"])
+
+      record = models.fetch(row["model"]).find(row["id"])
+      unless dry_run
+        record.update_columns(transcription_json: row["transcription_json"], updated_at: Time.current)
+        Typesense::TypesenseJob.perform_later(record, "typesense_index!") if record.respond_to?(:typesense_index!)
+      end
+      counts[dry_run ? :planned : :restored] += 1
+      puts "#{row['model']} #{row['id']}: #{dry_run ? 'would restore' : 'restored'}"
+    end
+    puts "Done: #{counts.sort.map { |status, n| "#{status} #{n}" }.join(', ')}"
+  end
+
   desc "Serve the doubled original again for trimmed records, so they can be cut again (dry run; APPLY=1 reverts)"
   # ROWS: one "Model,id,doubled_blob_id" per line (more columns are ignored).
   task revert_trimmed: :environment do
