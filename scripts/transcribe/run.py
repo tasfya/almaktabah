@@ -74,7 +74,12 @@ class Run:
         return r.json()["pending"]
 
     def items(self):
-        """Pages of pending records: from the cursor, or the ids listed in --ids."""
+        """Pages of records: from the cursor, the ids listed in --ids, or the --replace list."""
+        if self.args.replace:
+            records = self.args.replace_records[: self.args.limit or None]
+            for start in range(0, len(records), PAGE):
+                yield records[start:start + PAGE]
+            return
         if not self.args.ids:
             last, remaining = self.cursor, self.args.limit or float("inf")
             while remaining > 0:
@@ -122,6 +127,8 @@ class Run:
 
     def upload(self, result):
         payload = {"transcription_json": json.dumps(self.repaired(result["transcription"]), ensure_ascii=False)}
+        if self.args.replace:
+            payload["replace"] = "true"
         url = f"{self.args.server}/api/transcriptions/{self.args.type}/{result['id']}/upload"
         for attempt in range(3):
             try:
@@ -164,7 +171,7 @@ class Run:
                 self.cursor = self.sent.pop(0)
                 self.done.discard(self.cursor)
         # A dry run or a hand-picked list says nothing about what comes next.
-        if not (self.args.dry_run or self.args.ids):
+        if not (self.args.dry_run or self.args.ids or self.args.replace):
             tmp = self.cursor_file.with_suffix(".tmp")
             tmp.write_text(str(self.cursor))
             os.replace(tmp, self.cursor_file)
@@ -209,17 +216,53 @@ class Run:
             f"({speed:.0f}x realtime), cursor {self.cursor}")
 
 
+def replace_records(path):
+    """Reads 'id audio_url' lines; the URL as the pending API gives it (not percent-encoded)."""
+    records = []
+    for number, line in enumerate(pathlib.Path(path).read_text().splitlines(), 1):
+        if not line.strip():
+            continue
+        parts = line.split(maxsplit=1)
+        if len(parts) != 2 or not parts[0].isdigit() or not parts[1].startswith("https://"):
+            raise ValueError(f"{path}:{number}: expected 'id https://…', got {line[:80]!r}")
+        records.append({"id": int(parts[0]), "audio_url": parts[1].strip()})
+    if not records:
+        raise ValueError(f"{path}: no records")
+    return records
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--type", default="fatwa", choices=["fatwa", "lecture", "lesson"])
+    parser.add_argument("--type", choices=["fatwa", "lecture", "lesson"], help="default fatwa; required with --replace")
     parser.add_argument("--limit", type=int, default=0, help="records to send this run (default: no limit)")
     parser.add_argument("--hours", type=float, default=12, help="stop sending after this long")
     parser.add_argument("--ids", help="file of record ids to send instead of paging from the cursor")
+    parser.add_argument("--replace", metavar="FILE",
+                        help="file of 'id audio_url' lines (URL not percent-encoded): transcribe these and "
+                             "overwrite their existing transcripts")
+    parser.add_argument("--check", action="store_true", help="only validate the arguments (run.sh does, before renting a pod)")
     parser.add_argument("--dry-run", action="store_true",
                         help="save results under tmp/transcribe/dry/ instead of uploading; the cursor does not move")
     parser.add_argument("--server", default="https://durusalbadr.com")
     parser.add_argument("--ssh-key", default=os.environ.get("SSH_KEY", "~/.ssh/id_ed25519"))
-    sys.exit(Run(parser.parse_args()).main())
+    args = parser.parse_args()
+    if args.replace and args.ids:
+        parser.error("--replace and --ids are exclusive")
+    if args.replace and not args.type:
+        parser.error("--replace overwrites transcripts: give --type explicitly")
+    args.type = args.type or "fatwa"
+    for path in (args.replace, args.ids):
+        if path and not pathlib.Path(path).is_absolute():
+            parser.error(f"{path}: give an absolute path (the run starts in another directory)")
+    try:
+        args.replace_records = replace_records(args.replace) if args.replace else None
+        if args.ids:
+            [int(x) for x in pathlib.Path(args.ids).read_text().split()]
+    except (OSError, ValueError) as e:
+        parser.error(str(e))
+    if args.check:
+        sys.exit(0)
+    sys.exit(Run(args).main())
 
 
 if __name__ == "__main__":

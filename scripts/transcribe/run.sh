@@ -24,6 +24,9 @@ if [ ! -s "$STATE/runpod.key" ]; then
   (umask 077; bw get item rundpod | jq -r '.fields[] | select(.name == "api key") | .value' >"$STATE/runpod.key")
 fi
 
+# Bad arguments or a bad id list must fail here, before a pod is rented.
+"$HERE/run.py" --check "$@"
+
 systemctl --user reset-failed "$UNIT" 2>/dev/null || true
 systemd-run --user --unit "$UNIT" --collect \
   --setenv=PATH="$PATH" --setenv=HOME="$HOME" \
