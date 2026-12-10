@@ -111,11 +111,19 @@ module ApplicationHelper
     js_api ? "#{embed}?#{{ enablejsapi: 1, origin: request.base_url }.to_query}" : embed
   end
 
-  def youtube_video_id(url)
-    return unless url.present?
+  # "videoseries" is the 11-character path of a playlist embed, not a video.
+  YOUTUBE_VIDEO_ID = %r{
+    \A(?:https?://)?
+    (?:
+      (?:[\w-]+\.)?youtube(?:-nocookie)?\.com/(?:(?:embed|shorts|live|v)/|watch/?\?(?:[^#\s]*&)?v=)
+      |
+      (?:www\.)?youtu\.be/
+    )
+    (?!videoseries)([\w-]{11})(?![\w-])
+  }x
 
-    match = url.match(/(?:https?:\/\/)?(?:www\.)?youtu\.be\/([a-zA-Z0-9_-]+)|(?:https?:\/\/)?(?:www\.)?youtube\.com\/watch\?v=([a-zA-Z0-9_-]+)/)
-    match[1] || match[2] if match
+  def youtube_video_id(url)
+    url.to_s.strip[YOUTUBE_VIDEO_ID, 1]
   end
 
   def slugify_arabic(text)
