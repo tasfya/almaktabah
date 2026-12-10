@@ -53,6 +53,7 @@ class RepeatedAudioTrimmer
       raise Refused, "nothing staged" unless staged
 
       new_duration = staged.metadata["duration"].to_f
+      old_duration = staged.metadata.fetch("source_duration", old_duration).to_f
       swap(blob, staged, new_duration)
       return outcome(:trimmed, "trimmed", old_blob_id: blob.id, new_blob_id: staged.id, old_duration:, new_duration:)
     end
@@ -61,6 +62,12 @@ class RepeatedAudioTrimmer
     blob.open(tmpdir: Rails.root.join("tmp")) do |source|
       Dir.mktmpdir("trim", Rails.root.join("tmp")) do |dir|
         trimmed = File.join(dir, "trimmed.mp3")
+        if @decode
+          @total = decoded_duration(source.path)
+          raise Refused, "split #{@split} s is not half of #{@total.round(1)} s (decoded)" unless half?(@total)
+          old_duration = @total
+          @audio_bytes = audio_bytes(source.path, File.join(dir, "audio.mp3"))
+        end
         cut(source.path, trimmed)
         new_duration = check!(trimmed, blob)
         return outcome(:planned, "would trim", old_blob_id: blob.id, old_duration:, new_duration:) if @mode == :dry_run
@@ -119,29 +126,53 @@ class RepeatedAudioTrimmer
     blob = @record.final_audio.blob
     raise Refused, "final_audio is blob #{blob.id}, not #{@blob_id}" unless blob.id == @blob_id
     raise Refused, "blob #{blob.id} checksum changed" unless blob.checksum == @checksum
+    # A VBR file without a Xing header, or one never analyzed, has a wrong or
+    # missing header duration: the stage step then measures it by decoding.
     duration = blob.metadata["duration"].to_f
-    unless duration.positive? && (@split / duration).between?(*HALF)
-      raise Refused, "split #{@split} s is not half of #{duration} s"
-    end
+    @decode = !(duration.positive? && half?(duration))
 
     blob
   end
 
-  def cut(source, target)
-    _out, err, status = Open3.capture3("ffmpeg", "-v", "error", "-nostdin", "-y", "-i", source,
-                                       "-map", "0", "-t", format("%.3f", @split), "-c", "copy", target)
+  def half?(duration) = (@split / duration).between?(*HALF)
+
+  def decoded_duration(path)
+    _out, err, status = Open3.capture3("ffmpeg", "-nostdin", "-i", path, "-map", "0:a", "-f", "null", "-")
+    time = err.scan(/time=(\d+):(\d+):(\d+\.\d+)/).last
+    raise Refused, "could not decode #{File.basename(path)}" unless status.success? && time
+
+    time.map(&:to_f).then { |h, m, sec| h * 3600 + m * 60 + sec }
+  end
+
+  # The size check needs the bitrate of the audio alone, without cover art and tags.
+  def audio_bytes(source, target)
+    _out, err, status = Open3.capture3("ffmpeg", "-v", "error", "-nostdin", "-y", "-i", source, "-map", "0:a", "-c", "copy", target)
     raise Refused, "ffmpeg failed: #{err.lines.first}" unless status.success?
+
+    File.size(target)
+  end
+
+  def cut(source, target)
+    _out, err, status = copy_cut(source, target)
+    # A JPEG cover tagged as PNG cannot be probed; reading it as JPEG keeps it.
+    _out, err, status = copy_cut(source, target, "-c:v", "mjpeg") if !status.success? && err.include?("Invalid PNG signature 0xFFD8")
+    raise Refused, "ffmpeg failed: #{err.lines.grep_v(/BOM|comment frame/).first}" unless status.success?
+  end
+
+  def copy_cut(source, target, *input_options)
+    Open3.capture3("ffmpeg", "-v", "error", "-nostdin", "-y", *input_options, "-i", source,
+                   "-map", "0", "-t", format("%.3f", @split), "-c", "copy", target)
   end
 
   # The cut must be one copy long, by its header and by its size: it holds at
   # least one copy of audio, and the original holds one more.
   def check!(path, blob)
-    duration = FFMPEG::Movie.new(path).duration.to_f
+    duration = @decode ? decoded_duration(path) : FFMPEG::Movie.new(path).duration.to_f
     unless (duration - @split).abs <= DURATION_TOLERANCE
       raise Refused, "trimmed file is #{duration.round(2)} s, expected #{@split.round(2)} s"
     end
 
-    bit_rate = blob.metadata["bit_rate"].to_i
+    bit_rate = @decode ? (@audio_bytes * 8 / @total) : blob.metadata["bit_rate"].to_i
     if bit_rate.positive?
       copy = bit_rate / 8.0 * @split * (1 - SIZE_TOLERANCE)
       size = File.size(path)
@@ -167,7 +198,7 @@ class RepeatedAudioTrimmer
         service_name: blob.service_name, identify: false,
         metadata: blob.metadata.slice("bit_rate", "sample_rate").merge(
           "identified" => true, "analyzed" => true, "duration" => duration, "trimmed_from_blob_id" => blob.id
-        )
+        ).merge(@decode ? { "source_duration" => @total } : {})
       )
     end
   end
