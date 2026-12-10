@@ -38,6 +38,26 @@ RSpec.describe TranscriptCutter do
     expect(transcription["segments"].last).to eq("start" => 10, "end" => 20.0, "text" => "خير الحديث كتاب الله")
   end
 
+  it "keeps the first copy's last words when their end runs into the silence past the split" do
+    trimmed(20.0)
+    transcribe([ [ 0, 10, "أما بعد فإن" ], [ 10, 17, "خير الحديث كتاب الله" ], [ 17, 23.5, "والسلام عليكم" ],
+                 [ 24, 30, "أما بعد فإن" ], [ 30, 37, "خير الحديث كتاب الله" ], [ 37, 40, "والسلام عليكم" ] ])
+
+    described_class.call(lecture, dry_run: false)
+    expect(transcription["text"]).to eq("أما بعد فإن خير الحديث كتاب الله والسلام عليكم")
+    expect(transcription["segments"].last).to include("start" => 17, "end" => 20.0)
+  end
+
+  it "drops the second copy's opening spelled a little differently, and keeps the last words run together with it" do
+    trimmed(20.0)
+    transcribe([ [ 0, 9, "قال ابن حزم في كتابه" ], [ 9, 18.5, "الإحكام في أصول الأحكام" ], [ 18.5, 21.5, "رحمه الله قال ابن حزن" ],
+                 [ 21.5, 30, "في كتابه" ], [ 30, 40, "الإحكام في أصول الأحكام" ] ])
+
+    described_class.call(lecture, dry_run: false)
+    expect(transcription["segments"].last).to eq("start" => 18.5, "end" => 20.0, "text" => "رحمه الله")
+    expect(transcription["text"]).to eq("قال ابن حزم في كتابه الإحكام في أصول الأحكام رحمه الله")
+  end
+
   it "changes nothing on a dry run, and skips a transcript already cut" do
     trimmed(20.0)
     transcribe([ [ 0, 10, "أما بعد فإن" ], [ 10, 20, "خير الحديث" ], [ 20, 30, "أما بعد فإن" ], [ 30, 40, "خير الحديث" ] ])
