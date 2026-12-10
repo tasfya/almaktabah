@@ -5,12 +5,15 @@ namespace :audio do
   # ROWS: one "Model,id,blob_id,checksum,split" per line (or space separated),
   # from a RepeatedAudioDetector scan of the same blobs. FILE: a CSV of the same.
   # LIMIT: stop after this many rows were planned, staged or trimmed (skips don't count).
+  # KEEP=second: keep the second copy, from the split to the end, when the first is cut short.
   task trim_repeated: :environment do
     require "csv"
 
     models = { "Lesson" => Lesson, "Lecture" => Lecture, "Fatwa" => Fatwa }
     abort "STAGE and APPLY are separate steps: stage, listen, then apply" if ENV["APPLY"] == "1" && ENV["STAGE"] == "1"
     restage = ENV["RESTAGE"] == "1"
+    abort "KEEP is first or second" unless ENV.fetch("KEEP", "first").in?(%w[first second])
+    keep = ENV.fetch("KEEP", "first").to_sym
     abort "RESTAGE replaces a staged copy; APPLY serves it in a separate step" if restage && ENV["APPLY"] == "1"
     mode = if ENV["APPLY"] == "1" then :apply elsif ENV["STAGE"] == "1" || restage then :stage else :dry_run end
     text = ENV["FILE"].present? ? File.read(ENV["FILE"]) : ENV.fetch("ROWS", "")
@@ -32,7 +35,7 @@ namespace :audio do
         next
       end
 
-      result = RepeatedAudioTrimmer.new(record, blob_id:, checksum:, split:, mode:, restage:).call
+      result = RepeatedAudioTrimmer.new(record, blob_id:, checksum:, split:, mode:, restage:, keep:).call
       counts[result.status] += 1
       detail = result.new_duration ? " #{result.old_duration.round(1)} s -> #{result.new_duration.round(1)} s" : ""
       detail += " (blob #{result.old_blob_id} -> #{result.new_blob_id})" if result.new_blob_id
