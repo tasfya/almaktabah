@@ -25,7 +25,10 @@ class TranscriptCutter
   MIN_KEPT = 0.5
   OPENING_LEAD = 0.5
   OPENING_LETTERS = 12
-  MIN_OPENING = 5
+  MIN_OPENING = 8
+  # A straddler that opens with the opening is the second copy's only when it
+  # starts this close to the split; earlier, it is a closing formula alike.
+  OPENING_WINDOW = 3.0
 
   def self.call(record, dry_run: true)
     new(record).call(dry_run:)
@@ -90,7 +93,7 @@ class TranscriptCutter
         kept << segment
       elsif start >= split
         dropped << segment
-      elsif (before = words_before_opening(segment["text"], opening))
+      elsif (before = words_before_opening(segment["text"], opening)) && (before.any? || start >= split - OPENING_WINDOW)
         before.empty? ? dropped << segment : kept << segment.merge("end" => split.round(3), "text" => before.join(" "))
       elsif start >= split - OPENING_LEAD
         dropped << segment
@@ -103,15 +106,20 @@ class TranscriptCutter
 
   # The words of a straddling segment that come before the second copy's
   # opening, or nil when the opening is not in it. Transcribers spell the two
-  # copies a little differently, so the match allows a few letters' difference.
+  # copies a little differently, so the match allows a quarter of the letters
+  # to differ, or an eighth when the segment ends before the opening does. The
+  # first letter must agree, so a closing «والسلام عليكم» is not taken for an
+  # opening «السلام عليكم».
   def words_before_opening(text, opening)
     return if opening.length < MIN_OPENING
 
     words = text.to_s.split
     words.each_index do |i|
       rest = letters(words[i..].join(" "))[0, opening.length]
-      next if rest.length < MIN_OPENING
-      return words[0...i] if distance(rest, opening[0, rest.length]) <= rest.length / 4
+      next unless rest[0] == opening[0]
+
+      allowed = rest.length == opening.length ? rest.length / 4 : (rest.length / 8 if rest.length >= MIN_OPENING)
+      return words[0...i] if allowed && distance(rest, opening[0, rest.length]) <= allowed
     end
     nil
   end

@@ -58,6 +58,20 @@ RSpec.describe TranscriptCutter do
     expect(transcription["text"]).to eq("قال ابن حزم في كتابه الإحكام في أصول الأحكام رحمه الله")
   end
 
+  it "keeps a closing formula, or a closing word, that resembles the opening" do
+    trimmed(20.0)
+    transcribe([ [ 0, 9, "السلام عليكم ورحمة الله" ], [ 9, 17, "أما بعد فإن خير الحديث" ], [ 17, 23, "والسلام عليكم ورحمة الله وبركاته" ],
+                 [ 23, 30, "السلام عليكم ورحمة الله" ], [ 30, 40, "أما بعد فإن خير الحديث" ] ])
+    described_class.call(lecture, dry_run: false)
+    expect(transcription["segments"].last).to include("text" => "والسلام عليكم ورحمة الله وبركاته", "end" => 20.0)
+
+    lecture.update_columns(transcription_json: nil)
+    transcribe([ [ 0, 9, "الحمد لله رب العالمين" ], [ 9, 17, "أما بعد" ], [ 17, 23, "وهذا يحتاج إلى طول الأمد" ],
+                 [ 23, 30, "الحمد لله رب العالمين" ], [ 30, 40, "أما بعد" ] ])
+    described_class.call(lecture, dry_run: false)
+    expect(transcription["segments"].last["text"]).to eq("وهذا يحتاج إلى طول الأمد")
+  end
+
   it "changes nothing on a dry run, and skips a transcript already cut" do
     trimmed(20.0)
     transcribe([ [ 0, 10, "أما بعد فإن" ], [ 10, 20, "خير الحديث" ], [ 20, 30, "أما بعد فإن" ], [ 30, 40, "خير الحديث" ] ])
