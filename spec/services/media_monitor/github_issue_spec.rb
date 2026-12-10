@@ -79,6 +79,15 @@ RSpec.describe MediaMonitor::GithubIssue do
     expect(reopen).to have_been_requested
   end
 
+  it "links each record's public page and its admin page" do
+    lesson = failing_lesson
+    create(:domain, name: Domain::ILM_NAME, host: "3ilm.org")
+    line = report.table_line(report.rows.first)
+
+    expect(line).to include("(https://3ilm.org/avo/resources/lessons/#{lesson.id})")
+    expect(line).to include("[page](https://3ilm.org#{Rails.application.routes.url_helpers.series_lesson_path(lesson.scholar, lesson.series, lesson)})")
+  end
+
   it "leaves out records unpublished by a human" do
     lesson = failing_lesson
     lesson.update!(published: false)
