@@ -32,7 +32,8 @@ RSpec.describe ElevenLabsCreditSpendJob do
   def with_final_audio(record, duration: nil)
     record.update_column(:duration, duration) if duration && record.has_attribute?(:duration)
     record.final_audio.attach(io: File.open(Rails.root.join("spec/files/audio.mp3")),
-                              filename: "سؤال عن الصلاة.mp3", content_type: "audio/mpeg")
+                              filename: "سؤال عن الصلاة.mp3", content_type: "audio/mpeg",
+                              key: "#{record.class.name.downcase}/#{record.id}/سؤال ?#.mp3")
     record.final_audio.blob.update!(metadata: { "duration" => duration }) if duration
     record
   end
@@ -73,7 +74,7 @@ RSpec.describe ElevenLabsCreditSpendJob do
       run
 
       expect(urls.size).to eq(2)
-      expect(urls.first).to eq("https://bucket.3ilm.org/#{fatwa.final_audio.blob.key.split('/').map { ERB::Util.url_encode(_1) }.join('/')}")
+      expect(urls.first).to eq("https://bucket.3ilm.org/fatwa/#{fatwa.id}/%D8%B3%D8%A4%D8%A7%D9%84%20%3F%23.mp3")
       expect(urls.first).to be_ascii_only
       expect(JSON.parse(fatwa.reload.transcription_json)).to include("provider" => "elevenlabs",
         "segments" => [ { "start" => 0.0, "end" => 1.0, "text" => "الحمد لله." } ])

@@ -41,7 +41,7 @@ class Avo::Resources::Lecture < Avo::BaseResource
     end
     field :final_audio_player, as: :text, hide_on: [ :new, :edit, :index ], readonly: true, format_using: -> {
       if record.final_audio.attached?
-        url = "https://bucket.3ilm.org/#{record.final_audio.key}"
+        url = AttachmentSerializable.public_media_url(record.final_audio.key)
         "<audio controls src=\"#{url}\" style=\"width: 100%;\"></audio>".html_safe
       end
     }

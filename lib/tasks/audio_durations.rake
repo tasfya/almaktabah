@@ -17,14 +17,11 @@ namespace :audio do
     abort "#{out} exists; pick another OUT so an earlier report is kept" if File.exist?(out)
 
     # Where ffprobe reads the header: the file itself on disk services, else
-    # the public URL that listeners get, its key encoded for ffmpeg's HTTP client.
+    # the public URL that listeners get.
     header_source = lambda do |record, blob|
       next blob.service.path_for(blob.key) if blob.service.respond_to?(:path_for)
 
-      url = record.attachment_url(record.final_audio)
-      next url unless url.end_with?(blob.key)
-
-      url.delete_suffix(blob.key) + blob.key.split("/").map { ERB::Util.url_encode(_1) }.join("/")
+      record.attachment_url(record.final_audio)
     end
 
     queue = Queue.new

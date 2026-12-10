@@ -199,7 +199,7 @@ module ApplicationHelper
     if attachment.service.respond_to?(:url) && service_name == :public_media_hetzner
       attachment.url
     elsif service_name == :public_media_aws
-      "https://bucket.3ilm.org/#{attachment.blob.key}"
+      AttachmentSerializable.public_media_url(attachment.blob.key)
     else
       rails_blob_url(attachment, disposition: "attachment")
     end
