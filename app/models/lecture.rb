@@ -8,6 +8,7 @@ class Lecture < ApplicationRecord
   include AudioFallback
   include AttachmentSerializable
   include TranscriptionConcern
+  include MediaMonitored
 
   enum :kind, { sermon: 1, conference: 2, benefit: 3 }
   enum :audio_review_status, { pending: 0, flagged: 1, verified: 2, duplicate: 3 }

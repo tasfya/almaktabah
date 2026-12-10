@@ -69,7 +69,7 @@
           <%= icon "arrow-down-tray", class: "size-3 sm:size-5" %>
         <% end %>
       <% end %>
-    <% elsif resource.respond_to?(:youtube_url?) && resource.youtube_url? %>
+    <% elsif resource.try(:shown_youtube_url) %>
       <%= youtube_modal_button(resource:, klass: "btn btn-secondary btn-sm") %>
     <% end %>
     <button class="btn btn-secondary btn-sm"

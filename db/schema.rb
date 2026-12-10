@@ -307,6 +307,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_120000) do
     t.string "video_url"
     t.string "youtube_url"
     t.integer "audio_sync_status"
+    t.datetime "youtube_hidden_at"
     t.index ["audio_sync_status"], name: "index_lectures_on_audio_sync_status"
     t.index ["audio_verified_at"], name: "index_lectures_on_audio_verified_at"
     t.index ["kind"], name: "index_lectures_on_kind"
@@ -357,6 +358,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_120000) do
     t.string "youtube_url"
     t.integer "audio_sync_status"
     t.integer "duplicate_of_id"
+    t.datetime "youtube_hidden_at"
     t.index ["audio_sync_status"], name: "index_lessons_on_audio_sync_status"
     t.index ["audio_verified_at"], name: "index_lessons_on_audio_verified_at"
     t.index ["duplicate_of_id"], name: "index_lessons_on_duplicate_of_id"
@@ -365,6 +367,24 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_120000) do
     t.index ["published"], name: "index_lessons_on_published"
     t.index ["series_id"], name: "index_lessons_on_series_id"
     t.index ["title"], name: "index_lessons_on_title"
+  end
+
+  create_table "media_checks", force: :cascade do |t|
+    t.string "record_type", null: false
+    t.integer "record_id", null: false
+    t.string "status"
+    t.json "problems", default: [], null: false
+    t.integer "failures", default: 0, null: false
+    t.datetime "first_failed_at"
+    t.datetime "last_checked_at"
+    t.bigint "decoded_blob_id"
+    t.datetime "hidden_at"
+    t.datetime "original_published_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["last_checked_at"], name: "index_media_checks_on_last_checked_at"
+    t.index ["record_type", "record_id"], name: "index_media_checks_on_record", unique: true
+    t.index ["status"], name: "index_media_checks_on_status"
   end
 
   create_table "news", force: :cascade do |t|

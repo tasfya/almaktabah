@@ -46,6 +46,14 @@ RSpec.describe "Lessons", type: :request do
         expect(iframe["src"]).to start_with("https://www.youtube.com/embed/clHd_J_1pbQ?")
       end
 
+      it "leaves out the YouTube player while the media monitor finds the video unavailable" do
+        published_lesson.update!(youtube_url: "https://www.youtube.com/embed/clHd_J_1pbQ", youtube_hidden_at: 1.hour.ago)
+
+        get series_lesson_path(scholar, series, published_lesson)
+        expect(response).to have_http_status(:ok)
+        expect(response.body).not_to include("clHd_J_1pbQ")
+      end
+
       it "lists the lessons of the same series, the current one included" do
         get series_lesson_path(scholar, series, published_lesson)
         expect(related_lesson_links).to include(series_lesson_path(scholar, series, other_lesson))
