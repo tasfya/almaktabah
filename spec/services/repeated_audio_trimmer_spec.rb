@@ -73,6 +73,49 @@ RSpec.describe RepeatedAudioTrimmer do
     expect(streams.split).to eq(%w[audio video])
   end
 
+  it "keeps a JPEG cover that is tagged as PNG" do
+    system("ffmpeg", "-v", "error", "-y", "-i", dir.join("twice.mp3").to_s, "-f", "lavfi", "-i", "nullsrc=s=64x64:d=1",
+           "-map", "0:a", "-map", "1:v", "-c:a", "copy", "-c:v", "mjpeg", "-disposition:v", "attached_pic",
+           dir.join("jpeg.mp3").to_s, exception: true)
+    File.binwrite(dir.join("mislabelled.mp3"), File.binread(dir.join("jpeg.mp3")).sub("image/jpeg", "image/png\0"))
+    lesson.final_audio.attach(io: File.open(dir.join("mislabelled.mp3")), filename: "12.mp3", content_type: "audio/mpeg")
+    blob = lesson.reload.final_audio.blob.tap(&:analyze)
+
+    expect(trim(blob:)).to have_attributes(status: :staged)
+    expect(trim(mode: :apply, blob:)).to have_attributes(status: :trimmed)
+    path = ActiveStorage::Blob.service.path_for(lesson.reload.final_audio.blob.key)
+    expect(`ffprobe -v error -show_entries stream=codec_name -of csv=p=0 #{path.shellescape}`.split).to eq(%w[mp3 mjpeg])
+  end
+
+  it "measures the duration by decoding when the header has none" do
+    original.update!(metadata: original.metadata.merge("duration" => 0))
+
+    staged = trim
+
+    expect(staged).to have_attributes(status: :staged, old_duration: be_within(0.2).of(24), new_duration: be_within(0.2).of(12))
+    expect(ActiveStorage::Blob.find(staged.new_blob_id).metadata["source_duration"]).to be_within(0.2).of(24)
+    expect(trim(mode: :apply)).to have_attributes(status: :trimmed, old_duration: be_within(0.2).of(24))
+    expect(lesson.reload.duration).to eq(12)
+  end
+
+  it "decodes a wrong header duration, and leaves a large cover out of the size check" do
+    system("ffmpeg", "-v", "error", "-y", "-i", dir.join("twice.mp3").to_s, "-f", "lavfi", "-i", "nullsrc=s=1024x1024:d=1,geq=random(1)*255:128:128",
+           "-map", "0:a", "-map", "1:v", "-c:a", "copy", "-c:v", "png", "-disposition:v", "attached_pic",
+           dir.join("big_cover.mp3").to_s, exception: true)
+    lesson.final_audio.attach(io: File.open(dir.join("big_cover.mp3")), filename: "12.mp3", content_type: "audio/mpeg")
+    blob = lesson.reload.final_audio.blob.tap(&:analyze)
+    blob.update!(metadata: blob.metadata.merge("duration" => 13.0))
+    expect(blob.byte_size).to be > 2 * File.size(dir.join("twice.mp3"))
+
+    expect(trim(blob:)).to have_attributes(status: :staged, old_duration: be_within(0.2).of(24))
+  end
+
+  it "refuses a split that is not half of the decoded duration either" do
+    original.update!(metadata: original.metadata.merge("duration" => 0))
+
+    expect(trim(split: 6.0)).to have_attributes(status: :refused, message: /not half of .* \(decoded\)/)
+  end
+
   it "refuses a cut that holds less than one copy of audio" do
     original.update!(metadata: original.metadata.merge("bit_rate" => original.metadata["bit_rate"] * 2))
 
