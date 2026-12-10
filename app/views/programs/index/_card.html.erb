@@ -1,0 +1,24 @@
+<%# locals: (program:, level: nil) %>
+<%= link_to program_path(program), class: "card grow bg-base-100 border border-base-300 shadow-sm hover:shadow-md hover:border-secondary transition" do %>
+  <div class="card-body gap-2 p-4 md:p-5">
+    <% if level %>
+      <p class="text-xs font-bold text-accent"><%= t("programs.index.level", ordinal: t("programs.levels")[level - 1] || level) %></p>
+    <% end %>
+    <h3 class="card-title text-lg leading-snug"><%= program.title %></h3>
+    <% scholars = program.scholars.map(&:name) %>
+    <% if scholars.any? %>
+      <p class="text-sm text-base-content/80 flex items-center gap-1"><%= icon "user", class: "size-4 shrink-0" %><%= scholars.join("، ") %></p>
+    <% end %>
+    <%= render "programs/counts", program: program %>
+    <% if program.description.present? %>
+      <p class="text-base-content/80 text-sm"><%= truncate(program.description, length: 140) %></p>
+    <% end %>
+    <%= render "programs/index/cohort", program: program %>
+    <div class="card-actions items-center justify-between mt-auto pt-1">
+      <% if @enrolled_program_ids.include?(program.id) %>
+        <span class="badge badge-success badge-soft"><%= t("programs.index.enrolled") %></span>
+      <% end %>
+      <span class="btn btn-primary btn-sm min-h-11 ms-auto"><%= t("programs.index.details") %><%= icon "arrow-left", class: "size-4" %></span>
+    </div>
+  </div>
+<% end %>

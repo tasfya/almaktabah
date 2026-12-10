@@ -11,6 +11,11 @@ class Avo::Resources::Program < Avo::BaseResource
     field :title, as: :text, name: "العنوان", sortable: true
     field :slug, as: :text, name: "المعرّف في الرابط", only_on: :show
     field :description, as: :textarea, name: "الوصف"
+    field :track, as: :select, name: "المسار", sortable: true, include_blank: true,
+      options: -> { ::Program.tracks.keys.index_by { |track| I18n.t("programs.tracks.#{track}.name") } },
+      help: "يجمع صفحة البرامج حسب المسار، والمسارات مرتبة من الأيسر للمبتدئين"
+    field :level, as: :number, min: 1, name: "المستوى",
+      help: "رقم المستوى داخل المسار (١ قبل ٢)؛ يُترك فارغًا إن لم يكن للمسار مستويات"
     field :published, as: :boolean, name: "منشور", sortable: true
     field :published_at, as: :date_time, name: "تاريخ النشر", hide_on: :index
     field :pass_mark, as: :number, min: 0, max: 100, name: "درجة النجاح (%)",

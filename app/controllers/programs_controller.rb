@@ -8,7 +8,7 @@ class ProgramsController < ApplicationController
     # admins get here at all (see config/routes.rb): never send either to the
     # edge cache.
     learner_signed_in? || current_user&.admin? || !@domain.learners_enabled? ? no_store : cache_page(duration: 1.day)
-    @programs = visible_programs.order(:title).includes(:cohorts)
+    @tracks = Program.grouped_by_track(visible_programs.includes(:cohorts))
     @enrolled_program_ids = learner_signed_in? ? current_learner.enrollments.joins(:cohort).pluck("cohorts.program_id").to_set : Set.new
     set_meta_tags(title: t("programs.index.title"), description: t("programs.index.subtitle"))
   end

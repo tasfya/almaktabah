@@ -605,6 +605,36 @@ ar:
       open_cohort: "التسجيل مفتوح في %{cohort}"
       enrolled: "ضمن برامجك"
       details: "التفاصيل والالتحاق"
+      level: "المستوى %{ordinal}"
+    levels: ["الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس", "السابع", "الثامن", "التاسع", "العاشر"]
+    tracks:
+      ashbal:
+        name: "للأشبال"
+        tagline: "برنامج ميسّر للصغار والناشئة بشرح مبسّط"
+      aqeedah:
+        name: "العقيدة"
+        tagline: "أصل العلم وأوله: التوحيد وأصول الإيمان"
+      fiqh:
+        name: "الفقه"
+        tagline: "أحكام العبادات التي يحتاجها كل مسلم"
+      tafsir:
+        name: "التفسير وعلوم القرآن"
+        tagline: "فهم كتاب الله وفضائله"
+      seerah:
+        name: "السيرة النبوية"
+        tagline: "سيرة النبي ﷺ وشمائله"
+      tazkiyah:
+        name: "التزكية والسلوك"
+        tagline: "أعمال القلوب والآداب والأذكار"
+      hadith:
+        name: "الحديث"
+        tagline: "دراسة أحاديث الأحكام وفقهها"
+      seasonal:
+        name: "برامج موسمية"
+        tagline: "تُدرس قبيل مواسم العبادة"
+      other:
+        name: "برامج أخرى"
+        tagline: ""
     show:
       texts: "المتون"
       scholars: "المشايخ"
@@ -737,6 +767,12 @@ ar:
       Asia_Riyadh: "مكة المكرمة"
       offset: "غرينتش %{offset}"
     counts:
+      levels:
+        one: "مستوى واحد"
+        two: "مستويان"
+        few: "%{count} مستويات"
+        many: "%{count} مستوى"
+        other: "%{count} مستوى"
       days:
         one: "يوم واحد"
         two: "يومين"

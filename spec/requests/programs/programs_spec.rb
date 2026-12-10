@@ -36,6 +36,22 @@ RSpec.describe "Programs", type: :request do
       expect(card).to include("درس واحد", "الدفعة القادمة تبدأ")
     end
 
+    it "groups programs by track, the most accessible first, with levels in order" do
+      program_on(domain, title: "ب حديث", track: :hadith)
+      program_on(domain, title: "أ عقيدة ٣", track: :aqeedah, level: 3)
+      program_on(domain, title: "ي عقيدة ١", track: :aqeedah, level: 1)
+      program_on(domain, title: "برنامج بلا مسار")
+      program_on(domain, title: "ج أشبال", track: :ashbal)
+
+      get programs_path
+
+      page = Nokogiri::HTML(response.body)
+      expect(page.css("h2").map { |h| h.text.squish }).to eq([ "ج أشبال", "العقيدة", "الحديث", "برامج أخرى" ])
+      aqeedah = page.css("ol li").map { |li| li.text.squish }
+      expect(aqeedah.first).to include("المستوى الأول", "ي عقيدة ١")
+      expect(aqeedah.last).to include("المستوى الثالث", "أ عقيدة ٣")
+    end
+
     it "is cacheable for guests but not for a signed-in learner" do
       program_on(domain)
       allow_any_instance_of(ProgramsController).to receive(:perform_caching).and_return(true) # rubocop:disable RSpec/AnyInstance

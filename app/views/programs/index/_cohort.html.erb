@@ -1,0 +1,9 @@
+<%# locals: (program:) %>
+<% cohort = program.next_open_cohort %>
+<% if cohort %>
+  <% zone_today = cohort.today %>
+  <p class="inline-flex items-center gap-1.5 self-start rounded-field bg-base-200 px-2 py-1 text-sm text-base-content/90">
+    <%= icon "calendar-days", class: "size-4 shrink-0 text-accent" %>
+    <%= cohort.starts_on > zone_today ? t("programs.index.next_cohort", date: program_date(cohort.starts_on, zone_today)) : t("programs.index.open_cohort", cohort: cohort.name) %>
+  </p>
+<% end %>
