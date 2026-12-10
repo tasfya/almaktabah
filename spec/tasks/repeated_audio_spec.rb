@@ -128,3 +128,47 @@ RSpec.describe "audio:revert_trimmed", type: :task do
     expect(lesson.reload.final_audio.blob).to eq(doubled)
   end
 end
+
+RSpec.describe "audio:cut_transcripts", type: :task do
+  let(:task) { Rake::Task["audio:cut_transcripts"] }
+  let(:lesson) { create(:lesson, :with_final_audio) }
+  let(:backup) { Rails.root.join("tmp", "cut_transcripts_#{SecureRandom.hex(4)}.jsonl") }
+  let(:original) do
+    { text: "أما بعد أما بعد", segments: [ { start: 0, end: 20, text: "أما بعد" }, { start: 20, end: 40, text: "أما بعد" } ], duration: 40 }.to_json
+  end
+
+  before :all do
+    Rake.application.rake_require "tasks/repeated_audio"
+    Rake::Task.define_task(:environment)
+  end
+
+  before do
+    lesson.final_audio.blob.update!(metadata: { "duration" => 20.0, "trimmed_from_blob_id" => 1 })
+    lesson.update_columns(transcription_json: original)
+  end
+
+  after { FileUtils.rm_f(backup) }
+
+  def run(env, name = "audio:cut_transcripts")
+    previous = env.keys.index_with { ENV[_1] }
+    env.each { ENV[_1] = _2 }
+    Rake::Task[name].reenable
+    Rake::Task[name].invoke
+  ensure
+    previous.each { ENV[_1] = _2 }
+  end
+
+  it "only plans without APPLY=1, needs a BACKUP to apply, and keeps the transcript before the cut" do
+    expect { run("APPLY" => nil, "IDS" => lesson.id.to_s) }.to output(/dry run.*planned 1/m).to_stdout
+    expect(lesson.reload.transcription_json).to eq(original)
+
+    expect { run("APPLY" => "1", "BACKUP" => nil) }.to raise_error(SystemExit)
+
+    expect { run("APPLY" => "1", "BACKUP" => backup.to_s, "IDS" => nil) }.to output(/Lesson #{lesson.id}: cut.*cut 1/m).to_stdout
+    expect(JSON.parse(lesson.reload.transcription_json)["text"]).to eq("أما بعد")
+    expect(JSON.parse(File.read(backup))).to include("model" => "Lesson", "id" => lesson.id, "transcription_json" => original)
+
+    expect { run({ "FILE" => backup.to_s, "APPLY" => "1" }, "audio:restore_transcripts") }.to output(/restored 1/).to_stdout
+    expect(lesson.reload.transcription_json).to eq(original)
+  end
+end
