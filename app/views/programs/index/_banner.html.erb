@@ -7,8 +7,8 @@
           <%= icon programs_index_track_icon("ashbal"), class: "size-8" %>
         </span>
         <div class="grow min-w-0 flex flex-col gap-1">
-          <p class="text-sm font-semibold text-accent"><%= t("programs.tracks.ashbal.name") %> · <%= t("programs.tracks.ashbal.tagline") %></p>
-          <h2 class="text-xl md:text-2xl font-bold"><%= program.title %></h2>
+          <h2 class="text-sm font-semibold text-accent"><%= t("programs.tracks.ashbal.name") %> · <%= t("programs.tracks.ashbal.tagline") %></h2>
+          <h3 class="text-xl md:text-2xl font-bold"><%= program.title %></h3>
           <%= render "programs/counts", program: program %>
           <% if program.description.present? %>
             <p class="text-sm text-base-content/80"><%= truncate(program.description, length: 180) %></p>

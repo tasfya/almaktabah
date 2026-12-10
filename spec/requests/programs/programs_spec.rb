@@ -46,10 +46,28 @@ RSpec.describe "Programs", type: :request do
       get programs_path
 
       page = Nokogiri::HTML(response.body)
-      expect(page.css("h2").map { |h| h.text.squish }).to eq([ "ج أشبال", "العقيدة", "الحديث", "برامج أخرى" ])
+      expect(page.css("h2").map { |h| h.text.squish.split(" · ").first }).to eq([ "للأشبال", "العقيدة", "الحديث", "برامج أخرى" ])
       aqeedah = page.css("ol li").map { |li| li.text.squish }
       expect(aqeedah.first).to include("المستوى الأول", "ي عقيدة ١")
       expect(aqeedah.last).to include("المستوى الثالث", "أ عقيدة ٣")
+    end
+
+    it "puts a track's unlevelled program after its levels" do
+      program_on(domain, title: "أ بلا مستوى", track: :aqeedah)
+      program_on(domain, title: "ي المستوى الأول", track: :aqeedah, level: 1)
+
+      get programs_path
+
+      expect(Nokogiri::HTML(response.body).css("ol li h3").map(&:text)).to eq([ "ي المستوى الأول", "أ بلا مستوى" ])
+    end
+
+    it "shows no track heading on a site whose programs have no track" do
+      program_on(domain, title: "متون التوحيد")
+
+      get programs_path
+
+      expect(response.body).to include("متون التوحيد")
+      expect(response.body).not_to include("برامج أخرى")
     end
 
     it "is cacheable for guests but not for a signed-in learner" do

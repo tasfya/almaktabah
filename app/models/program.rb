@@ -18,9 +18,9 @@ class Program < ApplicationRecord
   validates :level, numericality: { only_integer: true, greater_than: 0 }, allow_nil: true
 
   # [track, programs] pairs in track order, programs without a track last.
-  # Within a track: by level, then by the next cohort to start, then by title.
+  # Within a track: by level (unlevelled last), then by the next cohort to start, then by title.
   def self.grouped_by_track(programs)
-    programs.sort_by { |program| [ program.level || 0, program.next_open_cohort&.starts_on&.jd || Float::INFINITY, program.title ] }
+    programs.sort_by { |program| [ program.level || Float::INFINITY, program.next_open_cohort&.starts_on&.jd || Float::INFINITY, program.title ] }
             .group_by(&:track)
             .sort_by { |track, _| track ? tracks[track] : tracks.size }
   end

@@ -23,7 +23,10 @@
             <%= render "programs/index/banner", programs: programs %>
           <% else %>
             <section>
-              <%= render "programs/index/track_header", track: track, programs: programs %>
+              <%# A site whose programs have no track gets a plain grid, without an "other programs" heading. %>
+              <% if track || @tracks.size > 1 %>
+                <%= render "programs/index/track_header", track: track, programs: programs %>
+              <% end %>
               <% if programs.any?(&:level) %>
                 <%= render "programs/index/levels", programs: programs %>
               <% else %>
