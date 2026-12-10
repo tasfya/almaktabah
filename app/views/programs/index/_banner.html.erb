@@ -1,0 +1,27 @@
+<%# locals: (programs:) %>
+<section class="flex flex-col gap-4">
+  <% programs.each do |program| %>
+    <%= link_to program_path(program), class: "group block rounded-box border border-secondary bg-secondary/20 p-5 md:p-6 hover:bg-secondary/30 transition" do %>
+      <div class="flex flex-col md:flex-row md:items-center gap-4">
+        <span class="grid place-items-center size-14 shrink-0 rounded-full bg-primary text-primary-content">
+          <%= icon programs_index_track_icon("ashbal"), class: "size-8" %>
+        </span>
+        <div class="grow min-w-0 flex flex-col gap-1">
+          <h2 class="text-sm font-semibold text-accent"><%= t("programs.tracks.ashbal.name") %> · <%= t("programs.tracks.ashbal.tagline") %></h2>
+          <h3 class="text-xl md:text-2xl font-bold"><%= program.title %></h3>
+          <%= render "programs/counts", program: program %>
+          <% if program.description.present? %>
+            <p class="text-sm text-base-content/80"><%= truncate(program.description, length: 180) %></p>
+          <% end %>
+          <%= render "programs/index/cohort", program: program %>
+        </div>
+        <div class="flex md:flex-col items-center gap-2 shrink-0">
+          <% if @enrolled_program_ids.include?(program.id) %>
+            <span class="badge badge-success badge-soft"><%= t("programs.index.enrolled") %></span>
+          <% end %>
+          <span class="btn btn-primary min-h-11 ms-auto md:ms-0"><%= t("programs.index.details") %><%= icon "arrow-left", class: "size-4" %></span>
+        </div>
+      </div>
+    <% end %>
+  <% end %>
+</section>

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_08_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_10_120000) do
   create_table "action_logs", force: :cascade do |t|
     t.string "action"
     t.integer "actionable_id", null: false
@@ -412,6 +412,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_120000) do
     t.integer "pass_mark", default: 60, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "track"
+    t.integer "level"
     t.index ["slug"], name: "index_programs_on_slug", unique: true
   end
 

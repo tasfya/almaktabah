@@ -1,0 +1,18 @@
+<%# locals: (programs:) %>
+<ol class="flex flex-col">
+  <% programs.each_with_index do |program, index| %>
+    <li class="flex gap-3 md:gap-4">
+      <div class="flex flex-col items-center shrink-0 w-11" aria-hidden="true">
+        <span class="grid place-items-center size-11 rounded-full border-2 border-secondary bg-base-100 text-lg font-bold text-accent">
+          <%= program.level || "•" %>
+        </span>
+        <% unless index == programs.size - 1 %>
+          <span class="w-0.5 grow bg-secondary/60"></span>
+        <% end %>
+      </div>
+      <div class="grow min-w-0 <%= "pb-4" unless index == programs.size - 1 %>">
+        <%= render "programs/index/card", program: program, level: program.level %>
+      </div>
+    </li>
+  <% end %>
+</ol>

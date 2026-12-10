@@ -115,6 +115,16 @@ RSpec.describe "Avo admin for programs", type: :request do
     expect(response).to redirect_to("http://localhost/")
   end
 
+  describe "program track and level" do
+    it "saves them from the form and shows the track's name" do
+      patch "/avo/resources/programs/#{program.to_param}", params: { program: { title: program.title, track: "aqeedah", level: "2" } }
+
+      expect(program.reload).to have_attributes(track: "aqeedah", level: 2)
+      get "/avo/resources/programs/#{program.to_param}"
+      expect(response.body).to include("العقيدة")
+    end
+  end
+
   describe "program sites" do
     it "assigns the checked sites on create" do
       post "/avo/resources/programs", params: { program: { title: "برنامج", pass_mark: "60", sites: [ "", other_domain.id.to_s ] } }

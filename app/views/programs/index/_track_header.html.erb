@@ -1,0 +1,17 @@
+<%# locals: (track:, programs:) %>
+<% key = track || "other" %>
+<header class="flex items-center gap-3 mb-4">
+  <span class="grid place-items-center size-11 shrink-0 rounded-full bg-primary text-primary-content">
+    <%= icon programs_index_track_icon(track), class: "size-6" %>
+  </span>
+  <div class="min-w-0">
+    <h2 class="text-xl font-bold leading-tight"><%= t("programs.tracks.#{key}.name") %></h2>
+    <% tagline = t("programs.tracks.#{key}.tagline") %>
+    <% levels = programs.count(&:level) %>
+    <% if tagline.present? || levels > 1 %>
+      <p class="text-sm text-base-content/70">
+        <%= [ tagline.presence, (arabic_count("programs.counts.levels", levels) if levels > 1) ].compact.join(" · ") %>
+      </p>
+    <% end %>
+  </div>
+</header>
