@@ -186,6 +186,10 @@ class RepeatedAudioTrimmer
     unless allowed.cover?(duration - expected)
       raise Refused, "trimmed file is #{duration.round(2)} s, expected #{expected.round(2)} s"
     end
+    # Without a Xing header, players estimate a VBR file's length from its first frame.
+    if @keep == :second && ((header = FFMPEG::Movie.new(path).duration.to_f) - duration).abs > DURATION_TOLERANCE
+      raise Refused, "trimmed file plays #{duration.round(2)} s but its header says #{header.round(2)} s (VBR)"
+    end
 
     bit_rate = @decode ? (@audio_bytes * 8 / @total) : blob.metadata["bit_rate"].to_i
     if bit_rate.positive?

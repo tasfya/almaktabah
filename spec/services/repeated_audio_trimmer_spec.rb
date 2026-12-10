@@ -278,4 +278,18 @@ RSpec.describe RepeatedAudioTrimmer do
   it "refuses to keep anything but the first or second copy" do
     expect { trim(keep: :both) }.to raise_error(ArgumentError, /keep/)
   end
+
+  it "refuses to keep the second copy of a VBR file, whose length players could not tell" do
+    # A burst of noise opens the second copy: its first frame's bitrate is far above the rest.
+    system("ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "sine=f=440:d=12:r=22050",
+           "-f", "lavfi", "-i", "anoisesrc=d=0.4:c=white:r=22050:a=0.5", "-f", "lavfi", "-i", "sine=f=440:d=11.6:r=22050",
+           "-filter_complex", "[0:a][1:a][2:a]concat=n=3:v=0:a=1[out]",
+           "-map", "[out]", "-c:a", "libmp3lame", "-q:a", "6", dir.join("vbr.mp3").to_s, exception: true)
+    fatwa = create(:fatwa)
+    fatwa.final_audio.attach(io: File.open(dir.join("vbr.mp3")), filename: "v.mp3", content_type: "audio/mpeg")
+    blob = fatwa.final_audio.blob.tap(&:analyze)
+
+    result = described_class.new(fatwa, blob_id: blob.id, checksum: blob.checksum, split: 12, keep: :second).call
+    expect(result).to have_attributes(status: :refused, message: /header says/)
+  end
 end
