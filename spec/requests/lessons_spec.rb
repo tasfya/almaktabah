@@ -38,6 +38,14 @@ RSpec.describe "Lessons", type: :request do
         expect(response.body).to include(ERB::Util.html_escape(published_lesson.title))
       end
 
+      it "embeds the YouTube player for a link stored in /embed/ form" do
+        published_lesson.update!(youtube_url: "https://www.youtube.com/embed/clHd_J_1pbQ")
+
+        get series_lesson_path(scholar, series, published_lesson)
+        iframe = Nokogiri::HTML(response.body).at_css("iframe[data-controller='youtube-embed']")
+        expect(iframe["src"]).to start_with("https://www.youtube.com/embed/clHd_J_1pbQ?")
+      end
+
       it "lists the lessons of the same series, the current one included" do
         get series_lesson_path(scholar, series, published_lesson)
         expect(related_lesson_links).to include(series_lesson_path(scholar, series, other_lesson))

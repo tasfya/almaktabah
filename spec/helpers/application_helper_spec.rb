@@ -206,6 +206,24 @@ RSpec.describe ApplicationHelper, type: :helper do
         result = helper.youtube_embed_url(url)
         expect(result).to eq("https://www.youtube.com/embed/abc_123-XYZ")
       end
+
+      {
+        "https://www.youtube.com/embed/clHd_J_1pbQ" => "clHd_J_1pbQ",
+        "https://www.youtube.com/embed/clHd_J_1pbQ?start=10&rel=0" => "clHd_J_1pbQ",
+        "https://www.youtube-nocookie.com/embed/clHd_J_1pbQ" => "clHd_J_1pbQ",
+        "https://www.youtube.com/live/66NWQp8PPIQ?si=KAA3hLefYDjHgr8i" => "66NWQp8PPIQ",
+        "https://www.youtube.com/shorts/dQw4w9WgXcQ" => "dQw4w9WgXcQ",
+        "https://www.youtube.com/v/dQw4w9WgXcQ" => "dQw4w9WgXcQ",
+        "https://youtu.be/dQw4w9WgXcQ?si=abc&t=42" => "dQw4w9WgXcQ",
+        "https://m.youtube.com/watch?v=dQw4w9WgXcQ" => "dQw4w9WgXcQ",
+        "https://music.youtube.com/watch?v=dQw4w9WgXcQ&list=RD" => "dQw4w9WgXcQ",
+        "https://www.youtube.com/watch?feature=share&v=dQw4w9WgXcQ" => "dQw4w9WgXcQ",
+        " https://www.youtube.com/watch?v=dQw4w9WgXcQ " => "dQw4w9WgXcQ"
+      }.each do |url, video_id|
+        it "extracts the video ID from #{url.strip}" do
+          expect(helper.youtube_embed_url(url)).to eq("https://www.youtube.com/embed/#{video_id}")
+        end
+      end
     end
 
     context "with js_api" do
@@ -247,6 +265,19 @@ RSpec.describe ApplicationHelper, type: :helper do
         url = "https://www.youtube.com/watch"
         result = helper.youtube_embed_url(url)
         expect(result).to be_nil
+      end
+
+      [
+        "https://www.youtube.com/embed/videoseries?list=PLrAXtmRdnEQy",
+        "https://www.youtube.com/watch?v=dQw4w9WgXcQx",
+        "https://www.youtube.com/watch?v=short",
+        "https://www.youtube.com/@channel/live",
+        "https://example.com/?u=youtube.com/watch?v=dQw4w9WgXcQ",
+        "https://notyoutube.com/watch?v=dQw4w9WgXcQ"
+      ].each do |url|
+        it "returns nil for #{url}" do
+          expect(helper.youtube_embed_url(url)).to be_nil
+        end
       end
     end
   end
