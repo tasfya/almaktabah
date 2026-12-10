@@ -31,7 +31,8 @@ instead of inventing text, and is faster.
 ```sh
 scripts/transcribe/run.sh --type fatwa --limit 100     # a pilot
 scripts/transcribe/run.sh --type fatwa --hours 8       # a long run (no --limit: until done)
-scripts/transcribe/run.sh --ids ids.txt --dry-run      # chosen records, saved to tmp/transcribe/dry/, not uploaded
+scripts/transcribe/run.sh --ids "$PWD/ids.txt" --dry-run      # chosen records, saved to tmp/transcribe/dry/, not uploaded
+scripts/transcribe/run.sh --type fatwa --replace "$PWD/redo.txt"   # 'id audio_url' lines: re-transcribe, overwriting their transcripts
 journalctl --user -fu almaktabah-transcribe            # follow
 systemctl --user stop almaktabah-transcribe            # stop; the pod is still deleted
 scripts/transcribe/pod.sh status                       # record, balance, leaked pods
