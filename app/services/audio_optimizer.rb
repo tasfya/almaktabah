@@ -2,6 +2,8 @@ require "streamio-ffmpeg"
 require "fileutils"
 
 class AudioOptimizer
+  attr_reader :output_duration
+
   def initialize(input_path, output_path = nil, bitrate: "32k")
     @input_path = input_path.to_s
     @bitrate = bitrate
@@ -24,7 +26,7 @@ class AudioOptimizer
 
     movie.transcode(@output_path, options)
 
-    output_duration = AudioDuration.decoded(@output_path)
+    @output_duration = AudioDuration.decoded(@output_path)
     duration_diff = (input_duration - output_duration).abs
 
     puts "Output audio duration: #{output_duration.round(2)}s (diff: #{duration_diff.round(2)}s)"

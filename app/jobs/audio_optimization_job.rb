@@ -19,7 +19,7 @@ class AudioOptimizationJob < ApplicationJob
 
       item.audio.open do |audio_file|
         input_tempfile = create_input_tempfile(item, audio_file)
-        output_tempfile = optimize_audio_to_tempfile(input_tempfile)
+        output_tempfile, output_duration = optimize_audio_to_tempfile(input_tempfile)
 
         # Get original duration BEFORE attaching
         original_duration = extract_duration(input_tempfile.path)
@@ -30,6 +30,7 @@ class AudioOptimizationJob < ApplicationJob
           return
         end
 
+        item.duration = output_duration.round if item.has_attribute?(:duration)
         item.save!
 
         # Verify and delete original (disabled for now)
@@ -67,7 +68,7 @@ class AudioOptimizationJob < ApplicationJob
     optimizer.optimize
 
     output_tempfile.open
-    output_tempfile
+    [ output_tempfile, optimizer.output_duration ]
   end
 
   def attach_final_audio(item, output_tempfile)
