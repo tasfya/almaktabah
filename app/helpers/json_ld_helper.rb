@@ -50,7 +50,10 @@ module JsonLdHelper
   end
 
   def lecture_json_ld(lecture)
-    type = lecture.video.attached? ? "VideoObject" : "AudioObject"
+    # A video whose file is gone isn't shown on the page (the player falls
+    # back to the audio), so it isn't announced either.
+    video = lecture.video if stored_file_available?(lecture.video)
+    type = video ? "VideoObject" : "AudioObject"
     data = {
       "@context": "https://schema.org",
       "@type": type,
@@ -68,7 +71,7 @@ module JsonLdHelper
       }
     end
     data[:thumbnailUrl] = safe_attachment_url(lecture.thumbnail)
-    data[:contentUrl] = safe_attachment_url(lecture.video) || safe_attachment_url(lecture.audio)
+    data[:contentUrl] = safe_attachment_url(video) || safe_attachment_url(lecture.audio)
     data.compact
   end
 

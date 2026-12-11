@@ -195,8 +195,22 @@ RSpec.describe JsonLdHelper, type: :helper do
       end
 
       it "returns VideoObject type for video lectures" do
+        allow(helper).to receive(:stored_file_available?).with(lecture.video).and_return(true)
         result = helper.lecture_json_ld(lecture)
         expect(result[:@type]).to eq("VideoObject")
+      end
+
+      it "announces the audio instead when the video file is missing from storage" do
+        audio = double(attached?: true)
+        allow(lecture).to receive(:audio).and_return(audio)
+        allow(helper).to receive(:stored_file_available?).with(lecture.video).and_return(false)
+        allow(helper).to receive(:url_for).with(lecture.video).and_return("http://localhost/dead-video.mp4")
+        allow(helper).to receive(:url_for).with(audio).and_return("http://localhost/audio.mp3")
+
+        result = helper.lecture_json_ld(lecture)
+
+        expect(result[:@type]).to eq("AudioObject")
+        expect(result[:contentUrl]).to eq("http://localhost/audio.mp3")
       end
     end
   end
