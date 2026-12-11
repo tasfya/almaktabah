@@ -13,8 +13,10 @@ RSpec.describe "Arabic search", :typesense do
                      audio: nil, video: nil, thumbnail: nil, scholar: scholar)
   end
 
-  def fatwa(title, answer: "جواب")
-    create(:fatwa, title: title, question: title, answer: answer, audio: nil, video: nil, scholar: scholar)
+  def fatwa(title, answer: "جواب", transcript: nil)
+    json = transcript && { segments: [ { start: 0, end: 5, text: transcript } ] }.to_json
+    create(:fatwa, title: title, question: title, answer: answer, transcription_json: json,
+                   audio: nil, video: nil, scholar: scholar)
   end
 
   def search(query)
@@ -160,6 +162,26 @@ RSpec.describe "Arabic search", :typesense do
       document = TypesenseSearch::Client.instance.collections["Lecture"].documents[target.id.to_s].retrieve
 
       expect(document.keys).not_to include("transcript_stem", "title_stem", "text_stem")
+    end
+  end
+
+  describe "fatwa transcripts" do
+    let!(:target) { fatwa("حكم صلاة الجماعة", answer: nil, transcript: "ومن ترك الجماعة بغير عذر فقد أساء، والمساجد بيوت الأتقياء") }
+
+    before { index_records(target, fatwa("المساجد")) }
+
+    it "finds a fatwa by a phrase only its transcript contains" do
+      expect(titles("بيوت الأتقياء")).to eq([ "حكم صلاة الجماعة" ])
+    end
+
+    it "shows a highlighted passage of the transcript" do
+      hit = search("بيوت الأتقياء").first
+
+      expect(hit.snippet).to include("<mark>بيوت</mark> <mark>الأتقياء</mark>")
+    end
+
+    it "ranks a title match above a transcript match" do
+      expect(titles("المساجد")).to eq([ "المساجد", "حكم صلاة الجماعة" ])
     end
   end
 
