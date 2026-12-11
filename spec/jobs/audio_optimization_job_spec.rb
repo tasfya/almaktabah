@@ -21,6 +21,17 @@ RSpec.describe AudioOptimizationJob, type: :job do
         expect(lecture.final_audio).to be_attached
       end
 
+      it 'stores the length of the optimized audio as the duration' do
+        lecture.update_column(:duration, nil)
+
+        described_class.perform_now(lecture)
+
+        lecture.reload
+        final_length = lecture.final_audio.open { |file| AudioDuration.decoded(file.path) }
+        expect(lecture.duration).to be_positive
+        expect(lecture.duration).to eq(final_length.round)
+      end
+
       it 'logs successful optimization' do
         allow(Rails.logger).to receive(:info)
 
@@ -28,6 +39,17 @@ RSpec.describe AudioOptimizationJob, type: :job do
 
         expect(Rails.logger).to have_received(:info)
           .with("Audio optimization completed for Lecture ID #{lecture.id}")
+      end
+    end
+
+    context 'when the item has no duration column (fatwa)' do
+      let(:fatwa) { create(:fatwa) }
+
+      before { fatwa.audio.attach(fixture_file_upload('spec/files/audio.mp3', 'audio/mpeg')) }
+
+      it 'optimizes without trying to store a duration' do
+        expect { described_class.perform_now(fatwa) }.not_to raise_error
+        expect(fatwa.reload.final_audio).to be_attached
       end
     end
 
@@ -123,10 +145,11 @@ RSpec.describe AudioOptimizationJob, type: :job do
         input_tempfile.write('test audio content')
         input_tempfile.rewind
 
-        allow(AudioOptimizer).to receive(:new).and_return(double(optimize: true))
+        allow(AudioOptimizer).to receive(:new).and_return(double(optimize: true, output_duration: 12.4))
 
-        output_tempfile = job.send(:optimize_audio_to_tempfile, input_tempfile)
+        output_tempfile, duration = job.send(:optimize_audio_to_tempfile, input_tempfile)
 
+        expect(duration).to eq(12.4)
         expect(output_tempfile).to be_a(Tempfile)
         expect(output_tempfile.path).to end_with('.mp3')
 
