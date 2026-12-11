@@ -30,6 +30,7 @@ namespace :fatwas do
       response = nil
       response = client.transcribe(audio_url: ElevenLabsCreditSpendJob.audio_url(record))
       record.update_columns(transcription_json: ElevenLabs::TranscriptFormatter.new(response).to_json, updated_at: Time.current)
+      Typesense::TypesenseJob.perform_later(record, "typesense_index!") if record.respond_to?(:typesense_index!)
       puts "#{record.class.name.downcase} #{record.id}: #{response['text'].to_s.strip.size} characters"
     rescue ElevenLabs::Client::QuotaExceeded => e
       abort "stopped at #{record.id}: #{e.message}"

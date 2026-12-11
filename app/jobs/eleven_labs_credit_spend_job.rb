@@ -80,6 +80,7 @@ class ElevenLabsCreditSpendJob < ApplicationJob
     # Writes the column alone: the audio is already paid for, so a validation
     # failure elsewhere on a legacy record must not throw the transcript away.
     record.update_columns(transcription_json: json, updated_at: Time.current)
+    Typesense::TypesenseJob.perform_later(record, "typesense_index!") if record.respond_to?(:typesense_index!)
   rescue StandardError
     if response
       Rails.logger.error "[ElevenLabsCreditSpend] #{record.class.name}##{record.id} was billed but not saved; " \

@@ -81,6 +81,13 @@ RSpec.describe ElevenLabsCreditSpendJob do
       expect(lecture.reload.transcription_json).to be_present
     end
 
+    it "queues a search reindex so the transcript becomes searchable" do
+      fatwa = with_final_audio(create(:fatwa), duration: 120)
+      stub_request(:post, stt_url).to_return(json(stt_response))
+
+      expect { run }.to have_enqueued_job(Typesense::TypesenseJob).with(fatwa, "typesense_index!")
+    end
+
     context "with few credits left" do
       let(:credits_used) { credit_limit - 1_000 }
 
