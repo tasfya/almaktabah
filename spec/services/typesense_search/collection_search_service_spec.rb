@@ -32,7 +32,7 @@ RSpec.describe TypesenseSearch::CollectionSearchService, type: :service do
       described_class.new(collection: "fatwa", query: "الأسماء").call
 
       expect(mock_multi_search).to have_received(:perform).with(
-        { searches: [ hash_including("query_by" => "title_stem,scholar_stem,text_stem", "num_typos" => 0) ] },
+        { searches: [ hash_including("query_by" => "title_stem,scholar_stem,text_stem,transcript_stem", "query_by_weights" => "10,6,3,1", "num_typos" => 0) ] },
         hash_including("q" => "اسماء")
       )
       expect(mock_multi_search).to have_received(:perform).with(

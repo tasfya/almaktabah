@@ -18,6 +18,7 @@ module TypesenseSearch
     STEM_WEIGHTS = %w[10 6 3].freeze
     TRANSCRIPT_FIELD = "transcript_stem"
     TRANSCRIPT_WEIGHT = "1"
+    TRANSCRIBED_COLLECTIONS = %w[Lecture Fatwa].freeze
 
     # Indexed only: store false keeps them out of every hit and off disk.
     STEM_FIELD_DEFINITIONS = (STEM_FIELDS + [ TRANSCRIPT_FIELD ]).map do |name|
@@ -57,13 +58,13 @@ module TypesenseSearch
 
     def query_by(collection)
       fields = STEM_FIELDS.dup
-      fields << TRANSCRIPT_FIELD if collection == "Lecture"
+      fields << TRANSCRIPT_FIELD if TRANSCRIBED_COLLECTIONS.include?(collection)
       fields.join(",")
     end
 
     def query_by_weights(collection)
       weights = STEM_WEIGHTS.dup
-      weights << TRANSCRIPT_WEIGHT if collection == "Lecture"
+      weights << TRANSCRIPT_WEIGHT if TRANSCRIBED_COLLECTIONS.include?(collection)
       weights.join(",")
     end
 

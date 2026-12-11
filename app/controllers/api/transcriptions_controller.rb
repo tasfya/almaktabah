@@ -85,7 +85,7 @@ module Api
       end
 
       # Skips validations so a legacy record that fails its own does not lose
-      # the transcript, but keeps callbacks: a lecture's transcript is indexed.
+      # the transcript, but keeps callbacks: the transcript is indexed.
       record.transcription_json = params[:transcription_json]
       record.save!(validate: false)
 
