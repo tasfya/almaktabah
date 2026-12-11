@@ -76,6 +76,11 @@ env:
     LEARNER_SMTP_PORT: 587
     LEARNER_MAIL_DOMAINS: 3ilm.org,binramzan.net,suhai.me,durusalbadr.com
 
+    # Media monitor (MediaMonitorJob): unpublish records where nothing plays
+    # and hide dead YouTube embeds after 2 failed checks in a row; republish
+    # and restore them when they work again. Remove to go back to report-only.
+    MEDIA_MONITOR_AUTO_HIDE: "1"
+
     # Set number of cores available to the application on each server (default: 1).
     # WEB_CONCURRENCY: 2
 
