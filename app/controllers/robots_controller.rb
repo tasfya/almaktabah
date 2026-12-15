@@ -10,6 +10,7 @@ class RobotsController < ApplicationController
       Allow: /
       Disallow: /avo/
       Disallow: /jobs/
+      Disallow: /api/
 
       Sitemap: #{request.protocol}#{request.host_with_port}/sitemap.xml
     ROBOTS

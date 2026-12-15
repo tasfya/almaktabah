@@ -21,6 +21,8 @@ class HomeController < ApplicationController
       ).call
     end
 
+    no_store if result.failed?
+
     @results = result.grouped_hits
     @facets = result.facets
     @total_results = result.total_found

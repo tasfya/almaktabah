@@ -1,3 +1,4 @@
+GET /api/search(.:format) api/search#index
 GET /api/lectures/pending_downloads(.:format) api/lectures#pending_downloads
 POST /api/lectures/:id/upload_video(.:format) api/lectures#upload_video
 GET /api/lessons/pending_downloads(.:format) api/lessons#pending_downloads

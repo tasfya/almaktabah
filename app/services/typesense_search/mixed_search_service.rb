@@ -22,7 +22,7 @@ module TypesenseSearch
       search(QueryPlan.new(@query))
     rescue ::Typesense::Error, Schema::Stale => e
       Rails.logger.error("Typesense search error: #{e.message}")
-      empty_result
+      empty_result.tap { |result| result.failed = true }
     end
 
     private
@@ -44,7 +44,7 @@ module TypesenseSearch
     end
 
     def fetch_union_hits(plan)
-      Client.multi_search.perform(
+      response = Client.multi_search.perform(
         { searches: union_searches(plan), union: true },
         {
           "q" => plan.q,
@@ -54,6 +54,10 @@ module TypesenseSearch
           "highlight_full_fields" => "title,description"
         }
       )
+      # A union search can report its error in the body of a 200.
+      raise ::Typesense::Error, response["error"] if response["error"]
+
+      response
     rescue ::Typesense::Error => e
       Schema.check!(e)
       raise
