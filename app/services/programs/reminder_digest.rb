@@ -1,6 +1,7 @@
 module Programs
   # What one enrollment's morning reminder says, evaluated at `at` in the
-  # cohort's time zone: today's lessons, exams opening between the start of
+  # cohort's time zone: on a day that releases a lesson, the one /my puts first
+  # (the oldest unheard); exams opening between the start of
   # today and the next reminder, and exams closing before then that the
   # learner has not submitted.
   class ReminderDigest
@@ -15,8 +16,15 @@ module Programs
       @on ||= enrollment.cohort.today(at)
     end
 
-    def lessons
-      @lessons ||= progress.todays_items.select(&:lesson?)
+    def lesson
+      return @lesson if defined?(@lesson)
+
+      view = TodayView.new(progress)
+      @lesson = (view.main_item if view.lesson_day?)
+    end
+
+    def lesson_from_today?
+      lesson.present? && progress.slot_for(lesson).available_on == on
     end
 
     # An exam that also closes before the next reminder is listed only as closing.
@@ -29,7 +37,7 @@ module Programs
     end
 
     def empty?
-      lessons.empty? && exams_opening.empty? && exams_closing.empty?
+      lesson.nil? && exams_opening.empty? && exams_closing.empty?
     end
 
     private
