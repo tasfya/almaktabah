@@ -2,7 +2,7 @@
 <% item = notice[:item] %>
 <% slot = progress.slot_for(item) %>
 <% closes = program_deadline(slot.closes_at, cohort, progress.today) %>
-<div id="today_exam" class="<%= card ? "card bg-base-100 border border-primary/40 shadow-sm" : "rounded-box border border-base-300 bg-base-100" %>">
+<div class="today_exam <%= card ? "card bg-base-100 border border-primary/40 shadow-sm" : "rounded-box border border-base-300 bg-base-100" %>">
   <div class="<%= card ? "card-body gap-3 p-4" : "flex flex-col gap-2 p-3" %>">
     <% case notice[:state] %>
     <% when :open %>

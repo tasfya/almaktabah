@@ -3,7 +3,7 @@
 <% if items.any? %>
   <section class="flex flex-col gap-2">
     <h3 class="font-semibold"><%= t("programs.today.week") %></h3>
-    <ol id="today_week" class="flex flex-wrap gap-2">
+    <ol class="today_week flex flex-wrap gap-2">
       <% items.each do |item| %>
         <% date = progress.slot_for(item).available_on %>
         <% done = item.lesson? ? progress.ticked?(item) : progress.exam_state(item) == :submitted %>

@@ -10,9 +10,13 @@
   <%= render "programs/flash" %>
   <p class="font-semibold mb-4"><%= t("programs.dashboard.greeting", name: current_learner.full_name) %></p>
 
-  <% if @today_progress %>
-    <%= render "learner_area/today/screen", progress: @today_progress, cohort: @today_progress.enrollment.cohort %>
-    <% others = @progresses - [ @today_progress ] %>
+  <% if @today_progresses.any? %>
+    <div class="flex flex-col gap-10">
+      <% @today_progresses.each do |progress| %>
+        <%= render "learner_area/today/screen", progress: progress, cohort: progress.enrollment.cohort %>
+      <% end %>
+    </div>
+    <% others = @progresses - @today_progresses %>
     <% if others.any? %>
       <section id="other_enrollments" class="mt-8 flex flex-col gap-2">
         <h2 class="font-semibold"><%= t("programs.today.other_enrollments") %></h2>

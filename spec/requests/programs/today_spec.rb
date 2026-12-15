@@ -59,37 +59,38 @@ RSpec.describe "Learner Today screen", type: :request do
       tick(sat, sun)
       at(10) { get learner_dashboard_path }
 
-      card = html.at_css("#today_screen")
+      card = html.at_css(".today_screen")
       expect(card.text).to include("درس اليوم", "متن الأصول الثلاثة · الدرس 3", "الدرس 3 من 5", "سمعتُ الدرس",
                                    "التالي: الدرس 4 · غدًا")
       expect(card.at_css("form[action='#{learner_cohort_play_path(cohort, mon.id)}']")).to be_present
       expect(card.at_css("form[action='#{learner_cohort_completions_path(cohort, program_item_id: mon.id)}']")).to be_present
-      expect(card.text).not_to include("لم تسمعه بعد")
+      expect(card.at_css(".today_waiting")).to be_nil
     end
 
-    it "lists the older unticked lessons under the main card, kindly and oldest first" do
+    it "shows the oldest unticked lesson instead of today's, with how many wait after it" do
       at(10) { get learner_dashboard_path }
 
-      catch_up = html.at_css("#today_catch_up")
-      expect(catch_up.text).to include("لم تسمعه بعد (2)")
-      expect(catch_up.css("a").map { _1["href"] }).to eq([ learner_cohort_lesson_path(cohort, sat.id), learner_cohort_lesson_path(cohort, sun.id) ])
-      expect(response.body).not_to include("متأخر")
+      screen = html.at_css(".today_screen")
+      expect(screen.text).to include("فاتك: الدرس 1", "متن الأصول الثلاثة · الدرس 1")
+      expect(screen.text).not_to include("درس اليوم", "متأخر")
+      expect(screen.at_css("form[action='#{learner_cohort_completions_path(cohort, program_item_id: mon.id)}']")).to be_nil
+      expect(screen.at_css(".today_waiting").text.squish).to eq("في انتظارك أيضًا: درسان")
     end
 
     it "shows the oldest unticked lesson once today's is heard, under a short done line" do
       tick(mon)
       at(10) { get learner_dashboard_path }
 
-      expect(html.at_css("#today_screen").text).to include("سمعتَ درس اليوم", "فاتك: الدرس 1", "متن الأصول الثلاثة · الدرس 1")
+      expect(html.at_css(".today_screen").text).to include("سمعتَ درس اليوم", "فاتك: الدرس 1", "متن الأصول الثلاثة · الدرس 1")
     end
 
     it "shows the done state with the next lesson and the week once everything released is heard" do
       tick(sat, sun, mon)
       at(10) { get learner_dashboard_path }
 
-      screen = html.at_css("#today_screen")
+      screen = html.at_css(".today_screen")
       expect(screen.text).to include("سمعتَ درس اليوم", "الدرس التالي: الدرس 4 · غدًا")
-      expect(screen.css("#today_week li").size).to eq(5)
+      expect(screen.css(".today_week li").size).to eq(5)
       expect(screen.at_css("form[action^='#{learner_cohort_completions_path(cohort)}']")).to be_nil
     end
   end
@@ -101,7 +102,7 @@ RSpec.describe "Learner Today screen", type: :request do
       tick(sat, sun)
       at(10) { get learner_dashboard_path }
 
-      preview = html.at_css("#today_matn")
+      preview = html.at_css(".today_matn")
       expect(preview.text).to include("المتن · من ص 2")
       expect(preview.at_css("img")["src"]).to include(page.image.blob.key).or include(page.image.blob.signed_id)
     end
@@ -110,7 +111,7 @@ RSpec.describe "Learner Today screen", type: :request do
       first = create(:book_page, book: matn_book, number: 1)
       at(8) { get learner_dashboard_path }
 
-      preview = html.at_css("#today_matn")
+      preview = html.at_css(".today_matn")
       expect(preview.text).to include("المتن")
       expect(preview.text).not_to include("من ص")
       expect(preview.at_css("img")["src"]).to include(first.image.blob.key).or include(first.image.blob.signed_id)
@@ -119,10 +120,10 @@ RSpec.describe "Learner Today screen", type: :request do
     it "shows only a link to the PDF when no page is rendered" do
       at(8) { get learner_dashboard_path }
 
-      preview = html.at_css("#today_matn")
+      preview = html.at_css(".today_matn")
       expect(preview.at_css("img")).to be_nil
       expect(preview.at_css("a").text).to include("المتن")
-      expect(html.at_css("#matn_reader")).to be_nil
+      expect(html.at_css(".matn_reader")).to be_nil
     end
 
     def reader = html.at_css("[data-controller~='matn-reader']")
@@ -138,7 +139,7 @@ RSpec.describe "Learner Today screen", type: :request do
       expect(JSON.parse(reader["data-matn-reader-numbers-value"])).to eq([ 1, 2, 3 ])
       expect(reader["data-matn-reader-start-page-value"]).to eq("2")
       expect(reader["data-matn-reader-lesson-page-value"]).to eq("2")
-      expect(html.at_css("dialog#matn_reader")).to be_present
+      expect(html.at_css("dialog.matn_reader")).to be_present
     end
 
     it "opens the reader at page 1 when the lesson has no page, or its page is not rendered" do
@@ -150,7 +151,7 @@ RSpec.describe "Learner Today screen", type: :request do
 
       tick(sat, sun)
       at(10) { get learner_dashboard_path }
-      expect(html.at_css("#today_matn").text).not_to include("من ص")
+      expect(html.at_css(".today_matn").text).not_to include("من ص")
       expect(reader["data-matn-reader-start-page-value"]).to eq("1")
       expect(reader["data-matn-reader-lesson-page-value"]).to eq("0")
     end
@@ -159,8 +160,8 @@ RSpec.describe "Learner Today screen", type: :request do
       tick(sat, sun, mon, tue)
       at(15) { get learner_dashboard_path }
 
-      expect(html.at_css("#today_matn")).to be_nil
-      expect(html.at_css("#today_screen").text).to include("شرح كشف الشبهات ١")
+      expect(html.at_css(".today_matn")).to be_nil
+      expect(html.at_css(".today_screen").text).to include("شرح كشف الشبهات ١")
     end
   end
 
@@ -169,7 +170,7 @@ RSpec.describe "Learner Today screen", type: :request do
       tick(sat, sun, mon, tue)
       at(15) { get learner_dashboard_path }
 
-      strip = html.at_css("#today_exam")
+      strip = html.at_css(".today_exam")
       expect(strip.text).to include("اختبار الأصول الثلاثة", "يُغلق")
       expect(strip.at_css("a[href='#{learner_cohort_exam_path(cohort, exam)}']")).to be_present
     end
@@ -178,7 +179,7 @@ RSpec.describe "Learner Today screen", type: :request do
       tick(sat)
       at(15) { get learner_dashboard_path }
 
-      strip = html.at_css("#today_exam")
+      strip = html.at_css(".today_exam")
       expect(strip.text).to include("أكمل 3 دروس ليُفتح الاختبار")
       expect(strip.at_css("a[href='#{learner_cohort_lesson_path(cohort, sun.id)}']")).to be_present
       expect(strip.at_css("a[href='#{learner_cohort_exam_path(cohort, exam)}']")).to be_nil
@@ -188,11 +189,11 @@ RSpec.describe "Learner Today screen", type: :request do
       tick(sat, sun, mon, tue)
       at(13) { get learner_dashboard_path }
 
-      screen = html.at_css("#today_screen")
+      screen = html.at_css(".today_screen")
       expect(screen.text).to include("لا درس اليوم", "الدرس التالي السبت", "الاختبار 1 من 1", "3 أسئلة")
       expect(screen.at_css("a.btn[href='#{learner_cohort_exam_path(cohort, exam)}']")).to be_present
-      expect(screen.css("#today_exam_covers li").size).to eq(4)
-      expect(screen.at_css("#today_exam_covers").text).to include("ص 2")
+      expect(screen.css(".today_exam_covers li").size).to eq(4)
+      expect(screen.at_css(".today_exam_covers").text).to include("ص 2")
     end
 
     it "states the previous exam's result under the open exam card" do
@@ -208,14 +209,14 @@ RSpec.describe "Learner Today screen", type: :request do
 
       at(13) { get learner_dashboard_path }
 
-      expect(html.at_css("#today_previous_exam").text.squish).to eq("الاختبار السابق: اختبار الأصول الستة: 2 من 3")
-      expect(html.at_css("#today_screen").text).to include("الاختبار 2 من 2")
+      expect(html.at_css(".today_previous_exam").text.squish).to eq("الاختبار السابق: اختبار الأصول الستة: 2 من 3")
+      expect(html.at_css(".today_screen").text).to include("الاختبار 2 من 2")
     end
 
     it "says a missed exam closed, without a start button" do
       at(20) { get learner_dashboard_path }
 
-      strip = html.at_css("#today_exam")
+      strip = html.at_css(".today_exam")
       expect(strip.text).to include("أُغلق اختبار الأصول الثلاثة ولم تقدّمه")
       expect(strip.at_css("a[href='#{learner_cohort_exam_path(cohort, exam)}']")).to be_nil
     end
@@ -227,14 +228,14 @@ RSpec.describe "Learner Today screen", type: :request do
       get learner_dashboard_path
 
       expect(response.body).to include("لم تلتحق بأي برنامج بعد.")
-      expect(html.at_css("#today_screen")).to be_nil
+      expect(html.at_css(".today_screen")).to be_nil
     end
 
     it "shows the start date and countdown before the cohort starts" do
       travel_to(riyadh.local(2025, 11, 1, 10)) { get learner_dashboard_path }
 
       expect(response.body).to include("تبدأ الدفعة يوم السبت 8 نوفمبر (بعد 7 أيام)")
-      expect(html.at_css("#today_screen")).to be_nil
+      expect(html.at_css(".today_screen")).to be_nil
     end
 
     it "says the schedule is pending" do
@@ -242,7 +243,7 @@ RSpec.describe "Learner Today screen", type: :request do
       at(10) { get learner_dashboard_path }
 
       expect(response.body).to include(I18n.t("programs.cohort.schedule_pending"))
-      expect(html.at_css("#today_screen")).to be_nil
+      expect(html.at_css(".today_screen")).to be_nil
     end
 
     it "shows the certificate card, issuing it on /my when it is due" do
@@ -251,7 +252,7 @@ RSpec.describe "Learner Today screen", type: :request do
 
       expect { at(20) { get learner_dashboard_path } }.to change(Certificate, :count).by(1)
       expect(response.body).to include("مبارك! أتممت البرنامج")
-      expect(html.at_css("#today_screen")).to be_nil
+      expect(html.at_css(".today_screen")).to be_nil
     end
 
     it "says a revoked certificate is revoked" do
@@ -259,7 +260,7 @@ RSpec.describe "Learner Today screen", type: :request do
       at(10) { get learner_dashboard_path }
 
       expect(response.body).to include("أُلغيت شهادتك رقم")
-      expect(html.at_css("#today_screen")).to be_nil
+      expect(html.at_css(".today_screen")).to be_nil
     end
 
     it "shows the started, unfinished enrollment and lists the others" do
@@ -270,29 +271,95 @@ RSpec.describe "Learner Today screen", type: :request do
 
       at(10) { get learner_dashboard_path }
 
-      expect(html.at_css("#today_screen").text).to include("متن الأصول الثلاثة · الدرس 3")
+      expect(html.css(".today_screen").size).to eq(1)
+      expect(html.at_css(".today_screen").text).to include("متن الأصول الثلاثة · الدرس 1")
       others = html.at_css("#other_enrollments")
       expect(others.text).to include("برنامج منتهٍ", "دفعة سابقة")
       expect(others.at_css("a[href='#{learner_cohort_path(finished_cohort)}']")).to be_present
     end
   end
 
+  describe "/my with several programs being followed" do
+    let(:other_program) { create(:program, title: "برنامج الفقه", published: true).tap { |p| p.update!(domains: [ domain ]) } }
+    let(:other_cohort) { create(:cohort, program: other_program, starts_on: Date.new(2025, 11, 8)) }
+    let!(:other_enrollment) { create(:enrollment, learner: learner, cohort: other_cohort, domain: domain, enrolled_at: 1.minute.from_now) }
+    let!(:other_lesson) do
+      create(:program_item, :lesson, program: other_program, position: 1).tap do |item|
+        create(:cohort_slot, cohort: other_cohort, program_item: item, available_on: Date.new(2025, 11, 9))
+      end
+    end
+
+    def repeated_ids = html.css(".today_screen [id]").map { _1["id"] }.tally.select { |_, count| count > 1 }
+    def screen_cohorts = html.css(".today_screen").map { _1["data-today-cohort"].to_i }
+
+    it "shows each program's oldest unticked lesson, the longest-waiting first" do
+      at(10) { get learner_dashboard_path }
+
+      expect(screen_cohorts).to eq([ cohort.id, other_cohort.id ])
+      expect(html.css(".today_lesson").size).to eq(2)
+      expect(html.at_css("#other_enrollments")).to be_nil
+
+      tick(sat, sun)
+      at(10) { get learner_dashboard_path }
+
+      expect(screen_cohorts).to eq([ other_cohort.id, cohort.id ])
+      expect(html.css(".today_screen").last.text).to include("درس اليوم", "متن الأصول الثلاثة · الدرس 3")
+    end
+
+    it "puts a program with nothing left to do now last, after one with an open exam" do
+      create(:lesson_completion, enrollment: other_enrollment, program_item: other_lesson)
+      create(:program_item, :lesson, program: other_program, position: 2).tap do |item|
+        create(:cohort_slot, cohort: other_cohort, program_item: item, available_on: Date.new(2025, 11, 20))
+      end
+      tick(sat, sun, mon, tue)
+      at(13) { get learner_dashboard_path }
+
+      expect(screen_cohorts).to eq([ cohort.id, other_cohort.id ])
+    end
+
+    it "repeats no element id" do
+      create(:book_page, book: matn_book, number: 1)
+      other_matn = create(:program_item, :book, program: other_program, position: 0, book: matn_book)
+      create(:cohort_slot, cohort: other_cohort, program_item: other_matn, available_on: Date.new(2025, 11, 8))
+      other_lesson.update!(matn_item: other_matn)
+      at(10) { get learner_dashboard_path }
+
+      expect(html.css("dialog.matn_reader").size).to eq(2)
+      expect(repeated_ids).to be_empty
+
+      upcoming = create(:program_item, :lesson, program: other_program, position: 2)
+      create(:cohort_slot, cohort: other_cohort, program_item: upcoming, available_on: Date.new(2025, 11, 10))
+      tick(sun)
+      create(:lesson_completion, enrollment: other_enrollment, program_item: other_lesson)
+      at(9) { get learner_dashboard_path }
+
+      expect(html.css(".today_done").size).to eq(2)
+      expect(repeated_ids).to be_empty
+    end
+  end
+
   describe "/my/cohorts/:id/lessons/:item" do
+    it "links back to /my when other lessons wait" do
+      at(10) { get learner_cohort_lesson_path(cohort, sat) }
+
+      expect(html.at_css(".today_waiting a[href='#{learner_dashboard_path}']").text).to include("درسان")
+    end
+
     it "shows any available lesson with the same template" do
       at(10) { get learner_cohort_lesson_path(cohort, sat) }
 
       expect(response).to have_http_status(:ok)
-      screen = html.at_css("#today_screen")
+      screen = html.at_css(".today_screen")
       expect(screen.text).to include("متن الأصول الثلاثة · الدرس 1", "سمعتُ الدرس")
       expect(screen.text).not_to include("درس اليوم")
-      expect(screen.at_css("#today_lesson").text).not_to include("شرح الأصول ١")
+      expect(screen.at_css(".today_lesson").text).not_to include("شرح الأصول ١")
     end
 
     it "keeps a lesson title that says more than the matn's name under the heading" do
       sat.lesson.update!(title: "باب فضل التوحيد")
       at(10) { get learner_cohort_lesson_path(cohort, sat) }
 
-      expect(html.at_css("#today_lesson").text).to include("متن الأصول الثلاثة · الدرس 1", "باب فضل التوحيد")
+      expect(html.at_css(".today_lesson").text).to include("متن الأصول الثلاثة · الدرس 1", "باب فضل التوحيد")
     end
 
     it "numbers the heading within the lesson's matn and keeps the program-wide number under it" do
@@ -302,7 +369,7 @@ RSpec.describe "Learner Today screen", type: :request do
 
       at(15) { get learner_cohort_lesson_path(cohort, next_sat) }
 
-      card = html.at_css("#today_lesson").text
+      card = html.at_css(".today_lesson").text
       expect(card).to include("القواعد الأربع · الدرس 1", "الدرس 5 من 5")
       expect(card).not_to include("القواعد الأربع · الدرس 5", transcript.book.title)
     end
@@ -345,7 +412,7 @@ RSpec.describe "Learner Today screen", type: :request do
 
     it "keeps the lesson page on the lesson it shows, marked heard" do
       at(10) { get learner_cohort_lesson_path(cohort, sat) }
-      expect(html.at_css("#today_screen")["data-today-item"]).to eq(sat.id.to_s)
+      expect(html.at_css(".today_screen")["data-today-item"]).to eq(sat.id.to_s)
 
       at(10) { post learner_cohort_completions_path(cohort, program_item_id: sat.id), headers: turbo_stream }
 

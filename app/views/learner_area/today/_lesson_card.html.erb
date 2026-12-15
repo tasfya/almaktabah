@@ -9,7 +9,7 @@
 <% following = progress.lesson_items.find { |lesson_item| lesson_item.position > item.position } %>
 <% video_id = youtube_video_id(lesson.shown_youtube_url) %>
 <% heading_title = matn ? item.matn_item.display_title : item.display_title %>
-<%= tag.article id: "today_lesson", class: "card min-w-0 bg-base-100 border border-base-300 shadow-sm",
+<%= tag.article class: "today_lesson card min-w-0 bg-base-100 border border-base-300 shadow-sm",
       data: (video_id ? { controller: "lesson-mode" } : {}) do %>
   <div class="card-body min-w-0 gap-4 p-4">
     <div class="flex flex-col gap-1">
@@ -33,7 +33,7 @@
         <legend class="sr-only"><%= t("programs.today.mode") %></legend>
         <% %w[listen watch].each do |mode| %>
           <label class="join-item btn flex-1 min-h-11 has-[:checked]:btn-primary has-[:focus-visible]:outline-2">
-            <input type="radio" name="lesson_mode_<%= item.id %>" value="<%= mode %>" class="sr-only" <%= "checked" if mode == "listen" %>
+            <input type="radio" name="lesson_mode_<%= cohort.id %>_<%= item.id %>" value="<%= mode %>" class="sr-only" <%= "checked" if mode == "listen" %>
                    data-lesson-mode-target="option" data-action="lesson-mode#choose">
             <%= t("programs.today.mode_#{mode}") %>
           </label>
@@ -48,7 +48,7 @@
           <%= icon "play", class: "size-5" %> <%= t("programs.today.listen") %>
         <% end %>
         <% if resume_at.positive? %>
-          <p id="today_resume" class="basis-full text-sm text-base-content/70 text-center">
+          <p class="today_resume basis-full text-sm text-base-content/70 text-center">
             <%= t("programs.player.resume_html", time: tag.span(format_duration(resume_at), dir: "ltr")) %>
           </p>
         <% end %>

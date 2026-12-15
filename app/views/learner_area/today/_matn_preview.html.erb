@@ -7,7 +7,7 @@
   <% pdf = direct_download_url(book.file) %>
   <% open_label = t("programs.today.matn_open_label", title: item.matn_item.display_title) %>
   <% if page && pdf %>
-    <div id="today_matn" class="min-w-0" data-controller="matn-reader"
+    <div class="today_matn min-w-0" data-controller="matn-reader"
          <%= tag.attributes(data: { matn_reader_pages_value: pages.map { book_page_image_url(_1) }.to_json,
                                     matn_reader_numbers_value: pages.map(&:number).to_json,
                                     matn_reader_start_page_value: page.number,
@@ -26,7 +26,7 @@
       <%= render "learner_area/today/reader", title: item.matn_item.display_title, pdf: pdf, lesson_page: lesson_page %>
     </div>
   <% elsif pdf %>
-    <div id="today_matn" class="min-w-0">
+    <div class="today_matn min-w-0">
       <%= link_to pdf, target: "_blank", rel: "noopener", class: "btn btn-outline btn-sm min-h-11", aria: { label: open_label } do %>
         <%= icon "book-open", class: "size-4" %> <%= t("programs.today.matn_pdf") %>
       <% end %>

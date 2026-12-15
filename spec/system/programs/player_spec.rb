@@ -73,7 +73,7 @@ RSpec.describe "Learner player", type: :system, js: true do
     wait_until("position not saved") { LessonPosition.find_by(enrollment: enrollment)&.seconds == 21 }
 
     visit learner_cohort_lesson_path(cohort, lesson_item)
-    expect(page).to have_css("#today_resume", text: "0:21")
+    expect(page).to have_css(".today_resume", text: "0:21")
 
     open_player
     wait_until("did not resume") { audio_property("currentTime") >= 21 }
@@ -87,7 +87,7 @@ RSpec.describe "Learner player", type: :system, js: true do
     wait_until("position not saved") { LessonPosition.find_by(enrollment: enrollment)&.seconds == 40 }
 
     click_link I18n.t("programs.dashboard.open_cohort")
-    expect(page).to have_no_css("#today_lesson")
+    expect(page).to have_no_css(".today_lesson")
     expect(page).to have_css("#lesson_player_controls")
     sleep 0.3
     expect(audio_property("currentTime")).to be_within(1).of(40)
