@@ -109,12 +109,14 @@ class ElevenLabsCreditSpendJob < ApplicationJob
   end
 
   class << self
+    # Also the order of the transcriptions API's `order=priority`.
+    # reorder: Lesson's default scope would sort by position first.
     def candidates(klass)
       klass.published
         .where(transcription_json: [ nil, "" ])
         .joins(:final_audio_attachment)
         .includes(final_audio_attachment: :blob)
-        .order(published_at: :desc, id: :desc)
+        .reorder(published_at: :desc, id: :desc)
     end
 
     def estimated_credits(record)

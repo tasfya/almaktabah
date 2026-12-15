@@ -57,6 +57,14 @@ RSpec.describe ElevenLabsCreditSpendJob do
     expect(a_request(:any, /elevenlabs/)).not_to have_been_made
   end
 
+  it "takes the newest lessons first, whatever their position in the series" do
+    series = create(:series)
+    old = with_final_audio(create(:lesson, series: series, position: 1, published_at: 2.years.ago))
+    recent = with_final_audio(create(:lesson, series: series, position: 2, published_at: 1.day.ago))
+
+    expect(described_class.candidates(Lesson)).to eq([ recent, old ])
+  end
+
   context "inside the window" do
     it "transcribes untranscribed published records, fatwas before lectures, and stores segments" do
       lecture = with_final_audio(create(:lecture, published: true), duration: 600)

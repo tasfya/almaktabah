@@ -137,7 +137,7 @@ prepare() {
     sleep 5
   done
   scp -q -i "$SSH_KEY" -P "$(record_field port)" -o StrictHostKeyChecking=accept-new \
-    "$HERE/worker.py" "$HERE/pod-setup.sh" "root@$(record_field host):/root/" || return 1
+    "$HERE/worker.py" "$HERE/worker.py.lock" "$HERE/pod-setup.sh" "root@$(record_field host):/root/" || return 1
   pod_ssh "bash /root/pod-setup.sh" >"$STATE/setup.log" 2>&1 || { log "setup failed:"; tail -20 "$STATE/setup.log" >&2; return 1; }
   tail -3 "$STATE/setup.log" >&2
 }

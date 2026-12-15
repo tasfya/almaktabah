@@ -4,22 +4,9 @@
 set -euo pipefail
 cd /root
 
-# The model's code is only on transformers main, which moves: pin the commit
-# and the model revision that were benchmarked.
-TRANSFORMERS_COMMIT=4d3c8dcf9064055d92f5ff36b6b5e25706cb79c0
-MODEL_REVISION=48365bd792a8542f8a833ee468c261106a9dc80d
-TORCH_VERSION=2.15.0
-echo "MODEL_REVISION=$MODEL_REVISION" > /root/worker.env
-
-apt-get update -qq >/dev/null && apt-get install -y -qq ffmpeg >/dev/null
 curl -LsSf https://astral.sh/uv/install.sh | sh >/dev/null 2>&1
-export PATH="$HOME/.local/bin:$PATH"
-uv venv -q --python 3.11 /root/v
-uv pip install -q --python /root/v/bin/python "torch==$TORCH_VERSION" \
-  "transformers[torch,audio] @ git+https://github.com/huggingface/transformers@$TRANSFORMERS_COMMIT" \
-  accelerate librosa soundfile sentencepiece
-
-MODEL_REVISION=$MODEL_REVISION /root/v/bin/python worker.py --smoke
+# The versions are pinned in worker.py and worker.py.lock.
+/root/.local/bin/uv run --quiet --locked --script worker.py --smoke
 
 # Deletes this pod if the worker has not touched its heartbeat for 20 minutes:
 # the dev box's own teardown cannot run if that machine dies mid-run. RunPod

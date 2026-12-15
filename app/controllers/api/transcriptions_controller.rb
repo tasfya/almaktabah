@@ -3,8 +3,11 @@
 module Api
   class TranscriptionsController < BaseController
     TRANSCRIBABLE_TYPES = %w[Lecture Lesson Fatwa].freeze
+    PRIORITY_CURSOR = /\A(#{TRANSCRIBABLE_TYPES.join("|")}),([\d :.-]+),(\d+)\z/
 
     def pending
+      return pending_by_priority if params[:order] == "priority"
+
       limit = (params[:limit] || 20).to_i
       resource_type = params[:type]&.capitalize
       scholar_id = params[:scholar_id]
@@ -43,15 +46,8 @@ module Api
         records = records.limit(remaining)
 
         records.each do |record|
-          audio_url = build_audio_url(record)
-          next unless audio_url
-
-          results << {
-            id: record.id,
-            type: type,
-            title: record.title,
-            audio_url: audio_url
-          }
+          item = pending_item(record)
+          results << item if item
         end
       end
 
@@ -80,6 +76,10 @@ module Api
         return render json: { error: "Invalid JSON" }, status: :unprocessable_entity
       end
 
+      if @contributor_key && params[:replace] == "true"
+        return render json: { error: "This key cannot replace a transcript" }, status: :forbidden
+      end
+
       if record.transcription_json.present? && params[:replace] != "true"
         return render json: { error: "Already transcribed" }, status: :conflict
       end
@@ -93,6 +93,52 @@ module Api
     end
 
     private
+
+    # Contributors' own keys open these endpoints and no others.
+    def authenticate_api_token!
+      @contributor_key = ApiKey.authenticate(bearer_token)
+      super unless @contributor_key
+    end
+
+    # The order in which ElevenLabsCreditSpendJob works: by type, then newest
+    # first. Pages with next_cursor, which is null on the last page.
+    def pending_by_priority
+      cursor = params[:cursor].presence
+      cursor_type, published_at, id = PRIORITY_CURSOR.match(cursor)&.captures if cursor
+      return render json: { error: "Invalid cursor" }, status: :unprocessable_entity if cursor && !cursor_type
+
+      types = ElevenLabsCreditSpendJob::MODEL_ORDER
+      types = types.drop_while { |klass| klass.name != cursor_type } if cursor
+      types = types.select { |klass| klass.name == params[:type].capitalize } if TRANSCRIBABLE_TYPES.include?(params[:type]&.capitalize)
+      limit = (params[:limit] || 20).to_i.clamp(1, 200)
+
+      records = []
+      types.each do |klass|
+        break if records.size >= limit
+
+        scope = ElevenLabsCreditSpendJob.candidates(klass)
+        scope = scope.where("(#{klass.table_name}.published_at, #{klass.table_name}.id) < (?, ?)", published_at, id.to_i) if klass.name == cursor_type
+        records.concat(scope.limit(limit - records.size))
+      end
+
+      render json: {
+        pending: records.filter_map { |record| pending_item(record) },
+        count: records.size,
+        next_cursor: (priority_cursor(records.last) if records.size == limit)
+      }
+    end
+
+    # Carries published_at exactly as SQLite stores it: it compares as text,
+    # with and without microseconds, so a reformatted value would skip or
+    # repeat the many records that share one timestamp.
+    def priority_cursor(record)
+      "#{record.class.name},#{record.published_at_before_type_cast},#{record.id}"
+    end
+
+    def pending_item(record)
+      audio_url = build_audio_url(record)
+      { id: record.id, type: record.class.name, title: record.title, audio_url: audio_url } if audio_url
+    end
 
     def apply_scholar_filter(records, type, scholar_id)
       case type
