@@ -69,6 +69,53 @@ RSpec.describe "API", type: :request do
     end
   end
 
+  describe "a contributor's own key" do
+    let!(:key) { ApiKey.issue!("mohammed") }
+    let(:headers) { { "Authorization" => "Bearer #{key}" } }
+    let(:lecture) { create(:lecture) }
+    let(:transcription) { { segments: [] }.to_json }
+
+    it "lists and uploads transcriptions, and records when it was used" do
+      get "/api/transcriptions/pending", headers: headers
+      expect(response).to have_http_status(:ok)
+
+      post "/api/transcriptions/lecture/#{lecture.id}/upload", params: { transcription_json: transcription }, headers: headers
+      expect(response).to have_http_status(:ok)
+      expect(ApiKey.find_by(name: "mohammed").last_used_at).to be_present
+    end
+
+    it "cannot replace a transcript" do
+      lecture.update_columns(transcription_json: { segments: [], provider: "elevenlabs" }.to_json)
+
+      post "/api/transcriptions/lecture/#{lecture.id}/upload",
+           params: { transcription_json: transcription, replace: "true" }, headers: headers
+
+      expect(response).to have_http_status(:forbidden)
+      expect(lecture.reload.transcription_json).to include("elevenlabs")
+    end
+
+    it "opens no other endpoint" do
+      get "/api/lectures/pending_downloads", headers: headers
+
+      expect(response).to have_http_status(:unauthorized)
+    end
+
+    it "stops working once revoked, alone" do
+      other = ApiKey.issue!("other")
+      ApiKey.find_by(name: "mohammed").revoke!
+
+      get "/api/transcriptions/pending", headers: headers
+      expect(response).to have_http_status(:unauthorized)
+
+      get "/api/transcriptions/pending", headers: { "Authorization" => "Bearer #{other}" }
+      expect(response).to have_http_status(:ok)
+    end
+
+    it "is stored only as a digest" do
+      expect(ApiKey.find_by(name: "mohammed").attributes.values).not_to include(key)
+    end
+  end
+
   describe "GET /api/lectures/pending_downloads" do
     let!(:pending) { create(:lecture, video: nil, youtube_url: "https://www.youtube.com/watch?v=aaaaaaaaaaa") }
 
@@ -324,6 +371,74 @@ RSpec.describe "API", type: :request do
 
       get "/api/transcriptions/pending", params: { type: "fatwa", after_id: fatwa.id }, headers: auth_headers
       expect(pending_ids).to eq([ [ "Fatwa", newer.id ] ])
+    end
+  end
+
+  describe "GET /api/transcriptions/pending?order=priority" do
+    let(:series) { create(:series) }
+
+    def published(record, at)
+      record.final_audio.attach(io: File.open(Rails.root.join("spec/files/audio.mp3")), filename: "audio.mp3") unless record.final_audio.attached?
+      # Raw SQL: production stores timestamps both with and without microseconds.
+      record.class.connection.execute("UPDATE #{record.class.table_name} SET published_at = '#{at}' WHERE id = #{record.id}")
+      [ record.class.name, record.id ]
+    end
+
+    def all_pages(limit:, **params)
+      pages = []
+      cursor = nil
+      loop do
+        get "/api/transcriptions/pending", params: { order: "priority", limit: limit, cursor: cursor, **params }.compact, headers: auth_headers
+        expect(response).to have_http_status(:ok)
+        pages << json["pending"].map { |item| [ item["type"], item["id"] ] }
+        cursor = json["next_cursor"]
+        break if cursor.nil? || pages.size > 20
+      end
+      pages
+    end
+
+    it "lists fatwas, lectures, then lessons, newest first, whatever the lessons' position" do
+      old_lesson = published(create(:lesson, series: series, position: 1), "2024-01-01 00:00:00")
+      new_lesson = published(create(:lesson, series: series, position: 2), "2026-01-01 00:00:00")
+      lecture = published(create(:lecture), "2025-01-01 00:00:00")
+      old_fatwa = published(create(:fatwa), "2020-01-01 00:00:00")
+      new_fatwa = published(create(:fatwa), "2021-01-01 00:00:00")
+
+      expected = [ new_fatwa, old_fatwa, lecture, new_lesson, old_lesson ]
+      expect(all_pages(limit: 50)).to eq([ expected ])
+      expect(all_pages(limit: 1).flatten(1)).to eq(expected)
+      expect(all_pages(limit: 2).flatten(1)).to eq(expected)
+      expect(all_pages(limit: 1, type: "lesson").flatten(1)).to eq([ new_lesson, old_lesson ])
+    end
+
+    it "pages through records sharing a timestamp, in both stored formats, without skipping or repeating any" do
+      stamps = [ "2025-07-02 10:00:00" ] * 3 + [ "2025-07-02 10:00:00.000000" ] * 2 + [ "2025-07-02 10:00:00.123456" ]
+      expected = stamps.map { |at| published(create(:lecture), at) }.reverse
+
+      expect(all_pages(limit: 1).flatten(1)).to eq(expected)
+      expect(all_pages(limit: 2).flatten(1)).to eq(expected)
+    end
+
+    it "keeps its place when the last record of a page is transcribed or unpublished meanwhile" do
+      first, second, third = %w[2025-03-03 2025-02-02 2025-01-01].map { |day| published(create(:lecture), "#{day} 00:00:00") }
+      get "/api/transcriptions/pending", params: { order: "priority", limit: 2 }, headers: auth_headers
+      Lecture.find(first.last).update!(transcription_json: { segments: [] }.to_json)
+      Lecture.find(second.last).update!(published: false)
+
+      get "/api/transcriptions/pending", params: { order: "priority", limit: 2, cursor: json["next_cursor"] }, headers: auth_headers
+
+      expect(json["pending"].map { _1["id"] }).to eq([ third.last ])
+      expect(json["next_cursor"]).to be_nil
+    end
+
+    it "refuses a malformed cursor" do
+      get "/api/transcriptions/pending", params: { order: "priority", cursor: "Book,2025-01-01,1" }, headers: auth_headers
+
+      expect(response).to have_http_status(:unprocessable_entity)
+      expect(json).to eq("error" => "Invalid cursor")
+
+      get "/api/transcriptions/pending", params: { order: "priority", cursor: [ "x" ] }, headers: auth_headers
+      expect(response).to have_http_status(:unprocessable_entity)
     end
   end
 

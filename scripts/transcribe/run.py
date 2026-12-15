@@ -23,17 +23,9 @@ import subprocess
 import sys
 import threading
 import time
-import urllib.parse
 
-import requests
+from site_api import STATE, SiteApi, encode, read_token
 
-import arabic_fix
-
-HERE = pathlib.Path(__file__).resolve().parent
-ROOT = pathlib.Path(subprocess.check_output(
-    ["git", "-C", str(HERE), "rev-parse", "--path-format=absolute", "--git-common-dir"], text=True
-).strip()).parent
-STATE = ROOT / "tmp" / "transcribe"
 # Keeps more jobs in flight than the worker's download window (16) holds, so
 # the worker never waits on finished downloads for a line that is not coming.
 LOW_WATER, PAGE = 100, 50
@@ -43,21 +35,11 @@ def log(message):
     print(f"[run {time.strftime('%H:%M:%S')}] {message}", flush=True)
 
 
-def encode(url):
-    # Blob keys hold Arabic names, spaces and sometimes "?" or "#" (a question
-    # as the file name): everything after the host is the key, never a query.
-    # The pending API sends it escaped; unquoting first also accepts a raw key.
-    scheme, rest = url.split("://", 1)
-    host, _, key = rest.partition("/")
-    return f"{scheme}://{host}/{urllib.parse.quote(urllib.parse.unquote(key))}"
-
-
 class Run:
     def __init__(self, args):
         self.args = args
         self.kind = args.type.capitalize()
-        self.api = requests.Session()
-        self.api.headers["Authorization"] = "Bearer " + (STATE / "api-token").read_text().strip()
+        self.api = SiteApi(args.server, read_token(), STATE / "failed")
         self.cursor_file = STATE / f"cursor-{args.type}"
         self.cursor = int(self.cursor_file.read_text()) if self.cursor_file.exists() else 0
         self.ledger = (STATE / "ledger.jsonl").open("a")
@@ -67,14 +49,9 @@ class Run:
         self.stop = threading.Event()
         self.counts = {}
         self.audio_seconds = 0.0
-        self.fixes = arabic_fix.load()
-        self.postprocess = {"name": "arabic_fix", "version": arabic_fix.version()}
 
     def pending(self, after_id, limit):
-        r = self.api.get(f"{self.args.server}/api/transcriptions/pending",
-                         params={"type": self.args.type, "after_id": after_id, "limit": limit}, timeout=60)
-        r.raise_for_status()
-        return r.json()["pending"]
+        return self.api.pending(type=self.args.type, after_id=after_id, limit=limit)["pending"]
 
     def items(self):
         """Pages of records: from the cursor, the ids listed in --ids, or the --replace list."""
@@ -123,42 +100,20 @@ class Run:
         finally:
             worker.stdin.close()
 
-    def repaired(self, transcription):
-        text = arabic_fix.fix(transcription["text"], self.fixes)
-        segments = [{**s, "text": arabic_fix.fix(s["text"], self.fixes)} for s in transcription["segments"]]
-        return {**transcription, "text": text, "segments": segments, "postprocess": self.postprocess}
-
-    def upload(self, result):
-        payload = {"transcription_json": json.dumps(self.repaired(result["transcription"]), ensure_ascii=False)}
-        if self.args.replace:
-            payload["replace"] = "true"
-        url = f"{self.args.server}/api/transcriptions/{self.args.type}/{result['id']}/upload"
-        for attempt in range(3):
-            try:
-                r = self.api.post(url, data=payload, timeout=60)
-                if r.status_code == 409:
-                    return "exists"
-                r.raise_for_status()
-                return "uploaded"
-            except requests.RequestException as e:
-                log(f"upload {result['id']} failed ({e}), attempt {attempt + 1}")
-                time.sleep(5 * (attempt + 1))
-        failed = STATE / "failed"
-        failed.mkdir(exist_ok=True)
-        (failed / f"{self.args.type}-{result['id']}.json").write_text(payload["transcription_json"])
-        return "upload_failed"
-
     def handle(self, result):
         if self.args.dry_run:
             out = STATE / "dry" / f"{self.args.type}-{result['id']}.json"
             out.parent.mkdir(exist_ok=True)
             if result["status"] == "ok":
                 # What would be uploaded, next to the model's own text.
-                result = {**result, "repaired": self.repaired(result["transcription"])}
+                result = {**result, "repaired": self.api.repaired(result["transcription"])}
             out.write_text(json.dumps(result, ensure_ascii=False, indent=1))
             status = "dry_" + result["status"]
         else:
-            status = self.upload(result) if result["status"] == "ok" else result["status"]
+            status = result["status"]
+            if status == "ok":
+                status = self.api.upload(self.args.type, result["id"], result["transcription"],
+                                         replace=bool(self.args.replace))
         self.audio_seconds += result.get("duration") or 0
         self.counts[status] = self.counts.get(status, 0) + 1
         entry = {"type": self.kind, "id": result["id"], "status": status, "duration": result.get("duration"),
@@ -186,7 +141,7 @@ class Run:
         worker = subprocess.Popen(
             ["ssh", "-i", str(pathlib.Path(self.args.ssh_key).expanduser()), "-p", pod["port"],
              "-o", "ServerAliveInterval=30", "-o", "StrictHostKeyChecking=accept-new", f"root@{pod['host']}",
-             "set -a; . /root/worker.env; exec /root/v/bin/python /root/worker.py"],
+             "exec /root/.local/bin/uv run --quiet --locked --script /root/worker.py --heartbeat /root/heartbeat"],
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, bufsize=1,
         )
         threading.Thread(target=self.feed, args=(worker,), daemon=True).start()
