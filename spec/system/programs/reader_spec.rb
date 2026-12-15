@@ -36,7 +36,7 @@ RSpec.describe "Learner matn reader", type: :system, js: true do
   end
 
   def reader_image_shows?(number)
-    page.evaluate_script("document.querySelector('#matn_reader img').getAttribute('src')")
+    page.evaluate_script("document.querySelector('.matn_reader img').getAttribute('src')")
         .include?(book_pages[number - 1].image.blob.signed_id)
   end
 
@@ -46,7 +46,7 @@ RSpec.describe "Learner matn reader", type: :system, js: true do
     expect(page).to have_css("#lesson_player_controls")
     page.execute_script("document.querySelector('#audio-player audio').play()")
     wait_until("audio did not start") { audio_playing? }
-    page.execute_script("window.__audio = document.querySelector('#audio-player audio'); window.__screen = document.querySelector('#today_screen')")
+    page.execute_script("window.__audio = document.querySelector('#audio-player audio'); window.__screen = document.querySelector('.today_screen')")
   end
 
   # A Turbo restore visit would re-fetch and re-render the lesson screen.
@@ -57,8 +57,8 @@ RSpec.describe "Learner matn reader", type: :system, js: true do
   def turbo_visits = page.evaluate_script("window.__visits")
 
   def open_reader
-    find("#today_matn a", match: :first).click
-    expect(page).to have_css("#matn_reader[open]")
+    find(".today_matn a", match: :first).click
+    expect(page).to have_css(".matn_reader[open]")
   end
 
   def fetched_pages
@@ -88,7 +88,7 @@ RSpec.describe "Learner matn reader", type: :system, js: true do
     track_turbo_visits
     open_reader
 
-    within("#matn_reader") do
+    within(".matn_reader") do
       expect(page).to have_text("ص 3 / 5")
       expect(reader_image_shows?(3)).to be(true)
       wait_until("neighbours not preloaded") { fetched_pages == [ 2, 3, 4 ] }
@@ -105,15 +105,15 @@ RSpec.describe "Learner matn reader", type: :system, js: true do
 
     page.go_back
 
-    expect(page).to have_no_css("#matn_reader[open]")
+    expect(page).to have_no_css(".matn_reader[open]")
     expect(page).to have_current_path(learner_cohort_lesson_path(cohort, paged_lesson))
     expect(page.evaluate_script("document.querySelector('#audio-player audio') === window.__audio")).to be(true)
-    expect(page.evaluate_script("document.querySelector('#today_screen') === window.__screen")).to be(true)
+    expect(page.evaluate_script("document.querySelector('.today_screen') === window.__screen")).to be(true)
     expect(audio_playing?).to be(true)
     expect(turbo_visits).to be_empty
 
     page.go_forward
-    expect(page).to have_no_css("#matn_reader[open]")
+    expect(page).to have_no_css(".matn_reader[open]")
   end
 
   it "keeps its controls clear of the player as it grows, and the page behind it out of reach" do
@@ -123,7 +123,7 @@ RSpec.describe "Learner matn reader", type: :system, js: true do
     bar_clear = lambda do
       page.evaluate_script(<<~JS)
         (() => {
-          const bar = document.querySelector("#matn_reader [data-matn-reader-target='bar']").getBoundingClientRect()
+          const bar = document.querySelector(".matn_reader [data-matn-reader-target='bar']").getBoundingClientRect()
           return bar.bottom <= document.getElementById("audio-player-container").getBoundingClientRect().top + 1
         })()
       JS
@@ -132,15 +132,15 @@ RSpec.describe "Learner matn reader", type: :system, js: true do
     find("#audio-player [data-action='click->collapsible#toggle']").click
     wait_until("reader controls hidden under the player") { bar_clear.call }
 
-    tick_inert = "!!document.querySelector('#today_lesson form[action*=completions] button').closest('[inert]')"
+    tick_inert = "!!document.querySelector('.today_lesson form[action*=completions] button').closest('[inert]')"
     expect(page.evaluate_script(tick_inert)).to be(true)
     expect(page.evaluate_script("!!document.getElementById('audio-player-container').closest('[inert]')")).to be(false)
 
-    find("#matn_reader [data-matn-reader-target='previous']").send_keys(:left)
-    expect(page).to have_css("#matn_reader", text: "ص 4 / 5")
+    find(".matn_reader [data-matn-reader-target='previous']").send_keys(:left)
+    expect(page).to have_css(".matn_reader", text: "ص 4 / 5")
 
     click_button I18n.t("programs.reader.close")
-    expect(page).to have_no_css("#matn_reader[open]")
+    expect(page).to have_no_css(".matn_reader[open]")
     expect(page.evaluate_script(tick_inert)).to be(false)
   end
 
@@ -148,7 +148,7 @@ RSpec.describe "Learner matn reader", type: :system, js: true do
     visit learner_cohort_lesson_path(cohort, unpaged_lesson)
     open_reader
 
-    within("#matn_reader") do
+    within(".matn_reader") do
       expect(page).to have_text("ص 1 / 5")
       expect(reader_image_shows?(1)).to be(true)
       expect(page).to have_no_button(I18n.t("programs.reader.back_to_lesson"))
@@ -175,23 +175,23 @@ RSpec.describe "Learner matn reader", type: :system, js: true do
         end
       end
     end
-    wait_until("page image not loaded") { page.evaluate_script("(() => { const img = document.querySelector('#matn_reader img'); return img.complete && img.naturalHeight > 0 })()") }
-    top, height = page.evaluate_script("(() => { const r = document.querySelector('#matn_reader img').getBoundingClientRect(); return [ r.top, r.height ] })()")
+    wait_until("page image not loaded") { page.evaluate_script("(() => { const img = document.querySelector('.matn_reader img'); return img.complete && img.naturalHeight > 0 })()") }
+    top, height = page.evaluate_script("(() => { const r = document.querySelector('.matn_reader img').getBoundingClientRect(); return [ r.top, r.height ] })()")
     y = top + height / 2
-    on_image = ->(x, at) { page.evaluate_script("document.elementFromPoint(#{x}, #{at}) === document.querySelector('#matn_reader img')") }
+    on_image = ->(x, at) { page.evaluate_script("document.elementFromPoint(#{x}, #{at}) === document.querySelector('.matn_reader img')") }
     expect(on_image.call(80, y)).to be(true)
 
     drag.call([ 80, y ], [ 260, y ])
-    expect(page).to have_css("#matn_reader", text: "ص 4 / 5")
+    expect(page).to have_css(".matn_reader", text: "ص 4 / 5")
     drag.call([ 260, y ], [ 80, y ])
     drag.call([ 260, y ], [ 80, y ])
-    expect(page).to have_css("#matn_reader", text: "ص 2 / 5")
+    expect(page).to have_css(".matn_reader", text: "ص 2 / 5")
 
     # Mostly vertical but past the swipe distance sideways: left to the scroller.
     expect(on_image.call(150, top + 2)).to be(true)
     drag.call([ 150, top + 2 ], [ 210, top + height - 2 ])
-    expect(page).to have_no_css("#matn_reader", text: "ص 3 / 5", wait: 0.5)
-    expect(page).to have_css("#matn_reader", text: "ص 2 / 5")
+    expect(page).to have_no_css(".matn_reader", text: "ص 3 / 5", wait: 0.5)
+    expect(page).to have_css(".matn_reader", text: "ص 2 / 5")
   end
 
   it "closes with its button and with Escape, leaving no extra history entry" do
@@ -200,12 +200,12 @@ RSpec.describe "Learner matn reader", type: :system, js: true do
 
     open_reader
     click_button I18n.t("programs.reader.close")
-    expect(page).to have_no_css("#matn_reader[open]")
+    expect(page).to have_no_css(".matn_reader[open]")
     wait_until("reader entry left in history") { page.evaluate_script("history.state?.matnReader") != true }
 
     open_reader
     page.send_keys(:escape)
-    expect(page).to have_no_css("#matn_reader[open]")
+    expect(page).to have_no_css(".matn_reader[open]")
     wait_until("reader entry left in history") { page.evaluate_script("history.state?.matnReader") != true }
 
     expect(turbo_visits).to be_empty
@@ -220,14 +220,14 @@ RSpec.describe "Learner matn reader", type: :system, js: true do
 
     find("#audio-player form[action*='completions'] button").click
 
-    expect(page).to have_css("#today_screen", text: I18n.t("programs.today.heard"))
-    expect(page).to have_no_css("#matn_reader[open]")
+    expect(page).to have_css(".today_screen", text: I18n.t("programs.today.heard"))
+    expect(page).to have_no_css(".matn_reader[open]")
     wait_until("reader entry left in history") { page.evaluate_script("history.state?.matnReader") != true }
     expect(page).to have_current_path(learner_cohort_lesson_path(cohort, paged_lesson))
     expect(audio_playing?).to be(true)
     expect(turbo_visits).to be_empty
 
     open_reader
-    expect(page).to have_css("#matn_reader", text: "ص 3 / 5")
+    expect(page).to have_css(".matn_reader", text: "ص 3 / 5")
   end
 end

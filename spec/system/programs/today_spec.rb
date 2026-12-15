@@ -50,22 +50,55 @@ RSpec.describe "Learner Today screen", type: :system, js: true do
   it "shows today's lesson with its matn page, ticks it and shows the done state" do
     visit learner_dashboard_path
 
-    within("#today_screen") do
+    within(".today_screen") do
       expect(page).to have_text(I18n.t("programs.today.todays_lesson"))
       expect(page).to have_text("متن ثلاثة الأصول وأدلتها مع زيادة في العنوان ليطول السطر على الهاتف · الدرس 2")
       expect(page).to have_text("المتن · من ص 4")
-      expect(page).to have_css("#today_matn img")
+      expect(page).to have_css(".today_matn img")
     end
     expect(screen_width_fits?).to be(true)
 
     click_button I18n.t("programs.today.tick")
 
-    within("#today_screen") do
+    within(".today_screen") do
       expect(page).to have_text(I18n.t("programs.today.heard_today"))
       expect(page).to have_text("الدرس التالي: الدرس 3 · غدًا")
       expect(page).to have_no_button(I18n.t("programs.today.tick"))
     end
     expect(LessonCompletion.count).to eq(2)
     expect(screen_width_fits?).to be(true)
+  end
+
+  it "shows two programs at once, each with its own matn reader and tick" do
+    other_program = create(:program, title: "برنامج الفقه", published: true).tap { |p| p.update!(domains: [ domain ]) }
+    other_cohort = create(:cohort, program: other_program, starts_on: Date.new(2025, 11, 8))
+    create(:enrollment, learner: learner, cohort: other_cohort, domain: domain)
+    matn = create(:program_item, :book, program: other_program, position: 1, book: matn_book, title_override: "متن الفقه")
+    lessons = [ 8, 9 ].map.with_index(2) do |day, position|
+      create(:program_item, :lesson, program: other_program, position: position, matn_item: matn).tap do |item|
+        create(:cohort_slot, cohort: other_cohort, program_item: item, available_on: Date.new(2025, 11, day))
+      end
+    end
+    create(:cohort_slot, cohort: other_cohort, program_item: matn, available_on: Date.new(2025, 11, 8))
+
+    visit learner_dashboard_path
+
+    expect(all(".today_screen").map { _1["data-today-cohort"] }).to eq([ other_cohort.id.to_s, cohort.id.to_s ])
+    expect(screen_width_fits?).to be(true)
+
+    within(".today_screen[data-today-cohort='#{cohort.id}']") { find(".today_matn a", match: :first).click }
+    expect(page).to have_css(".matn_reader[open]", count: 1)
+    expect(page).to have_css(".today_screen[data-today-cohort='#{cohort.id}'] .matn_reader[open]")
+    find(".matn_reader[open] button[aria-label='#{I18n.t("programs.reader.close")}']").click
+    expect(page).to have_no_css(".matn_reader[open]")
+
+    within(".today_screen[data-today-cohort='#{other_cohort.id}']") do
+      expect(page).to have_text("متن الفقه · الدرس 1")
+      click_button I18n.t("programs.today.tick")
+      expect(page).to have_text("متن الفقه · الدرس 2")
+    end
+    within(".today_screen[data-today-cohort='#{cohort.id}']") { expect(page).to have_button(I18n.t("programs.today.tick")) }
+    expect(LessonCompletion.where(program_item: lessons).count).to eq(1)
+    page.driver.with_playwright_page { |pw| pw.screenshot(path: ENV["SHOT"], fullPage: true) } if ENV["SHOT"]
   end
 end

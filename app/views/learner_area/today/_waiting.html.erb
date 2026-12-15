@@ -1,0 +1,7 @@
+<%# locals: (count:, pinned:) %>
+<% if count.positive? %>
+  <p class="today_waiting text-sm text-center text-base-content/80">
+    <% text = t("programs.today.waiting", lessons: arabic_count("programs.counts.lessons", count)) %>
+    <%= pinned ? link_to(text, learner_dashboard_path, class: "link link-primary inline-flex items-center min-h-11") : text %>
+  </p>
+<% end %>

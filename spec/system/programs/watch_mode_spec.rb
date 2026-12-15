@@ -100,7 +100,7 @@ RSpec.describe "Learner watch mode", type: :system, js: true do
     start_listening
 
     choose I18n.t("programs.today.mode_watch"), allow_label_click: true
-    expect(page).to have_css("#today_lesson img[src='https://i.ytimg.com/vi/rmxvsAEA0Mk/hqdefault.jpg']")
+    expect(page).to have_css(".today_lesson img[src='https://i.ytimg.com/vi/rmxvsAEA0Mk/hqdefault.jpg']")
     expect(page).to have_no_button(I18n.t("programs.today.listen"))
     expect(youtube_iframes).to eq(0)
     expect(audio_playing?).to be(true)
@@ -114,7 +114,7 @@ RSpec.describe "Learner watch mode", type: :system, js: true do
 
     visit learner_cohort_lesson_path(cohort, video_lesson)
     expect(page).to have_checked_field(I18n.t("programs.today.mode_watch"), visible: :all)
-    expect(page).to have_css("#today_lesson img[src*='ytimg']")
+    expect(page).to have_css(".today_lesson img[src*='ytimg']")
     expect(page).to have_button(I18n.t("programs.today.watched"))
   end
 
@@ -149,7 +149,7 @@ RSpec.describe "Learner watch mode", type: :system, js: true do
     wait_until("embed not listened to") { embed_messages.any? { _1["event"] == "listening" } }
 
     click_link I18n.t("programs.dashboard.open_cohort")
-    expect(page).to have_no_css("#today_lesson")
+    expect(page).to have_no_css(".today_lesson")
     find("form[action='#{learner_cohort_play_path(cohort, audio_lesson.id)}'] button").click
     expect(page).to have_css("#lesson_player_controls")
 
@@ -174,18 +174,18 @@ RSpec.describe "Learner watch mode", type: :system, js: true do
     page.execute_script("window.__video = document.querySelector('#floating-video-player iframe')")
     src = video_src
 
-    find("#today_matn a", match: :first).click
-    expect(page).to have_css("#matn_reader[open]")
+    find(".today_matn a", match: :first).click
+    expect(page).to have_css(".matn_reader[open]")
     wait_until("reader controls under the video") do
       page.evaluate_script(<<~JS)
-        document.querySelector("#matn_reader [data-matn-reader-target='bar']").getBoundingClientRect().bottom <=
+        document.querySelector(".matn_reader [data-matn-reader-target='bar']").getBoundingClientRect().bottom <=
           document.getElementById("floating-video-player").getBoundingClientRect().top + 1
       JS
     end
     expect(page.evaluate_script("document.getElementById('floating-video-player').getBoundingClientRect().bottom <= document.getElementById('audio-player-container').getBoundingClientRect().top + 1")).to be(true)
 
     click_button I18n.t("programs.reader.close")
-    expect(page).to have_no_css("#matn_reader[open]")
+    expect(page).to have_no_css(".matn_reader[open]")
     expect(page.evaluate_script("document.querySelector('#floating-video-player iframe') === window.__video")).to be(true)
     expect(video_src).to eq(src)
     expect(page).to have_css("#floating-video-player:not(.hidden)")

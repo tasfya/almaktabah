@@ -4,7 +4,7 @@
 <% item ||= view.main_item %>
 <% notice = view.exam_notice %>
 <% exam_card = item.nil? && !view.lesson_day? && notice && %i[open not_ready].include?(notice[:state]) %>
-<section id="today_screen" class="flex flex-col gap-4 min-w-0" data-today-cohort="<%= cohort.id %>" <%= tag.attributes(data: { today_item: pinned&.id }) %>>
+<section class="today_screen flex flex-col gap-4 min-w-0" data-today-cohort="<%= cohort.id %>" <%= tag.attributes(data: { today_item: pinned&.id }) %>>
   <div class="flex items-end justify-between gap-3">
     <div class="min-w-0">
       <p class="text-sm text-base-content/70"><%= cohort.name %></p>
@@ -19,11 +19,11 @@
   <% end %>
 
   <% if item %>
-    <% if item == view.main_item && view.main_reason == :catch_up && view.lesson_day? %>
+    <% if item == view.main_item && view.heard_today? %>
       <%= render "learner_area/today/done", view: view, progress: progress %>
     <% end %>
     <%= render "learner_area/today/lesson_card", item: item, progress: progress, cohort: cohort %>
-    <%= render "learner_area/today/catch_up", items: progress.due_lessons - [ item ], progress: progress, cohort: cohort %>
+    <%= render "learner_area/today/waiting", count: (progress.due_lessons - [ item ]).size, pinned: pinned.present? %>
   <% elsif view.lesson_day? %>
     <%= render "learner_area/today/done", view: view, progress: progress %>
     <%= render "learner_area/today/week_strip", view: view, progress: progress %>

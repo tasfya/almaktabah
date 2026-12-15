@@ -40,29 +40,16 @@ RSpec.describe Programs::TodayView do
   let!(:next_sun) { lesson(7, on: Date.new(2025, 11, 16)) }
 
   describe "main card" do
-    it "is today's lesson when it is due and not ticked" do
+    it "is today's lesson once every older one is ticked" do
       tick(sat, sun)
-      view = view_at(2025, 11, 10)
 
-      expect(view.main_item).to eq(mon)
-      expect(view.main_reason).to eq(:today)
+      expect(view_at(2025, 11, 10).main_item).to eq(mon)
     end
 
-    it "is today's lesson even when older ones are unticked, which go to the catch-up list" do
-      view = view_at(2025, 11, 10)
+    it "is the oldest unticked lesson, so today's waits for it" do
+      tick(sat)
 
-      expect(view.main_item).to eq(mon)
-      expect(view.main_reason).to eq(:today)
-      expect(view.catch_up_items).to eq([ sat, sun ])
-    end
-
-    it "is the oldest unticked lesson once today's is ticked" do
-      tick(mon)
-      view = view_at(2025, 11, 10)
-
-      expect(view.main_item).to eq(sat)
-      expect(view.main_reason).to eq(:catch_up)
-      expect(view.catch_up_items).to eq([ sun ])
+      expect(view_at(2025, 11, 10).main_item).to eq(sun)
     end
 
     it "is empty once every released lesson is ticked, with the next lesson and its date" do
@@ -70,8 +57,6 @@ RSpec.describe Programs::TodayView do
       view = view_at(2025, 11, 10)
 
       expect(view.main_item).to be_nil
-      expect(view.main_reason).to be_nil
-      expect(view.catch_up_items).to eq([])
       expect(view.next_lesson).to eq(item: tue, on: Date.new(2025, 11, 11))
       expect(view.lesson_day?).to be(true)
     end
@@ -91,6 +76,15 @@ RSpec.describe Programs::TodayView do
       tick(sat)
       expect(view_at(2025, 11, 8).lesson_day?).to be(true)
       expect(view_at(2025, 11, 12).lesson_day?).to be(false)
+    end
+  end
+
+  describe "#heard_today?" do
+    it "is true only on a lesson day whose lesson is ticked, whatever older ones are left" do
+      expect(view_at(2025, 11, 10).heard_today?).to be(false)
+      tick(mon)
+      expect(view_at(2025, 11, 10).heard_today?).to be(true)
+      expect(view_at(2025, 11, 12).heard_today?).to be(false)
     end
   end
 
@@ -142,13 +136,11 @@ RSpec.describe Programs::TodayView do
   end
 
   describe "behind with exam window open" do
-    it "keeps today's lesson as the main card, the older ones in catch-up, and the exam :not_ready with the count" do
+    it "keeps the oldest lesson as the main card and the exam :not_ready with the count" do
       tick(sat)
       view = view_at(2025, 11, 15)
 
-      expect(view.main_item).to eq(next_sat)
-      expect(view.main_reason).to eq(:today)
-      expect(view.catch_up_items).to eq([ sun, mon, tue ])
+      expect(view.main_item).to eq(sun)
       expect(view.exam_notice).to eq(item: first_exam, state: :not_ready, lessons_left: 3)
     end
   end

@@ -1,6 +1,6 @@
 module Programs
   # What the learner's Today screen shows for one enrollment, decided from
-  # Progress alone: the lesson for the main card, the backlog, the exam to
+  # Progress alone: the lesson for the main card, the exam to
   # mention and what comes next.
   class TodayView
     attr_reader :progress
@@ -9,22 +9,13 @@ module Programs
       @progress = progress
     end
 
-    # Today's lesson while it is unticked, otherwise the oldest unticked one.
+    # The oldest unticked lesson: a newer one waits until it is heard.
     def main_item
-      return @main_item if defined?(@main_item)
-
-      due = progress.due_lessons
-      @main_item = due.find { |lesson| released_today?(lesson) } || due.first
+      progress.due_lessons.first
     end
 
-    def main_reason
-      return unless main_item
-
-      released_today?(main_item) ? :today : :catch_up
-    end
-
-    def catch_up_items
-      progress.due_lessons - [ main_item ]
+    def heard_today?
+      lesson_day? && progress.due_lessons.none? { |lesson| released_today?(lesson) }
     end
 
     def lesson_day?

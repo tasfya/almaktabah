@@ -115,7 +115,7 @@ RSpec.describe "Learner listening positions", type: :request do
 
     get learner_cohort_lesson_path(cohort, lesson_item)
 
-    expect(Nokogiri::HTML(response.body).at_css("#today_resume").text.squish).to eq("تابِع من حيث توقفت · 2:05")
+    expect(Nokogiri::HTML(response.body).at_css(".today_resume").text.squish).to eq("تابِع من حيث توقفت · 2:05")
   end
 
   it "starts at zero and shows no resume line before anything is saved" do
