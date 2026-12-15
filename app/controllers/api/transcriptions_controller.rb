@@ -103,7 +103,7 @@ module Api
     # The order in which ElevenLabsCreditSpendJob works: by type, then newest
     # first. Pages with next_cursor, which is null on the last page.
     def pending_by_priority
-      cursor = params[:cursor].presence
+      cursor = params[:cursor].to_s.presence
       cursor_type, published_at, id = PRIORITY_CURSOR.match(cursor)&.captures if cursor
       return render json: { error: "Invalid cursor" }, status: :unprocessable_entity if cursor && !cursor_type
 

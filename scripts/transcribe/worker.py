@@ -13,7 +13,7 @@
 #   "soundfile",
 # ]
 #
-# # PyPI's torch for Windows has no CUDA.
+# # The CUDA build, by name.
 # [[tool.uv.index]]
 # name = "pytorch"
 # url = "https://download.pytorch.org/whl/cu132"
@@ -41,7 +41,6 @@ change) are the only place the model stack is pinned.
 
 import argparse
 import collections
-import http.client
 import json
 import math
 import os
@@ -57,8 +56,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 # Transformers would otherwise download and run unpinned native kernels from
-# the Hub. They have no Windows build for this torch, and they report running
-# out of memory as a plain RuntimeError.
+# the Hub, which report running out of memory as a plain RuntimeError.
 os.environ["USE_HUB_KERNELS"] = "NO"
 
 import imageio_ffmpeg
@@ -160,8 +158,7 @@ class Transcriber:
         free, total = torch.cuda.mem_get_info()
         used = torch.cuda.memory_reserved()
         usable = min(free * 0.9 + used, (vram_gb or math.inf) * 2**30)
-        # A hard limit: past the card's memory, Windows swaps to system RAM
-        # and crawls instead of failing.
+        # A hard limit, so the rest of the card stays free for the desktop.
         torch.cuda.set_per_process_memory_fraction(min(1.0, usable / total))
         self.max_rows = max(1, min(MAX_ROWS, int((usable - used) / ROW_BYTES)))
         log(f"{torch.cuda.get_device_name(0)}: {usable / 2**30:.1f} of {total / 2**30:.1f} GB usable, "
@@ -293,8 +290,6 @@ def download(url, path):
 
 
 def decode(url):
-    # Files in a folder rather than a NamedTemporaryFile, which Windows does
-    # not let ffmpeg open.
     with tempfile.TemporaryDirectory(prefix="transcribe-") as folder:
         source, raw = os.path.join(folder, "audio"), os.path.join(folder, "raw")
         download(url, source)
@@ -306,26 +301,28 @@ def decode(url):
             capture_output=True, timeout=DECODE_TIMEOUT,
         )
         if done.returncode:
-            raise RuntimeError(f"ffmpeg: {done.stderr.decode(errors='replace').strip()[-300:]}")
-        return mono(np.fromfile(raw, dtype=np.int16).reshape(-1, 2))
+            message = f"ffmpeg: {done.stderr.decode(errors='replace').strip()[-300:]}"
+            raise OSError(message) if "No space left" in message else BrokenFile(message)
+        audio = mono(np.fromfile(raw, dtype=np.int16).reshape(-1, 2))
+    if len(audio) < SAMPLE_RATE // 2:
+        raise BrokenFile(f"audio too short ({len(audio)} samples)")
+    return audio
 
 
-def transient(error):
-    """Whether the same download may well work later: the network or the server failed, not the file."""
-    if isinstance(error, urllib.error.HTTPError):
-        return error.code == 429 or error.code >= 500
-    return isinstance(error, (OSError, http.client.HTTPException))
+class BrokenFile(Exception):
+    """The recording itself is at fault: trying again would not help."""
+
+
+def broken(error):
+    return isinstance(error, BrokenFile) or (isinstance(error, urllib.error.HTTPError) and error.code in (404, 410))
 
 
 def fetch(job):
     """(id, audio, None) or (id, None, the error's fields)."""
     try:
-        audio = decode(job["url"])
-        if len(audio) < SAMPLE_RATE // 2:
-            return job["id"], None, {"error": f"audio too short ({len(audio)} samples)"}
-        return job["id"], audio, None
+        return job["id"], decode(job["url"]), None
     except Exception as e:  # noqa: BLE001 — any download/decode failure is reported per job
-        return job["id"], None, {"error": f"{type(e).__name__}: {e}", "retry": transient(e)}
+        return job["id"], None, {"error": f"{type(e).__name__}: {e}", "retry": not broken(e)}
 
 
 def main():
@@ -335,12 +332,9 @@ def main():
     parser.add_argument("--prefetch", type=int, default=16, help="recordings to download ahead")
     parser.add_argument("--vram-gb", type=float, help="use at most this much GPU memory")
     args = parser.parse_args()
-    # Windows pipes default to a code page without Arabic.
-    sys.stdin.reconfigure(encoding="utf-8")
-    sys.stdout.reconfigure(encoding="utf-8")
 
     if not torch.cuda.is_available():
-        sys.exit("No usable NVIDIA GPU: this needs a GTX 16 / RTX 20 series card or newer, and a driver from 2025 or later.")
+        sys.exit("No usable NVIDIA GPU: this needs an RTX 20 series card or newer, with driver 580 or later.")
     transcriber = Transcriber(args.vram_gb)
     if args.smoke:
         transcriber.batch([(0, np.zeros(SAMPLE_RATE * 2, dtype=np.float32))])

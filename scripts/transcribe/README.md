@@ -9,10 +9,10 @@ instead of inventing text, and is faster.
 
 ## On your own GPU
 
-You need an NVIDIA card with 8 GB or more (GTX 16 / RTX 20 series or newer), a
+You need Linux, an NVIDIA card with 8 GB or more (RTX 20 series or newer), a
 driver of version 580 or later, 16 GB of RAM, about 15 GB of disk,
 [uv](https://docs.astral.sh/uv/getting-started/installation/) and an API key
-from the maintainer. Windows and Linux, the same commands:
+from the maintainer.
 
 ```sh
 git clone https://github.com/tasfya/almaktabah && cd almaktabah
@@ -30,10 +30,10 @@ ignores), then downloads PyTorch and the model.
   longer on it.
 - **Keep some GPU memory free** with `--vram-gb 6`. By default it uses 90% of
   what is free when it starts, so close games first. `--type lecture` does
-  only lectures.
+  only lectures; two people working at once should each take a type.
 - Nothing is ever overwritten: if someone else transcribed a record first, it
   is logged as `exists` and skipped.
-- `tmp/transcribe/local-ledger.jsonl` lists every outcome. Recordings without
+- `tmp/transcribe/local-ledger.jsonl` lists the outcomes. Recordings without
   speech, broken files and those that failed three times are not tried again;
   delete their lines to retry.
 

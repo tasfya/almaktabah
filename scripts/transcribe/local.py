@@ -2,7 +2,7 @@
 # requires-python = ">=3.11"
 # dependencies = ["requests"]
 # ///
-"""Transcribes the site's untranscribed audio on this computer's NVIDIA GPU.
+"""Transcribes the site's untranscribed audio on this computer's NVIDIA GPU (Linux).
 
   uv run scripts/transcribe/local.py
 
@@ -17,6 +17,7 @@ import json
 import os
 import pathlib
 import queue
+import shutil
 import signal
 import subprocess
 import sys
@@ -29,6 +30,8 @@ from site_api import HERE, STATE, SiteApi, encode, log, read_token
 
 WORKER = HERE / "worker.py"
 LEDGER = STATE / "local-ledger.jsonl"
+# The worker is killed on Ctrl-C and cannot clean up after itself.
+AUDIO = STATE / "local-audio"
 PAGE = 50
 # Recordings downloaded ahead. A lesson takes about 250 MB of RAM per hour.
 PREFETCH = 3
@@ -47,13 +50,13 @@ def settled(ledger):
     """
     skip, attempts = set(), collections.Counter()
     if ledger.exists():
-        for line in ledger.read_text(encoding="utf-8").splitlines():
+        for line in ledger.read_text().splitlines():
             try:
                 entry = json.loads(line)
             except json.JSONDecodeError:
                 continue  # a line cut short by a power loss
             key = (entry["type"], entry["id"])
-            if entry["status"] == "empty" or (entry["status"] == "error" and not entry.get("retry")):
+            if entry["status"] in ("empty", "rejected") or (entry["status"] == "error" and not entry.get("retry")):
                 skip.add(key)
             elif entry["status"] == "error":
                 attempts[key] += 1
@@ -67,9 +70,8 @@ def worker_command():
     # This script's own environment, which uv would warn that it ignores.
     env = {key: value for key, value in os.environ.items() if key != "VIRTUAL_ENV"}
     subprocess.run([uv, "sync", "--quiet", "--locked", "--script", str(WORKER)], check=True, env=env)
-    python = subprocess.check_output([uv, "python", "find", "--script", str(WORKER)],
-                                     text=True, encoding="utf-8", env=env).strip()
-    # Not through `uv run`: killing that would leave the worker itself running on Windows.
+    python = subprocess.check_output([uv, "python", "find", "--script", str(WORKER)], text=True, env=env).strip()
+    # Not through `uv run`: killing that would leave the worker itself running.
     return [python, str(WORKER), "--prefetch", str(PREFETCH)]
 
 
@@ -79,6 +81,7 @@ class LocalRun:
         self.in_flight = {}  # job number -> record
         self.counts = collections.Counter()
         self.failures = 0
+        self.unproven = []  # ledger lines of failures since the last success
         self.audio_seconds = 0.0
         self.stopping = False
 
@@ -120,9 +123,11 @@ class LocalRun:
             command += ["--vram-gb", str(self.args.vram_gb)]
         # Its own process group, so Ctrl-C reaches only this process, which
         # still uploads what the worker had finished.
+        shutil.rmtree(AUDIO, ignore_errors=True)
+        AUDIO.mkdir(parents=True)
         return subprocess.Popen(
-            command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, encoding="utf-8",
-            start_new_session=True, creationflags=getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0),
+            command, env={**os.environ, "TMPDIR": str(AUDIO)}, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+            text=True, start_new_session=True,
         )
 
     def main(self):
@@ -148,6 +153,8 @@ class LocalRun:
             self.work(worker, results)
         finally:
             worker.kill()
+            worker.wait()
+            shutil.rmtree(AUDIO, ignore_errors=True)
             log(f"{dict(self.counts)}, {self.audio_seconds / 3600:.1f} h of audio. Run the same command to continue.")
         return 0 if self.stopping else worker.returncode
 
@@ -167,11 +174,7 @@ class LocalRun:
                     worker.stdin.flush()
                 except OSError:  # the worker is gone; its last results are still read below
                     feeding = False
-            try:
-                # With a timeout: on Windows a blocked get() would not let Ctrl-C through.
-                line = results.get(timeout=0.5)
-            except queue.Empty:
-                continue
+            line = results.get()
             if line is None:
                 worker.wait()
                 return
@@ -190,7 +193,7 @@ class LocalRun:
             out.parent.mkdir(exist_ok=True)
             if status == "ok":
                 result = {**result, "repaired": self.api.repaired(result["transcription"])}
-            out.write_text(json.dumps({**result, "id": record_id}, ensure_ascii=False, indent=1), encoding="utf-8")
+            out.write_text(json.dumps({**result, "id": record_id}, ensure_ascii=False, indent=1))
         elif status == "ok":
             status = self.api.upload(kind, record_id, result["transcription"])
         # A broken file is expected now and then; only what should have worked counts.
@@ -203,15 +206,21 @@ class LocalRun:
             entry = {"type": kind, "id": record_id, "status": status, "duration": result.get("duration"),
                      "at": time.strftime("%Y-%m-%dT%H:%M:%S")}
             entry.update({key: result[key] for key in ("error", "retry") if key in result})
-            with LEDGER.open("a", encoding="utf-8") as ledger:
-                ledger.write(json.dumps(entry, ensure_ascii=False) + "\n")
+            # A failure says something about the recording only once a later
+            # one works; otherwise the network or the GPU may be at fault, and
+            # it must not count against MAX_ATTEMPTS.
+            self.unproven.append(json.dumps(entry, ensure_ascii=False) + "\n")
+            if not result.get("retry"):
+                with LEDGER.open("a") as ledger:
+                    ledger.writelines(self.unproven)
+                self.unproven.clear()
 
 
 def retry_uploads(api):
     """Sends the transcripts whose upload failed in an earlier run."""
     for path in sorted(api.failed.glob("*.json")):
         kind, record_id = path.stem.split("-")
-        status = api.post(kind, record_id, path.read_text(encoding="utf-8"))
+        status = api.post(kind, record_id, path.read_text())
         log(f"{kind} {record_id}, left from an earlier run: {status}")
         if status != "upload_failed":
             path.unlink()
@@ -220,7 +229,7 @@ def retry_uploads(api):
 def jobs(path):
     """Reads 'type id audio_url' lines."""
     records = []
-    for line in pathlib.Path(path).read_text(encoding="utf-8").splitlines():
+    for line in pathlib.Path(path).read_text().splitlines():
         if line.strip():
             kind, record_id, url = line.split(maxsplit=2)
             records.append({"type": kind.capitalize(), "id": int(record_id), "audio_url": url})
@@ -242,19 +251,18 @@ def main():
     if args.jobs and args.dry_run:
         token = ""
     else:
-        if not (STATE / "api-token").exists():
-            token = getpass.getpass("Your API key (asked once, kept in tmp/transcribe/api-token): ").strip()
-            (STATE / "api-token").touch(mode=0o600)
-            (STATE / "api-token").write_text(token, encoding="utf-8")
-        token = read_token()
-    api = SiteApi(args.server, token, STATE / "local-failed")
-    if token:
+        saved = STATE / "api-token"
+        token = read_token() if saved.exists() else getpass.getpass("Your API key (asked once, kept in tmp/transcribe/api-token): ").strip()
         try:
-            api.pending(limit=1)
+            SiteApi(args.server, token, None).pending(limit=1)
         except requests.HTTPError as e:
             if e.response.status_code in (401, 403):
-                sys.exit(f"The site refused the API key. Correct or delete {STATE / 'api-token'}.")
+                sys.exit(f"The site refused this API key{f'; correct or delete {saved}' if saved.exists() else ''}.")
             raise
+        if not saved.exists():
+            saved.touch(mode=0o600)
+            saved.write_text(token)
+    api = SiteApi(args.server, token, STATE / "local-failed")
     if not args.dry_run:
         retry_uploads(api)
     sys.exit(LocalRun(args, api).main())

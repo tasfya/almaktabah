@@ -5,7 +5,6 @@ import json
 import os
 import pathlib
 import signal
-import subprocess
 import sys
 import tempfile
 import threading
@@ -73,6 +72,7 @@ class LocalTest(unittest.TestCase):
         self.addCleanup(self.site.shutdown)
         for patch in (mock.patch.object(local, "worker_command", lambda: [sys.executable, "-c", FAKE_WORKER]),
                       mock.patch.object(local, "LEDGER", self.state / "ledger.jsonl"),
+                      mock.patch.object(local, "AUDIO", self.state / "audio"),
                       mock.patch.object(site_api.time, "sleep", lambda _: None)):
             patch.start()
             self.addCleanup(patch.stop)
@@ -102,11 +102,22 @@ class LocalTest(unittest.TestCase):
         run, _ = self.run_with("empty", "broken", "ok")
         self.assertEqual(dict(run.counts), {"uploaded": 1})
 
-    def test_gives_up_on_a_record_after_three_runs(self):
+    def test_gives_up_on_a_record_after_three_runs_where_others_worked(self):
         for _ in range(3):
+            self.run_with("offline", "ok")
+            self.site.uploads.clear()
+        run, _ = self.run_with("offline", "ok")
+        self.assertEqual(dict(run.counts), {"uploaded": 1})
+
+    def test_an_outage_never_counts_against_the_recordings(self):
+        for _ in range(4):
             self.run_with("offline")
-        run, _ = self.run_with("offline")
-        self.assertEqual(dict(run.counts), {})
+        run, _ = self.run_with("ok")
+        self.assertEqual(dict(run.counts), {"uploaded": 1})
+
+    def test_a_worker_that_crashes_ends_the_run_with_its_code(self):
+        with mock.patch.object(local, "worker_command", lambda: [sys.executable, "-c", "raise SystemExit(3)"]):
+            self.assertEqual(self.run_with("ok")[1], 3)
 
     def test_stops_when_everything_fails(self):
         with self.assertRaises(SystemExit):
@@ -116,13 +127,13 @@ class LocalTest(unittest.TestCase):
         run, _ = self.run_with("ok", "ok", "ok", limit=2)
         self.assertEqual(sorted(self.site.uploads), [1, 2])
 
-    @unittest.skipIf(os.name == "nt", "sends a POSIX signal")
     def test_ctrl_c_keeps_finished_work_and_the_next_run_resumes(self):
         threading.Timer(2, os.kill, (os.getpid(), signal.SIGINT)).start()
         started = time.time()
         run, code = self.run_with("ok", "ok", "hang", "ok")
         self.assertEqual((code, sorted(self.site.uploads)), (0, [1, 2]))
         self.assertLess(time.time() - started, 10)
+        self.assertFalse((self.state / "audio").exists())
         self.run_with("ok", "ok", "ok", "ok")
         self.assertEqual(sorted(self.site.uploads), [1, 2, 3, 4])
 

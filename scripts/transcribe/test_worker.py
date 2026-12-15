@@ -65,6 +65,14 @@ class WorkerTest(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "not enough GPU memory"):
             self.words(Card(max_rows=4, capacity=0), 100)
 
+    def test_only_a_fault_of_the_file_itself_is_final(self):
+        http = lambda code: worker.urllib.error.HTTPError("https://x", code, "", {}, None)
+        failures = {http(404): False, worker.BrokenFile("ffmpeg: Invalid data"): False, http(403): True, http(503): True,
+                    MemoryError(): True, TimeoutError(): True, worker.subprocess.TimeoutExpired("ffmpeg", 600): True}
+        for error, retry in failures.items():
+            with mock.patch.object(worker, "decode", side_effect=error):
+                self.assertEqual(worker.fetch({"id": 1, "url": "https://x"})[2]["retry"], retry, repr(error))
+
     def test_inverted_channels_do_not_cancel_out(self):
         left = (np.sin(np.arange(RATE)) * 20000).astype(np.int16)
         self.assertGreater(worker.rms(worker.mono(np.stack([left, -left], axis=1))), 0.3)

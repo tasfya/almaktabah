@@ -7,6 +7,3 @@ db/schema.rb linguist-generated
 vendor/* linguist-vendored
 config/credentials/*.yml.enc diff=rails_credentials
 config/credentials.yml.enc diff=rails_credentials
-
-# Hashed into each transcript's postprocess version, so Windows must not change their line ends.
-scripts/transcribe/arabic_fix* text eol=lf

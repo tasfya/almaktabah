@@ -12,7 +12,7 @@ import arabic_fix
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = pathlib.Path(subprocess.check_output(
-    ["git", "-C", str(HERE), "rev-parse", "--path-format=absolute", "--git-common-dir"], text=True, encoding="utf-8"
+    ["git", "-C", str(HERE), "rev-parse", "--path-format=absolute", "--git-common-dir"], text=True
 ).strip()).parent
 STATE = ROOT / "tmp" / "transcribe"
 
@@ -22,7 +22,7 @@ def log(message):
 
 
 def read_token():
-    return (STATE / "api-token").read_text(encoding="utf-8").strip()
+    return (STATE / "api-token").read_text().strip()
 
 
 def encode(url):
@@ -54,7 +54,8 @@ class SiteApi:
         return {**transcription, "text": text, "segments": segments, "postprocess": self.postprocess}
 
     def upload(self, kind, record_id, transcription, replace=False):
-        """Repairs and sends a transcript: "uploaded", "exists" (the record already has one) or "upload_failed"."""
+        """Repairs and sends a transcript: "uploaded", "exists" (the record already has one),
+        "rejected" (the site will never take it) or "upload_failed" (kept in self.failed)."""
         return self.post(kind, record_id, json.dumps(self.repaired(transcription), ensure_ascii=False), replace)
 
     def post(self, kind, record_id, transcription_json, replace=False):
@@ -67,11 +68,14 @@ class SiteApi:
                 r = self.session.post(url, data=payload, timeout=60)
                 if r.status_code == 409:
                     return "exists"
+                if r.status_code in (404, 422):
+                    log(f"the site rejected {kind} {record_id}: {r.status_code} {r.text[:200]}")
+                    return "rejected"
                 r.raise_for_status()
                 return "uploaded"
             except requests.RequestException as e:
                 log(f"upload of {kind} {record_id} failed ({e}), attempt {attempt + 1}")
                 time.sleep(5 * (attempt + 1))
         self.failed.mkdir(exist_ok=True)
-        (self.failed / f"{kind.lower()}-{record_id}.json").write_text(transcription_json, encoding="utf-8")
+        (self.failed / f"{kind.lower()}-{record_id}.json").write_text(transcription_json)
         return "upload_failed"

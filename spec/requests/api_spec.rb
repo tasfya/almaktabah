@@ -436,6 +436,9 @@ RSpec.describe "API", type: :request do
 
       expect(response).to have_http_status(:unprocessable_entity)
       expect(json).to eq("error" => "Invalid cursor")
+
+      get "/api/transcriptions/pending", params: { order: "priority", cursor: [ "x" ] }, headers: auth_headers
+      expect(response).to have_http_status(:unprocessable_entity)
     end
   end
 
