@@ -22,7 +22,7 @@ module TypesenseSearch
       search(QueryPlan.new(@query))
     rescue ::Typesense::Error, Schema::Stale => e
       Rails.logger.error("Typesense search error: #{e.message}")
-      empty_result
+      empty_result.tap { |result| result.failed = true }
     end
 
     private

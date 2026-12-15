@@ -15,6 +15,27 @@ This is the README for Almaktabah application.
 - Follow the code style using `bundle exec rubocop` (enforced via pre-commit hook).
 - Submit a pull request.
 
+## Search API
+
+Every site answers searches of its published content in JSON, without a key:
+
+```sh
+curl -G https://3ilm.org/api/search --data-urlencode 'q=زكاة الفطر' -d type=fatwa
+```
+
+| Parameter | Meaning |
+|---|---|
+| `q` | Required, up to 200 characters |
+| `type` | `news`, `fatwa`, `lecture`, `series`, `article` or `book`; all when absent |
+| `scholar` | The scholar's exact name, as in the results |
+| `page` | 1 to 50 |
+| `per_page` | 1 to 20, 10 by default |
+
+`exact` is `false` when nothing matched every word and the results only come
+close to the query. Errors carry an `error` message: 400 for a bad parameter,
+404 for an unknown site, 429 past 60 requests a minute from one address, 503
+when the search engine is down.
+
 ## Releasing
 
 The pipeline is the only path to production. Staging and production change

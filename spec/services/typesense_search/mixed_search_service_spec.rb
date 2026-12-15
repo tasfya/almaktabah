@@ -279,6 +279,10 @@ RSpec.describe TypesenseSearch::MixedSearchService, type: :service do
         expect(result.empty?).to be true
         expect(result.grouped_hits[:mixed]).to eq([])
       end
+
+      it "says the search failed, unlike one that found nothing" do
+        expect(described_class.new(query: "test").call).to be_failed
+      end
     end
   end
 end

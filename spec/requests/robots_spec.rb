@@ -20,6 +20,7 @@ RSpec.describe "robots.txt", type: :request do
       expect(response.body).to include("Allow: /")
       expect(response.body).to include("Disallow: /avo/")
       expect(response.body).to include("Disallow: /jobs/")
+      expect(response.body).to include("Disallow: /api/")
     end
 
     it "includes sitemap URL with current host" do

@@ -1,5 +1,7 @@
 Rails.application.routes.draw do
   namespace :api do
+    get "search", to: "search#index"
+
     get "lectures/pending_downloads", to: "lectures#pending_downloads"
     post "lectures/:id/upload_video", to: "lectures#upload_video"
 
