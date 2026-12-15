@@ -19,7 +19,10 @@ class ReminderMailer < ApplicationMailer
   private
 
   def subject_line
-    key = @digest.lessons.empty? ? "programs.reminders.exam_subject" : "programs.reminders.subject"
-    I18n.t(key, program: @program.title, locale: :ar)
+    key = if @digest.lesson.nil? then "exam_subject"
+    elsif @digest.lesson_from_today? then "subject"
+    else "waiting_subject"
+    end
+    I18n.t("programs.reminders.#{key}", program: @program.title, locale: :ar)
   end
 end

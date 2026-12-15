@@ -1,11 +1,9 @@
 <p><%= t("programs.mail.greeting", name: @enrollment.learner.full_name) %></p>
 <p><%= t("programs.reminders.intro", program: @program.title) %></p>
-<% if @digest.lessons.any? %>
-  <p style="margin:16px 0 4px;font-weight:bold;"><%= t("programs.reminders.lessons") %></p>
+<% if @digest.lesson %>
+  <p style="margin:16px 0 4px;font-weight:bold;"><%= t(@digest.lesson_from_today? ? "programs.reminders.lesson" : "programs.reminders.waiting_lesson") %></p>
   <ul style="margin:0;padding-right:20px;">
-    <% @digest.lessons.each do |item| %>
-      <li><%= item.display_title %></li>
-    <% end %>
+    <li><%= @digest.lesson.display_title %></li>
   </ul>
 <% end %>
 <% if @digest.exams_opening.any? %>

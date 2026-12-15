@@ -91,10 +91,6 @@ module Programs
       lessons.count { |lesson| ticked?(lesson) } * 100 / lessons.size
     end
 
-    def todays_items
-      items.select { |item| slot_for(item).available_on == today }
-    end
-
     def slot_for(item)
       slots_by_item_id[item.id]
     end

@@ -1,12 +1,10 @@
 <%= t("programs.mail.greeting", name: @enrollment.learner.full_name) %>
 
 <%= t("programs.reminders.intro", program: @program.title) %>
-<% if @digest.lessons.any? %>
+<% if @digest.lesson %>
 
-<%= t("programs.reminders.lessons") %>:
-<% @digest.lessons.each do |item| %>
-- <%= item.display_title %>
-<% end %>
+<%= t(@digest.lesson_from_today? ? "programs.reminders.lesson" : "programs.reminders.waiting_lesson") %>:
+- <%= @digest.lesson.display_title %>
 <% end %>
 <% if @digest.exams_opening.any? %>
 

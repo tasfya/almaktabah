@@ -27,12 +27,29 @@ RSpec.describe Programs::ReminderDigest do
     expect(described_class.new(enrollment, at: Time.utc(2025, 11, 18, 21, 0)).on).to eq(Date.new(2025, 11, 19))
   end
 
-  it "lists lessons released today" do
-    today = lesson_on(Date.new(2025, 11, 19))
-    lesson_on(Date.new(2025, 11, 20))
-    lesson_on(Date.new(2025, 11, 19), hidden: true)
+  it "names the lesson released today when nothing older is unheard" do
+    heard = lesson_on(Date.new(2025, 11, 18), position: 1)
+    lesson_on(Date.new(2025, 11, 19), position: 2, hidden: true)
+    today = lesson_on(Date.new(2025, 11, 19), position: 3)
+    lesson_on(Date.new(2025, 11, 20), position: 4)
+    create(:lesson_completion, enrollment: enrollment, program_item: heard)
 
-    expect(digest.lessons).to eq([ today ])
+    expect(digest).to have_attributes(lesson: today, lesson_from_today?: true)
+  end
+
+  it "names the oldest unheard lesson instead of today's" do
+    oldest = lesson_on(Date.new(2025, 11, 17), position: 1)
+    lesson_on(Date.new(2025, 11, 18), position: 2)
+    lesson_on(Date.new(2025, 11, 19), position: 3)
+
+    expect(digest).to have_attributes(lesson: oldest, lesson_from_today?: false)
+  end
+
+  it "is empty once today's lesson is heard and nothing is left" do
+    today = lesson_on(Date.new(2025, 11, 19))
+    create(:lesson_completion, enrollment: enrollment, program_item: today)
+
+    expect(digest).to be_empty
   end
 
   it "includes an exam that opened at 00:00 today" do
@@ -92,7 +109,7 @@ RSpec.describe Programs::ReminderDigest do
     expect(digest).to be_empty
   end
 
-  it "is empty on a day with nothing" do
+  it "is empty on a day with nothing new, even when an older lesson is unheard" do
     lesson_on(Date.new(2025, 11, 18))
 
     expect(digest).to be_empty

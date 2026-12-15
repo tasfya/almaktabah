@@ -36,6 +36,17 @@ RSpec.describe ReminderMailer do
     expect(mail.text_part.body.to_s).to include("https://binramzan.net/my/cohorts/#{cohort.id}", "الدرس الأول")
   end
 
+  it "names an older unheard lesson instead of today's, without calling it today's" do
+    older = create(:program_item, :lesson, program: program, title_override: "الدرس السابق", position: 0)
+    create(:cohort_slot, cohort: cohort, program_item: older, available_on: Date.new(2025, 11, 18))
+
+    expect(mail.subject).to eq("درس في انتظارك: متون التوحيد")
+    [ mail.text_part, mail.html_part ].each do |part|
+      expect(part.body.to_s).to include("درس في انتظارك", "الدرس السابق")
+      expect(part.body.to_s).not_to include("الدرس الأول", "درس اليوم")
+    end
+  end
+
   it "shows exam times in the cohort time zone, naming the zone" do
     exam_closing_tonight
 

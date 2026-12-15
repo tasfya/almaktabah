@@ -227,16 +227,4 @@ RSpec.describe Programs::Progress do
       expect(progress(first_day).percent_complete).to eq(0)
     end
   end
-
-  describe "#todays_items" do
-    it "lists the visible items released today in position order" do
-      exam = exam_slot(item(:exam, position: 1))
-      second = slot(item(:lesson, position: 3), on: Date.new(2025, 11, 19))
-      first = slot(item(:book, position: 2), on: Date.new(2025, 11, 19))
-      slot(item(:lesson, position: 4, hidden: true), on: Date.new(2025, 11, 19))
-      slot(item(:lesson, position: 5), on: Date.new(2025, 11, 18))
-
-      expect(progress(riyadh.local(2025, 11, 19, 8)).todays_items).to eq([ exam, first, second ])
-    end
-  end
 end
