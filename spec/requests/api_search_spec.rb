@@ -128,6 +128,19 @@ RSpec.describe "Public search API", type: :request do
     expect(json["error"]).to be_present
   end
 
+  [ Faraday::ConnectionFailed.new("refused"), Faraday::TimeoutError.new, Errno::ECONNREFUSED.new ].each do |error|
+    it "answers 503 when the search engine is unreachable (#{error.class})" do
+      service = instance_double(TypesenseSearch::MixedSearchService)
+      allow(service).to receive(:call).and_raise(error)
+      allow(TypesenseSearch::MixedSearchService).to receive(:new).and_return(service)
+
+      search(q: "زكاة")
+
+      expect(response).to have_http_status(:service_unavailable)
+      expect(json["error"]).to be_present
+    end
+  end
+
   describe "rate limiting" do
     let(:counter) { ActiveSupport::Cache::MemoryStore.new }
 

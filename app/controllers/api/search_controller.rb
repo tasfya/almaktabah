@@ -18,6 +18,10 @@ module Api
     before_action :no_store
     rate_limit to: 60, within: 1.minute, by: :address_rate_key, with: :refuse_rate_limited
     rescue_from(InvalidParameter) { |error| render_error(error.message, :bad_request) }
+    rescue_from Faraday::Error, SystemCallError do |error|
+      Rails.logger.error("Typesense unreachable: #{error.class}: #{error.message}")
+      render_unavailable
+    end
 
     def index
       domain = Domain.for_request_host(request.host)
@@ -32,7 +36,7 @@ module Api
         page: number_param(:page, default: 1, max: MAX_PAGE),
         per_page: number_param(:per_page, default: DEFAULT_PER_PAGE, max: MAX_PER_PAGE)
       ).call
-      return render_error("Search is unavailable, try again later", :service_unavailable) if result.failed?
+      return render_unavailable if result.failed?
 
       render json: {
         query: query,
@@ -103,6 +107,10 @@ module Api
 
     def refuse_rate_limited
       render_error("Too many requests, try again in a minute", :too_many_requests)
+    end
+
+    def render_unavailable
+      render_error("Search is unavailable, try again later", :service_unavailable)
     end
 
     def render_error(message, status)

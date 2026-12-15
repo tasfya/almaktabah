@@ -284,5 +284,11 @@ RSpec.describe TypesenseSearch::MixedSearchService, type: :service do
         expect(described_class.new(query: "test").call).to be_failed
       end
     end
+
+    it "says the search failed when a union search answers with an error in its body" do
+      allow(mock_multi_search).to receive(:perform).and_return({ "code" => 404, "error" => "`News` collection not found." })
+
+      expect(described_class.new(query: "test").call).to be_failed
+    end
   end
 end
