@@ -6,7 +6,9 @@ class ElevenLabsCreditSpendJob < ApplicationJob
   queue_as :low
   limits_concurrency to: 1, key: "eleven_labs_credit_spend", duration: 2.hours
 
-  WINDOW = 36.hours
+  # A full month's credits take about four hours to spend. Kept short so the
+  # account stays usable for other work until the last night.
+  WINDOW = 10.hours
   RUN_LIMIT = 50.minutes
   # Measured on scribe: 32 credits for 105.6 s of audio.
   CREDITS_PER_AUDIO_SECOND = 0.31
@@ -27,14 +29,14 @@ class ElevenLabsCreditSpendJob < ApplicationJob
     end
 
     @client = ElevenLabs::Client.new
-    @deadline = RUN_LIMIT.from_now
-
     subscription = @client.subscription
     if Time.current < subscription.resets_at - WINDOW
       Rails.logger.info "[ElevenLabsCreditSpend] Window opens at #{subscription.resets_at - WINDOW}"
       return
     end
 
+    # Never past the reset: the next period's credits are not leftovers.
+    @deadline = [ RUN_LIMIT.from_now, subscription.resets_at ].min
     @skip_key = "eleven_labs_credit_spend/skipped/#{subscription.resets_at.to_i}"
     @skipped = Rails.cache.read(@skip_key) || []
     spend(subscription.credits_left)

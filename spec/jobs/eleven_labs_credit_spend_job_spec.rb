@@ -4,7 +4,7 @@ RSpec.describe ElevenLabsCreditSpendJob do
   include ActiveSupport::Testing::TimeHelpers
 
   let(:now) { Time.zone.parse("2026-12-16 12:00") }
-  let(:resets_at) { now + 12.hours }
+  let(:resets_at) { now + 8.hours }
   let(:credits_used) { 1_000 }
   let(:credit_limit) { 100_000 }
   let(:stt_url) { "https://api.elevenlabs.io/v1/speech-to-text" }
@@ -42,9 +42,9 @@ RSpec.describe ElevenLabsCreditSpendJob do
     travel_to(now) { described_class.perform_now }
   end
 
-  it "only reads the subscription before the last 36 hours" do
+  it "only reads the subscription before the last 10 hours" do
     with_final_audio(create(:fatwa))
-    travel_to(resets_at - 37.hours) { described_class.perform_now }
+    travel_to(resets_at - 11.hours) { described_class.perform_now }
 
     expect(a_request(:post, stt_url)).not_to have_been_made
   end
@@ -87,6 +87,20 @@ RSpec.describe ElevenLabsCreditSpendJob do
       expect(JSON.parse(fatwa.reload.transcription_json)).to include("provider" => "elevenlabs",
         "segments" => [ { "start" => 0.0, "end" => 1.0, "text" => "الحمد لله." } ])
       expect(lecture.reload.transcription_json).to be_present
+    end
+
+    it "stops at the reset instead of spending the next period's credits" do
+      first = with_final_audio(create(:fatwa, published_at: 1.day.ago), duration: 60)
+      second = with_final_audio(create(:fatwa, published_at: 2.days.ago), duration: 60)
+      stub_request(:post, stt_url).to_return do
+        travel_to(resets_at + 1.minute)
+        json(stt_response)
+      end
+
+      travel_to(resets_at - 4.minutes) { described_class.perform_now }
+
+      expect(first.reload.transcription_json).to be_present
+      expect(second.reload.transcription_json).to be_blank
     end
 
     it "queues a search reindex so the transcript becomes searchable" do
